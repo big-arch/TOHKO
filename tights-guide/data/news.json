@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "checkedAt": "2026-11-25T21:25:40.120057Z",
-  "lastSuccessfulAt": "2026-11-25T21:25:40.120057Z",
+  "checkedAt": "2026-12-03T22:11:42.369073Z",
+  "lastSuccessfulAt": "2026-12-03T22:11:42.369073Z",
   "intervalMinutes": 15,
   "sources": [
     {
@@ -9,34 +9,34 @@
       "name": "Google News · выбранные издания",
       "site": "https://news.google.com",
       "language": "mixed",
-      "lastSuccessfulAt": "2026-11-25T21:25:40.120057Z",
+      "lastSuccessfulAt": "2026-12-03T22:11:42.369073Z",
       "status": "ok",
-      "matched": 12
+      "matched": 33
     },
     {
       "id": "whowhatwear",
       "name": "Who What Wear",
       "site": "https://www.whowhatwear.com",
       "language": "en",
-      "lastSuccessfulAt": "2026-11-25T21:25:40.120057Z",
+      "lastSuccessfulAt": "2026-12-03T22:11:42.369073Z",
       "status": "ok",
-      "matched": 0
+      "matched": 1
     },
     {
       "id": "fashionunited",
       "name": "FashionUnited",
       "site": "https://fashionunited.com",
       "language": "en",
-      "lastSuccessfulAt": "2026-11-25T21:25:40.120057Z",
+      "lastSuccessfulAt": "2026-12-03T22:11:42.369073Z",
       "status": "ok",
-      "matched": 2
+      "matched": 1
     },
     {
       "id": "swedish",
       "name": "Swedish Stockings",
       "site": "https://swedishstockings.com",
       "language": "en",
-      "lastSuccessfulAt": "2026-11-25T21:25:40.120057Z",
+      "lastSuccessfulAt": "2026-12-03T22:11:42.369073Z",
       "status": "ok",
       "matched": 17
     },
@@ -45,7 +45,7 @@
       "name": "Snag",
       "site": "https://snagtights.com",
       "language": "en",
-      "lastSuccessfulAt": "2026-11-25T21:25:40.120057Z",
+      "lastSuccessfulAt": "2026-12-03T22:11:42.369073Z",
       "status": "ok",
       "matched": 1
     },
@@ -54,16 +54,16 @@
       "name": "Bracatus",
       "site": "https://bracatus.com",
       "language": "ru",
-      "lastSuccessfulAt": "2026-11-25T21:21:35.127711Z",
-      "status": "error",
-      "error": "FetchError"
+      "lastSuccessfulAt": "2026-12-03T22:11:42.369073Z",
+      "status": "ok",
+      "matched": 3
     },
     {
       "id": "better",
       "name": "Better Tights",
       "site": "https://www.bettertights.com",
       "language": "en",
-      "lastSuccessfulAt": "2026-11-25T21:25:40.120057Z",
+      "lastSuccessfulAt": "2026-12-03T22:11:42.369073Z",
       "status": "ok",
       "matched": 21
     },
@@ -72,12 +72,784 @@
       "name": "NYLO Journal",
       "site": "https://nylo.us",
       "language": "en",
-      "lastSuccessfulAt": "2026-11-25T21:25:40.120057Z",
+      "lastSuccessfulAt": "2026-12-03T22:11:42.369073Z",
       "status": "ok",
       "matched": 19
     }
   ],
   "items": [
+    {
+      "id": "c280a9859a42f363",
+      "title": "Почему некоторые утеплённые колготки выглядят как подгузник: 5 проблем конструкции",
+      "url": "https://bracatus.com/pochemu-nekotorye-uteplyonnye-kolgotki-vyglyadyat-kak-podguznik-5-problem-konstruktsii",
+      "excerpt": "В зимних термоколготках с эффектом прозрачности («второй кожи») скрыт конструктивный парадокс: на голени они выглядят как тонкий полиамидный капрон, а в верхней части нередко собираются в плотное, объёмное нечто. Под облегающим трикотажем или тонкой юбкой это нечто начинает…",
+      "publishedAt": "2026-12-03T21:05:13Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-03T22:11:45.580883Z"
+      }
+    },
+    {
+      "id": "819509b44b43f87b",
+      "title": "Julia Roberts Just Wore the Classic Boots-and-Tights Combination That Works With Any Skirt Length",
+      "url": "https://www.whowhatwear.com/fashion/celebrity-style/sheer-tights-knee-high-boots-outfit-julia-roberts-2026",
+      "excerpt": "Chic every time.",
+      "publishedAt": "2026-12-03T15:42:36Z",
+      "sourceId": "whowhatwear",
+      "source": "Who What Wear",
+      "sourceSite": "https://www.whowhatwear.com",
+      "via": null,
+      "language": "en",
+      "illustration": {
+        "src": "https://cdn.mos.cms.futurecdn.net/pYZSeuemLZEdZs96XwY5RV-1920-80.jpg",
+        "alt": "Иллюстрация к публикации Who What Wear",
+        "caption": "Изображение, приложенное изданием к этой публикации в RSS.",
+        "source": "https://www.whowhatwear.com/fashion/celebrity-style/sheer-tights-knee-high-boots-outfit-julia-roberts-2026"
+      },
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-03T22:11:45.580883Z"
+      }
+    },
+    {
+      "id": "9aaf19b129bdacb5",
+      "title": "How to organize pantyhose: storing and rotating sheer pairs",
+      "url": "https://nylo.us/blogs/journal/how-to-organize-pantyhose-store-rotate",
+      "excerpt": "Fold each pair flat and give it its own space in a drawer that holds nothing with a hard edge. Keep washed pairs apart from worn ones, and rotate by occasion: our 10 denier tights for most days, the 1 denier for evenings. More",
+      "publishedAt": "2026-12-03T15:21:01Z",
+      "sourceId": "nylo",
+      "source": "NYLO Journal",
+      "sourceSite": "https://nylo.us",
+      "via": null,
+      "language": "en",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-03T22:11:45.580883Z"
+      }
+    },
+    {
+      "id": "3d99c781a9ae97b5",
+      "title": "Как бренды ЧНИ отвечают на контрафакт и демпинг в начале зимы",
+      "url": "https://bracatus.com/kak-brendy-chni-otvechayut-na-kontrafakt-i-demping-v-nachale-zimy",
+      "excerpt": "Аналитика рынка носочно-чулочной продукции начала декабря 2026 года указывает на рост сегмента функциональных и смесовых моделей при сохранении давления со стороны дешёвых аналогов и контрафакта, что заставляет бренды жёстче следить за качеством нити, посадкой и маркировкой.…",
+      "publishedAt": "2026-12-03T07:02:16Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-03T07:40:09.710306Z"
+      }
+    },
+    {
+      "id": "b731dee3e26b23f9",
+      "title": "Функциональное разделение в ЧНИ: от технических задач к зимнему гардеробу",
+      "url": "https://bracatus.com/funktsionalnoe-razdelenie-v-chni-ot-tehnicheskih-zadach-k-zimnemu-garderobu",
+      "excerpt": "В сегменте носочно-чулочных изделий закрепляется деление на специализированные функции: отвод влаги, антибактериальные свойства, терморегуляция и градуированная компрессия для долгих нагрузок на ноги, рядом с фактурными и плотными моделями для повседневного и вечернего зимнего…",
+      "publishedAt": "2026-12-03T06:55:11Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-03T07:40:09.710306Z"
+      }
+    },
+    {
+      "id": "c62960cb17b0d027",
+      "title": "Тест-драйв: тёплые трикотажные брюки из верблюжьей шерсти и кашемира",
+      "url": "https://bracatus.com/test-drajv-tyoplye-trikotazhnye-bryuki-iz-verblyuzhej-shersti-kashemira",
+      "excerpt": "Это совершенно простые брюки: тёплое трикотажное полотно, простой крой без карманов, свободный силуэт, универсальный размер. Стоят как пара тёплых колготок и отлично дополнят ставшие опять актуальными дублёнки-авиаторы. Но есть и вопросы: действительно ли в них тепло, не будут…",
+      "publishedAt": "2026-12-03T06:38:49Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-03T07:40:09.710306Z"
+      }
+    },
+    {
+      "id": "ab5cb6a98137199e",
+      "title": "Вместо покупки двухслойных термоколготок — одна тёплая основа и сколько угодно декоративных вариантов",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQM2d3MXVKXzdxMldwQ2JaYThyQ0pSdkhldW9sTXp3elJRX3ZqMlVXRGpjbVp1RlY1Wnl4TXRpQkhpNDdxWUpUZWtXMXJhcnBTWnVRS3N3ZTBvdDZrcWZIS1BydjNpMFBZNWJFWVBQU0ppbXBZRlQ4WnRtLWc5dmdScHBUeHFYM3h3eWJGNVBkNlZQcl9KR204LTJiVkJVdEVzd2F6SzJ0QnVBYS1nWVBlYzJYSnJEcDJTVldB?oc=5",
+      "excerpt": "",
+      "publishedAt": "2026-12-02T22:50:24Z",
+      "sourceId": "google",
+      "source": "bracatuS",
+      "sourceSite": "https://bracatus.com",
+      "via": "Google News",
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-03T07:40:09.710306Z"
+      }
+    },
+    {
+      "id": "16973d27610658e8",
+      "title": "Как стирать колготки: капрон, микрофибра и шерсть — три разных алгоритма ухода",
+      "url": "https://bracatus.com/kak-stirat-kolgotki-kapron-mikrofibra-sherst-tri-raznyh-algoritma-uhoda",
+      "excerpt": "Колготки редко рвутся в барабане стиральной машины случайно. Гораздо чаще их ресурс сокращает неверно подобранная химия, температура воды или тип механического воздействия: на тонком полиамиде появляются затяжки и «стрелки», микрофибра теряет матовую гладкость и покрывается…",
+      "publishedAt": "2026-12-02T21:06:48Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-02T22:17:34.917657Z"
+      }
+    },
+    {
+      "id": "33fb75cb03381778",
+      "title": "Black tie socks: what men wear with a tuxedo",
+      "url": "https://nylo.us/blogs/journal/black-tie-socks-what-to-wear-with-a-tuxedo",
+      "excerpt": "Black tie socks are black and reach below the knee, in a fine knit. We make two sheer dress socks that fit the bill, both black: the 1D Sheer Dress Socks, a 1 denier knit, and the 10D Sheer Dress Sock, a 10 denier knit that resists runs. More",
+      "publishedAt": "2026-12-02T15:17:08Z",
+      "sourceId": "nylo",
+      "source": "NYLO Journal",
+      "sourceSite": "https://nylo.us",
+      "via": null,
+      "language": "en",
+      "publisherUrl": "https://nylo.us/blogs/journal/black-tie-socks-what-to-wear-with-a-tuxedo",
+      "publication": {
+        "status": "ready"
+      },
+      "displayTitle": "Черные носки для смокинга: тонкости выбора",
+      "summary": "В статье рассматриваются правила ношения носков с вечерним костюмом. Автор выделяет три ключевых требования к изделию: черный цвет, тонкая вязка и длина ниже колена. Описываются два типа носков NYLO с разной плотностью нити, а также альтернатива в виде мужских колготок. Дается инструкция по уходу и надеванию деликатного трикотажа.",
+      "sections": [
+        {
+          "heading": "Требования к носкам и выбор модели",
+          "paragraphs": [
+            "Согласно автору, носки для смокинга должны быть исключительно черными, чтобы сохранить визуальную линию от брюк до обуви, а также иметь длину ниже колена, чтобы избежать появления голенища при сидении. Тонкая вязка предпочтительнее плотной рибки, которая может выглядеть слишком массивно с обувью на низком каблуке. В качестве примеров приводятся модели NYLO: легкие носки из 1 денье на 512 спицах и более прочные варианты из 10 денье на 1012 спицах, устойчивые к образованию стрелок и имеющие усиленный мысок."
+          ]
+        },
+        {
+          "heading": "Альтернативы и правила ухода",
+          "paragraphs": [
+            "В качестве альтернативы традиционным носкам автор предлагает мужские колготки, которые полностью закрывают ногу и исключают появление разрывов ткани при сидении. Для надевания деликатного трикотажа рекомендуется использовать перчатки, предварительно обрезав ногти и сняв украшения. После мероприятия изделия следует стирать вручную в холодной воде без отбеливателя и сушить на воздухе, избегая воздействия тепла."
+          ]
+        }
+      ],
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2026-12-02T22:16:54.546870Z",
+        "sourceWords": 1038,
+        "sourceHash": "f9616a422480a3a19d27615db157ca8107696ef02a92695599343bb742f87c9b",
+        "sourceLanguage": "en",
+        "sourceExcerpt": false,
+        "reviewPass": true
+      },
+      "illustration": {
+        "src": "assets/style/style-nylo-jacket.webp",
+        "width": 1600,
+        "height": 1066,
+        "alt": "Студийная съёмка NYLO: чёрный жакет и прозрачные колготки.",
+        "caption": "Тематическая иллюстрация: Чёрный жакет и прозрачный слой. Отдельная съёмка, не фотография события из статьи.",
+        "source": "https://nylo.us/"
+      }
+    },
+    {
+      "id": "202413a646331208",
+      "title": "Strellson awards bodywear and legwear licence to Onskinery",
+      "url": "https://fashionunited.com/press/fashion/strellson-awards-bodywear-and-legwear-licence-to-onskinery/2026120276058",
+      "excerpt": "Credits: Strellson Swiss menswear label Strellson has found a new licensing partner for bodywear and legwear. Starting in 2027, Onskinery GmbH & Co. KG (Onskinery), based in Pleinfeld in Bavaria, will take over the development and production of both product ranges. The company…",
+      "publishedAt": "2026-12-02T11:13:23Z",
+      "sourceId": "fashionunited",
+      "source": "FashionUnited",
+      "sourceSite": "https://fashionunited.com",
+      "via": null,
+      "language": "en",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-02T22:17:34.917657Z"
+      }
+    },
+    {
+      "id": "cf9efea7ca9c9930",
+      "title": "5 причин, почему колготки рвутся после стирки",
+      "url": "https://bracatus.com/5-prichin-pochemu-kolgotki-rvutsya-posle-stirki",
+      "excerpt": "Вы отправляете в стирку практически новые колготки, достаёте их из барабана, сушите — и при следующем надевании видите затяжку, спустившуюся петлю или внезапную дырку на бедре. Знакомый сценарий? Кажется, что современный колготочный трикотаж стал совсем одноразовым! Сообщение 5…",
+      "publishedAt": "2026-12-01T21:05:07Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publisherUrl": "https://bracatus.com/5-prichin-pochemu-kolgotki-rvutsya-posle-stirki",
+      "publication": {
+        "status": "ready"
+      },
+      "displayTitle": "Пять причин порчи колготок при стирке",
+      "summary": "Качественные синтетические колготки из полиамида и эластана выдерживают много циклов носки, но часто выходят из строя из-за неправильного ухода. Основные враги — высокая температура, агрессивная химия, центробежная сила, сушка на батареях и механические зацепы. Автор разбирает эти факторы и дает рекомендации по продлению жизни изделий.",
+      "sections": [
+        {
+          "heading": "Влияние температуры и химии на волокна",
+          "paragraphs": [
+            "Стирка в горячей воде выше 40 °C запускает процесс терморелаксации, из-за которого полиамидные петли деформируются, а нити дают неравномерную усадку. Это делает полотно рыхлым, ухудшает облегание щиколотки и колена, а при последующем натяжении нить может лопнуть от обычного усилия.",
+            "Неподходящие моющие средства также разрушают структуру. Порошки для хлопка содержат абразивные частицы, которые застревают между филаментами и перетирают тонкую нить изнутри. Кондиционеры обволакивают синтетические волокна силиконовой плёнкой, из-за чего нити начинают слишком легко проскальзывать друг относительно друга в петлях, теряя компрессию и быстрее пуская стрелки."
+          ]
+        },
+        {
+          "heading": "Механические повреждения и условия сушки",
+          "paragraphs": [
+            "Влажное полиамидное полотно теряет до 15 % прочности на разрыв. При отжиме 800–1200 оборотов центробежная сила прижимает ослабленное изделие к перфорации барабана, а трение о соседние вещи или «голый» эластан в бюджетных моделях приводит к разрывам отдельных нитей.",
+            "Прямой контакт с горячим радиатором нагревает полотно до 60–75 °C, ускоряя старение связей в эластане и делая нить хрупкой. Кроме того, микроскопические сколы эмали на батарее или заусенцы на металлических прутьях цепляют размягчённую влажную нить, вызывая повреждения уже после высыхания."
+          ]
+        }
+      ],
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2026-12-02T00:38:49.110761Z",
+        "sourceWords": 1176,
+        "sourceHash": "a5c2e631003c11f3282fe1f1507d125d52c848d589db162cae5961105fa81e77",
+        "sourceLanguage": "ru",
+        "sourceExcerpt": false,
+        "reviewPass": true
+      },
+      "illustration": {
+        "src": "assets/editorial/wolford-3.jpg",
+        "width": 1440,
+        "height": 1920,
+        "alt": "Крупный план тонкого полотна и верхней части Wolford Individual 10.",
+        "caption": "Тематическая иллюстрация: Individual 10 · фактура. Отдельная съёмка, не фотография события из статьи.",
+        "source": "https://us.wolford.com/en-us/individual-10-tights-18382.7005.L.html"
+      }
+    },
+    {
+      "id": "76d843c885b4af5f",
+      "title": "Pantyhose with shorts for men: hem, shoes and which pair",
+      "url": "https://nylo.us/blogs/journal/pantyhose-with-shorts-men-how-to-wear",
+      "excerpt": "Yes. Sheer pantyhose made for men work with shorts when you treat the outfit as tailoring: a hem at the knee, a black pair, leather shoes. Proportion does the rest. More",
+      "publishedAt": "2026-12-01T15:14:44Z",
+      "sourceId": "nylo",
+      "source": "NYLO Journal",
+      "sourceSite": "https://nylo.us",
+      "via": null,
+      "language": "en",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-02T00:39:22.775348Z"
+      }
+    },
+    {
+      "id": "8a02d8d8aece2072",
+      "title": "Какие тёплые колготки носить в декабре 2026",
+      "url": "https://bracatus.com/kakie-tyoplye-kolgotki-nosit-v-dekabre-2026",
+      "excerpt": "Декабрь — месяц, когда вопрос «что надеть?» превращается в задачу «как не замёрзнуть и при этом не выглядеть так, будто собираешься в полярную экспедицию». Отказываться от юбок и платьев до весны необязательно: современные тёплые колготки давно перестали быть просто утилитарным…",
+      "publishedAt": "2026-11-30T22:20:31Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-11-30T22:28:25.924080Z"
+      }
+    },
+    {
+      "id": "65a06b00c4b1bcda",
+      "title": "Какие бывают пояса колготок: конструкция, ширина, посадка и скрытые детали",
+      "url": "https://bracatus.com/kakie-byvayut-poyasa-kolgotok-konstruktsiya-shirina-posadka-skrytye-detali",
+      "excerpt": "По моим наблюдениям первое и единственное, что интересует многих в конструкции пояса колготок, - это его ширина. Мне часто попадались мнения, что у хороших колготок ширина пояса должна быть минимум 3-4 см, если меньше - колготки могут оказаться не очень хорошими. Иногда пишут…",
+      "publishedAt": "2026-11-30T21:05:12Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-11-30T22:28:25.924080Z"
+      }
+    },
+    {
+      "id": "59f58585f679b166",
+      "title": "Tights vs pantyhose vs leggings: what each word means for men",
+      "url": "https://nylo.us/blogs/journal/tights-vs-pantyhose-vs-leggings-mens-version",
+      "excerpt": "Tights and pantyhose name the same footed cut, with pantyhose usually meaning the sheer kind. Leggings are footless and worn as trousers, stockings stop at the thigh, and NYLO makes sheer pantyhose for men under both names. More",
+      "publishedAt": "2026-11-30T15:22:46Z",
+      "sourceId": "nylo",
+      "source": "NYLO Journal",
+      "sourceSite": "https://nylo.us",
+      "via": null,
+      "language": "en",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-11-30T19:26:32.649106Z"
+      }
+    },
+    {
+      "id": "94c7cd78f1380733",
+      "title": "Обзор новостей в сфере ЧНИ за неделю с 23 по 29 ноября 2026",
+      "url": "https://bracatus.com/obzor-novostej-v-sfere-chni-za-nedelyu-s-23-po-29-noyabrya-2026",
+      "excerpt": "Неделя получилась насыщенной не столько новыми моделями колготок и носков, сколько событиями вокруг производственной и сырьевой инфраструктуры. В центре внимания — переработка сложных смесовых материалов, контроль над источниками сырья, устойчивость поставок и цифровые каналы…",
+      "publishedAt": "2026-11-30T05:45:54Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-11-30T08:59:14.441177Z"
+      }
+    },
+    {
+      "id": "d599edfa11e603b4",
+      "title": "Проверка с закрытыми глазами: как на ощупь отличить шерстяные и хлопковые колготки от синтетики",
+      "url": "https://bracatus.com/proverka-s-zakrytymi-glazami-kak-na-oshhup-otlichit-sherstyanye-hlopkovye-kolgotki-ot-sintetiki",
+      "excerpt": "В магазинах и на маркетплейсах этикетки нередко вводят в заблуждение: надпись «с натуральной шерстью» или «хлопковый комфорт» на деле может означать 80 % полиамида и лишь символические 5 % натуральной нити. Но наши пальцы способны распознать состав точнее любого ярлыка.…",
+      "publishedAt": "2026-11-29T21:05:44Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-11-30T00:34:42.554719Z"
+      }
+    },
+    {
+      "id": "eacf67626292e34c",
+      "title": "Двадцать заплаток до новой пары: как чулки стали главным дефицитом в британской армии 1940-х",
+      "url": "https://bracatus.com/dvadtsat-zaplatok-novoj-pary-kak-chulki-stali-glavnym-defitsitom-v-britanskoj-armii-1940-h",
+      "excerpt": "Жёсткие правила нормирования и ограничения ношения одежды, введённые для женщин-военнослужащих во время Второй мировой войны, позволяют по-новому взглянуть на повседневную службу тех, кто носил форму Вспомогательной территориальной службы (ВТС, ATS). В годы Второй мировой войны…",
+      "publishedAt": "2026-11-28T21:05:20Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-11-28T21:59:28.758443Z"
+      }
+    },
+    {
+      "id": "c94f2027941b8fff",
+      "title": "How should pantyhose fit? Waist, rise, leg and toe for men",
+      "url": "https://nylo.us/blogs/journal/how-should-pantyhose-fit-men",
+      "excerpt": "Pantyhose fit well when the waistband sits at the rise the pair was cut for, the knit lies smooth along the leg with no slack at the knee or ankle, and the toe reaches the end of the foot without pulling. We size by height and weight, not waist. More",
+      "publishedAt": "2026-11-28T15:18:22Z",
+      "sourceId": "nylo",
+      "source": "NYLO Journal",
+      "sourceSite": "https://nylo.us",
+      "via": null,
+      "language": "en",
+      "publisherUrl": "https://nylo.us/blogs/journal/how-should-pantyhose-fit-men",
+      "publication": {
+        "status": "ready"
+      },
+      "displayTitle": "Как должны сидеть мужские колготки: пояс, посадка и мысок",
+      "summary": "Идеальная посадка мужских колготок обеспечивается плотным облеганием без натяжения, где пояс находится строго на уровне, для которого модель была разработана. Размер подбирается по росту и весу, а не по талии. Ткань должна лежать ровным слоем от бедра до стопы, а мысок — плотно прилегать к пальцам без подтягивания.",
+      "sections": [
+        {
+          "heading": "Правильная посадка пояса и высота",
+          "paragraphs": [
+            "Плотная посадка означает, что трикотаж облегает ногу, не чувствуя натяжения, а мысок находится на конце стопы без подтягивания. Для мужских моделей размер определяется исключительно ростом и весом, а не обхватом талии. Каждый продукт имеет фиксированную высоту посадки относительно пупка: высокую (выше пупка), среднюю (на уровне) или низкую (ниже). Важно носить пояс именно на той высоте, для которой он был сконструирован, иначе он будет смещаться или давить."
+          ]
+        },
+        {
+          "heading": "Особенности ношения и контроль качества",
+          "paragraphs": [
+            "От бедра до щиколотки ткань должна лежать ровным слоем без горизонтальных складок на колене или мешковины на пятке. Если пояс не удерживается на нужной высоте после натяжения ноги, следует свериться с таблицей размеров. Перед надеванием необходимо подстричь ногти, снять украшения и надеть перчатки из комплекта, чтобы избежать зацепок. Материал должен ложиться единым слоем от бедра до лодыжки; если он подтягивается к стопе после поднятия пояса, пояс нужно опустить и снова равномерно натянуть ткань."
+          ]
+        }
+      ],
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2026-11-28T21:59:00.343161Z",
+        "sourceWords": 1398,
+        "sourceHash": "16a853c9ac012b42906731f8970a6875d2be99475454fa04cb8ec26eeea42ae3",
+        "sourceLanguage": "en",
+        "sourceExcerpt": false,
+        "reviewPass": true
+      },
+      "illustration": {
+        "src": "assets/style/style-nylo-jacket.webp",
+        "width": 1600,
+        "height": 1066,
+        "alt": "Студийная съёмка NYLO: чёрный жакет и прозрачные колготки.",
+        "caption": "Тематическая иллюстрация: Чёрный жакет и прозрачный слой. Отдельная съёмка, не фотография события из статьи.",
+        "source": "https://nylo.us/"
+      }
+    },
+    {
+      "id": "4341a49f416d1ce6",
+      "title": "Одна чёрная вещь и сотни идей: как Кэтрин Эйсман превратила носки и колготки в модный бизнес",
+      "url": "https://bracatus.com/odna-chyornaya-veshh-i-sotni-idej-kak-ketrin-ejsman-prevratila-noski-i-kolgotki-v-modnyj-biznes",
+      "excerpt": "Знаменитости, необычные узоры, кружево, кашемир и даже перчатки до локтя... Австралийский бренд High Heel Jungle доказал, что чулочно-носочные изделия могут быть не просто незаметной частью гардероба, а самостоятельным инструментом самовыражения. История его основательницы…",
+      "publishedAt": "2026-11-28T11:25:07Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-11-28T12:44:00.454345Z"
+      }
+    },
+    {
+      "id": "0d92211554ff5492",
+      "title": "It's Tights and Boots Season—This Winter, Skip the Ankle Boots and Wear This Elegant Style Instead",
+      "url": "https://www.whowhatwear.com/fashion/celebrity-style/tights-suede-knee-high-boots-outfit-elizabeth-debicki-2026",
+      "excerpt": "It's the chicest way.",
+      "publishedAt": "2026-11-28T09:52:44Z",
+      "sourceId": "whowhatwear",
+      "source": "Who What Wear",
+      "sourceSite": "https://www.whowhatwear.com",
+      "via": null,
+      "language": "en",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-11-28T12:44:00.454345Z"
+      }
+    },
+    {
+      "id": "adeb84b6bd1fd741",
+      "title": "I Just Found These Viral Workout Leggings on Sale for $69",
+      "url": "https://www.whowhatwear.com/fashion/shopping/beyond-yoga-cyber-week-2026",
+      "excerpt": "Beyond Yoga is 30% off everything right now.",
+      "publishedAt": "2026-11-28T09:00:00Z",
+      "sourceId": "whowhatwear",
+      "source": "Who What Wear",
+      "sourceSite": "https://www.whowhatwear.com",
+      "via": null,
+      "language": "en",
+      "illustration": {
+        "src": "https://cdn.mos.cms.futurecdn.net/M4PeyAZbHR3ti6SJafRD5E-1920-80.jpg",
+        "alt": "Иллюстрация к публикации Who What Wear",
+        "caption": "Изображение, приложенное изданием к этой публикации в RSS.",
+        "source": "https://www.whowhatwear.com/fashion/shopping/beyond-yoga-cyber-week-2026"
+      },
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-11-28T12:44:00.454345Z"
+      }
+    },
+    {
+      "id": "db7320d0ff6ef0b6",
+      "title": "Колготки, которые знала вся страна: почему OMSA Attiva 40 стали легендой 1990-х",
+      "url": "https://bracatus.com/kolgotki-kotorye-znala-vsya-strana-pochemu-omsa-attiva-40-stali-legendoj-1990-h",
+      "excerpt": "От навязчивого телеслогана «от Парижа до Находки» до разбора плетения нити и лекал: проверяем, как устроена главная итальянская классика и насколько она отвечает современным требованиям. Сообщение Колготки, которые знала вся страна: почему OMSA Attiva 40 стали легендой 1990-х…",
+      "publishedAt": "2026-11-27T17:50:15Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-11-27T21:56:30.413357Z"
+      }
+    },
+    {
+      "id": "807306b5ef875e9d",
+      "title": "Where to buy pantyhose for men: how to order a pair that fits",
+      "url": "https://nylo.us/blogs/journal/where-to-buy-pantyhose-for-men",
+      "excerpt": "NYLO makes sheer pantyhose for men and sells them online at nylo.us. Every pair is sized by height and weight, ships from the US in plain packaging, and can be returned unopened within 14 days of delivery. More",
+      "publishedAt": "2026-11-27T15:24:28Z",
+      "sourceId": "nylo",
+      "source": "NYLO Journal",
+      "sourceSite": "https://nylo.us",
+      "via": null,
+      "language": "en",
+      "publisherUrl": "https://nylo.us/blogs/journal/where-to-buy-pantyhose-for-men",
+      "publication": {
+        "status": "ready"
+      },
+      "displayTitle": "Как подобрать мужские колготки по росту и весу: опыт бренда NYLO",
+      "summary": "Мужские колготки от NYLO продаются онлайн с индивидуальной подборкой размера по росту и весу, а не по талии. Бренд предлагает модели разной плотности от прозрачных до плотных, с гарантией возврата для неоткрытых изделий.",
+      "sections": [
+        {
+          "heading": "Система подбора размера и ассортимент моделей",
+          "paragraphs": [
+            "Подбор размера в NYLO базируется исключительно на росте и весе, а не на обхвате талии. Это позволяет учитывать особенности телосложения, такие как длина ног и торса. В каталоге представлены четыре основные модели: прозрачные колготки плотностью 10 DEN с высокой посадкой, облегченные 3 DEN для широких телосложений, сверхлегкие 1 DEN с средней посадкой и плотные непрозрачные 120 DEN для холодной погоды. Если параметры указывают на несколько размеров, следует ориентироваться на размерный ряд, а не на догадки; при выходе за рамки таблицы необходимо связаться с поддержкой перед заказом."
+          ]
+        },
+        {
+          "heading": "Условия покупки, доставки и возврата",
+          "paragraphs": [
+            "Заказ формируется через сайт nylo.us, где доступен подробный размерный ряд и правила ухода. Товар отправляется из США в обычной упаковке без указания категории товара, что обеспечивает анонимность. Автор отмечает, что возврат возможен только в течение 14 дней для неоткрытых изделий, так как использованные колготки являются товаром по окончательной продаже. Для надевания модели 1 DEN, обладающей высокой чувствительностью к повреждениям, рекомендуется использовать перчатки или тщательно подстричь ногти."
+          ]
+        }
+      ],
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2026-11-27T23:02:15.131965Z",
+        "sourceWords": 1044,
+        "sourceHash": "90ead040f8ab9718c96ec3f02ce98412d8797d322d3c3cfb09665945364b0c10",
+        "sourceLanguage": "en",
+        "sourceExcerpt": false,
+        "reviewPass": true
+      },
+      "illustration": {
+        "src": "assets/style/style-nylo-jacket.webp",
+        "width": 1600,
+        "height": 1066,
+        "alt": "Студийная съёмка NYLO: чёрный жакет и прозрачные колготки.",
+        "caption": "Тематическая иллюстрация: Чёрный жакет и прозрачный слой. Отдельная съёмка, не фотография события из статьи.",
+        "source": "https://nylo.us/"
+      }
+    },
+    {
+      "id": "1e16eaac89deea3d",
+      "title": "Mark Formelle обновил позиционирование с акцентом на многослойность и чулочно-носочный ассортимент",
+      "url": "https://bracatus.com/mark-formelle-obnovil-pozitsionirovanie-s-aktsentom-na-mnogoslojnost-i-chulochno-nosochnyj-assortiment",
+      "excerpt": "Бренд Mark Formelle представил обновленное позиционирование, сделав ставку на многослойные комплекты и развитие чулочно-носочного направления, включая полиамидные модели, с опорой на собственную розничную сеть. Сообщение Mark Formelle обновил позиционирование с акцентом на…",
+      "publishedAt": "2026-11-27T06:41:11Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-11-27T12:57:00.202225Z"
+      }
+    },
+    {
+      "id": "48e8d19e39591f10",
+      "title": "Как выбрать колготки на флисе: на что обратить внимание, чтобы зимой было тепло",
+      "url": "https://bracatus.com/kak-vybrat-kolgotki-na-flise",
+      "excerpt": "Колготки на флисе выглядят как идеальное решение для зимы: снаружи — привычный гладкий трикотаж, внутри — мягкий утеплитель. Надел и можно носить юбки и платья даже в мороз. Но на практике покупка часто разочаровывает: одни модели продуваются при первом ветре, другие неприятно…",
+      "publishedAt": "2026-11-27T06:20:41Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-11-27T12:57:00.202225Z"
+      }
+    },
+    {
+      "id": "52db363cd5c34489",
+      "title": "Что сказал бы гигиенист XIX века Густав Йегер о современных колготках",
+      "url": "https://bracatus.com/chto-skazal-gigienist-xix-veka-gustav-jeger-o-sovremennyh-kolgotkah",
+      "excerpt": "Чтобы представить, как немецкий врач, натуралист и реформатор одежды XIX века доктор Густав Йегер оценил бы современные колготки, необходимо обратиться к его фундаментальной теории «нормальной одежды» (Normalkleidung). Подробно изложенная в трактате 1880 года «Die Normalkleidung…",
+      "publishedAt": "2026-11-26T21:05:57Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-11-26T22:46:14.609276Z"
+      }
+    },
+    {
+      "id": "7afcfb0e4f4bdcb0",
+      "title": "Mantyhose: what the word means and what men actually wear",
+      "url": "https://nylo.us/blogs/journal/mantyhose-what-the-word-means-what-men-wear",
+      "excerpt": "Mantyhose is a blend of man and pantyhose, a nickname for pantyhose worn by men. The pairs themselves are sheer pantyhose made for men, cut for a man's build and sized by height and weight, worn under trousers or jeans. More",
+      "publishedAt": "2026-11-26T15:17:45Z",
+      "sourceId": "nylo",
+      "source": "NYLO Journal",
+      "sourceSite": "https://nylo.us",
+      "via": null,
+      "language": "en",
+      "publisherUrl": "https://nylo.us/blogs/journal/mantyhose-what-the-word-means-what-men-wear",
+      "publication": {
+        "status": "ready"
+      },
+      "displayTitle": "Мужские колготки: что такое Mantyhose и как выбрать модель",
+      "summary": "Термин Mantyhose обозначает мужские колготки, адаптированные по крою и размеру для мужского телосложения. Бренд NYLO предлагает линейку от прозрачных моделей до плотных непрозрачных вариантов, где ключевыми параметрами выбора являются рост и вес, а не размер пояса.",
+      "sections": [
+        {
+          "heading": "Технические особенности и материалы",
+          "paragraphs": [
+            "Вся продукция бренда варьируется по плотности от 1 до 120 ден, где этот показатель указывает на вес нити. Для создания изделий используются различные технологии вязания: от моделей с 512 иглами до плотных вариантов с 1012 иглами. Некоторые модели, например 10D Sheer Tights, вяжутся с добавлением лайкры, тогда как 3D Seamless отличается прочной сетчатой тесьмой на поясе. Поверхность изделий может быть матовой или иметь мягкий блеск, при этом даже плотные модели сохраняют черный цвет при растяжении."
+          ]
+        },
+        {
+          "heading": "Крой и система подбора размера",
+          "paragraphs": [
+            "Главное отличие мужских моделей заключается в специфическом крое: высота посадки варьируется от низкой (ниже пупка) до высокой (выше пупка), а некоторые модели имеют среднюю посадку вокруг пупка. Подбор осуществляется исключительно по росту и весу, так как стандартные параметры пояса здесь не применяются. Для широких телосложений предусмотрена специальная модель Comfort Fit, выполненная из панелей с U-образным швом в области бедра и ягодиц. Производитель рекомендует начинать выбор с прозрачных пар, так как они являются базовыми в коллекции, и обращать внимание на наличие швов или их отсутствие."
+          ]
+        }
+      ],
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2026-11-26T22:45:38.309106Z",
+        "sourceWords": 891,
+        "sourceHash": "d344f6d4115b418a5359f2f2e52c6efce30ce2610226e77470bdde2f4ec08cdd",
+        "sourceLanguage": "en",
+        "sourceExcerpt": false,
+        "reviewPass": true
+      },
+      "illustration": {
+        "src": "assets/style/style-nylo-jacket.webp",
+        "width": 1600,
+        "height": 1066,
+        "alt": "Студийная съёмка NYLO: чёрный жакет и прозрачные колготки.",
+        "caption": "Тематическая иллюстрация: Чёрный жакет и прозрачный слой. Отдельная съёмка, не фотография события из статьи.",
+        "source": "https://nylo.us/"
+      }
+    },
+    {
+      "id": "defb47df4ec28fd6",
+      "title": "Колготки и зимние шорты: главный камбэк сезона 2026–2027 и 3 формулы, которые реально работают в холодную погоду",
+      "url": "https://bracatus.com/kolgotki-zimnie-shorty-glavnyj-kambek-sezona-2026-2027-3-formuly-kotorye-realno-rabotayut-v-holodnuyu-pogodu",
+      "excerpt": "Долгое время сочетание шорт и колготок балансировало на грани стилистического риска — слишком легко было уйти либо в эстетику школьной формы начала 2010-х, либо в откровенно летний комплект, наспех адаптированный к холодам. Однако в сезоне Осень-Зима 2026–2027 этот дуэт…",
+      "publishedAt": "2026-11-26T06:45:41Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-11-26T11:41:29.281988Z"
+      }
+    },
+    {
+      "id": "feafdcd71aa41c3c",
+      "title": "Nike и UNDERCOVER возвращают GYAKUSOU: новая коллекция включает технологичные беговые легинсы",
+      "url": "https://bracatus.com/nike-i-undercover-vozvrashhayut-gyakusou-novaya-kollektsiya-vklyuchaet-tehnologichnye-begovye-leginsy",
+      "excerpt": "После более чем пятилетнего перерыва Nike возобновляет сотрудничество с японским дизайнером Дзюном Такахаси. В новой коллекции особое внимание уделено одежде для бега в холодную погоду. Сообщение Nike и UNDERCOVER возвращают GYAKUSOU: новая коллекция включает технологичные…",
+      "publishedAt": "2026-11-26T05:50:38Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-11-26T11:41:29.281988Z"
+      }
+    },
+    {
+      "id": "8ef16c2993772cd1",
+      "title": "Tabio и beautiful people придумали носки, которые продаются комплектами по три штуки",
+      "url": "https://bracatus.com/tabio-i-beautiful-people-pridumali-noski-kotorye-prodayutsya-komplektami-po-tri-shtuki",
+      "excerpt": "Японский производитель чулочно-носочных изделий Tabio объединился с fashion-брендом beautiful people. Результатом стала необычная модель продажи: покупатель получает три носка, из которых может составить несколько разных пар. Сообщение Tabio и beautiful people придумали носки,…",
+      "publishedAt": "2026-11-26T05:46:21Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-11-26T11:41:29.281988Z"
+      }
+    },
+    {
+      "id": "3c7349cc8079f3d7",
+      "title": "Почему списки «лучших колготок» не помогают выбрать лучшие",
+      "url": "https://bracatus.com/pochemu-spiski-luchshih-kolgotok-ne-pomogayut-vybrat-luchshie",
+      "excerpt": "Вы можете встретить такие подборки и в профильных изданиях, и в новостных, и у блогеров: «10 лучших колготок», «15 моделей носков, которые стоит купить», «20 самых модных колготок сезона», «15 лучших носков по результатам тестов» и так далее, и тому подобное. Конечно же, и мне…",
+      "publishedAt": "2026-11-25T22:07:40Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-11-26T02:42:04.713060Z"
+      }
+    },
     {
       "id": "910ee59f44ba4ae0",
       "title": "Как за 200 лет изменилась технология производства одежды для ног: от чулок с панталонами до колготок",
@@ -108,6 +880,7 @@
       "sourceSite": "https://nylo.us",
       "via": null,
       "language": "en",
+      "publisherUrl": "https://nylo.us/blogs/journal/how-to-put-on-pantyhose-without-snagging",
       "publication": {
         "status": "ready"
       },
@@ -129,7 +902,6 @@
           ]
         }
       ],
-      "publisherUrl": "https://nylo.us/blogs/journal/how-to-put-on-pantyhose-without-snagging",
       "localSummary": {
         "model": "osnova-qwen3:latest",
         "generatedAt": "2026-11-26T13:19:10.775929Z",
@@ -178,11 +950,43 @@
       "via": null,
       "language": "ru",
       "publication": {
-        "status": "pending",
-        "reason": "awaiting_source",
-        "attempts": 0,
-        "fetchAttempts": 0,
-        "queuedAt": "2026-11-25T21:21:40.155803Z"
+        "status": "ready"
+      },
+      "displayTitle": "Анатомия и история колготок",
+      "summary": "Статья рассказывает об эволюции колготок от неудобных чулок с подвязками до единого трикотажного изделия. Рассматриваются исторические патентные споры, различия в конструкции пояса, ластовицы и плотности верхней части, а также влияние мини-юбок на популярность новой формы одежды.",
+      "sections": [
+        {
+          "heading": "История создания и патентные споры",
+          "paragraphs": [
+            "Идея объединить чулки и трусики возникла для удобства женщин, которым приходилось носить отдельные предметы одежды с подвязками. Пионером массового производства стала компания Glen Raven Knitting Mills, запустившая в 1959 году продукт под названием Panti-Legs по мотивам жалобы беременной жены основателя на сложность надевания чулочного пояса.",
+            "Развитие конструкции вызвало конкуренцию и судебные разбирательства. В деле 1966 года суд подтвердил узкую трактовку патента Эрнеста Райса, охватывающего лишь определенный U-образный шов, не включая все варианты с отдельной вставкой. Автор подчеркивает, что Panti-Legs — это торговая марка, тогда как pantyhose стало общим названием категории, закрепившимся благодаря маркетинговой стратегии производителя."
+          ]
+        },
+        {
+          "heading": "Конструктивные особенности и детали посадки",
+          "paragraphs": [
+            "Современные колготки состоят из пояса, верхней части, ластовицы и ножек. Пояс удерживает изделие на талии, но его конструкция не гарантирует отсутствие сползания; комфорт зависит от эластичности и плотности, чтобы не врезаться в кожу или скручиваться.",
+            "Верхняя часть может быть прозрачной или уплотненной для корректировки силуэта, а ластовица в шаговой зоне распределяет нагрузку и улучшает посадку. Материал вставки часто отличается от основного полотна, например, хлопковый, для контакта с кожей. Автор отмечает, что отсутствие отдельной ластовицы в некоторых моделях также является допустимым решением конструкции."
+          ]
+        }
+      ],
+      "publisherUrl": "https://bracatus.com/anatomiya-kolgotok",
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2026-11-27T04:46:26.957916Z",
+        "sourceWords": 1358,
+        "sourceHash": "87e18fc94ab3dd33d0c688d75edcd28e41e8f5d4f7a4c87eed332500757c1a56",
+        "sourceLanguage": "ru",
+        "sourceExcerpt": true,
+        "reviewPass": true
+      },
+      "illustration": {
+        "src": "assets/editorial/wolford-3.jpg",
+        "width": 1440,
+        "height": 1920,
+        "alt": "Крупный план тонкого полотна и верхней части Wolford Individual 10.",
+        "caption": "Тематическая иллюстрация: Individual 10 · фактура. Отдельная съёмка, не фотография события из статьи.",
+        "source": "https://us.wolford.com/en-us/individual-10-tights-18382.7005.L.html"
       }
     },
     {
@@ -215,6 +1019,7 @@
       "sourceSite": "https://nylo.us",
       "via": null,
       "language": "en",
+      "publisherUrl": "https://nylo.us/blogs/journal/pantyhose-under-jeans-men-sheer-tights-denim-chinos",
       "publication": {
         "status": "ready"
       },
@@ -236,7 +1041,6 @@
           ]
         }
       ],
-      "publisherUrl": "https://nylo.us/blogs/journal/pantyhose-under-jeans-men-sheer-tights-denim-chinos",
       "localSummary": {
         "model": "osnova-qwen3:latest",
         "generatedAt": "2026-11-26T13:19:10.775929Z",
@@ -341,6 +1145,7 @@
       "sourceSite": "https://nylo.us",
       "via": null,
       "language": "en",
+      "publisherUrl": "https://nylo.us/blogs/journal/how-to-keep-pantyhose-from-rolling-down",
       "publication": {
         "status": "ready"
       },
@@ -362,7 +1167,6 @@
           ]
         }
       ],
-      "publisherUrl": "https://nylo.us/blogs/journal/how-to-keep-pantyhose-from-rolling-down",
       "localSummary": {
         "model": "osnova-qwen3:latest",
         "generatedAt": "2026-11-26T13:19:10.775929Z",
@@ -663,6 +1467,7 @@
       "sourceSite": "https://swedishstockings.com",
       "via": null,
       "language": "en",
+      "publisherUrl": "https://swedishstockings.com/blogs/journal/dialogues-with-sumeyya-donmez",
       "publication": {
         "status": "ready"
       },
@@ -684,7 +1489,6 @@
           ]
         }
       ],
-      "publisherUrl": "https://swedishstockings.com/blogs/journal/dialogues-with-sumeyya-donmez",
       "localSummary": {
         "model": "osnova-qwen3:latest",
         "generatedAt": "2026-11-26T13:19:10.775929Z",
@@ -770,6 +1574,7 @@
       "sourceSite": "https://nylo.us",
       "via": null,
       "language": "en",
+      "publisherUrl": "https://nylo.us/blogs/journal/120-denier-tights-for-men-120d-vs-glamory",
       "publication": {
         "status": "ready"
       },
@@ -791,7 +1596,6 @@
           ]
         }
       ],
-      "publisherUrl": "https://nylo.us/blogs/journal/120-denier-tights-for-men-120d-vs-glamory",
       "localSummary": {
         "model": "qwen3-4b-instruct-2507",
         "generatedAt": "2026-11-26T13:45:31.371007Z",
@@ -1429,64 +2233,22 @@
       }
     },
     {
-      "id": "d97ca36124a1dd82",
-      "title": "Календарь носочно-чулочного мира: памятные даты и праздники, которые стоит отметить",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA0Yjdib2FfMzFVVmdLZnlWaGhJdHBfUzVBcWZucTlneVFzZkQyZ0l1Y1NCNXMwNUc3MU1wMUxlRXUyMVBjMnpCdTFLSmxCVGVhclQybmpmRHVJTUpnWWwxS0lrdDluUQ?oc=5",
+      "id": "b10b7f30c26f8b64",
+      "title": "Как выбрать универсальные колготки, подходящие к любому образу",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOekdWb3FMLUt3Z0dIeF9YZzFaTVpZZ1hmYjhFRksxUmM2T1RaUFJuQ0EzVHJ5cWpOQzVvX3lmUVVoZnhxTFJOZGpYVFhpY09oMFB6c3R2TmszZXZwazhuNHNRZk43RWtKbmV1VFpYUEFKQ3JtVVlmNHdaVFFBcy1IRnpPSU8tMVFqQjJDZg?oc=5",
       "excerpt": "",
-      "publishedAt": "2026-11-13T14:16:56Z",
+      "publishedAt": "2026-11-13T21:05:40Z",
       "sourceId": "google",
       "source": "bracatuS",
       "sourceSite": "https://bracatus.com",
       "via": "Google News",
       "language": "ru",
       "publication": {
-        "status": "ready",
-        "checkedAt": "2026-11-16"
-      },
-      "displayTitle": "Календарь чулочного мира: история нейлона и неофициальные праздники",
-      "summary": "Bracatus собрал календарь, в котором соседствуют открытия в текстильной промышленности, локальные традиции и шуточные дни носков. Такую подборку удобно использовать как повод узнать историю вещи, но статус и происхождение каждой даты стоит различать.",
-      "sections": [
-        {
-          "heading": "Исторические даты, которые можно проверить",
-          "paragraphs": [
-            "Американское химическое общество подтверждает публичное представление нейлона 27 октября 1938 года, начало коммерческого производства в Сифорде 15 декабря 1939 года и общенациональный старт продаж нейлоновых чулок в США 15 мая 1940 года. Это разные этапы: объявление о материале, производство и выход товара на рынок."
-          ]
-        },
-        {
-          "heading": "Где в календаре требуется поправка",
-          "paragraphs": [
-            "В статье Bracatus говорится о пяти миллионах пар, проданных 15 мая 1940 года. У ACS для первого дня указано около 800 тысяч. Поэтому мы не переносим большую цифру как установленный факт. Календарный материал может быть хорошей отправной точкой, но количественные сведения лучше сверять с историческим источником."
-          ]
-        },
-        {
-          "heading": "Праздники как культурные поводы",
-          "paragraphs": [
-            "Издание связывает зелёные колготки с Днём святого Патрика 17 марта, упоминает День без носков 8 мая и ноябрьские японские даты, посвящённые колготкам и носкам. В декабрьской части рядом стоят подарочные традиции и сюжет об исландском Йольском коте. Эти поводы не образуют единого официального международного календаря."
-          ]
-        },
-        {
-          "heading": "Как пользоваться подборкой",
-          "paragraphs": [
-            "Для тематической публикации или небольшого подарка достаточно честно назвать традицию и её страну. Для исторической справки нужны проверяемые дата, событие и источник. Такое разделение сохраняет занимательность календаря и не превращает неофициальный повод в установленный профессиональный праздник."
-          ]
-        }
-      ],
-      "references": [
-        {
-          "label": "История нейлона и даты продаж — American Chemical Society",
-          "url": "https://www.acs.org/education/whatischemistry/landmarks/carotherspolymers.html"
-        }
-      ],
-      "checked": "2026-11-16",
-      "publisherUrl": "https://bracatus.com/kalendar-nosochno-chulochnogo-mira",
-      "illustration": {
-        "src": "assets/news/hosiery-calendar-illustration.webp",
-        "width": 770,
-        "height": 439,
-        "alt": "Тематическая композиция с чулками, носками и календарным листом на столе",
-        "caption": "Тематическая иллюстрация из календаря Bracatus. Изображение сопровождает подборку дат и не является исторической фотографией.",
-        "source": "https://bracatus.com/kalendar-nosochno-chulochnogo-mira",
-        "imageSource": "https://bracatus.com/wp-content/uploads/2026/11/Image_53bbkt53bbkt53bb-770x439_c.jpg"
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-11-29T20:57:22.883578Z"
       }
     },
     {
@@ -1589,6 +2351,67 @@
         "caption": "Образ с пальто и высокими сапогами. Фото @lovisabarkman из отдельной подборки Who What Wear о легинсах с сапогами. Это пример более закрытой стилизации, а не подтверждение пригодности комплекта для определённого мороза.",
         "source": "https://www.whowhatwear.com/fashion/outfit-ideas/leggings-with-boots-outfits-2026",
         "imageSource": "https://cdn.mos.cms.futurecdn.net/sc7vQWg2n8qS4mF4z34ffG.jpg"
+      }
+    },
+    {
+      "id": "d97ca36124a1dd82",
+      "title": "Календарь носочно-чулочного мира: памятные даты и праздники, которые стоит отметить",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA0Yjdib2FfMzFVVmdLZnlWaGhJdHBfUzVBcWZucTlneVFzZkQyZ0l1Y1NCNXMwNUc3MU1wMUxlRXUyMVBjMnpCdTFLSmxCVGVhclQybmpmRHVJTUpnWWwxS0lrdDluUQ?oc=5",
+      "excerpt": "",
+      "publishedAt": "2026-11-13T08:00:00Z",
+      "sourceId": "google",
+      "source": "bracatuS",
+      "sourceSite": "https://bracatus.com",
+      "via": "Google News",
+      "language": "ru",
+      "publication": {
+        "status": "ready",
+        "checkedAt": "2026-11-16"
+      },
+      "displayTitle": "Календарь чулочного мира: история нейлона и неофициальные праздники",
+      "summary": "Bracatus собрал календарь, в котором соседствуют открытия в текстильной промышленности, локальные традиции и шуточные дни носков. Такую подборку удобно использовать как повод узнать историю вещи, но статус и происхождение каждой даты стоит различать.",
+      "sections": [
+        {
+          "heading": "Исторические даты, которые можно проверить",
+          "paragraphs": [
+            "Американское химическое общество подтверждает публичное представление нейлона 27 октября 1938 года, начало коммерческого производства в Сифорде 15 декабря 1939 года и общенациональный старт продаж нейлоновых чулок в США 15 мая 1940 года. Это разные этапы: объявление о материале, производство и выход товара на рынок."
+          ]
+        },
+        {
+          "heading": "Где в календаре требуется поправка",
+          "paragraphs": [
+            "В статье Bracatus говорится о пяти миллионах пар, проданных 15 мая 1940 года. У ACS для первого дня указано около 800 тысяч. Поэтому мы не переносим большую цифру как установленный факт. Календарный материал может быть хорошей отправной точкой, но количественные сведения лучше сверять с историческим источником."
+          ]
+        },
+        {
+          "heading": "Праздники как культурные поводы",
+          "paragraphs": [
+            "Издание связывает зелёные колготки с Днём святого Патрика 17 марта, упоминает День без носков 8 мая и ноябрьские японские даты, посвящённые колготкам и носкам. В декабрьской части рядом стоят подарочные традиции и сюжет об исландском Йольском коте. Эти поводы не образуют единого официального международного календаря."
+          ]
+        },
+        {
+          "heading": "Как пользоваться подборкой",
+          "paragraphs": [
+            "Для тематической публикации или небольшого подарка достаточно честно назвать традицию и её страну. Для исторической справки нужны проверяемые дата, событие и источник. Такое разделение сохраняет занимательность календаря и не превращает неофициальный повод в установленный профессиональный праздник."
+          ]
+        }
+      ],
+      "references": [
+        {
+          "label": "История нейлона и даты продаж — American Chemical Society",
+          "url": "https://www.acs.org/education/whatischemistry/landmarks/carotherspolymers.html"
+        }
+      ],
+      "checked": "2026-11-16",
+      "publisherUrl": "https://bracatus.com/kalendar-nosochno-chulochnogo-mira",
+      "illustration": {
+        "src": "assets/news/hosiery-calendar-illustration.webp",
+        "width": 770,
+        "height": 439,
+        "alt": "Тематическая композиция с чулками, носками и календарным листом на столе",
+        "caption": "Тематическая иллюстрация из календаря Bracatus. Изображение сопровождает подборку дат и не является исторической фотографией.",
+        "source": "https://bracatus.com/kalendar-nosochno-chulochnogo-mira",
+        "imageSource": "https://bracatus.com/wp-content/uploads/2026/11/Image_53bbkt53bbkt53bb-770x439_c.jpg"
       }
     },
     {
@@ -1735,6 +2558,74 @@
       }
     },
     {
+      "id": "a036e556bb2b74f2",
+      "title": "Колготки без катышков: технологическая реальность или несбыточная мечта?",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYWRzRXg0VEtqZHdjajRiUVdxLXA5a1hCSHVuZ3p4VE1PbGQ0RG9GejBUVk5IdzV0R0tEa0hsVEMzTi1FQ2NDS2pwTE9FTC1OWExHWHI2cXUwek5rckY0alBkZkdydmJGc3JKd2RPMUVhc1VBUVotYVhYQ2cxbXJlV3FOaGRSYUdEc0I5ODg2N3Y4ZF94dTNkb1VkYw?oc=5",
+      "excerpt": "",
+      "publishedAt": "2026-11-11T21:07:38Z",
+      "sourceId": "google",
+      "source": "bracatuS",
+      "sourceSite": "https://bracatus.com",
+      "via": "Google News",
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-11-29T09:38:56.114294Z"
+      }
+    },
+    {
+      "id": "5fcce6d8671b2313",
+      "title": "В каких колготках не будет холодно: хлопок, шерсть или микрофибра",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOZHpjRzdTU3hjQUNoYUltclUtUktnYjVrTF92U0FuTUVVNnZPSGxuWjdIZEh3QlNmaXNIQWRpamE0TnBDMU9UZ0dWWDRSTFMtT05QUVJzbVdNbEd3YnhaMlpVajRsTGttYnlMUXZMMUh0TnI0bDhjRkM2a2JTR2hfR3p4V0oyMkVBYnRfWg?oc=5",
+      "excerpt": "",
+      "publishedAt": "2026-11-11T08:00:00Z",
+      "sourceId": "google",
+      "source": "bracatuS",
+      "sourceSite": "https://bracatus.com",
+      "via": "Google News",
+      "language": "ru",
+      "publication": {
+        "status": "ready",
+        "checkedAt": "2026-11-16"
+      },
+      "displayTitle": "Хлопок, шерсть или микрофибра: выбор колготок под свой маршрут",
+      "summary": "Bracatus предлагает выбирать зимние колготки не по одному материалу. В статье рассматриваются ветер, влажность, длительность прогулки и переход с улицы в отапливаемое помещение.",
+      "sections": [
+        {
+          "heading": "Почему состав не даёт полного ответа",
+          "paragraphs": [
+            "Гладкое тонкое полотно и объёмная пряжа с начёсом могут существенно различаться даже внутри синтетической группы. Издание связывает утепление с воздухом, удерживаемым структурой трикотажа. Поэтому слово «полиамид» на бирке ещё не описывает, насколько плотным и ворсистым будет готовое изделие."
+          ]
+        },
+        {
+          "heading": "Что означает DEN",
+          "paragraphs": [
+            "Материал прямо предупреждает: DEN не является температурной маркировкой. Пара с меньшим числом, но с утепляющей внутренней поверхностью может ощущаться иначе, чем гладкая модель с большим числом. Сравнивать приходится готовое полотно, его посадку и одежду поверх, а не только цифры."
+          ]
+        },
+        {
+          "heading": "Практическое ограничение",
+          "paragraphs": [
+            "В статье приведена ориентировочная матрица температуры и ветра, но она не названа результатом стандартного лабораторного теста. Для короткой дороги в офис и продолжительной прогулки нужны разные решения. ТОНКО не переносит табличные границы как гарантию: при изменении ветра, активности и верхней одежды ощущения тоже меняются."
+          ]
+        }
+      ],
+      "checked": "2026-11-16",
+      "publisherUrl": "https://bracatus.com/v-kakih-kolgotkah-ne-budet-holodno-hlopok-sherst-ili-mikrofibra",
+      "illustration": {
+        "src": "assets/news/minimi-cotton-wool-detail.webp",
+        "width": 1200,
+        "height": 802,
+        "alt": "Крупный план коричневых колготок MiNiMi Cotton & Wool",
+        "caption": "MiNiMi Cotton & Wool в оттенке moka: крупный план полотна. Фото © Bracatus из материала о хлопке, шерсти и микрофибре.",
+        "source": "https://bracatus.com/v-kakih-kolgotkah-ne-budet-holodno-hlopok-sherst-ili-mikrofibra",
+        "imageSource": "https://bracatus.com/wp-content/uploads/2023/10/DSC_9620.jpg"
+      }
+    },
+    {
       "id": "2e20b7543f721dfc",
       "title": "Колготки покупают чаще, носки — реже: в России выросли цены на обе категории",
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOcmpFOGpkSTd6OWx2V01FSy04bEdMZ2R6UGFhZG1xR1czdFgtalF2aDlYZzFvbE5CYkFQNEZiRlp5X1VMYkZEQkh4WFJ6Ykp5c3BiNG1yWXphaHpmT1JqS2F5aUw3NGtPS0o4dFlQc21zS2Npd2xhSnlTNV9jbG1aaUxvVlpiZ2RMdTA1VHd0WE9NUVF2VGtlN1AtSWhlMGF4?oc=5",
@@ -1781,55 +2672,6 @@
         "caption": "Упаковки Swedish Stockings — тематическая фотоиллюстрация материала о покупках колготок и носков. Фотография из официальной публикации бренда.",
         "source": "https://swedishstockings.com/blogs/journal/introducing-a-new-era",
         "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/desktophero-newpackaging-image.png?v=1785749091"
-      }
-    },
-    {
-      "id": "5fcce6d8671b2313",
-      "title": "В каких колготках не будет холодно: хлопок, шерсть или микрофибра",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOZHpjRzdTU3hjQUNoYUltclUtUktnYjVrTF92U0FuTUVVNnZPSGxuWjdIZEh3QlNmaXNIQWRpamE0TnBDMU9UZ0dWWDRSTFMtT05QUVJzbVdNbEd3YnhaMlpVajRsTGttYnlMUXZMMUh0TnI0bDhjRkM2a2JTR2hfR3p4V0oyMkVBYnRfWg?oc=5",
-      "excerpt": "",
-      "publishedAt": "2026-11-10T21:05:38Z",
-      "sourceId": "google",
-      "source": "bracatuS",
-      "sourceSite": "https://bracatus.com",
-      "via": "Google News",
-      "language": "ru",
-      "publication": {
-        "status": "ready",
-        "checkedAt": "2026-11-16"
-      },
-      "displayTitle": "Хлопок, шерсть или микрофибра: выбор колготок под свой маршрут",
-      "summary": "Bracatus предлагает выбирать зимние колготки не по одному материалу. В статье рассматриваются ветер, влажность, длительность прогулки и переход с улицы в отапливаемое помещение.",
-      "sections": [
-        {
-          "heading": "Почему состав не даёт полного ответа",
-          "paragraphs": [
-            "Гладкое тонкое полотно и объёмная пряжа с начёсом могут существенно различаться даже внутри синтетической группы. Издание связывает утепление с воздухом, удерживаемым структурой трикотажа. Поэтому слово «полиамид» на бирке ещё не описывает, насколько плотным и ворсистым будет готовое изделие."
-          ]
-        },
-        {
-          "heading": "Что означает DEN",
-          "paragraphs": [
-            "Материал прямо предупреждает: DEN не является температурной маркировкой. Пара с меньшим числом, но с утепляющей внутренней поверхностью может ощущаться иначе, чем гладкая модель с большим числом. Сравнивать приходится готовое полотно, его посадку и одежду поверх, а не только цифры."
-          ]
-        },
-        {
-          "heading": "Практическое ограничение",
-          "paragraphs": [
-            "В статье приведена ориентировочная матрица температуры и ветра, но она не названа результатом стандартного лабораторного теста. Для короткой дороги в офис и продолжительной прогулки нужны разные решения. ТОНКО не переносит табличные границы как гарантию: при изменении ветра, активности и верхней одежды ощущения тоже меняются."
-          ]
-        }
-      ],
-      "checked": "2026-11-16",
-      "publisherUrl": "https://bracatus.com/v-kakih-kolgotkah-ne-budet-holodno-hlopok-sherst-ili-mikrofibra",
-      "illustration": {
-        "src": "assets/news/minimi-cotton-wool-detail.webp",
-        "width": 1200,
-        "height": 802,
-        "alt": "Крупный план коричневых колготок MiNiMi Cotton & Wool",
-        "caption": "MiNiMi Cotton & Wool в оттенке moka: крупный план полотна. Фото © Bracatus из материала о хлопке, шерсти и микрофибре.",
-        "source": "https://bracatus.com/v-kakih-kolgotkah-ne-budet-holodno-hlopok-sherst-ili-mikrofibra",
-        "imageSource": "https://bracatus.com/wp-content/uploads/2023/10/DSC_9620.jpg"
       }
     },
     {
@@ -2158,55 +3000,6 @@
       }
     },
     {
-      "id": "7c98f83e81c54f4e",
-      "title": "Модные тёплые колготки Осень-Зима 2026/2027",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5kQ3VCd0xzQ1dua0RVYU1iVUxTWEV6Q2dxU1ZjNkZjTE9fc3VucWc2Ui1jWFdyTFZ5UzZCT0xfNVlVdTNUX2JxTlRPNW00Qy1oTzhyaEdfRnd1NkNTWndRSmRxanVKTDJNMXd1dHNBd2VJUQ?oc=5",
-      "excerpt": "",
-      "publishedAt": "2026-11-06T13:14:29Z",
-      "sourceId": "google",
-      "source": "bracatuS",
-      "sourceSite": "https://bracatus.com",
-      "via": "Google News",
-      "language": "ru",
-      "publication": {
-        "status": "ready",
-        "checkedAt": "2026-11-16"
-      },
-      "displayTitle": "Осень–зима 2026/27: цвет и фактура в подборке Bracatus",
-      "summary": "Bracatus выделяет насыщенные оттенки, рубчик, объёмные узоры и кружево среди направлений холодного сезона. При этом в статье объединены тёплые повседневные изделия и тонкие варианты для вечерних образов.",
-      "sections": [
-        {
-          "heading": "Палитра и поверхность",
-          "paragraphs": [
-            "В подборке названы шоколадный, бордовый, оливковый и кобальтовый цвета. Рядом с ними рассматриваются геометрические фактуры, косы и деликатный ажур. Издание предлагает использовать такой трикотаж как заметную часть сочетания, а не только как нейтральный фон."
-          ]
-        },
-        {
-          "heading": "Три приёма стилизации",
-          "paragraphs": [
-            "Первый — продолжить цвет обуви или одежды в колготках. Второй — соединить рельефный трикотаж с более гладкой тканью. Третий — оставить глубокий оттенок единственным цветовым акцентом. Эти приёмы описывают визуальную композицию и позволяют менять образ без обязательного усложнения кроя."
-          ]
-        },
-        {
-          "heading": "Тонкое и тёплое — разные задачи",
-          "paragraphs": [
-            "Упомянутые в статье прозрачные модели 10–15 DEN относятся к вечерней стилизации. Их нельзя воспринимать как утеплённую альтернативу лишь потому, что подборка названа зимней. Для улицы важны конструкция изделия и комплект одежды; модный цвет и рисунок сами по себе не задают защиту от холода."
-          ]
-        }
-      ],
-      "checked": "2026-11-16",
-      "publisherUrl": "https://bracatus.com/modnye-tyoplye-kolgotki-osen-zima-2026-2027",
-      "illustration": {
-        "src": "assets/news/wool-rib-texture-example.webp",
-        "width": 1439,
-        "height": 1800,
-        "alt": "Бежевые шерстяные колготки Diana в рубчик крупным планом",
-        "caption": "Тематическая фотоиллюстрация: Diana Ribbed Wool, Swedish Stockings. Студийный кадр показывает фактуру в рубчик; для прогулки на холоде нужен полноценный комплект верхней одежды и обуви.",
-        "source": "https://swedishstockings.com/products/diana-rib-wool-tights-beige-melange",
-        "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/121045130-diana-rib-wool-tights-beige-melange-swedish-stockings-2_4cab1790-69e6-4a99-9633-4d3fed454f8a.jpg?v=1783358049"
-      }
-    },
-    {
       "id": "10c2e58a93d5b519",
       "title": "Обзор: шерстяные колготки Dvorak C57 — утилитарный согревающий зимний вариант с верблюжьей и овечьей шерстью",
       "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOWF9TaTE0N3psNWFTTjNUblVDUm9OZ2NoNWVjcW05Y045aHVYLTIwNWdFdDE3N0hWYlpMTWVraC14alhhajdCNjlJM2JNRGt2dnVoei1aMzRRcTFlR3FNNjJRcG1ZN0s0cEliSTdyRlItRHlSQ0ZTZXpCNmM0WmU1bjYzM3BlajZXVklna1ZoeV9lY3psR3dzUk5fOGdQbEF3MzJNYnZkTVI5Y0xBU1dCYlFqb3F6YUl0ZkVkQlB1NDh5elA5ZDJfOTRlYzZUZw?oc=5",
@@ -2253,6 +3046,55 @@
         "caption": "Dvorak C57 в упаковке, снятые для обзора. Фото © Bracatus: этикетки помогают связать обсуждаемый состав с конкретным изделием.",
         "source": "https://bracatus.com/obzor-sherstyanye-kolgotki-dvorak-c57-utilitarnyj-sogrevayushhij-zimnij-variant-s-verblyuzhej-i-ovechej-sherstyu",
         "imageSource": "https://bracatus.com/wp-content/uploads/2024/12/DSC_0456.jpg"
+      }
+    },
+    {
+      "id": "7c98f83e81c54f4e",
+      "title": "Модные тёплые колготки Осень-Зима 2026/2027",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5kQ3VCd0xzQ1dua0RVYU1iVUxTWEV6Q2dxU1ZjNkZjTE9fc3VucWc2Ui1jWFdyTFZ5UzZCT0xfNVlVdTNUX2JxTlRPNW00Qy1oTzhyaEdfRnd1NkNTWndRSmRxanVKTDJNMXd1dHNBd2VJUQ?oc=5",
+      "excerpt": "",
+      "publishedAt": "2026-11-06T08:00:00Z",
+      "sourceId": "google",
+      "source": "bracatuS",
+      "sourceSite": "https://bracatus.com",
+      "via": "Google News",
+      "language": "ru",
+      "publication": {
+        "status": "ready",
+        "checkedAt": "2026-11-16"
+      },
+      "displayTitle": "Осень–зима 2026/27: цвет и фактура в подборке Bracatus",
+      "summary": "Bracatus выделяет насыщенные оттенки, рубчик, объёмные узоры и кружево среди направлений холодного сезона. При этом в статье объединены тёплые повседневные изделия и тонкие варианты для вечерних образов.",
+      "sections": [
+        {
+          "heading": "Палитра и поверхность",
+          "paragraphs": [
+            "В подборке названы шоколадный, бордовый, оливковый и кобальтовый цвета. Рядом с ними рассматриваются геометрические фактуры, косы и деликатный ажур. Издание предлагает использовать такой трикотаж как заметную часть сочетания, а не только как нейтральный фон."
+          ]
+        },
+        {
+          "heading": "Три приёма стилизации",
+          "paragraphs": [
+            "Первый — продолжить цвет обуви или одежды в колготках. Второй — соединить рельефный трикотаж с более гладкой тканью. Третий — оставить глубокий оттенок единственным цветовым акцентом. Эти приёмы описывают визуальную композицию и позволяют менять образ без обязательного усложнения кроя."
+          ]
+        },
+        {
+          "heading": "Тонкое и тёплое — разные задачи",
+          "paragraphs": [
+            "Упомянутые в статье прозрачные модели 10–15 DEN относятся к вечерней стилизации. Их нельзя воспринимать как утеплённую альтернативу лишь потому, что подборка названа зимней. Для улицы важны конструкция изделия и комплект одежды; модный цвет и рисунок сами по себе не задают защиту от холода."
+          ]
+        }
+      ],
+      "checked": "2026-11-16",
+      "publisherUrl": "https://bracatus.com/modnye-tyoplye-kolgotki-osen-zima-2026-2027",
+      "illustration": {
+        "src": "assets/news/wool-rib-texture-example.webp",
+        "width": 1439,
+        "height": 1800,
+        "alt": "Бежевые шерстяные колготки Diana в рубчик крупным планом",
+        "caption": "Тематическая фотоиллюстрация: Diana Ribbed Wool, Swedish Stockings. Студийный кадр показывает фактуру в рубчик; для прогулки на холоде нужен полноценный комплект верхней одежды и обуви.",
+        "source": "https://swedishstockings.com/products/diana-rib-wool-tights-beige-melange",
+        "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/121045130-diana-rib-wool-tights-beige-melange-swedish-stockings-2_4cab1790-69e6-4a99-9633-4d3fed454f8a.jpg?v=1783358049"
       }
     },
     {
@@ -2360,6 +3202,7 @@
       "sourceSite": "https://nylo.us",
       "via": null,
       "language": "en",
+      "publisherUrl": "https://nylo.us/blogs/journal/how-to-pack-tights-and-sheer-socks-for-a-trip",
       "publication": {
         "status": "ready"
       },
@@ -2381,7 +3224,6 @@
           ]
         }
       ],
-      "publisherUrl": "https://nylo.us/blogs/journal/how-to-pack-tights-and-sheer-socks-for-a-trip",
       "localSummary": {
         "model": "qwen3-4b-instruct-2507",
         "generatedAt": "2026-11-26T13:45:31.371007Z",
@@ -2508,6 +3350,7 @@
       "sourceSite": "https://nylo.us",
       "via": null,
       "language": "en",
+      "publisherUrl": "https://nylo.us/blogs/journal/mens-opaque-tights-how-to-wear",
       "publication": {
         "status": "ready"
       },
@@ -2529,7 +3372,6 @@
           ]
         }
       ],
-      "publisherUrl": "https://nylo.us/blogs/journal/mens-opaque-tights-how-to-wear",
       "localSummary": {
         "model": "osnova-qwen3:latest",
         "generatedAt": "2026-11-26T13:19:10.775929Z",
@@ -2558,6 +3400,7 @@
       "sourceSite": "https://nylo.us",
       "via": null,
       "language": "en",
+      "publisherUrl": "https://nylo.us/blogs/journal/matte-vs-shiny-tights-mens-sheer-finish",
       "publication": {
         "status": "ready"
       },
@@ -2579,7 +3422,6 @@
           ]
         }
       ],
-      "publisherUrl": "https://nylo.us/blogs/journal/matte-vs-shiny-tights-mens-sheer-finish",
       "localSummary": {
         "model": "osnova-qwen3:latest",
         "generatedAt": "2026-11-26T13:19:10.775929Z",
@@ -2608,6 +3450,7 @@
       "sourceSite": "https://nylo.us",
       "via": null,
       "language": "en",
+      "publisherUrl": "https://nylo.us/blogs/journal/men-wearing-pantyhose-to-work-office-week",
       "publication": {
         "status": "ready"
       },
@@ -2629,7 +3472,6 @@
           ]
         }
       ],
-      "publisherUrl": "https://nylo.us/blogs/journal/men-wearing-pantyhose-to-work-office-week",
       "localSummary": {
         "model": "osnova-qwen3:latest",
         "generatedAt": "2026-11-26T13:19:10.775929Z",
@@ -2658,6 +3500,7 @@
       "sourceSite": "https://nylo.us",
       "via": null,
       "language": "en",
+      "publisherUrl": "https://nylo.us/blogs/journal/how-to-take-off-pantyhose-without-snagging",
       "publication": {
         "status": "ready"
       },
@@ -2679,7 +3522,6 @@
           ]
         }
       ],
-      "publisherUrl": "https://nylo.us/blogs/journal/how-to-take-off-pantyhose-without-snagging",
       "localSummary": {
         "model": "osnova-qwen3:latest",
         "generatedAt": "2026-11-26T13:19:10.775929Z",
@@ -2708,6 +3550,7 @@
       "sourceSite": "https://nylo.us",
       "via": null,
       "language": "en",
+      "publisherUrl": "https://nylo.us/blogs/journal/activskin-pantyhose-vs-nylo-mens-pairs-compare",
       "publication": {
         "status": "ready"
       },
@@ -2729,7 +3572,6 @@
           ]
         }
       ],
-      "publisherUrl": "https://nylo.us/blogs/journal/activskin-pantyhose-vs-nylo-mens-pairs-compare",
       "localSummary": {
         "model": "osnova-qwen3:latest",
         "generatedAt": "2026-11-26T13:19:10.775929Z",
@@ -2759,11 +3601,41 @@
       "via": null,
       "language": "en",
       "publication": {
-        "status": "pending",
-        "reason": "awaiting_source",
-        "attempts": 0,
-        "fetchAttempts": 0,
-        "queuedAt": "2026-11-16T12:35:45.143707Z"
+        "status": "ready"
+      },
+      "displayTitle": "Где находятся непрозрачные колготки 120D в линейке мужских изделий",
+      "summary": "Обзор сравнивает прозрачные и плотные мужские колготки NYLO, выделяя особенности модели 120D, её плотность, матовость и рекомендации по выбору размера.",
+      "sections": [
+        {
+          "heading": "Технические различия моделей",
+          "paragraphs": [
+            "В линейке NYLO ключевым параметром является плотность нити, измеряемая в денере. Прозрачные модели варьируются от 1 до 10 денер, тогда как непрозрачная версия 120D представляет собой самую плотную пару с глубоким матовым черным цветом, который сохраняет оттенок даже при растяжении на икре. Конструкция изделий также различается: прозрачные модели 10D и Comfort Fit имеют высокий подъем выше пупка, тогда как 1D и 120D Opaque Tights оснащены средним поясом на уровне пупка. Особое внимание стоит уделить поясу непрозрачной модели, который выполнен из трикотажной резинки, в отличие от мягкой эластичной ленты на прозрачных изделиях."
+          ]
+        },
+        {
+          "heading": "Рекомендации по выбору и уходу",
+          "paragraphs": [
+            "Для новичков автор журнала NYLO советует начинать с прозрачных колготок 10D, подходящих мужчинам ростом от 170 до 188 см и весом от 65 до 95 кг. Непрозрачные 120D предназначены для полного покрытия ноги и доступны только в росте Tall (от 175 см), что делает их менее универсальным вариантом для первого знакомства с трикотажем. Уход за изделиями требует осторожности: перед надеванием необходимо стричь ногти и снимать украшения, используя прилагаемые одноразовые перчатки. Стирка должна проводиться вручную в холодной воде без отбеливателя, а сушка — только на воздухе, исключая воздействие тепла и использования сушильных машин."
+          ]
+        }
+      ],
+      "publisherUrl": "https://nylo.us/blogs/journal/opaque-vs-sheer-tights-what-changes-for-men",
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2026-11-28T14:40:37.486344Z",
+        "sourceWords": 1104,
+        "sourceHash": "18c7bfa0f21f42e4c2999db99fe75316f5b94026f3c5c265d212965d5b57430b",
+        "sourceLanguage": "en",
+        "sourceExcerpt": false,
+        "reviewPass": true
+      },
+      "illustration": {
+        "src": "assets/style/style-nylo-jacket.webp",
+        "width": 1600,
+        "height": 1066,
+        "alt": "Студийная съёмка NYLO: чёрный жакет и прозрачные колготки.",
+        "caption": "Тематическая иллюстрация: Чёрный жакет и прозрачный слой. Отдельная съёмка, не фотография события из статьи.",
+        "source": "https://nylo.us/"
       }
     },
     {
@@ -2778,11 +3650,41 @@
       "via": null,
       "language": "en",
       "publication": {
-        "status": "pending",
-        "reason": "awaiting_source",
-        "attempts": 0,
-        "fetchAttempts": 0,
-        "queuedAt": "2026-11-16T12:35:45.143707Z"
+        "status": "ready"
+      },
+      "displayTitle": "Почему тонкие колготки рвутся и как с этим бороться",
+      "summary": "Статья объясняет механику повреждения нитей в колготках и предлагает конкретные решения для предотвращения стрелок, включая выбор плотности ткани и правила надевания.",
+      "sections": [
+        {
+          "heading": "Механика повреждения нитей",
+          "paragraphs": [
+            "Колготки рвутся из-за тонкой пряжи и структуры ткани, состоящей из цепочки петель. Если зацепить одну петлю ногтем или кольцом, нижележащие петли теряют опору и распускаются по вертикали, образуя стрелку. Чем тоньше пряжа, тем меньше усилий требуется для начала этого процесса. Даже плотная модель 10D может порваться, если ноготь протолкнет петлю, но она требует больше усилий для начала разрыва по сравнению с более деликатными аналогами."
+          ]
+        },
+        {
+          "heading": "Выбор плотности и уход",
+          "paragraphs": [
+            "Для повседневного использования модель 10D является наиболее устойчивой к разрывам благодаря пряже весом 10 денер и содержанию лайкры; она подходит мужчинам ростом от 170 до 188 см и весом от 65 до 95 кг. Для самых тонких моделей, таких как 1D из пряжи весом 1 денер с матовой текстурой, требуется особая осторожность: обязательно подстригайте ногти, снимайте кольца и используйте перчатки при надевании. Производитель рекомендует надевать колготки, сидя, постепенно поднимая ногу от мыска, а не тянуть за пояс, чтобы избежать нагрузки на ткань."
+          ]
+        }
+      ],
+      "publisherUrl": "https://nylo.us/blogs/journal/why-do-pantyhose-rip-so-easily",
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2026-11-29T12:45:57.011589Z",
+        "sourceWords": 902,
+        "sourceHash": "733166fb68e5bab514452dcf21959aa9af911a08b01f5d09babc8cfc11c58cc0",
+        "sourceLanguage": "en",
+        "sourceExcerpt": false,
+        "reviewPass": true
+      },
+      "illustration": {
+        "src": "assets/style/style-nylo-jacket.webp",
+        "width": 1600,
+        "height": 1066,
+        "alt": "Студийная съёмка NYLO: чёрный жакет и прозрачные колготки.",
+        "caption": "Тематическая иллюстрация: Чёрный жакет и прозрачный слой. Отдельная съёмка, не фотография события из статьи.",
+        "source": "https://nylo.us/"
       }
     },
     {
@@ -2796,6 +3698,7 @@
       "sourceSite": "https://nylo.us",
       "via": null,
       "language": "en",
+      "publisherUrl": "https://nylo.us/blogs/journal/how-to-wear-tights-for-guys-first-pair",
       "publication": {
         "status": "ready"
       },
@@ -2817,7 +3720,6 @@
           ]
         }
       ],
-      "publisherUrl": "https://nylo.us/blogs/journal/how-to-wear-tights-for-guys-first-pair",
       "localSummary": {
         "model": "qwen3-4b-instruct-2507",
         "generatedAt": "2026-11-26T13:45:31.371007Z",
@@ -3774,6 +4676,7 @@
       "sourceSite": "https://www.bettertights.com",
       "via": null,
       "language": "en",
+      "publisherUrl": "https://www.bettertights.com/blogs/news/hosiery-care-guide-how-to-look-after-your-tights",
       "publication": {
         "status": "ready"
       },
@@ -3793,7 +4696,6 @@
           ]
         }
       ],
-      "publisherUrl": "https://www.bettertights.com/blogs/news/hosiery-care-guide-how-to-look-after-your-tights",
       "localSummary": {
         "model": "qwen3.5-9b",
         "generatedAt": "2026-11-26T14:26:33.983318Z",
@@ -4106,11 +5008,47 @@
       "via": null,
       "language": "en",
       "publication": {
-        "status": "pending",
-        "reason": "awaiting_source",
-        "attempts": 0,
-        "fetchAttempts": 0,
-        "queuedAt": "2026-11-16T12:35:45.143707Z"
+        "status": "ready"
+      },
+      "displayTitle": "Нормально ли мужчине носить колготки: взгляд изнутри",
+      "summary": "Текст рассматривает ношение мужских колготок как обычную часть гардероба, предлагая конкретные модели от бренда NYLO и объясняя, как они сочетаются с брюками.",
+      "sections": [
+        {
+          "heading": "Колготки как часть повседневного образа",
+          "paragraphs": [
+            "Автор утверждает, что выбор мужских колготок ничем не отличается от использования гольфов или рубашки-поло, представляя это как естественное решение для ухода за ногами. Бренд NYLO выпускает изделия, рассчитанные на мужские пропорции и размеры, которые надеваются под брюки так же, как носки в обувь, становясь частью процесса одевания, а не главным элементом стиля."
+          ]
+        },
+        {
+          "heading": "Влияние посадки и типа обуви на вид изделия",
+          "paragraphs": [
+            "Визуальный эффект зависит от высоты посадки пояса и типа обуви: в шнуровках низ брюк лежит на обуви, скрывая щиколотку, тогда как в лоферах она видна. Материал колготок различается по плотности в DEN: модели 1D выглядят как голая нога и имеют матовую поверхность, а 10D обладают мягким блеском и повышенной устойчивостью к зацепкам благодаря особому переплетению."
+          ]
+        },
+        {
+          "heading": "Выбор модели и правила ухода за изделиями",
+          "paragraphs": [
+            "Для первого опыта автор рекомендует модель 10D для мужчин среднего телосложения или 3D Comfort Fit для более широких форм, а для эффекта голых ног — деликатную 1D. Изделия требуют ручной стирки в холодной воде без отбеливателя и сушки на воздухе, при этом для надевания 1D модели необходимо использовать прилагаемые перчатки или тщательно подстричь ногти, чтобы избежать повреждений."
+          ]
+        }
+      ],
+      "publisherUrl": "https://nylo.us/blogs/journal/is-it-socially-acceptable-for-men-to-wear-pantyhose",
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2026-11-26T14:38:48.792410Z",
+        "sourceWords": 1034,
+        "sourceHash": "42354bebf5a070f8811da5c71d3dd7173fd707005dada437f09c03ff564ee9a5",
+        "sourceLanguage": "en",
+        "sourceExcerpt": false,
+        "reviewPass": true
+      },
+      "illustration": {
+        "src": "assets/style/style-nylo-jacket.webp",
+        "width": 1600,
+        "height": 1066,
+        "alt": "Студийная съёмка NYLO: чёрный жакет и прозрачные колготки.",
+        "caption": "Тематическая иллюстрация: Чёрный жакет и прозрачный слой. Отдельная съёмка, не фотография события из статьи.",
+        "source": "https://nylo.us/"
       }
     },
     {
@@ -4483,8 +5421,8 @@
     "model": "gpt-6-luna"
   },
   "queue": {
-    "ready": 65,
-    "pending": 63,
+    "ready": 74,
+    "pending": 88,
     "failed": 0
   }
 }
