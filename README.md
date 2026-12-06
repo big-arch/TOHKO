@@ -61,6 +61,7 @@ python -m http.server 4185 --directory tights-guide
 - `data/packaging.json` — архив упаковок; `packaging.html/css/js` — фильтры, группы, увеличение и прямые ссылки.
 - `data/news.json` — текущий снимок готовых статей и очереди; `news-sources.json` — разрешённые источники.
 - `data/news-digests.json`, `data/news-illustrations.json` — проверенные тексты и фотографии, сохраняемые при автоматическом обновлении.
+- В одной подборке ленты снимок появляется один раз, включая карточки, раскрытые кнопкой «Ещё публикации». Редакционная запись `null` в `news-illustrations.json` оставляет статью текстовой. Если для нового обзора NYLO нет подходящего снимка, его можно прочитать в ленте без обложки.
 - `data/videos.json` — источники видео; `build-videos.py` создаёт страницу и поисковый индекс.
 - `assistant.js/css`, `data/assistant-config.json` — интерфейс и публичные параметры помощника.
 - `supabase/functions/tonko-assistant/` — сервер помощника, атомарные квоты и резервный справочник.

@@ -11,7 +11,7 @@ window.TONKO_JOURNAL = [
     "publishedAt": "2026-11-15",
     "publicationDateSource": "Дата выпуска и статьи в a84eb33:scripts/build-experience.py",
     "updatedAt": "2026-11-26",
-    "updateCount": 2
+    "updateCount": 1
   },
   {
     "id": "patterns",
@@ -38,7 +38,7 @@ window.TONKO_JOURNAL = [
     "url": "read-construction.html",
     "publishedAt": "2026-11-15",
     "publicationDateSource": "Дата выпуска и статьи в a84eb33:scripts/build-experience.py",
-    "updatedAt": "2026-11-26",
+    "updatedAt": "2026-11-28",
     "updateCount": 3
   },
   {
@@ -52,7 +52,7 @@ window.TONKO_JOURNAL = [
     "url": "read-product-card.html",
     "publishedAt": "2026-11-15",
     "publicationDateSource": "Дата выпуска и статьи в a84eb33:scripts/build-experience.py",
-    "updatedAt": "2026-11-26",
+    "updatedAt": "2026-12-06",
     "updateCount": 3
   },
   {
@@ -66,7 +66,7 @@ window.TONKO_JOURNAL = [
     "url": "read-making.html",
     "publishedAt": "2026-11-15",
     "publicationDateSource": "Дата выпуска и статьи в a84eb33:scripts/build-experience.py",
-    "updatedAt": "2026-11-26",
+    "updatedAt": "2026-12-06",
     "updateCount": 3
   },
   {
@@ -80,7 +80,7 @@ window.TONKO_JOURNAL = [
     "url": "read-archive.html",
     "publishedAt": "2026-11-15",
     "publicationDateSource": "Дата выпуска и статьи в a84eb33:scripts/build-experience.py",
-    "updatedAt": "2026-11-26",
-    "updateCount": 2
+    "updatedAt": "2026-11-27",
+    "updateCount": 3
   }
 ];

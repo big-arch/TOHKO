@@ -12,6 +12,7 @@ import re
 import time
 import xml.etree.ElementTree as ET
 from auto_content import plain, canonical, write_json
+from news_editorial import apply_illustrations
 from news_ai import SCHEMA, validate_result, text_fields, words, fetch_publisher_url, extract_article
 from news_feed import safe_url, iso, date, EXCLUDE
 from news_sources import resolve_publisher, publisher_source
@@ -21,6 +22,7 @@ ROOT=Path(__file__).resolve().parents[1]
 SITE=ROOT/'tights-guide'
 DATA=SITE/'data'
 STORE=DATA/'free-articles.json'
+LEGACY_NYLO_COVER='assets/style/style-nylo-jacket.webp'
 INSTRUCTIONS='''Ты редактор русского журнала ТОНКО. На основе только SOURCE напиши самостоятельный
 русский обзор для читателя, 150–210 слов. Это обзор сути, а не полный перевод и не набор общих советов.
 JSON: usable, displayTitle, summary, sections. Заголовок по-русски передаёт точный смысл.
@@ -176,14 +178,21 @@ def illustration(item,media):
              (r'шерст|wool','swedish-rib'),(r'под брюки|under (?:jeans|trousers)','style-nylo-white-shirt')]
     selected=next((ident for pattern,ident in choices if re.search(pattern,title,re.I)),None)
     if item.get('sourceId')=='nylo':
-        # A men's styling article needs a clothed men's look, including first-pair guides.
-        selected='activskin' if 'activskin' in title.casefold() else 'style-nylo-white-shirt' if re.search(r'под брюки|under (?:jeans|trousers)',title,re.I) else 'style-nylo-jacket'
+        # NYLO's product and service posts span different subjects.
+        if re.search(r'\b(?:shipping|delivery|billing|returns?|packaging|stor(?:e|age|ing)|rotat\w*)\b|доставк|возврат|хранени|ротаци',title,re.I):
+            return None
+        if re.search(r'\bopaque\b|непрозрач|\b[6789]\d\s*(?:den|denier|ден)\b|\b\d{3}\s*(?:d|den|denier|ден)\b',title,re.I):
+            return None
+        if 'activskin' in title.casefold():
+            selected='activskin'
+        elif re.search(r'\b(?:shorts|first pair|how to wear tights|outfit|mantyhose)\b|шорты|первая пара|мужской образ',title,re.I):
+            selected='style-better-shorts'
     elif re.search(r'(?<!\d)(?:[4-9]\d|\d{3})\s*(?:denier|den|ден)\b',title,re.I):
         # A sheer 10 DEN macro cannot illustrate an opaque 50/120 DEN overview.
         selected='swedish-rib'
     m=next((m for m in media if m['id']==selected),None)
     if not m:return None
-    caption='Тематическая иллюстрация: '+m['title']+'. Отдельная съёмка, не фотография события из статьи.'
+    caption=m['title']+'. Тематическая фотография из отдельной съёмки. Автор указан в источнике.'
     if selected=='auto-e71b4b6271bd0ad2':caption='Тематическая иллюстрация Gabriella к советам по обращению с колготками. Отдельная съёмка.'
     return {'src':m['image'],'width':m['width'],'height':m['height'],'alt':caption if selected.startswith('auto-') else m['alt'],
             'caption':caption,
@@ -205,6 +214,16 @@ def apply_saved(news,store):
         if old and is_ready(old) and not old.get('localSummary'):continue
         by_id[item['id']]={**(old or {}),**copy.deepcopy(item)}
     news['items']=sorted(by_id.values(),key=lambda p:p.get('publishedAt') or '',reverse=True)
+    legacy=[item for item in news['items'] if (item.get('illustration') or {}).get('src')==LEGACY_NYLO_COVER]
+    if legacy:
+        media=json.loads((DATA/'editorial-media.json').read_text(encoding='utf-8'))
+        for item in legacy:
+            replacement=illustration(item,media)
+            if replacement:
+                item['illustration']=replacement
+            else:
+                item.pop('illustration')
+    apply_illustrations(news,DATA/'news-illustrations.json')
     sync_publication(news)
     return news
 
@@ -233,14 +252,14 @@ def run(args):
         if outages.get(item.get('sourceId'),0)>=2:continue
         previous=attempts.get(item['id'],{})
         if previous.get('executor',executor)==executor and date(previous.get('retryAt')) and date(previous['retryAt'])>now:continue
-        # Missing photographs should not consume the bounded text-processing slots.
-        if item.get('sourceId')!='google' and not illustration(item,media):continue
+        if item.get('sourceId') not in ('google','nylo') and not illustration(item,media):continue
         processed+=1
         try:
             url,source=resolve_publisher(item,configs,fetch_publisher_url,now,resolution_cache)
             if url in known:continue
             if outages.get(source['id'],0)>=2:continue
-            if not illustration({**item,'publisherUrl':url},media):raise ValueError('No suitable verified photograph')
+            if source['id']!='nylo' and not illustration({**item,'publisherUrl':url},media):
+                raise ValueError('No suitable verified photograph')
             if source['id'] not in cache:
                 try:
                     fixture=args.source_cache/(source['id']+'.xml') if args.source_cache else None
@@ -271,8 +290,10 @@ def run(args):
                           'sourceWords':len(words(source_text)),'sourceHash':sha256(source_text.encode()).hexdigest(),
                           'sourceLanguage':item.get('language','unknown'),'sourceExcerpt':excerpt,'reviewPass':True})
             photo=illustration(record,media)
-            if not photo:raise ValueError('No suitable verified photograph')
-            record['illustration']=photo
+            if photo:
+                record['illustration']=photo
+            elif source['id']!='nylo':
+                raise ValueError('No suitable verified photograph')
             store['items']=[p for p in store['items'] if p['id']!=record['id']]+[record]
             known.add(canonical(url));attempts.pop(item['id'],None);made+=1
             write_json(STORE,store)

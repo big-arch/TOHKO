@@ -63,6 +63,20 @@ class LiveSections(unittest.TestCase):
         self.assertEqual(data['photos'],[])
         self.assertEqual(data['items'],[])
 
+    def test_same_cover_appears_once_without_hiding_articles(self):
+        photo={'src':'assets/news/cover.webp','alt':'Detail','width':800,'height':600}
+        details={'summary':'A complete introduction about styling and garment fit. '*5,
+                 'sections':[{'heading':'Details','paragraphs':['An original paragraph about the subject. '*12]}]}
+        first=item('first',illustration=photo,**details)
+        second=item('second',illustration=photo,**details)
+        second['title']='A different styling story'
+        feed=live.prepare({'items':[first,second]},{},[])
+        for audience in ['home','men','journal']:
+            markup=live.block(feed,audience,'News')
+            self.assertEqual(markup.count('src="assets/news/cover.webp"'),1)
+            self.assertIn('data-live-item="first"',markup)
+            self.assertIn('data-live-item="second"',markup)
+
     def test_pipeline_checks_built_data_and_no_paid_news_stage(self):
         workflow=(ROOT/'.github/workflows/pages.yml').read_text(encoding='utf-8')
         self.assertLess(workflow.index('python scripts/build-videos.py'),workflow.index('- name: Verify content and assistant'))

@@ -23,9 +23,11 @@
     const {section}=view,list=section.querySelector('.live-list');
     const selected=current.items.filter(i=>(section.dataset.liveFeed!=='men'||i.men)&&(view.filter==='all'||(view.filter==='ru'?i.language==='ru':i.language!=='ru')));
     const fragment=document.createDocumentFragment();
+    const covers=new Set();
     for(const item of selected.slice(0,view.limit)){
       const article=node('article',null,'live-item');article.dataset.liveItem=item.id;
-      if(item.image&&/^assets\/[a-zA-Z0-9/_\-.]+$/.test(item.image.src)){
+      if(item.image&&/^assets\/[a-zA-Z0-9/_\-.]+$/.test(item.image.src)&&!covers.has(item.image.src)){
+        covers.add(item.image.src);
         const image=node('img');image.src=item.image.src;image.alt=item.image.alt||item.title;image.width=item.image.width;image.height=item.image.height;image.loading='lazy';image.decoding='async';if(item.image.srcset)image.srcset=item.image.srcset;image.sizes='(max-width:700px) 90vw, 40vw';article.append(image);
       }
       const meta=node('div',null,'live-meta');meta.append(node('span',item.source));

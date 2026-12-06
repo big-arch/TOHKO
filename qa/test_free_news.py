@@ -118,9 +118,31 @@ class FreeNews(unittest.TestCase):
 
     def test_mens_first_pair_uses_a_clothed_mens_photo(self):
         media=json.loads((free.DATA/'editorial-media.json').read_text(encoding='utf-8'))
-        for title in ['How to put on tights for men','120 denier tights for men']:
-            photo=free.illustration({'url':'https://nylo.us/example','sourceId':'nylo','title':title},media)
-            self.assertEqual(photo['src'],'assets/style/style-nylo-jacket.webp')
+        photo=free.illustration({'url':'https://nylo.us/example','sourceId':'nylo',
+                                'title':'How to wear tights for guys: choosing your first pair'},media)
+        self.assertEqual(photo['src'],'assets/style/style-better-shorts.webp')
+
+    def test_nylo_service_and_opaque_stories_have_no_generic_cover(self):
+        media=json.loads((free.DATA/'editorial-media.json').read_text(encoding='utf-8'))
+        for title in ['Discreet pantyhose shipping', 'Our 14-day return rule', '120 denier tights for men']:
+            with self.subTest(title=title):
+                self.assertIsNone(free.illustration({'url':'https://nylo.us/example','sourceId':'nylo','title':title},media))
+
+    def test_merge_replaces_legacy_cover_and_respects_reviewed_text_only_choice(self):
+        common={'sourceId':'nylo','source':'NYLO','language':'en','publishedAt':'2026-11-26T00:00:00Z',
+                'displayTitle':'Русский обзор колготок','summary':'Описание подходящей пары колготок и особенностей заказа.',
+                'sections':[{'heading':'Особенности','paragraphs':['Подробности о модели и её особенностях. '*12]}],
+                'localSummary':{'reviewPass':True},'illustration':{'src':free.LEGACY_NYLO_COVER}}
+        formal={**common,'id':'33fb75cb03381778','title':'Black tie socks','url':'https://nylo.us/blogs/journal/black-tie'}
+        returns={**common,'id':'450d4300552df5d0','title':'Return rule','url':'https://nylo.us/blogs/journal/returns',
+                 'illustration':{'src':'assets/style/unrelated.webp'}}
+        unknown={**formal,'id':'other','title':'Another NYLO article','url':'https://nylo.us/blogs/journal/another'}
+        result=free.apply_saved({'items':[]},{'items':[formal,returns,unknown]})
+        published={row['id']:row for row in result['items']}
+        self.assertEqual(published[formal['id']]['illustration']['src'],'assets/news/nylo-black-tie.webp')
+        self.assertNotIn('illustration',published[returns['id']])
+        self.assertNotIn('illustration',published[unknown['id']])
+        self.assertEqual(published[formal['id']]['summary'],common['summary'])
 
     def test_opaque_article_does_not_use_a_ten_den_macro(self):
         media=json.loads((free.DATA/'editorial-media.json').read_text(encoding='utf-8'))

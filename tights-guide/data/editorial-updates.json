@@ -2,8 +2,7 @@
   "light": {
     "updatedAt": "2026-11-26",
     "ids": [
-      "fb81cdf32b86500f",
-      "817f1252d8c75388"
+      "fb81cdf32b86500f"
     ]
   },
   "patterns": {
@@ -15,32 +14,33 @@
     ]
   },
   "construction": {
-    "updatedAt": "2026-11-26",
+    "updatedAt": "2026-11-28",
     "ids": [
-      "ae6f7b26a5795e04",
-      "40a29ed336e3d01c",
-      "526906455127cce3"
+      "c94f2027941b8fff",
+      "91cfd0326173c09a",
+      "ae6f7b26a5795e04"
     ]
   },
   "product-card": {
-    "updatedAt": "2026-11-26",
+    "updatedAt": "2026-12-06",
     "ids": [
-      "ae6f7b26a5795e04",
-      "40a29ed336e3d01c",
-      "a3db36de7de4297f"
+      "dad58e160969b2da",
+      "33fb75cb03381778",
+      "76d843c885b4af5f"
     ]
   },
   "making": {
-    "updatedAt": "2026-11-26",
+    "updatedAt": "2026-12-06",
     "ids": [
+      "16973d27610658e8",
       "3a8926fce2caa891",
-      "d4e8e16255104b16",
-      "027ada4e3cdc30c2"
+      "d4e8e16255104b16"
     ]
   },
   "archive": {
-    "updatedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
     "ids": [
+      "91cfd0326173c09a",
       "d97ca36124a1dd82",
       "401469c4e6dfb62c"
     ]

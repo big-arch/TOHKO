@@ -11,6 +11,7 @@ from news_render import newest_publications, publication_markup, publication_tim
 SITE = Path(__file__).resolve().parents[1] / 'tights-guide'
 MEN = re.compile(r'мужск|мужчин|\bmen\b|\bmens\b|\bmale\b|męsk', re.I)
 EXCLUDE = re.compile(r'фетиш|эроти|порно|fetish|erotic|porn|intimacy|crotchless|black (?:week|friday)|cyber monday|скидк|rabat|zniżk', re.I)
+LOCAL_IMAGE = re.compile(r'assets/[a-zA-Z0-9/_.-]+')
 
 
 def prepare(news, publisher, media):
@@ -46,6 +47,8 @@ def prepare(news, publisher, media):
             photo=p['illustration']
             image={'image':photo['src'],'alt':photo.get('alt',''),'width':photo.get('width',1000),
                    'height':photo.get('height',750),'srcset':''}
+        if image and not LOCAL_IMAGE.fullmatch(image['image']):
+            image = None
         items.append({'id': p['id'], 'title': title, 'excerpt': text, 'source': p['source'],
                       'via': 'Google News' if u.hostname == 'news.google.com' else None,
                       'publishedAt': p.get('publishedAt'), 'language': p.get('language', 'en'),
@@ -59,12 +62,13 @@ def prepare(news, publisher, media):
             'photos': sorted(photos.values(), key=lambda p: p.get('publishedAt') or '', reverse=True)}
 
 
-def render_item(item):
+def render_item(item, show_image=True):
     external = '' if item['ready'] else ' target="_blank" rel="noopener noreferrer"'
     image = item.get('image')
     photo = ''
-    if image:
-        photo = f'<img src="{H(image["src"])}" alt="{H(image["alt"])}" width="{image["width"]}" height="{image["height"]}" loading="lazy" decoding="async" srcset="{H(image.get("srcset", ""))}" sizes="(max-width:700px) 90vw, 40vw">'
+    if image and show_image:
+        responsive = f' srcset="{H(image["srcset"])}" sizes="(max-width:700px) 90vw, 40vw"' if image.get('srcset') else ''
+        photo = f'<img src="{H(image["src"])}" alt="{H(image["alt"])}" width="{image["width"]}" height="{image["height"]}" loading="lazy" decoding="async"{responsive}>'
     return (f'<article class="live-item" data-live-item="{H(item["id"])}">{photo}<div class="live-meta"><span>{H(item["source"])}</span>{publication_markup(item["publishedAt"])}</div>'
             f'<h3><a href="{H(item["url"])}"{external}>{H(item["title"])}</a></h3>'
             + (f'<p lang="ru">{H(item["excerpt"])}</p>' if item['excerpt'] else '')
@@ -73,13 +77,21 @@ def render_item(item):
 
 def block(data, audience, title):
     items = [p for p in data['items'] if audience != 'men' or p['men']]
+    covers = set()
+    cards = []
+    for item in items[:6]:
+        image = item['image']
+        show_image = bool(image and image['src'] not in covers)
+        if show_image:
+            covers.add(image['src'])
+        cards.append(render_item(item, show_image))
     return (f'<section class="portal-container live-section" data-live-feed="{audience}" id="live-{audience}">'
             f'<p class="portal-eyebrow">Обновляется из источников</p><h2>{H(title)}</h2>'
             '<p class="live-intro">Статьи и обзоры на русском. Открывайте и читайте здесь — источник указан под текстом.</p>'
             '<p class="live-status" role="status"></p><button type="button" class="live-refresh" hidden>Появились обновления. Показать</button>'
             '<div class="live-filters" role="group" aria-label="Источники материалов" hidden><button type="button" data-live-filter="all" aria-pressed="true">Все материалы</button>'
             '<button type="button" data-live-filter="ru" aria-pressed="false">Российские источники</button><button type="button" data-live-filter="translated" aria-pressed="false">Зарубежные — по-русски</button></div>'
-            '<div class="live-list">' + ''.join(render_item(p) for p in items[:6]) + '</div><button type="button" class="live-more" hidden>Ещё публикации</button>'
+            '<div class="live-list">' + ''.join(cards) + '</div><button type="button" class="live-more" hidden>Ещё публикации</button>'
             '<noscript><p><a href="news.html">Полные статьи ТОНКО →</a>. Перезагрузите страницу для обновления подборки.</p></noscript></section>')
 
 
