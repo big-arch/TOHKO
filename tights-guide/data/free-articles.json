@@ -1505,6 +1505,51 @@
         "caption": "Тематическая иллюстрация: Individual 10 · фактура. Отдельная съёмка, не фотография события из статьи.",
         "source": "https://us.wolford.com/en-us/individual-10-tights-18382.7005.L.html"
       }
+    },
+    {
+      "id": "dad58e160969b2da",
+      "title": "Black sheer socks men wear: the 1 denier and 10 denier packs",
+      "url": "https://nylo.us/blogs/journal/black-sheer-socks-men-1-denier-10-denier-packs",
+      "source": "NYLO Journal",
+      "sourceId": "nylo",
+      "sourceSite": "https://nylo.us",
+      "via": null,
+      "language": "en",
+      "publishedAt": "2026-12-06T15:23:59Z",
+      "displayTitle": "Черные прозрачные носки от NYLO: выбор между 1 и 10 DEN",
+      "summary": "Журнал NYLO предлагает мужские черные прозрачные носки двух видов: из 1 и 10 ден. Оба варианта подходят для делового стиля и достигают ниже колена. Автор рекомендует учитывать плотность ткани и назначение при выборе.",
+      "sections": [
+        {
+          "heading": "Технические характеристики и состав",
+          "paragraphs": [
+            "В линейке бренда два набора: три пары носков из 1 ден и две пары из 10 ден. Более тонкая модель (1 ден) выполнена из 80% нейлона и 20% спандекса на 512 иглах, тогда как более плотный вариант (10 ден) содержит лайкру и пропущен на 1012 иглах. Оба изделия имеют стандартный размер и черный цвет."
+          ]
+        },
+        {
+          "heading": "Практическое применение и уход",
+          "paragraphs": [
+            "Для ежедневной носки в кожаной обуви автор советует брать 10 ден, так как он устойчив к стрелкам и имеет усиленный мысок. В комплекте с каждым заказом идут одноразовые перчатки для надевания, чтобы избежать зацепок ногтями. Стирать изделия нужно вручную в холодной воде без отбеливателя, сушить только на воздухе."
+          ]
+        }
+      ],
+      "publisherUrl": "https://nylo.us/blogs/journal/black-sheer-socks-men-1-denier-10-denier-packs",
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2026-12-06T18:20:56.057752Z",
+        "sourceWords": 905,
+        "sourceHash": "0bc96fb9e76e997ddcca4a60939ee7e612477d62b637c9b9b532f7f72fc1ee88",
+        "sourceLanguage": "en",
+        "sourceExcerpt": false,
+        "reviewPass": true
+      },
+      "illustration": {
+        "src": "assets/style/style-nylo-jacket.webp",
+        "width": 1600,
+        "height": 1066,
+        "alt": "Студийная съёмка NYLO: чёрный жакет и прозрачные колготки.",
+        "caption": "Тематическая иллюстрация: Чёрный жакет и прозрачный слой. Отдельная съёмка, не фотография события из статьи.",
+        "source": "https://nylo.us/"
+      }
     }
   ],
   "attempts": {
@@ -1819,7 +1864,13 @@
       "executor": "cloud",
       "checkedAt": "2026-12-06T01:16:24.305884Z",
       "retryAt": "2026-12-06T13:16:24.305884Z"
+    },
+    "8b823598cd59c15b": {
+      "reason": "SourceError",
+      "executor": "cloud",
+      "checkedAt": "2026-12-06T18:17:59.726675Z",
+      "retryAt": "2026-12-07T06:17:59.726675Z"
     }
   },
-  "checkedAt": "2026-12-06T09:29:50.326588Z"
+  "checkedAt": "2026-12-06T18:17:59.726675Z"
 }
