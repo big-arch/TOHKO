@@ -1,0 +1,59 @@
+<section class="portal-section editorial-band" id="den-lab" aria-labelledby="fabric-title">
+  <div class="portal-container">
+    <div class="studio-heading">
+      <p class="portal-eyebrow">Опыт / DEN</p>
+      <h2 id="fabric-title">Как меняется прозрачность</h2>
+      <p>Слева всегда 20 DEN. Справа меняйте плотность нити и растяжение. Сравните оба образца при одинаковом свете.</p>
+    </div>
+    <div class="den-studio">
+      <div class="den-controls">
+        <label for="lab-den">Линейная плотность <output id="lab-den-number">40 DEN</output></label>
+        <input id="lab-den" type="range" min="5" max="120" step="5" value="40">
+        <div class="preset-row">
+          <button type="button" data-den="10">10</button>
+          <button type="button" data-den="20">20</button>
+          <button type="button" data-den="40">40</button>
+          <button type="button" data-den="80">80</button>
+          <button type="button" data-den="120">120 DEN</button>
+        </div>
+        <label for="lab-tone">Оттенок основы</label>
+        <select id="lab-tone"><option value="light">Светлый</option><option value="medium">Средний</option><option value="deep">Тёмный</option></select>
+        <label for="lab-stretch">Растяжение <output id="lab-stretch-number">1×</output></label>
+        <input id="lab-stretch" type="range" min="100" max="150" value="100">
+        <button type="button" id="stretch-demo">Показать растяжение</button>
+        <div id="fabric-tools" hidden>
+          <div class="yarn-row" role="group" aria-label="Рисунок ткани">
+            <button type="button" data-knit="plain" aria-pressed="true">Гладкие</button>
+            <button type="button" data-knit="dot" aria-pressed="false">Горошек</button>
+            <button type="button" data-knit="net" aria-pressed="false">Сетка</button>
+          </div>
+          <div class="yarn-row" role="group" aria-label="Освещение">
+            <button type="button" data-light="soft" aria-pressed="true">Мягкий свет</button>
+            <button type="button" data-light="studio" aria-pressed="false">Боковой свет</button>
+          </div>
+        </div>
+        <p id="lab-den-text" aria-live="polite"></p>
+        <p class="tonko-note">DEN показывает, сколько граммов весят 9 км нити. Оба режима дают условное представление о ткани. Реальный результат зависит от вязки, цвета и посадки.</p>
+      </div>
+      <div class="fabric-display">
+        <div class="yarn-row fabric-switch" role="group" aria-label="Вид образцов" hidden>
+          <button id="fabric-depth" type="button" aria-pressed="false">Ткань в 3D</button>
+          <button id="fabric-flat" type="button" aria-pressed="true">Схема</button>
+        </div>
+        <div class="fabric-stage">
+          <div class="den-comparison">
+            <div><span>20 DEN · образец</span><div class="fabric-swatch reference"><span>ТОНКО</span><i></i></div></div>
+            <div><span id="lab-current-label">40 DEN · ваш выбор</span><div class="fabric-swatch variable"><span>ТОНКО</span><i></i></div></div>
+            <canvas id="fabric-scene" hidden role="img" aria-label="Два образца трикотажа в одинаковом освещении" aria-describedby="fabric-status lab-current-label"></canvas>
+          </div>
+          <div id="fabric-orbit" hidden>
+            <label for="fabric-angle">Поворот <output id="fabric-degrees">0°</output></label>
+            <input type="range" id="fabric-angle" min="-42" max="42" value="0" step="1">
+            <button type="button" id="fabric-zero" aria-label="Сбросить поворот">Сбросить</button>
+          </div>
+          <p id="fabric-status" role="status">Сравните, насколько хорошо читаются буквы под полотном.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -52,7 +52,7 @@ def build():
         </figcaption>
       </figure>
     </section>'''
-    chapters=[('picker','Подбор'),('photo-lab','Сравнение'),('den-lab','Шкала DEN'),('motion-room','Видео'),('anatomy','Посадка'),('care','Уход и цена'),('quiz','Тест')]
+    chapters=[('picker','Подбор'),('photo-lab','Сравнение'),('den-lab','Ткань в 3D'),('motion-room','Видео'),('anatomy','Посадка'),('care','Уход и цена'),('quiz','Тест')]
     nav='<nav class="chapter-nav studio-nav" aria-label="Содержание мастерской">'+''.join(f'<a href="#{key}">{label}</a>' for key,label in chapters)+'<a href="fitting.html">Примерочная →</a><span id="tonko-help-slot"></span></nav>'
     picker=f'''
     <section class="portal-container studio-section" id="picker">
@@ -119,14 +119,7 @@ def build():
             raise ValueError('Unverified native clip')
         clips+=f'''<article class="studio-clip"><div class="studio-video-frame"><video playsinline muted controls preload="none" poster="{H(v['thumbnail'])}" data-stream="{H(v['streamUrl'],quote=True)}" aria-label="{H(v['title'],quote=True)}"></video><button class="studio-video-start" type="button">▶ Смотреть</button></div><div><p class="portal-eyebrow">Видеопетля · {round(v['duration'])} секунд · Snag</p><h3>{H(v['title'])}</h3><p>{caption}</p><label class="studio-loop"><input type="checkbox" data-loop> Повторять как GIF</label><p class="studio-video-status" role="status">Запускается по нажатию, без звука.</p><a href="{H(v['url'],quote=True)}" target="_blank" rel="noopener noreferrer">Оригинал на Snag ↗</a></div></article>'''
     motion=f'''<section class="portal-container studio-section" id="motion-room"><div class="studio-heading"><p class="portal-eyebrow">03 / Живые детали</p><h2>Ткань в движении</h2><p>Запустите ролик и поставьте на паузу в момент шага. Обратите внимание на участки натяжения.</p></div><div class="studio-clips">{clips}</div><a class="studio-more" href="videos.html">Больше обзоров и примерок в видеотеке →</a></section>'''
-    den='''<section class="portal-section editorial-band" id="den-lab"><div class="portal-container"><div class="studio-heading"><p class="portal-eyebrow">Опыт / DEN</p><h2>Как меняется прозрачность</h2><p>Слева всегда 20 DEN. Справа меняйте плотность нити и растяжение. Посмотрите, насколько хорошо читаются буквы за полотном.</p></div>
-      <div class="den-studio">
-      <div class="den-controls">
-        <label for="lab-den">Линейная плотность <output id="lab-den-number">20 DEN</output></label><input id="lab-den" type="range" min="5" max="120" step="5" value="20"><div class="preset-row"><button type="button" data-den="10">10</button><button type="button" data-den="20">20</button><button type="button" data-den="40">40</button><button type="button" data-den="80">80</button><button type="button" data-den="120">120 DEN</button></div>
-        <label for="lab-tone">Оттенок основы<select id="lab-tone"><option value="light">Светлый</option><option value="medium">Средний</option><option value="deep">Тёмный</option></select></label>
-        <label for="lab-stretch">Условное растяжение <output id="lab-stretch-number">1×</output></label><input id="lab-stretch" type="range" min="100" max="150" value="100"><button type="button" id="stretch-demo">Показать растяжение</button>
-        <p id="lab-den-text" aria-live="polite"></p><p class="tonko-note">DEN показывает, сколько граммов весят 9 км нити. Здесь показана условная схема. На вид реальной пары влияют вязка, цвет, освещение и размер.</p></div>
-      <div class="den-comparison"><div><span>20 DEN · образец</span><div class="fabric-swatch reference"><span>ТОНКО</span><i></i></div></div><div><span id="lab-current-label">20 DEN · ваш выбор</span><div class="fabric-swatch variable"><span>ТОНКО</span><i></i></div></div></div></div></div></section>'''
+    den=Path(__file__).with_name('guide-fabric.html').read_text('utf-8')
     anatomy=f'''
     <section class="portal-container studio-section" id="anatomy">
       <div class="studio-heading"><p class="portal-eyebrow">04 / Посадка</p><h2>Где проверить посадку</h2>
@@ -155,16 +148,18 @@ def build():
     body=hero+nav+picker+compare+den+motion+anatomy+practice+sources
     text=re.sub(r'<main\b[^>]*>.*?</main>','<main id="content">'+body+'</main>',text,flags=re.S)
     config={'photos':{k:{field:p[field] for field in ('image','alt','width','height','source','author','srcset')} for k,p in media.items() if k in ['wolford-1','wolford-3','tummy','cdr-gloss','noq-lace','ss-argyle','swedish-rib','nike-leggings','style-nylo-white-shirt','campaign-red']}}
+    config['fabricVersion']=sha256((SITE/'guide-fabric.mjs').read_bytes()).hexdigest()[:12]
     version=sha256((SITE/'editorial.js').read_bytes()).hexdigest()[:12]
     text=re.sub(r'src="editorial\.js(?:\?v=[^"]*)?"',f'src="editorial.js?v={version}"',text)
     text=text.replace('assistant.css?v=2','assistant.css?v=3').replace('assistant.js?v=2','assistant.js?v=3')
     text=re.sub(r'<!-- guide-studio:.*?<!-- /guide-studio -->','',text,flags=re.S)
-    for name,tag in [('guide-studio.css','style'),('guide-practice.css','style'),('guide-studio.js','script')]:
+    seed=json.dumps(config,ensure_ascii=False).replace('<','\\u003c')
+    for name,tag in [('guide-studio.css','style'),('guide-practice.css','style'),('guide-studio.js','script'),('guide-depth.js','script')]:
         version=sha256((SITE/name).read_bytes()).hexdigest()[:12]
         if tag=='style':text=text.replace('</head>',f'<!-- guide-studio:style --><link rel="stylesheet" href="{name}?v={version}"><!-- /guide-studio --></head>')
         else:
-            seed=json.dumps(config,ensure_ascii=False).replace('<','\\u003c')
-            text=text.replace('</body>',f'<!-- guide-studio:script --><script type="application/json" id="guide-studio-data">{seed}</script><script src="{name}?v={version}" defer></script><!-- /guide-studio --></body>')
+            payload=f'<script type="application/json" id="guide-studio-data">{seed}</script>' if name=='guide-studio.js' else ''
+            text=text.replace('</body>',f'<!-- guide-studio:script -->{payload}<script src="{name}?v={version}" defer></script><!-- /guide-studio --></body>')
     path.write_text(text,encoding='utf-8')
     print('Built visual guide: cover, picker, photo comparison, DEN, videos, fit, care and quiz')
 

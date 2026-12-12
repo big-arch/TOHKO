@@ -220,7 +220,10 @@
   const comparison=root.querySelector('.den-comparison');
   let motion;
   function stopStretch(){
-    if(motion)motion.cancel();
+    if(motion){
+      motion.cancel();
+      $('den-lab').dispatchEvent(new CustomEvent('tonko-stretch'));
+    }
     motion=null;
     comparison.classList.remove('is-stretching');
     demo.textContent=reduced.matches || !Element.prototype.animate?(stretch.value==='150'?'Снять растяжение':'Растянуть до 1,5×'):'Показать растяжение';
@@ -239,8 +242,9 @@
     demo.textContent='Остановить показ';
     motion=sample.animate([frame(start),frame(end),frame(start)],{duration:2700,easing:'cubic-bezier(.45,0,.55,1)'});
     motion.onfinish=stopStretch;
+    $('den-lab').dispatchEvent(new CustomEvent('tonko-stretch',{detail:{animation:motion,end}}));
   };
-  $('den-lab').addEventListener('input',stopStretch);
+  root.querySelector('.den-controls').addEventListener('input',stopStretch);
   root.querySelectorAll('[data-den]').forEach(b=>b.addEventListener('click',stopStretch));
   reduced.addEventListener('change',stopStretch);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopStretch();});

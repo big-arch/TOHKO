@@ -125,6 +125,36 @@
 .studio-photo-lab .studio-form-actions {margin-top:7px}
 #compare-credits {display:grid;gap:10px;font-size:12px;margin:20px 0}
 .studio-compare-copy>a {display:inline-block;margin-top:10px;font-size:14px}
+/* The 2D swatches reserve the canvas size before WebGL loads. */
+#den-lab .fabric-stage, #den-lab .fabric-display {min-width:0}
+#den-lab .yarn-row {display:flex;gap:6px;margin:10px 0}
+#den-lab .yarn-row button {
+  min-height:44px;flex:1;padding:7px 10px;font-size:13px;border:1px solid var(--studio-stroke);
+  background:transparent;color:var(--edit-ink);
+}
+#den-lab .yarn-row button[aria-pressed=true] {background:var(--studio-red);color:white;border-color:var(--studio-red)}
+#den-lab .fabric-switch {margin:0 0 16px}
+#den-lab .fabric-switch button {flex:0 0 auto;padding-inline:22px}
+#den-lab .den-controls>label {margin-top:12px}
+#den-lab .den-controls>label:first-child {margin-top:0}
+#den-lab .den-controls input,#fabric-orbit input {display:block;width:100%;min-height:40px;accent-color:var(--studio-red)}
+#den-lab .den-controls .preset-row {margin-bottom:0}
+#fabric-scene {
+  position:absolute;bottom:0;left:0;width:100%;height:calc(100% - 36px);
+  cursor:grab;touch-action:pan-y;display:block;
+}
+#fabric-scene:active {cursor:grabbing}
+#den-lab .has-depth .den-comparison::before {
+  content:"";position:absolute;inset:36px auto 0 50%;width:2px;transform:translateX(-1px);
+  background:var(--portal-paper);pointer-events:none;z-index:1;
+}
+#den-lab .has-depth .fabric-swatch {visibility:hidden}
+#fabric-orbit {display:flex;align-items:center;gap:16px;margin-top:10px}
+#fabric-orbit label {display:flex;gap:10px;font-size:13px;align-items:center}
+#fabric-degrees {min-width:34px;font-variant-numeric:tabular-nums}
+#fabric-orbit input {min-width:0;flex:1;margin:0}
+#fabric-zero {border:0;padding:0;min-height:44px;background:none;color:var(--studio-red);font-size:12px;text-decoration:underline;text-underline-offset:4px}
+#fabric-status {color:#59524e;font-size:13px;margin:4px 0;line-height:1.5}
 #den-lab .fabric-swatch {aspect-ratio:4/5}
 #den-lab .fabric-swatch i {
   background:repeating-linear-gradient(45deg,#111 0 1px,transparent 1px 5px),repeating-linear-gradient(-45deg,#171717 0 1px,transparent 1px 5px),#302522;
@@ -133,13 +163,14 @@
 }
 #den-lab .den-controls input {min-height:40px;margin:4px 0 10px}
 #den-lab .den-controls select {font-size:16px}
-#den-lab .den-comparison {position:relative}
-#den-lab .den-comparison>div>span {display:block;font-size:13px;min-height:46px}
+#den-lab .den-comparison {position:relative;top:auto;padding:0;border:none;background:none;gap:12px}
+#den-lab .den-comparison>div>span {display:block;font-size:13px;height:36px;min-height:36px}
 #den-lab .den-comparison.is-stretching::after {
   position:absolute;right:0;bottom:0;width:48%;content:"Ткань в движении";
   text-align:center;padding:10px 4px;background:#21161cd9;color:#fff;font-size:12px;
 }
-#den-lab .preset-row button {min-height:44px}
+#den-lab .preset-row {display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(70px,1.4fr);max-width:360px}
+#den-lab .preset-row button {min-width:0;padding:6px 4px;min-height:44px}
 #stretch-demo {margin:6px 0 14px}
 #anatomy {border-top:1px solid var(--studio-stroke)}
 #anatomy figure {margin:0;min-width:0}
@@ -238,7 +269,9 @@
   .studio-compare-stage {height:min(109vw,460px)}
   .studio-compare-stage.is-pair {height:76vw;max-height:460px}
   #den-lab .den-studio {grid-template-columns:1fr;gap:8px}
-  #den-lab .den-comparison {order:-1;gap:10px}
+  #den-lab .fabric-display {display:contents}
+  #den-lab .fabric-switch {order:-2}
+  #den-lab .fabric-stage {order:-1}
   #den-lab .den-comparison>div>span {font-size:11px;line-height:1.35;min-height:36px}
   #den-lab .fabric-swatch {aspect-ratio:1.1}
   #den-lab .den-controls label {margin:10px 0 3px}
@@ -275,9 +308,15 @@
 }
 .studio-compare-stage[data-pair=pattern]:not(.is-pair) #compare-front img {object-position:50% 80%}
 @media (max-width:700px){
-  #den-lab .den-comparison {position:sticky;top:64px;background:var(--portal-paper);z-index:2}
-  #den-lab .den-comparison .fabric-swatch {height:clamp(88px,16vh,155px);aspect-ratio:auto}
-  #den-lab .den-controls :is(input,select,button) {scroll-margin-top: min(230px,30vh)}
+  #den-lab .fabric-stage {position:sticky;top:63px;background:var(--portal-paper);z-index:2;padding:6px 0;border-bottom:1px solid var(--studio-stroke)}
+  #den-lab .fabric-switch {margin:0 0 8px}
+  #den-lab .fabric-switch button {min-height:40px;padding:6px 14px}
+  #fabric-orbit {margin-top:2px;gap:10px}
+  #fabric-orbit label {font-size:12px;gap:5px}
+  #fabric-status {font-size:11px}
+  #den-lab .yarn-row button {font-size:12px;padding:6px 9px}
+  #den-lab .den-comparison .fabric-swatch {height:clamp(104px,19vh,194px);aspect-ratio:auto}
+  #den-lab .den-controls, #den-lab .den-controls :is(input,select,button) {scroll-margin-top:calc(19vh + 124px)}
   #content #tonko-help-slot button {font-size:12px}
 }
-@media (max-height:460px) {#den-lab .den-comparison {position:relative;top:auto}}
+@media (max-height:570px) {#den-lab .fabric-stage {position:relative;top:auto} #den-lab .den-controls :is(input,select,button) {scroll-margin-top:0}}

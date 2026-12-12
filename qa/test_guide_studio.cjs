@@ -57,3 +57,25 @@ test('Разделы доступны по старым ссылкам, шкал
   assert.equal((main.match(/data-motif=/g) || []).length, 3);
   assert.ok(main.includes('id="tonko-help-slot"'));
 });
+
+test('Образцы ткани используют локальный Three.js и сохраняют схему без WebGL', async () => {
+  const fs = require('node:fs');
+  const crypto = require('node:crypto');
+  const {REVISION} = await import('../tights-guide/vendor/three-r187.mjs');
+  const {makeFabric} = await import('../tights-guide/guide-fabric.mjs');
+  assert.equal(REVISION, '187');
+  assert.equal(typeof makeFabric, 'function');
+  const hash = file => crypto.createHash('sha256').update(fs.readFileSync(require.resolve('../tights-guide/'+file))).digest('hex').slice(0, 12);
+  const config = JSON.parse(seed.match(/id="guide-studio-data">([^<]+)<\/script>/)[1]);
+  assert.equal(config.fabricVersion, hash('guide-fabric.mjs'));
+  assert.ok(seed.includes('guide-depth.js?v=' + hash('guide-depth.js')));
+  assert.ok(!seed.includes('src="vendor/three-'));
+  assert.ok(seed.includes('id="fabric-scene" hidden'));
+  assert.ok(seed.includes('class="fabric-swatch reference"'));
+  assert.ok(seed.includes('class="fabric-swatch variable"'));
+  for (const id of ['fabric-depth','fabric-flat','fabric-zero','fabric-angle','fabric-status']) {
+    assert.equal(seed.split('id="' + id + '"').length, 2);
+  }
+  assert.equal(seed.split('data-knit=').length,4);
+  assert.equal(seed.split('data-light=').length,3);
+});
