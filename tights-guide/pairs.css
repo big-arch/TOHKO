@@ -1,0 +1,66 @@
+/* Shared by the personal wardrobe and the catalogue's product sheet. */
+.pair-shelf {padding-block: clamp(30px,4vw,60px); border-bottom:1px solid var(--portal-line)}
+.pair-shelf [hidden],#catalog-pair[hidden] {display:none}
+.pair-shelf h1,.pair-shelf h2,.pair-dialog h2 {font-size:clamp(30px,4.5vw,54px); font-weight:400; letter-spacing:-.055em; line-height:1.14; margin:0}
+.pair-heading {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:20px}
+.pair-heading small {color:var(--portal-wine); font-size:.55em; vertical-align:top; letter-spacing:0}
+.pair-shelf p,.pair-form p,#catalog-pair p {font-size:14px; color:var(--portal-muted); line-height:1.65; max-width:66ch; margin:6px 0}
+.pair-links,.catalog-closet {display:flex; align-items:center; flex-wrap:wrap; gap:4px 22px; font-size:14px}
+.pair-links :is(a,button),.catalog-closet a,#catalog-pair>a {display:inline-flex; min-height:44px; align-items:center; background:none; border:none; padding:0; color:var(--portal-wine); text-decoration:underline; text-underline-offset:5px; font:inherit}
+.pair-links :is(a,button):hover,.catalog-closet a:hover {text-decoration-thickness:2px}
+.pair-shelf .pair-primary,.pair-form .pair-primary,#catalog-pair summary {display:inline-flex; align-items:center; justify-content:center; background:var(--portal-ink); color:#fff; border:0; padding:11px 20px; min-height:46px; font:inherit; font-size:14px; cursor:pointer}
+.pair-shelf .pair-primary:hover,.pair-form .pair-primary:hover,#catalog-pair summary:hover {background:var(--portal-wine)}
+.pair-shelf :focus-visible,.pair-dialog :focus-visible,#catalog-pair :focus-visible {outline:2px solid var(--portal-wine); outline-offset:3px}
+.pair-shelf h3 {margin:0; font-size:clamp(21px,2vw,26px); line-height:1.25; font-weight:500; letter-spacing:-.03em; overflow-wrap:anywhere}
+.pair-entry {padding:22px 0; display:grid; grid-template-columns:105px minmax(0,1fr) minmax(180px,.8fr); gap:22px; align-items:center; border-top:1px solid var(--portal-line); overflow-wrap:anywhere}
+.pair-entry strong {font-size:14px; color:var(--portal-wine)}
+.pair-picture {aspect-ratio:3/4; background:radial-gradient(#81525a 12%,transparent 14%) 0 0 / 14px 14px,radial-gradient(#81525a 12%,transparent 14%) 7px 7px / 14px 14px,#e9e0d8}
+.pair-picture img {width:100%; height:100%; object-fit:contain; background:#eee9e2}
+.pair-track {display:flex; gap:4px; margin:16px 0 8px}
+.pair-track span {width:28px; height:4px; background:var(--portal-line)}
+.pair-track .recorded {background:var(--portal-wine)}
+.pair-dialog {width:min(450px,calc(100% - 28px)); max-height:90dvh; overflow:auto; border:0; padding:clamp(18px,3vw,36px); background:var(--portal-paper); color:var(--portal-ink)}
+.pair-dialog::backdrop {background:#1c121685}
+.pair-dialog h2 {font-size:30px}
+#pair-close {padding:0 6px; height:44px; font-size:14px; border:0; background:none; color:inherit}
+.pair-form {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:14px}
+.pair-wide {grid-column:1/-1}
+.pair-form label {display:grid; gap:5px; font-size:14px; line-height:1.5}
+.pair-form input {width:100%; min-width:0; font-size:16px; line-height:24px; color:var(--portal-ink); background:#fffdf9; border:1px solid #ab9c90; border-radius:0; min-height:46px; padding:9px}
+.pair-form input[readonly] {background:transparent; border-style:dashed}
+.pair-form p:empty,#pairs-status:empty {display:none}
+#catalog-pair {font-size:14px}
+#catalog-pair summary {width:100%}
+#catalog-pair summary::-webkit-details-marker {display:none}
+#catalog-pair details[open] summary {background:var(--portal-wine)}
+#catalog-pair .pair-links button {font-size:13px; background:transparent; border:none; padding:0}
+#catalog-pair p {margin-top:14px}
+.catalog-closet {font-size:13px; border-top:1px solid var(--portal-line); margin-top:8px}
+.catalog-tools label {position:relative}
+.catalog-tools label::after {content:""; position:absolute; inset:auto 0 0; height:2px; background:var(--portal-wine); transform:scaleX(0); transform-origin:left; pointer-events:none}
+.catalog-tools label.catalog-applied {color:var(--portal-wine); font-weight:600}
+.catalog-tools .catalog-applied::after {transform:scaleX(1)}
+#saved-looks {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr)); gap:12px 32px}
+#saved-looks .pair-entry {grid-template-columns:98px minmax(0,1fr); gap:18px}
+.fit-defs {position:absolute;pointer-events:none}
+.look-preview {display:block; background:#ede4da; overflow:hidden}
+.look-preview svg {display:block; width:100%;height:auto}
+.look-preview .fit-tint {fill:var(--tint);opacity:var(--density)}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  .look-preview svg {transition:transform .28s ease}
+  .look-preview:hover svg {transform:scale(1.08)}
+}
+@media (max-width:700px) {
+  .pair-entry {grid-template-columns:70px minmax(0,1fr); gap:14px}
+  .pair-entry>.pair-links {grid-column:1/-1; gap:2px 18px}
+  .pair-shelf .pair-links {font-size:13px}
+  .catalog-tools .catalog-sort-field {grid-column:auto}
+}
+@media (min-width:601px) {.catalog-tools .catalog-sort-field {grid-column:span 2}}
+@media (prefers-reduced-motion:no-preference) {
+  .catalog-tools label::after {transition:transform .21s ease-out}
+  .pair-dialog[open],#catalog-pair details[open] .pair-form {animation:pair-open .23s ease-out}
+  .pair-entry h3:focus {animation:pair-focus .7s ease-out}
+  @keyframes pair-open {from {opacity:.3; transform:translateY(9px)}}
+  @keyframes pair-focus {from {color:var(--portal-wine); transform:translateX(6px)}}
+}

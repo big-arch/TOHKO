@@ -50,7 +50,6 @@
     calculate();
   }
 
-  const storagePrefix = 'tonko-five-wears.v1.';
   const photoKeys = ['before', 'after'];
   const photoLabels = {before: 'До первой носки', after: 'После пятой носки'};
   const validPhoto = value => typeof value === 'string' && value.startsWith('data:image/jpeg;base64,');
@@ -78,7 +77,7 @@
     }
   }
 
-  function exportDiary(form, photos) {
+  function exportDiary(form, photos, pairedTitle) {
     const doc = document.implementation.createHTMLDocument('ТОНКО · После пяти носок');
     doc.documentElement.lang = 'ru';
     const charset = doc.createElement('meta');
@@ -94,7 +93,7 @@
     }
     const value = key => form.elements.namedItem(key).value.trim();
     line('h1', 'После пяти носок');
-    if (value('pair')) line('p', value('pair'));
+    if (pairedTitle || value('pair')) line('p', pairedTitle || value('pair'));
     for (let day = 1; day <= 5; day++) {
       line('h2', 'Носка ' + day);
       for (const [key, label] of [['date','Дата'], ['shoes','Обувь'], ['wash','Стирка'], ['note','Наблюдение']]) {
@@ -102,6 +101,7 @@
         if (answer) line('p', label + ' — ' + answer);
       }
     }
+    if (value('verdict')) line('p', 'Мой вывод — ' + value('verdict'));
     for (const key of photoKeys) {
       if (!validPhoto(photos[key])) continue;
       const figure = doc.createElement('figure');
@@ -126,7 +126,27 @@
   function initDiary() {
     const form = document.getElementById('wear-form');
     if (!form) return;
-    const fields = Array.from(form.querySelectorAll('[name]'));
+    const id = new URLSearchParams(location.search).get('pair');
+    const storagePrefix = window.TonkoPairs.prefix(id);
+    const context = document.getElementById('pair-context');
+    const title = form.elements.namedItem('pair');
+    let pairedTitle = '';
+    function loadPair() {
+      if (id === null) return true;
+      let pair;
+      try { pair = window.TonkoPairs.get(localStorage, id); } catch { /* Keep inaccessible records untouched. */ }
+      if (!pair) {
+        context.textContent = 'Пара недоступна. Откройте её в том браузере, где она сохранена, или выберите другую в гардеробе.';
+        return false;
+      }
+      pairedTitle = [pair.title, window.TonkoPairs.details(pair)].filter(Boolean).join(' · ');
+      title.readOnly = true;
+      title.value = pair.title;
+      context.textContent = pairedTitle + '. Запишите дату и наблюдение для каждой носки. Дневник и фотографии сохраняются в этом браузере.';
+      return true;
+    }
+    if (!loadPair()) return;
+    const fields = Array.from(form.querySelectorAll('[name]')).filter(field => !field.readOnly);
     const status = document.getElementById('wear-status');
     const photos = {};
     const revisions = {before: 0, after: 0};
@@ -139,6 +159,7 @@
 
     function write(key, value) {
       try {
+        if (id !== null && !window.TonkoPairs.get(localStorage, id)) { unsaved.add(key); return; }
         if (value) localStorage.setItem(storagePrefix + key, value);
         else localStorage.removeItem(storagePrefix + key);
         unsaved.delete(key);
@@ -161,7 +182,9 @@
         const entry = key => form.elements.namedItem(key + '-' + day).value.trim();
         const full = Boolean(entry('date') && entry('note'));
         const partial = ['date', 'shoes', 'wash', 'note'].some(key => entry(key));
-        document.getElementById('day-state-' + day).textContent = full ? 'Заполнено' : partial ? 'Черновик' : 'Без записи';
+        const state = document.getElementById('day-state-' + day);
+        state.closest('details').dataset.progress = full ? 'complete' : partial ? 'draft' : 'empty';
+        state.textContent = full ? 'Заполнено' : partial ? 'Черновик' : 'Без записи';
         if (full) complete++;
       }
       progress.value = complete;
@@ -185,6 +208,13 @@
       updateProgress();
     }
     restore();
+    if (id !== null) {
+      const days = [...form.querySelectorAll('.diary-day')];
+      const resume = days.find(day => day.dataset.progress === 'draft')
+        || days.find(day => day.dataset.progress === 'empty')
+        || days.at(-1);
+      days.forEach(day => { day.open = day === resume; });
+    }
     form.hidden = false;
     report('Записи сохраняются автоматически.');
     form.addEventListener('submit', event => event.preventDefault());
@@ -225,19 +255,28 @@
         input.focus();
       });
     }
-    exportButton.addEventListener('click', () => exportDiary(form, photos));
+    exportButton.addEventListener('click', () => exportDiary(form, photos, pairedTitle));
     document.getElementById('wear-clear').addEventListener('click', () => {
       const populated = fields.some(field => field.value) || photoKeys.some(key => photos[key]) || pendingPhotos.size;
       if (populated && !window.confirm('Очистить записи и фотографии этой пары? Перед этим можно скачать дневник.')) return;
       fields.forEach(field => { field.value = ''; write(field.name, ''); });
       photoKeys.forEach(key => { revisions[key]++; finishPhoto(key); showPhoto(key, ''); write(key, ''); });
       form.reset();
+      loadPair();
       form.querySelectorAll('.diary-day').forEach((item, index) => { item.open = index === 0; });
       updateProgress();
-      report('Можно начинать дневник следующей пары.');
+      report('Записи и фотографии очищены.');
       form.elements.namedItem('pair').focus();
     });
+    window.addEventListener('pageshow', event => {
+      if (!event.persisted || pendingPhotos.size || unsaved.size) return;
+      if (loadPair()) restore();
+      else form.hidden = true;
+    });
     window.addEventListener('storage', event => {
+      if (id !== null && (event.key === null || event.key === 'tonko-pair.v1.' + id)) {
+        if (!loadPair()) { form.hidden = true; return; }
+      }
       if (event.key === null) { restore(); return; }
       if (!event.key.startsWith(storagePrefix)) return;
       const key = event.key.slice(storagePrefix.length);

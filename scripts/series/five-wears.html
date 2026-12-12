@@ -1,3 +1,4 @@
+<script src="pairs.js?v=20261212" defer></script>
 <div class="portal-container series-page">
   <a class="series-back" href="journal.html#journal-series">← Журнал</a>
   <header class="series-cover">
@@ -22,14 +23,18 @@
   </section>
   <section class="diary-panel" id="wear-diary" aria-labelledby="diary-title">
     <p class="portal-eyebrow">Практика</p><h2 id="diary-title">Мой дневник</h2>
-    <p>Дайте паре имя. На каждую носку хватит даты и одного наблюдения. Записи и фотографии сохраняются в этом браузере на этом устройстве.</p>
+    <a class="series-quiet" href="wardrobe.html#pairs">Мои пары →</a> <span id="tonko-help-slot"></span>
+    <p id="pair-context">Дайте паре имя. На каждую носку хватит даты и одного наблюдения. Записи и фотографии сохраняются в этом браузере на этом устройстве.</p>
     <noscript><p>Для сохранения дневника включите JavaScript. Метод наблюдения и отзыв выше доступны для чтения.</p></noscript>
     <form id="wear-form" hidden autocomplete="off">
       <label class="diary-pair">Какая у вас пара?<input type="text" name="pair" maxlength="140" placeholder="Например, чёрные в горошек, 20 DEN, размер M"></label>
       <div class="diary-progress"><strong id="wear-count">Заполнено 0 из 5</strong><progress id="wear-progress" max="5" value="0" aria-label="Заполненные носки"></progress></div>
       <div class="diary-days">{{wear_days}}</div>
+      <label class="diary-pair">Купите эту модель снова?
+        <select name="verdict"><option value="">Пока думаю</option><option>Куплю снова</option><option>Попробую другой размер</option><option>Выберу другую модель</option></select>
+      </label>
       <div class="diary-photos">{{wear_uploads}}</div>
-      <div class="diary-actions"><button class="series-action" type="button" id="wear-export">Скачать дневник с фото</button><button class="series-quiet" type="button" id="wear-clear">Начать другую пару</button></div>
+      <div class="diary-actions"><button class="series-action" type="button" id="wear-export">Скачать дневник с фото</button><button class="series-quiet" type="button" id="wear-clear">Очистить записи</button></div>
       <p class="series-hint" role="status" id="wear-status"></p>
     </form>
   </section>

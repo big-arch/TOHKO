@@ -59,7 +59,11 @@ class BuilderTests(unittest.TestCase):
             second = {path.relative_to(output).as_posix(): path.read_bytes() for path in output.rglob('*') if path.is_file()}
             self.assertEqual(first, second)
             self.assertEqual(set(first), {'catalog.html', 'data/catalog.js', 'data/exchange-rate.js'})
-            self.assertNotIn('news-seed', first['catalog.html'].decode())
+            markup = first['catalog.html'].decode()
+            self.assertNotIn('news-seed', markup)
+            self.assertNotIn('live-seed', markup)
+            self.assertEqual(markup.count('id="catalog-den"'), 1)
+            self.assertEqual(markup.count('id="catalog-pair"'), 1)
             (folder / 'rate.json').write_text('{invalid JSON', encoding='utf-8')
             BUILD.build(folder / 'input.json', folder / 'rate.json', output, now=NOW)
             self.assertEqual((output / 'data/exchange-rate.js').read_text(encoding='utf-8'), 'window.TONKO_EXCHANGE_RATE = null;\n')

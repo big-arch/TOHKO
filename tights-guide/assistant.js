@@ -92,7 +92,8 @@
   const privacyLink = el('a', '', 'Подробнее'); privacyLink.href = new URL('privacy.html', base).href; privacy.append(privacyLink);
   form.append(label, compose, actions, privacy);
   dialog.append(header, toolbar, conversation, notice, busy, form);
-  document.body.append(launcher, dialog);
+  (document.getElementById('tonko-help-slot') || document.body).append(launcher);
+  document.body.append(dialog);
 
   const gallery = el('dialog', 'tonko-assistant-gallery');
   gallery.setAttribute('aria-labelledby', 'tonko-assistant-gallery-title');

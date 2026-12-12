@@ -134,3 +134,15 @@
 }
 @media (prefers-reduced-motion: reduce) { .tonko-assistant-busy::before { animation: none; } }
 @media print { .tonko-assistant-launcher,.tonko-assistant,.tonko-assistant-gallery { display: none !important; } }
+
+/* On interactive pages the chat occupies a space in the layout, clear of the controls. */
+#tonko-help-slot .tonko-assistant-launcher {
+  position:static; background:none; color:var(--portal-wine); box-shadow:none;
+  padding:8px 0; border:0; min-height:44px; font:inherit; font-size:13px;
+  gap:7px; vertical-align:middle;
+}
+#tonko-help-slot .tonko-assistant-launcher:hover {text-decoration:underline;text-underline-offset:5px}
+#tonko-help-slot .tonko-assistant-launcher svg {width:18px;height:18px}
+#tonko-help-slot {display:inline-block}
+.editorial-ribbon:has(#tonko-help-slot) {align-items:center}
+#wear-diary #tonko-help-slot {margin-left:12px}

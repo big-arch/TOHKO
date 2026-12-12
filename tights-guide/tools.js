@@ -125,6 +125,16 @@
     const count = document.getElementById('saved-count');
     if (count) count.textContent = `${saved.length} сохранено`;
     list.innerHTML = saved.length ? saved.map((item) => `<article class="saved-item"><div><h3>${item.brand}</h3><p>${item.name}${item.den ? ` · ${item.den[0]} DEN` : ''}</p></div><div class="tool-actions"><a class="tool-link" href="${item.link}">Открыть</a><button class="favorite-button" type="button" data-remove-saved="${item.id}">Удалить</button></div></article>`).join('') : '<div class="saved-empty"><h3>Список пока пуст</h3><p>Добавьте модель из сравнения или бренд из каталога. Данные останутся только на этом устройстве.</p><a class="portal-button portal-button-primary" href="compare.html">Выбрать модели</a></div>';
+    list.querySelectorAll('[data-remove-saved]').forEach(button => {
+      const model = saved.find(entry => entry.id === button.dataset.removeSaved);
+      if (!model || !window.TonkoPairs?.fromFavorite || model.id.startsWith('brand:')) return;
+      const add = document.createElement('button');
+      add.type = 'button';
+      add.className = 'favorite-button';
+      add.textContent = 'В «Мои пары»';
+      add.onclick = () => window.TonkoPairs.fromFavorite(model.brand + ' ' + model.name);
+      button.before(add);
+    });
     list.querySelectorAll('[data-remove-saved]').forEach((button) => button.addEventListener('click', () => saveFavorites(getFavorites().filter((item) => item.id !== button.dataset.removeSaved))));
   }
 
@@ -209,6 +219,9 @@
     const results = document.getElementById('search-results');
     const pages = [
       ['Журнал ТОНКО','Свет, рисунки, конструкция, производство и история; маршруты чтения','journal.html','Журнал'],
+      ['Примерочная','Один образ, три пары. Сравните колготки с юбкой и шортами, подберите обувь, рисунок, цвет и DEN','fitting.html','Раздел'],
+      ['Мои пары','Личный гардероб, размеры, стоимость носки и дневники с фотографиями','wardrobe.html#pairs','Раздел'],
+      ['Мои образы','Сохранённые сочетания одежды и колготок из примерочной','wardrobe.html#looks','Раздел'],
       ['После пяти носок','Дневник одной пары колготок с фотографиями, записями о поясе, стирке, мыске и обуви','five-wears.html','Журнал'],
       ['Одна вещь из архива. Чулки из трёх нитей','Опытная пара 1937 года для Du Pont. Нейлон, шёлк и хлопок из собрания Smithsonian','one-from-the-archive.html','Журнал'],
       ['Одна вещь из архива. Золото на синем шёлке','Французские чулки конца XVIII века, шёлк и металлическая нить. Институт костюма, Метрополитен-музей','archive-blue-silk.html','Журнал'],

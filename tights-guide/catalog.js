@@ -8,7 +8,7 @@
   'use strict';
   const PAGE_SIZE = 48;
   const STALE_MS = 48 * 60 * 60 * 1000;
-  const DEFAULTS = Object.freeze({q: '', brand: 'all', kind: 'all', gender: 'all', price: 'all', sort: 'brand'});
+  const DEFAULTS = Object.freeze({q: '', den: 'all', brand: 'all', kind: 'all', gender: 'all', price: 'all', sort: 'brand'});
   const BANDS = Object.freeze({under500: [0, 500], '500-999': [500, 1000], '1000-1999': [1000, 2000], '2000-4999': [2000, 5000], '5000plus': [5000, Infinity]});
   const GENDERS = Object.freeze({women: 'Женские', men: 'Мужские', unisex: 'Унисекс', kids: 'Детские', unknown: 'Не уточнено'});
   const collator = new Intl.Collator('ru', {sensitivity: 'base', numeric: true});
@@ -75,6 +75,7 @@
   function selectItems(rows, state) {
     const tokens = normal(state.q).split(/\s+/).filter(Boolean);
     return rows.filter(item => {
+      if (state.den && state.den !== 'all' && String(item.den) !== state.den) return false;
       if (state.brand !== 'all' && item.brand !== state.brand) return false;
       if (state.kind !== 'all' && item.productKind !== state.kind) return false;
       if (state.gender !== 'all' && (item.gender || 'unknown') !== state.gender) return false;
@@ -86,7 +87,7 @@
   function readState(search, rows) {
     const params = new URLSearchParams(search);
     const state = {...DEFAULTS, q: (params.get('q') || '').trim().slice(0, 200)};
-    const choices = {brand: new Set(rows.map(r => r.brand)), kind: new Set(rows.map(r => r.productKind)), gender: new Set(rows.map(r => r.gender || 'unknown')), price: new Set([...Object.keys(BANDS), 'unknown']), sort: new Set(['brand', 'price-asc', 'price-desc'])};
+    const choices = {den: new Set(rows.filter(r => r.den != null).map(r => String(r.den))), brand: new Set(rows.map(r => r.brand)), kind: new Set(rows.map(r => r.productKind)), gender: new Set(rows.map(r => r.gender || 'unknown')), price: new Set([...Object.keys(BANDS), 'unknown']), sort: new Set(['brand', 'price-asc', 'price-desc'])};
     for (const [key, allowed] of Object.entries(choices)) if (allowed.has(params.get(key))) state[key] = params.get(key);
     return state;
   }
@@ -138,12 +139,17 @@
     const byId = new Map(rows.map(row => [row.id, row]));
     let state = readState(win.location.search, rows), limit = PAGE_SIZE, shown = [], opener = null, activeProduct = '', priorOverflow = '';
     const dialog = $('catalog-dialog');
-    const controls = {q: $('catalog-query'), brand: $('catalog-brand'), kind: $('catalog-kind'), gender: $('catalog-gender'), price: $('catalog-price'), sort: $('catalog-sort')};
+    const controls = {q: $('catalog-query'), den: $('catalog-den'), brand: $('catalog-brand'), kind: $('catalog-kind'), gender: $('catalog-gender'), price: $('catalog-price'), sort: $('catalog-sort')};
     $('catalog-tools').hidden = false;
     $('catalog-actions').hidden = false;
     $('catalog-rate').innerHTML = rateMarkup(rate);
     $('catalog-directory').open = win.matchMedia('(min-width: 901px)').matches;
-    function syncControls() { for (const [key, control] of Object.entries(controls)) control.value = state[key]; }
+    function syncControls() {
+      for (const [key, control] of Object.entries(controls)) {
+        control.value = state[key];
+        control.closest('label').classList.toggle('catalog-applied', state[key] !== DEFAULTS[key]);
+      }
+    }
     function syncUrl(product = activeProduct, push = false) {
       const next = win.location.pathname + stateQuery(state, product) + win.location.hash;
       if (next !== win.location.pathname + win.location.search + win.location.hash) win.history[push ? 'pushState' : 'replaceState'](null, '', next);
@@ -188,6 +194,7 @@
       activeProduct = id;
       $('catalog-dialog-brand').textContent = item.brand;
       $('catalog-title').textContent = item.title;
+      win.TonkoPairs?.product($('catalog-pair'), item);
       const price = priceText(item, rate);
       $('catalog-detail-price').innerHTML = `<strong>${esc(price.rub)}</strong>${price.usd ? `<span>${esc(price.usd)}</span>` : ''}`;
       $('catalog-detail-price').classList.toggle('is-unknown', !validPrice(item.priceRub));
@@ -246,7 +253,7 @@
     dialog.addEventListener('click', event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } });
     dialog.addEventListener('keydown', event => {
       if (event.key !== 'Tab') return;
-      const focusable = [...dialog.querySelectorAll('button:not([disabled]),a[href]')].filter(el => el.getClientRects().length);
+      const focusable = [...dialog.querySelectorAll('button:not([disabled]),a[href],summary,input:not([disabled])')].filter(el => el.getClientRects().length);
       const first = focusable[0], last = focusable.at(-1);
       if (event.shiftKey && doc.activeElement === first) { event.preventDefault(); last?.focus(); }
       else if (!event.shiftKey && doc.activeElement === last) { event.preventDefault(); first?.focus(); }

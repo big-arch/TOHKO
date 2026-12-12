@@ -8,6 +8,15 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'tights-guide'
 
 
+def insert_figure(text):
+    """Use the same garment paths in the fitting room and the saved-look previews."""
+    template = (ROOT / 'scripts/series/figure.html').read_text('utf-8').strip()
+    region = r'<!-- tonko-figure -->.*?<!-- /tonko-figure -->'
+    if len(re.findall(region, text, flags=re.S)) != 1:
+        raise ValueError("Expected one fitting-room figure slot")
+    return re.sub(region, lambda _: '<!-- tonko-figure -->' + template + '<!-- /tonko-figure -->', text, flags=re.S)
+
+
 def main():
     catalogue = json.loads((SITE / 'data/catalog.json').read_text('utf-8'))
     items = catalogue['items']
@@ -24,6 +33,8 @@ def main():
             target = re.search(r'<a\b[^>]*href="(?:packaging|brands)\.html"', nav)
             return nav[:target.start()]+link+nav[target.start():] if target else nav.replace('</nav>', link+'</nav>')
         text = re.sub(r'<nav\b[^>]*class="portal-nav"[^>]*>.*?</nav>', navigation, text, count=1, flags=re.S)
+        if path.name in ('fitting.html', 'wardrobe.html'):
+            text = insert_figure(text)
         if path.name == 'index.html':
             text = re.sub(r'<!-- tonko-catalog -->.*?<!-- /tonko-catalog -->', '', text, flags=re.S)
             marker = '<!-- tonko-packaging -->'

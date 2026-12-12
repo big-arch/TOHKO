@@ -152,16 +152,18 @@ def body_markup(data: dict, rate: dict | None, now: datetime) -> str:
 <label class="catalog-search">Найти модель<input type="search" id="catalog-query" placeholder="Название, бренд или DEN" autocomplete="off" maxlength="200"></label>
 <label>Бренд<select id="catalog-brand">{options([('all', 'Все бренды')] + [(brand, f'{brand} · {counts[brand]}') for brand in brands])}</select></label>
 <label>Изделие<select id="catalog-kind">{options([('all', 'Все изделия')] + [(kind, kind.capitalize()) for kind in kinds])}</select></label>
+<label>Плотность<select id="catalog-den">{options([("all", "Любая плотность")] + [(str(n), f"{n} DEN") for n in sorted({item["den"] for item in rows if item.get("den") is not None})])}</select></label>
 <label>Категория<select id="catalog-gender">{options([('all', 'Все категории')] + [(key, label) for key, label in GENDERS.items() if key in genders])}</select></label>
 <label>Цена в рублях<select id="catalog-price">{options([('all', 'Любая цена')] + PRICE_BANDS)}</select></label>
 <label class="catalog-sort-field">Порядок<select id="catalog-sort"><option value="brand">По бренду и названию</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option></select></label>
 </form><div class="catalog-actions" id="catalog-actions" hidden><button type="button" id="catalog-reset">Сбросить фильтры</button><button type="button" id="catalog-copy">Скопировать ссылку на подборку</button><p class="catalog-share-status" id="catalog-share-status" role="status"></p></div>
+<nav class="catalog-closet" aria-label="Гардероб"><a href="fitting.html">Примерочная →</a><a href="wardrobe.html#pairs">Мои пары →</a><span id="tonko-help-slot"></span></nav>
 <div class="catalog-results"><h2 id="catalog-collection-title">Каталог</h2><p class="catalog-count" id="catalog-count" role="status" aria-live="polite">{len(rows)} моделей · показано {min(PAGE_SIZE, len(rows))}</p></div>
 <p class="catalog-runtime-note" id="catalog-runtime-note" hidden></p><div class="catalog-grid" id="catalog-grid">{cards}</div>
 <div class="catalog-empty" id="catalog-empty" hidden><h3>В этой подборке пока пусто</h3><p>Попробуйте другой диапазон цены или уберите один из фильтров.</p><button type="button" id="catalog-empty-reset">Сбросить фильтры</button></div>
 <button type="button" class="catalog-more" id="catalog-more" hidden>Показать ещё</button><p class="catalog-visible-note" id="catalog-visible-note"></p><noscript><p class="catalog-runtime-note">Показаны первые {min(PAGE_SIZE, len(rows))} из {len(rows)} моделей по алфавиту брендов. Для полного каталога, поиска и фильтров включите JavaScript. Ссылки «У продавца» доступны.</p></noscript></section></div>
 <section class="portal-container catalog-about" aria-labelledby="catalog-about-title"><h2 id="catalog-about-title">О ценах и фотографиях</h2><div><p>Источник моделей и рублёвых цен — {source_link}. У каждой модели указана дата проверки. Цены старше 48 часов отмечены как требующие обновления; окончательные цену, размер, цвет и наличие уточняйте у продавца.</p><p id="catalog-rate">{rate_markup(rate, now)}</p><p>Сумма в USD приблизительная: рублёвая цена разделена на курс, результат округлён до двух знаков. ТОНКО помогает сравнить модели; покупка оформляется на сайте продавца.</p><p>Здесь показаны каталожные изображения изделий. Отдельные фотографии упаковок собраны в <a href="packaging.html">архиве упаковок</a>. Изображения и товарные знаки принадлежат их правообладателям.</p></div></section>
-<dialog class="catalog-dialog" id="catalog-dialog" aria-labelledby="catalog-title"><div class="catalog-dialog-bar"><span>Каталожное изображение</span><button type="button" id="catalog-close" autofocus>Закрыть ×</button></div><div class="catalog-dialog-layout"><div class="catalog-photo-column"><div class="catalog-image-stage"><img id="catalog-full" alt=""><p id="catalog-photo-empty" hidden>Фото пока недоступно</p></div><div class="catalog-photos" id="catalog-photos" hidden></div><p class="catalog-photo-caption">Изображение изделия из каталога продавца. Цвет и вариант могут отличаться.</p></div><div class="catalog-detail"><p class="portal-eyebrow" id="catalog-dialog-brand"></p><h2 id="catalog-title"></h2><p class="catalog-price" id="catalog-detail-price"></p><p class="catalog-detail-checked" id="catalog-detail-checked"></p><p class="catalog-detail-description" id="catalog-description" hidden></p><dl class="catalog-facts" id="catalog-facts"></dl><p class="catalog-detail-rate" id="catalog-detail-rate"></p><div class="catalog-detail-actions"><a id="catalog-source" target="_blank" rel="noopener noreferrer">У продавца ↗</a><a id="catalog-package" hidden>Упаковка в архиве →</a></div><p class="catalog-source-note">Источник: <span id="catalog-source-name"></span>. Размер, цвет и итоговая цена — в карточке продавца.</p></div></div></dialog>'''
+<dialog class="catalog-dialog" id="catalog-dialog" aria-labelledby="catalog-title"><div class="catalog-dialog-bar"><span>Каталожное изображение</span><button type="button" id="catalog-close" autofocus>Закрыть ×</button></div><div class="catalog-dialog-layout"><div class="catalog-photo-column"><div class="catalog-image-stage"><img id="catalog-full" alt=""><p id="catalog-photo-empty" hidden>Фото пока недоступно</p></div><div class="catalog-photos" id="catalog-photos" hidden></div><p class="catalog-photo-caption">Изображение изделия из каталога продавца. Цвет и вариант могут отличаться.</p></div><div class="catalog-detail"><p class="portal-eyebrow" id="catalog-dialog-brand"></p><h2 id="catalog-title"></h2><p class="catalog-price" id="catalog-detail-price"></p><p class="catalog-detail-checked" id="catalog-detail-checked"></p><div id="catalog-pair" hidden></div><p class="catalog-detail-description" id="catalog-description" hidden></p><dl class="catalog-facts" id="catalog-facts"></dl><p class="catalog-detail-rate" id="catalog-detail-rate"></p><div class="catalog-detail-actions"><a id="catalog-source" target="_blank" rel="noopener noreferrer">У продавца ↗</a><a id="catalog-package" hidden>Упаковка в архиве →</a></div><p class="catalog-source-note">Источник: <span id="catalog-source-name"></span>. Размер, цвет и итоговая цена — в карточке продавца.</p></div></div></dialog>'''
 
 
 def validate(data: dict) -> None:
@@ -192,7 +194,7 @@ def script_data(global_name: str, data: object) -> str:
 def render_page(data: dict, rate: dict | None, shell: str, version: str, now: datetime) -> str:
     body = body_markup(data, rate, now)
     # Drop homepage-only news data and scripts. Retain the shared accessible menu and assistant.
-    shell = re.sub(r'<script\b[^>]*(?:news-seed|news-reader\.js|news\.js)[^>]*>.*?</script>', '', shell, flags=re.S)
+    shell = re.sub(r'<script\b[^>]*(?:news-seed|news-reader\.js|news\.js|live-seed|live-sections\.js)[^>]*>.*?</script>', '', shell, flags=re.S)
     result, replaced = re.subn(r'<main\b[^>]*>.*?</main>', lambda _: '<main id="content">' + body + '</main>', shell, count=1, flags=re.S)
     if replaced != 1:
         raise ValueError("index.html must contain one main element")
@@ -205,8 +207,8 @@ def render_page(data: dict, rate: dict | None, shell: str, version: str, now: da
         nav = re.sub(r'\s(?:class="active"|aria-current="page")', '', match.group())
         return nav.replace('<a href="catalog.html">', '<a href="catalog.html" class="active" aria-current="page">')
     result = re.sub(r'<nav class="portal-nav"[^>]*>.*?</nav>', nav_current, result, count=1, flags=re.S)
-    result = result.replace('</head>', f'<link rel="stylesheet" href="catalog.css?v={version}"></head>')
-    result = result.replace('</body>', f'<script src="data/catalog.js?v={version}"></script><script src="data/exchange-rate.js?v={version}"></script><script src="catalog.js?v={version}"></script></body>')
+    result = result.replace('</head>', f'<link rel="stylesheet" href="catalog.css?v={version}"><link rel="stylesheet" href="pairs.css?v={version}"></head>')
+    result = result.replace('</body>', f'<script src="data/catalog.js?v={version}"></script><script src="data/exchange-rate.js?v={version}"></script><script src="pairs.js?v={version}"></script><script src="catalog.js?v={version}"></script></body>')
     return result
 
 
@@ -229,6 +231,7 @@ def build(catalog_path: Path, exchange_path: Path, output_dir: Path, *, site: Pa
     catalog_js = script_data("TONKO_CATALOG", data)
     rate_js = script_data("TONKO_EXCHANGE_RATE", rate)
     hashed = catalog_js.encode() + rate_js.encode() + (site / 'catalog.js').read_bytes() + (site / 'catalog.css').read_bytes()
+    hashed += (site / 'pairs.js').read_bytes() + (site / 'pairs.css').read_bytes()
     version = hashlib.sha256(hashed).hexdigest()[:12]
     page = render_page(data, rate, (site / 'index.html').read_text(encoding="utf-8"), version, now)
     # Compute and validate everything before any existing output is changed.

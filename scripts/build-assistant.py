@@ -255,8 +255,9 @@ def inject_pages():
         text = re.sub(r'<!-- tonko-assistant:(?:style|script) -->.*?<!-- /tonko-assistant -->\s*', '', text, flags=re.S)
         if "</head>" not in text or "</body>" not in text:
             continue
-        text = text.replace("</head>", '<!-- tonko-assistant:style --><link rel="stylesheet" href="assistant.css?v=2"><!-- /tonko-assistant --></head>', 1)
-        text = text.replace("</body>", '<!-- tonko-assistant:script --><script src="assistant.js?v=2" defer></script><!-- /tonko-assistant --></body>', 1)
+        version = '3' if 'id="tonko-help-slot"' in text else '2'
+        text = text.replace("</head>", f'<!-- tonko-assistant:style --><link rel="stylesheet" href="assistant.css?v={version}"><!-- /tonko-assistant --></head>', 1)
+        text = text.replace("</body>", f'<!-- tonko-assistant:script --><script src="assistant.js?v={version}" defer></script><!-- /tonko-assistant --></body>', 1)
         path.write_text(text, encoding="utf-8")
         count += 1
     return count

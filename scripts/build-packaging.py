@@ -87,7 +87,7 @@ model_section='''<section class="pack-looks" aria-labelledby="pack-looks-title" 
 photo_dialog='''<dialog class="pack-photo-dialog" id="pack-photo-dialog" aria-labelledby="pack-photo-title"><div class="pack-photo-bar"><span id="pack-photo-position"></span><button type="button" id="pack-photo-close" autofocus>Закрыть фото ×</button></div><div class="pack-photo-stage"><img id="pack-photo-full" alt=""></div><div class="pack-photo-info"><p id="pack-photo-match"></p><h2 id="pack-photo-title"></h2><p id="pack-photo-caption"></p><a id="pack-photo-source" target="_blank" rel="noopener noreferrer">Источник фотографии ↗</a><div class="pack-photo-navigation"><button type="button" id="pack-photo-previous" aria-label="Предыдущее фото">←</button><button type="button" id="pack-photo-next" aria-label="Следующее фото">→</button></div></div></dialog>'''
 body=body.replace('</div></div></div></dialog>','</div>'+brand_section+model_section+'</div></div></dialog>'+photo_dialog)
 base=(S/'index.html').read_text(encoding='utf-8')
-base=re.sub(r'<script[^>]*(?:news-seed|news-reader\.js|news\.js)[^>]*>.*?</script>','',base,flags=re.S)
+base=re.sub(r'<script[^>]*(?:news-seed|news-reader\.js|news\.js|live-seed|live-sections\.js)[^>]*>.*?</script>','',base,flags=re.S)
 text=re.sub(r'<main\b[^>]*>.*?</main>',lambda _:'<main id="content">'+body+'</main>',base,flags=re.S)
 text=re.sub(r'<title>.*?</title>','<title>Упаковки колготок по брендам и моделям — ТОНКО</title>',text)
 text=re.sub(r'<meta property="og:title" content="[^"]*">','<meta property="og:title" content="Архив упаковок колготок — ТОНКО">',text)

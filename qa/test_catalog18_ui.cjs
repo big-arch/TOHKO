@@ -93,3 +93,66 @@ test('shared price helpers are available on archive pages without catalogue DOM'
   assert.equal(typeof context.window.TONKO_CATALOG_HELPERS.priceText, 'function');
   assert.equal(context.window.TONKO_CATALOG_HELPERS.priceText({priceRub: 1000}, RATE, NOW).usd, '≈ $12.12');
 });
+
+test('the fitting room links to one exact DEN even with several overlapping model names', () => {
+  const rows = [20, 120, null, 40].map((den, i) => row('20-' + i, 'Brand', 500, {den}));
+  const state = ui.readState('?den=20&kind=колготки',rows);
+  assert.equal(state.den,'20');
+  assert.deepEqual(ui.selectItems(rows,state).map(r => r.den),[20]);
+  assert.deepEqual(ui.readState(ui.stateQuery(state),rows),state);
+  assert.equal(ui.readState('?den=21',rows).den,'all');
+});
+
+const room = require('../tights-guide/fitting.js');
+test('every outfit has three different alternatives with the same clothes, shoes and tone', () => {
+  let count = 0;
+  const options = Object.entries(room.choices);
+  function visit(look, i) {
+    if (i < options.length) {
+      const [key,values] = options[i];
+      for (const value of Object.keys(values)) visit({...look,[key]:value},i+1);
+      return;
+    }
+    const url = room.params(look);
+    assert.deepEqual(room.fromQuery(url),look);
+    const alternatives = room.compare(look);
+    assert.equal(new Set(alternatives.map(room.params)).size,3);
+    assert.deepEqual(alternatives[0], look);
+    for (const variant of alternatives) for (const key of ['cut','shoe','tone']) assert.equal(variant[key],look[key]);
+    count++;
+  }
+  visit({},0);
+  assert.equal(count,1080);
+  const clean = room.fromQuery('?tone=__proto__&cut=constructor&print=<b>&den=0&note=private');
+  assert.deepEqual(clean,room.fromQuery(''));
+  assert.ok(!room.params(clean).includes('private'));
+});
+
+const pairs = require('../tights-guide/pairs.js');
+test('diaries, photos, unrelated data and the original single-pair diary stay separate', () => {
+  const a = 'a'.repeat(32), b = 'b'.repeat(32);
+  const data = new Map([
+    ['tonko-pair.v1.' + a,JSON.stringify({id:a,title:'First',created:1})],
+    ['tonko-pair.v1.' + b,JSON.stringify({id:b,title:'Second',created:2})],
+    ['tonko-pair.v1.' + 'd'.repeat(32),'broken json'],
+    ['tonko-five-wears.v1.pair','original'],['tonko-five-wears.v1.before','original photo'],
+    [pairs.prefix(a)+'date-1','2026-12-12'], [pairs.prefix(a)+'note-1','nice'],
+    [pairs.prefix(a)+'date-2','2026-12-12'], [pairs.prefix(a)+'before','photo a'],
+    [pairs.prefix(b)+'verdict','Куплю снова'],[pairs.prefix(b)+'after','photo b'],['other','untouched']
+  ]);
+  const store = {get length(){return data.size;},key(i){return [...data.keys()][i];},getItem(k){return data.get(k) ?? null;},removeItem(k){data.delete(k);}};
+  assert.equal(pairs.prefix(null),'tonko-five-wears.v1.');
+  assert.equal(pairs.prefix(''),null);
+  assert.equal(pairs.get(store,'../'),null);
+  assert.deepEqual(pairs.list(store).map(p=>p.id),[b,a]);
+  assert.deepEqual(pairs.summary(store,a),{days:1,draft:true,verdict:''});
+  assert.deepEqual(pairs.summary(store,b),{days:0,draft:false,verdict:'Куплю снова'});
+  pairs.remove(store,null);
+  pairs.remove(store,a);
+  assert.deepEqual(pairs.list(store).map(p=>p.id),[b]);
+  assert.equal(data.has(pairs.prefix(a)+'before'),false);
+  assert.equal(data.get(pairs.prefix(b)+'after'),'photo b');
+  assert.equal(data.get('tonko-five-wears.v1.pair'),'original');
+  assert.equal(data.get('tonko-five-wears.v1.before'),'original photo');
+  assert.equal(data.get('other'),'untouched');
+});
