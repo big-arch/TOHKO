@@ -10,7 +10,7 @@ SITE = ROOT / 'tights-guide'
 def mount(site=SITE):
     masthead = (ROOT / 'scripts/series/masthead.html').read_text('utf-8').strip()
     versions = {name: hashlib.sha256((site / name).read_bytes()).hexdigest()[:12]
-                for name in ['edition.css', 'edition.js', 'chapters.css', 'portal.js', 'fitting.js']}
+                for name in ['edition.css', 'edition.js', 'chapters.css', 'portal.js', 'fitting.js', 'fitting.css']}
     for page in site.glob('*.html'):
         old = page.read_text('utf-8')
         if page.name == 'fetish.html' or 'class="portal-nav-shell' not in old:
@@ -33,6 +33,8 @@ def mount(site=SITE):
         text = text.replace('</head>', '<!-- edition -->' + bundle + '<!-- /edition --></head>', 1)
         text = re.sub(r'src="(portal\.js|fitting\.js)(?:\?v=[^"]+)?"',
                       lambda m: f'src="{m[1]}?v={versions[m[1]]}"', text)
+        text = re.sub(r'href="fitting\.css(?:\?v=[^"]+)?"',
+                      f'href="fitting.css?v={versions["fitting.css"]}"', text)
         if old != text:
             page.write_text(text, 'utf-8')
 

@@ -128,6 +128,47 @@ test('every outfit has three different alternatives with the same clothes, shoes
   assert.ok(!room.params(clean).includes('private'));
 });
 
+test('saved women’s looks retain their exact key and each model rejects incompatible clothing', () => {
+  const legacy = 'cut=midi&shoe=boots&tone=wine&print=star&den=40';
+  const woman = {cut:'midi',shoe:'boots',tone:'wine',print:'star',den:'40'};
+  assert.deepEqual(room.fromQuery(legacy),woman);
+  assert.equal(room.params(woman),legacy);
+  const man = {model:'man',cut:'regular',shoe:'loafers',tone:'black',print:'dot',den:'20'};
+  assert.deepEqual(room.fromQuery('?model=man'),man);
+  assert.deepEqual(room.fromQuery('?model=man&' + legacy),{...man,tone:'wine',print:'star',den:'40'});
+  assert.deepEqual(room.fromQuery('?model=man&cut=constructor&shoe=__proto__&tone=bad&print=bad&den=0'),man);
+  assert.deepEqual(room.fromQuery('?model=unknown&cut=bermuda&shoe=sneakers'),room.fromQuery(''));
+  assert.deepEqual(room.fromQuery('?cut=short&shoe=chelsea'),room.fromQuery(''));
+});
+
+test('all male outfits round-trip and keep their model and shorts length in comparisons', () => {
+  const choices = room.forModel('man');
+  assert.deepEqual(Object.keys(choices.cut).sort(),['bermuda','regular','short']);
+  assert.deepEqual(Object.keys(choices.shoe).sort(),['chelsea','loafers','sneakers']);
+  for (const key of ['tone','print','den']) assert.deepEqual(choices[key],room.choices[key]);
+  const urls = new Set();
+  function visit(look, keys) {
+    if (keys.length) {
+      const [key, ...rest] = keys;
+      for (const value of Object.keys(choices[key])) visit({...look,[key]:value},rest);
+      return;
+    }
+    const url = room.params(look);
+    urls.add(url);
+    assert.equal(new URLSearchParams(url).get('model'),'man');
+    assert.deepEqual(room.fromQuery(url),look);
+    const variants = room.compare(look);
+    assert.equal(variants.length,3);
+    assert.equal(new Set(variants.map(room.params)).size,3);
+    assert.deepEqual(variants[0],look);
+    for (const variant of variants) {
+      for (const key of ['model','cut','shoe','tone']) assert.equal(variant[key],look[key]);
+    }
+  }
+  visit({model:'man'},Object.keys(choices));
+  assert.equal(urls.size,1080);
+});
+
 const pairs = require('../tights-guide/pairs.js');
 test('diaries, photos, unrelated data and the original single-pair diary stay separate', () => {
   const a = 'a'.repeat(32), b = 'b'.repeat(32);

@@ -44,114 +44,264 @@
 </section>
 <!-- tonko-figure --><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="fit-defs" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="skin"><stop stop-color="#a46d50"/><stop offset=".29" stop-color="#e6b494"/><stop offset=".55" stop-color="#f0c8ad"/><stop offset=".88" stop-color="#c18b71"/><stop offset="1" stop-color="#99634c"/></linearGradient>
-    <linearGradient id="shape" x1="0" y1=".05" x2="1" y2="0">
-      <stop stop-color="#150e15" stop-opacity=".68"/><stop offset=".16" stop-color="#281822" stop-opacity=".16"/>
-      <stop offset=".44" stop-color="#fff1e6" stop-opacity=".12"/><stop offset=".67" stop-color="#fff8ed" stop-opacity="0"/>
-      <stop offset=".92" stop-color="#150f16" stop-opacity=".38"/><stop offset="1" stop-color="#100c12" stop-opacity=".74"/>
-    </linearGradient>
-    <linearGradient id="glaze" x1="0" x2="0" y2="1"><stop stop-color="#241820" stop-opacity=".67"/><stop offset=".35" stop-color="#241820" stop-opacity="0"/><stop offset=".49" stop-color="#fbe5d4" stop-opacity=".07"/><stop offset=".57" stop-color="#130912" stop-opacity=".11"/><stop offset=".77" stop-color="#fbe5d4" stop-opacity=".05"/><stop offset="1" stop-color="#180b13" stop-opacity=".31"/></linearGradient>
-    <linearGradient id="silk" x1=".1" y1="0" x2="1" y2=".14">
-      <stop stop-color="#201f25"/><stop offset=".19" stop-color="#464550"/><stop offset=".31" stop-color="#272730"/><stop offset=".55" stop-color="#17161c"/>
-      <stop offset=".75" stop-color="#3c3b44"/><stop offset=".92" stop-color="#25242b"/><stop offset="1" stop-color="#131216"/>
-    </linearGradient>
-    <linearGradient id="wool"><stop stop-color="#655043"/><stop offset=".22" stop-color="#a48b75"/><stop offset=".54" stop-color="#c4ae98"/><stop offset=".87" stop-color="#aa927c"/><stop offset="1" stop-color="#645047"/></linearGradient>
-    <linearGradient id="shirt"><stop stop-color="#bfb4a2"/><stop offset=".24" stop-color="#f9f7ee"/><stop offset=".6" stop-color="#e1dacb"/><stop offset=".75" stop-color="#fffdf3"/><stop offset="1" stop-color="#b8ab9c"/></linearGradient>
-    <linearGradient id="leather"><stop stop-color="#0e0d11"/><stop offset=".22" stop-color="#393338"/><stop offset=".46" stop-color="#0a0a0c"/><stop offset=".78" stop-color="#25242a"/><stop offset="1" stop-color="#09090c"/></linearGradient>
-    <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#a7773f"/><stop offset=".35" stop-color="#ffeac2"/><stop offset=".65" stop-color="#b78a4c"/><stop offset="1" stop-color="#f1d094"/></linearGradient>
+    <!-- Both figures share one transparent fashion plate. Coordinates are native 1024 x 1536 pixels. -->
+    <image id="fit-plate" href="assets/editorial/fit-models.png" width="1024" height="1536"/>
     <radialGradient id="floor"><stop stop-color="#311f21" stop-opacity=".33"/><stop offset="1" stop-color="#51332b" stop-opacity="0"/></radialGradient>
-    <pattern id="dot" width="18" height="26" patternUnits="userSpaceOnUse"><g fill="#140e14"><circle cx="4" cy="6" r="2.2"/><circle cx="13" cy="19" r="2.2"/></g></pattern>
-    <pattern id="net" width="13" height="17" patternUnits="userSpaceOnUse"><path d="M0 0L13 17M13 0L0 17" fill="none" stroke="#100e15" stroke-width="1.25"/></pattern>
-    <pattern id="argyle" width="48" height="74" patternUnits="userSpaceOnUse">
+    <pattern id="dot" width="18" height="26" patternUnits="userSpaceOnUse" patternTransform="scale(1.45)"><g fill="#140e14"><circle cx="4" cy="6" r="2.2"/><circle cx="13" cy="19" r="2.2"/></g></pattern>
+    <pattern id="net" width="13" height="17" patternUnits="userSpaceOnUse" patternTransform="scale(1.45)"><path d="M0 0L13 17M13 0L0 17" fill="none" stroke="#100e15" stroke-width="1.25"/></pattern>
+    <pattern id="argyle" width="48" height="74" patternUnits="userSpaceOnUse" patternTransform="scale(1.45)">
       <path d="M24 0L48 37L24 74L0 37Z" fill="#130f1d" opacity=".64"/>
       <path d="M0 18.5L12 0M0 55.5L36 0M12 74L48 18.5M36 74L48 55.5M0 18.5L36 74M0 55.5L12 74M12 0L48 55.5M36 0L48 18.5" stroke="#fff6df" stroke-opacity=".55" stroke-width=".9" fill="none"/>
     </pattern>
-    <pattern id="star" width="32" height="46" patternUnits="userSpaceOnUse"><path id="star-shape" fill="#110e14" d="M8 5l1.6 4.1 4.6.2-3.5 2.9 1.2 4.3L8 14l-3.9 2.5 1.2-4.3-3.5-2.9 4.6-.2z"/><use href="#star-shape" x="16" y="23"/></pattern>
-    <path id="leg-back" d="M109 118Q110 165 125 231L145 310Q155 337 143 358C117 398 115 449 102 499Q95 532 83 546L63 571Q55 585 86 582L112 561Q116 542 121 521Q135 472 161 428C178 400 179 372 189 344C198 306 207 239 215 183L194 105Z"/>
-    <path id="leg-front" d="M191 112Q197 222 207 271Q215 313 212 339C203 388 218 412 225 449L237 527Q239 544 233 549L261 573L292 590Q312 591 294 577L270 548Q259 533 262 504Q266 443 273 406C280 373 266 352 267 323Q296 191 290 132L272 101Z"/>
-    <g id="legs"><use href="#leg-back"/><use href="#leg-front"/></g>
-    <g id="waist">
-      <path fill="url(#shirt)" d="M122 -8Q119 18 130 26L121 34L137 55L259 58L277 29L269 24L277 -8Z"/>
-      <path fill="#847d6f" opacity=".31" d="M126 1L180 45L149 34ZM190 0L203 48L194 45ZM263 4L221 44L250 30L244 28Z"/>
-      <path stroke="#c7bbab" fill="none" d="M201 0L206 47M218 0L217 42"/>
-      <circle cx="210" cy="13" r="3" fill="#f7f2e6" stroke="#c9beae"/>
+    <pattern id="star" width="32" height="46" patternUnits="userSpaceOnUse" patternTransform="scale(1.45)"><path id="star-shape" fill="#110e14" d="M8 5l1.6 4.1 4.6.2-3.5 2.9 1.2 4.3L8 14l-3.9 2.5 1.2-4.3-3.5-2.9 4.6-.2z"/><use href="#star-shape" x="16" y="23"/></pattern>
+    <linearGradient id="fit-shine-fade" gradientUnits="userSpaceOnUse" x1="0" y1="1220" x2="0" y2="1330">
+      <stop stop-color="white"/><stop offset="1" stop-color="black"/>
+    </linearGradient>
+    <mask id="fit-shine"><rect width="1024" height="1350" fill="url(#fit-shine-fade)"/></mask>
+    <linearGradient id="fit-calf"  x2="1" y2=".05">
+      <stop stop-color="#190e1d" stop-opacity=".38"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".46" stop-color="#fff3de" stop-opacity=".1"/><stop offset=".69" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#120c14" stop-opacity=".4"/>
+    </linearGradient>
+    <linearGradient id="fit-ankle">
+      <stop stop-color="#ac7658"/><stop offset=".44" stop-color="#e5ab86"/><stop offset=".74" stop-color="#d68d67"/><stop offset="1" stop-color="#ac704d"/>
+    </linearGradient>
+    <linearGradient id="fit-tailor" x2="1" y2=".06">
+      <stop stop-color="#211b21"/><stop offset=".13" stop-color="#4c4144"/><stop offset=".32" stop-color="#2c2428"/>
+      <stop offset=".46" stop-color="#171519"/><stop offset=".71" stop-color="#413639"/><stop offset=".92" stop-color="#282125"/>
+      <stop offset="1" stop-color="#171317"/>
+    </linearGradient>
+    <linearGradient id="fit-cuff" x2="0" y2="1"><stop stop-color="#141119"/><stop offset="1" stop-color="#141119" stop-opacity="0"/></linearGradient>
+    <clipPath id="fit-w"><rect width="543" height="1536"/></clipPath>
+    <clipPath id="fit-m"><rect x="543" width="481" height="1536"/></clipPath>
+    <clipPath id="fit-at-ankle"><rect width="1024" height="1344"/></clipPath>
+    <linearGradient id="fit-foot-blend" gradientUnits="userSpaceOnUse" x1="0" y1="1330" x2="0" y2="1344">
+      <stop stop-color="black"/><stop offset="1" stop-color="white"/>
+    </linearGradient>
+    <mask id="fit-foot-fade"><rect y="1329" width="1024" height="100" fill="url(#fit-foot-blend)"/></mask>
+    <clipPath id="fit-trim-skirt">
+      <path d="M0 0H543V1536H0V795H99L121 755 142 583 0 595Z"/>
+      <path d="M380 545H510V844H423L416 695Z"/>
+    </clipPath>
+    <clipPath id="fit-hands">
+      <path d="M27 440L175 449 194 496 200 497Q227 500 239 507L241 514 225 515 210 514 234 529 246 539 244 545 225 537 239 549 236 555 220 548 224 557 221 563 181 553 163 577 137 603 24 575Z"/>
+      <path d="M387 536L397 594 411 647 423 688 413 717 416 769 414 795 421 802 432 755 440 769 410 813 409 825 429 813 469 781 490 775H490V544Z"/>
+    </clipPath>
+    <g id="fit-woman"><use href="#fit-plate" clip-path="url(#fit-w)"/></g>
+    <g id="fit-man"><use href="#fit-plate" clip-path="url(#fit-m)"/></g>
+    <g id="fit-woman-tailored"><use href="#fit-woman" clip-path="url(#fit-trim-skirt)"/></g>
+    <g id="fit-woman-legs">
+      <path d="M113 754Q183 776 249 779C242 843 228 882 229 960Q228 1016 217 1049C211 1083 221 1128 213 1170Q195 1286 204 1325L206 1331H164Q156 1275 143 1204C132 1140 126 1120 142 1057Q150 1014 147 960C138 898 123 849 114 757Z"/>
+      <path d="M271 782Q334 785 406 767C413 837 414 897 411 956Q416 995 425 1042C438 1080 451 1103 457 1170L474 1296 482 1331H436C419 1260 396 1231 373 1175C361 1141 365 1095 357 1070Q337 1033 331 986C321 931 284 861 272 784Z"/>
     </g>
-    <g id="belt">
-      <path fill="url(#leather)" d="M130 33Q197 44 269 32L272 51Q208 62 127 53Z"/>
-      <rect x="185" y="38" width="35" height="20" rx="4" fill="none" stroke="url(#gold)" stroke-width="3"/>
-      <path d="M186 48H204" stroke="#d7b686" stroke-width="2"/>
-      <path d="M155 35L151 58M245 34L248 57" stroke="#282529" stroke-width="9"/>
+    <g id="fit-man-legs">
+      <path d="M619 836Q681 859 754 846C740 890 735 910 732 945Q728 994 720 1019L706 1056C702 1079 721 1140 704 1180C686 1246 686 1282 684 1330H639Q624 1227 614 1138C610 1090 632 1069 633 1024Q632 996 637 966C638 941 621 931 619 836Z"/>
+      <path d="M785 846Q857 861 922 836C918 886 912 913 900 945Q891 973 897 1041C916 1106 913 1139 901 1194L881 1330H835Q834 1220 817 1179C801 1136 832 1075 817 1044Q802 1002 802 960C802 920 798 891 785 846Z"/>
     </g>
-    <g id="mini">
-      <path d="M132 39Q105 83 105 128L84 202Q185 226 315 200L291 117Q289 80 265 37Z" fill="url(#silk)"/>
-      <path d="M134 70L97 202L115 206L147 75L132 208L153 211L165 77L164 211L189 215L186 73L204 215L222 214L209 80L240 212L256 209L231 80L276 206L299 201L262 73L270 157L250 69Z" fill="#0c0a0f" opacity=".6"/>
-      <path d="M124 206L153 82M162 210L172 81M193 212L191 84M225 211L212 85M259 207L236 79M302 200L264 82" stroke="#fff" stroke-opacity=".16" fill="none" stroke-width="1.5"/>
-      <path d="M113 82Q197 98 284 79M86 198Q192 219 312 196" stroke="#837877" fill="none" stroke-opacity=".5"/>
-      <use href="#belt"/>
+    <g id="fit-woman-feet">
+      <path d="M164 1329L206 1329Q214 1345 213 1367L220 1465Q219 1476 186 1474Q160 1473 160 1461L168 1382Q159 1362 164 1329Z"/>
+      <path d="M436 1329H482Q491 1350 492 1369Q505 1438 518 1469Q512 1482 467 1474L452 1417Q437 1386 436 1354Z"/>
     </g>
-    <g id="midi">
-      <path fill="url(#silk)" d="M132 38Q92 96 111 200Q128 293 90 398Q140 424 214 383Q227 322 250 268Q270 325 262 405Q303 416 327 394C283 283 299 201 294 124Q290 73 267 38Z"/>
-      <path fill="#fff" opacity=".1" d="M127 84C104 222 192 210 142 400Q168 385 174 367C194 227 132 206 127 84M243 90Q306 367 279 404Q305 400 312 390Q275 181 282 160Z"/>
-      <path fill="#060409" opacity=".39" d="M258 72Q214 229 225 337L250 268L247 179L280 83Z"/>
-      <path d="M256 65Q230 208 250 268Q226 331 214 383" fill="none" stroke="#90878a" opacity=".52"/>
-      <use href="#belt"/>
+    <g id="fit-man-feet">
+      <path d="M639 1329H684Q686 1350 692 1367L688 1394 677 1429Q680 1396 650 1398Q641 1398 631 1406L639 1382 636 1364Z"/>
+      <path d="M835 1329H881Q880 1356 885 1382L891 1401Q879 1389 862 1399Q848 1409 851 1429L831 1394Q827 1377 835 1329Z"/>
     </g>
-    <g id="shorts">
-      <path fill="#615149" d="M168 94H241L215 245L205 217L194 245Z"/>
-      <path fill="url(#wool)" d="M132 37Q106 68 104 128L95 240Q144 256 197 245L205 147L213 245Q270 258 308 239L294 118Q291 81 267 38Z"/>
-      <path fill="#513d31" opacity=".46" d="M150 68L118 237L144 245L139 183ZM182 238L192 115L199 218L201 235ZM209 139L222 230L236 241L228 181ZM244 70L272 241L285 237Z"/>
-      <path d="M98 225Q144 239 199 230L197 245Q142 257 95 240ZM211 230Q262 243 306 224L308 239Q262 257 213 245Z" fill="url(#wool)" stroke="#826e5d"/>
-      <path d="M205 58V140M203 119Q218 120 218 98V62M136 58L109 110M269 63L292 108" fill="none" stroke="#715b4d" stroke-width="1.7"/>
-      <use href="#belt"/>
+    <g id="fit-woman-sock"><path d="M164 1329H206Q215 1356 215 1417H166L162 1356Z"/><path d="M436 1329H482Q491 1354 496 1417H445L438 1360Z"/></g>
+    <g id="fit-man-sock"><path d="M639 1329H684Q693 1360 685 1417H636Z"/><path d="M835 1329H881L882 1417H831Z"/></g>
+
+    <!-- The belt and hands stay in front of both high-waisted garments. -->
+    <pattern id="fit-suiting" patternUnits="userSpaceOnUse" width="5" height="7">
+      <path d="M0 7L5 0" stroke="#eddfdd" stroke-opacity=".17" fill="none" stroke-width=".75"/>
+    </pattern>
+    <g id="fit-midi">
+      <path fill="url(#fit-tailor)" stroke="#181319" stroke-width="3" d="M195 507L357 517C393 567 411 659 422 733L481 1165Q419 1182 350 1182L287 940 307 1186Q147 1192 46 1159L80 727Q111 622 195 507Z"/>
+      <path fill="url(#fit-suiting)" d="M195 507L357 517C393 567 411 659 422 733L481 1165Q419 1182 350 1182L287 940 307 1186Q147 1192 46 1159L80 727Q111 622 195 507Z"/>
+      <path fill="#130f15" opacity=".5" d="M180 558L144 1158 169 1180 200 622 214 650 223 1182 259 1185 229 690 241 547ZM311 534L399 1176 431 1171 339 552Z"/>
+      <path fill="#f5ddd1" opacity=".12" d="M185 560L93 1167 137 1175 180 630ZM332 532L397 1177 374 1179Z"/>
+      <path fill="none" stroke="#baa19c" opacity=".48" stroke-width="2" d="M47 1147Q148 1178 300 1173L281 908M349 1169Q419 1170 479 1152M269 531L288 902M211 531L169 1175"/>
+      <use href="#fit-plate" clip-path="url(#fit-hands)"/>
     </g>
-    <g id="pumps">
-      <path fill="url(#leather)" d="M116 537L116 556L111 572L109 591H104L103 567Q90 596 39 595Q32 593 66 566Q93 576 116 537Z"/>
-      <path fill="url(#leather)" d="M233 540Q248 546 267 568Q276 583 290 571Q319 586 334 599Q336 605 286 604Q272 603 254 575L241 563L240 600H234L231 565Q227 548 233 540Z"/>
-      <path fill="none" stroke="#bca8a3" stroke-width="1.6" d="M49 589Q63 578 69 578M293 578Q304 581 316 592M235 548L243 555"/>
+    <g id="fit-shorts">
+      <path fill="url(#fit-tailor)" stroke="#221a1f" stroke-width="3" d="M184 513L357 522Q390 552 400 636L434 805Q370 832 271 823L252 714 254 818Q163 818 85 786L119 643Q140 570 184 513Z"/>
+      <path fill="url(#fit-suiting)" d="M184 513L357 522Q390 552 400 636L434 805Q370 832 271 823L252 714 254 818Q163 818 85 786L119 643Q140 570 184 513Z"/>
+      <path fill="#110c12" opacity=".54" d="M231 520L255 669 228 800 253 806 253 708 274 813 296 817 270 679 374 737 271 660 248 521Z"/>
+      <path fill="#edd7c3" opacity=".1" d="M148 603L119 776 153 793 190 562ZM314 540L338 810 375 808Z"/>
+      <path fill="none" stroke="#120f14" stroke-width="4" d="M208 520Q186 593 183 809M310 529L348 815M145 610L194 568M341 547L394 607M276 530L272 628Q270 651 251 648"/>
+      <path fill="none" stroke="#8f7970" stroke-width="2" d="M183 522L163 560M281 538L277 629Q273 655 254 655M315 535L353 805M214 523Q192 594 189 804"/>
+      <path fill="#3b3033" stroke="#1a1116" stroke-width="2" d="M85 760Q168 793 256 792L257 822Q159 820 81 787ZM265 796Q357 806 432 778L438 808Q352 837 270 825Z"/>
+      <path fill="none" stroke="#937972" stroke-width="2" d="M87 763Q169 795 254 795M266 799Q358 809 430 781"/>
+      <use href="#fit-plate" clip-path="url(#fit-hands)"/>
     </g>
-    <g id="loafers">
-      <path fill="url(#leather)" d="M114 527L119 555L112 580L105 590L44 594Q28 592 43 571L78 538Q94 554 114 527ZM232 531Q249 548 272 539L288 559L318 574Q331 580 324 597L285 599L259 586L227 582Z"/>
-      <path fill="#100f12" d="M36 580Q73 590 115 562L113 580L105 586L100 582Q82 603 38 595ZM227 569L267 576Q293 591 326 583L326 599Q290 613 261 590L257 593L226 585Z"/>
-      <path fill="none" stroke="#504c4a" stroke-width="9" d="M62 551L88 566M259 571L284 552"/>
-      <path fill="none" stroke="url(#gold)" stroke-width="3" d="M62 551L88 566M259 571L284 552"/>
+    <!-- Three hems share the polo, belt, pockets and the same tailored fabric. -->
+    <clipPath id="fit-m-long"><path d="M543 0H1024V716H543ZM543 867H1024V1536H543Z"/></clipPath>
+    <g id="fit-man-long"><use href="#fit-man" clip-path="url(#fit-m-long)"/></g>
+    <clipPath id="fit-m-upper"><path d="M543 0H1024V684H543ZM543 945H1024V1536H543Z"/></clipPath>
+    <clipPath id="fit-trouser-panel">
+      <path d="M610 675H943L941 832Q868 865 779 847L770 798 758 847Q676 861 605 832Z"/>
+    </clipPath>
+    <clipPath id="fit-thighs"><rect x="590" y="853" width="365" height="92.6"/></clipPath>
+    <g id="fit-man-cropped">
+      <use href="#fit-man" clip-path="url(#fit-m-upper)"/>
+      <use href="#fit-man" clip-path="url(#fit-thighs)" transform="translate(0 -945) scale(1 2)"/>
     </g>
-    <g id="boots">
-      <path fill="url(#leather)" d="M126 378Q145 389 186 393L148 465L117 538L112 586L105 588L102 568Q79 604 35 595Q27 585 62 566L80 541Q98 495 108 435Z"/>
-      <path fill="url(#leather)" d="M205 378Q249 386 279 372L270 452L263 517L274 548Q284 571 315 582Q335 591 321 601L281 604Q267 599 241 566L241 601H232L227 540L233 514Z"/>
-      <path d="M125 383Q150 395 184 397M206 382Q249 391 278 377M93 521L118 535L92 530M232 521L263 512L238 532M259 543L234 545" fill="none" stroke="#6f6a6d" stroke-width="2"/>
-      <path fill="#fff" opacity=".13" d="M219 391L226 391L245 514L238 514ZM128 405L103 507L115 479L140 399Z"/>
+    <g id="fit-short-tights">
+      <path d="M621 764H752C740 838 735 868 732 945Q728 994 720 1019L706 1056C702 1079 721 1147 704 1180C686 1246 686 1282 684 1330H639Q624 1227 614 1138C610 1090 632 1069 633 1024Q632 996 637 966L636 945Q623 881 621 764Z"/>
+      <path d="M786 764H920Q915 878 900 945Q891 973 897 1041C916 1106 913 1139 901 1194L881 1330H835Q834 1220 817 1179C801 1136 832 1075 817 1044Q802 1002 802 960L801 945Q796 821 786 764Z"/>
     </g>
-    <g id="purse">
-      <path d="M265 -8L294 92M285 -6L306 81" fill="none" stroke="#151216" stroke-width="5"/>
-      <path d="M266 -8L294 92M286 -6L306 81" fill="none" stroke="url(#gold)" stroke-dasharray="2 2" stroke-width="3"/>
-      <g transform="rotate(-9 290 100)">
-        <rect x="239" y="72" width="104" height="75" rx="12" fill="#08070a" opacity=".25"/>
-        <rect x="244" y="69" width="105" height="74" rx="10" fill="url(#leather)" stroke="#18151a"/>
-        <path d="M244 80Q244 68 253 68H340Q350 68 349 80L345 102Q300 125 248 102Z" fill="url(#silk)" stroke="#141116"/>
-        <path d="M248 79L251 100Q298 121 342 100L345 78" fill="none" stroke="#988c87" stroke-dasharray="1.5 2"/>
-        <rect x="287" y="102" width="18" height="15" rx="2" fill="url(#gold)"/><rect x="291" y="108" width="10" height="3" rx="1.5" fill="#392820"/>
-      </g>
+    <g id="fit-short">
+      <use href="#fit-man" clip-path="url(#fit-trouser-panel)" transform="translate(0 286) scale(1 .58)"/>
+      <path d="M622 768Q674 779 748 776L744 795Q672 799 623 789ZM788 778Q869 782 917 769L915 789Q860 802 792 796Z" fill="url(#fit-cuff)" opacity=".65"/>
     </g>
+    <g id="fit-bermuda">
+      <use href="#fit-man" clip-path="url(#fit-trouser-panel)" transform="translate(0 -594) scale(1 1.88)"/>
+      <path d="M635 990Q684 1008 723 1000L718 1026Q672 1031 634 1012ZM806 1001Q862 1012 895 993L896 1016Q854 1034 809 1023Z" fill="url(#fit-cuff)" opacity=".5"/>
+    </g>
+    <g id="fit-mini"/><g id="fit-regular"/>
+    <g id="fit-original-shoes"/>
+    <g id="fit-footwear" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Light from the upper left. All coordinates use the 1024 × 1536 fashion plate. -->
+  <linearGradient id="fw-ink">
+    <stop stop-color="#0f0e14"/><stop offset=".1" stop-color="#393539"/><stop offset=".22" stop-color="#242126"/>
+    <stop offset=".46" stop-color="#100f13"/><stop offset=".67" stop-color="#1b191c"/><stop offset=".84" stop-color="#403b3c"/>
+    <stop offset=".94" stop-color="#201f23"/><stop offset="1" stop-color="#0b0a10"/>
+  </linearGradient>
+  <linearGradient id="fw-calf" x1="0" x2="0" y1="0" y2="1">
+    <stop stop-color="#09070a" stop-opacity=".48"/><stop offset=".21" stop-color="#9e9087" stop-opacity=".12"/>
+    <stop offset=".56" stop-color="#0f0d0c" stop-opacity=".06"/><stop offset=".8" stop-color="#080709" stop-opacity=".45"/>
+    <stop offset=".89" stop-color="#baada9" stop-opacity=".15"/><stop offset="1" stop-color="#09070a" stop-opacity=".36"/>
+  </linearGradient>
+  <linearGradient id="fw-wax" x1="0" x2=".28" y1="0" y2=".98">
+    <stop stop-color="#353136"/><stop offset=".33" stop-color="#131216"/><stop offset=".53" stop-color="#4d4648"/>
+    <stop offset=".63" stop-color="#262024"/><stop offset=".76" stop-color="#100e10"/><stop offset=".93" stop-color="#554e50"/><stop offset="1" stop-color="#151316"/>
+  </linearGradient>
+  <radialGradient id="fw-toe" cx=".38" cy=".65" r=".59">
+    <stop stop-color="#75696a"/><stop offset=".23" stop-color="#473f42"/><stop offset=".65" stop-color="#211e21"/><stop offset=".88" stop-color="#131216"/><stop offset="1" stop-color="#08070a"/>
+  </radialGradient>
+  <linearGradient id="fw-buckle" x2=".88" y2=".44">
+    <stop stop-color="#ba895a"/><stop offset=".2" stop-color="#ffedc0"/><stop offset=".48" stop-color="#af7548"/>
+    <stop offset=".73" stop-color="#f9d49c"/><stop offset="1" stop-color="#a96d3d"/>
+  </linearGradient>
+  <linearGradient id="fw-chestnut">
+    <stop stop-color="#231414"/><stop offset=".21" stop-color="#55342c"/><stop offset=".41" stop-color="#36201e"/>
+    <stop offset=".65" stop-color="#664438"/><stop offset=".77" stop-color="#88634d"/><stop offset="1" stop-color="#271817"/>
+  </linearGradient>
+  <radialGradient id="fw-oxblood" cx=".55" cy=".68" r=".55">
+    <stop stop-color="#946550"/><stop offset=".3" stop-color="#684134"/><stop offset=".71" stop-color="#3c221d"/><stop offset="1" stop-color="#241617"/>
+  </radialGradient>
+  <linearGradient id="fw-nappa" x1="0" x2=".93" y1=".05" y2=".42">
+    <stop stop-color="#b7ada0"/><stop offset=".23" stop-color="#eee9e4"/><stop offset=".6" stop-color="#fffdf4"/><stop offset=".83" stop-color="#dfd7cc"/><stop offset="1" stop-color="#a49b92"/>
+  </linearGradient>
+  <linearGradient id="fw-rubber" x2=".14" y2="1">
+    <stop stop-color="#8b8179"/><stop offset=".21" stop-color="#c7bdb3"/><stop offset=".66" stop-color="#f3ece5"/><stop offset="1" stop-color="#b1a69c"/>
+  </linearGradient>
+  <pattern id="fw-gore" width="3.2" height="7" patternUnits="userSpaceOnUse">
+    <rect width="3.2" height="7" fill="#251a1a"/><path d="M1 0V7" stroke="#5d4338" stroke-width=".85"/>
+  </pattern>
+  <g id="boots">
+    <path fill="#171319" stroke="#0b080c" stroke-width="2" d="M154 1398L163 1472H182L186 1405ZM431 1392Q455 1420 454 1487H467L469 1409Z"/>
+    <path fill="#8f7870" d="M438 1401Q456 1430 456 1484H459L455 1434Z"/>
+    <path fill="#0f0d10" d="M154 1468Q152 1492 163 1501L194 1517Q221 1507 225 1493L226 1470ZM459 1473L467 1497Q488 1509 534 1514L530 1492Z"/>
+    <g id="fw-boots-upper">
+      <path d="M132 1034Q183 1046 230 1035L225 1090C231 1162 212 1246 212 1301L217 1327L214 1336Q223 1355 219 1373Q214 1407 225 1464Q231 1490 195 1510Q146 1493 155 1457L158 1402Q150 1375 155 1360L149 1349L153 1332C139 1219 119 1138 126 1094Z"/>
+      <path d="M333 1041Q387 1042 434 1016L450 1085C469 1137 471 1211 490 1313L497 1326L493 1335Q505 1350 501 1366C500 1407 508 1448 523 1476L533 1508Q471 1500 465 1482Q459 1438 435 1416Q421 1404 425 1384L429 1368L424 1353L427 1343Q414 1331 420 1322L395 1251C352 1166 363 1148 350 1102Z"/>
+    </g>
+    <use href="#fw-boots-upper" fill="url(#fw-ink)" stroke="#100c11" stroke-width="2"/>
+    <use href="#fw-boots-upper" fill="url(#fw-calf)"/>
+    <g fill="none">
+      <path stroke="#8f7e75" d="M132 1039Q180 1051 229 1040M335 1046Q386 1047 434 1022"/>
+      <path stroke="#08070a" stroke-width="2" d="M137 1042Q126 1116 141 1210L161 1325M342 1046Q357 1094 368 1160T428 1329M155 1415Q189 1406 219 1416M433 1411Q455 1384 501 1396"/>
+      <path stroke="#837372" stroke-dasharray="2 3" d="M141 1043Q130 1116 145 1210L165 1325M347 1047Q364 1100 373 1160T431 1328M155 1419Q189 1410 219 1420M436 1414Q455 1388 501 1400"/>
+      <path stroke="#09080b" stroke-width="4" d="M157 1323Q176 1334 210 1333M153 1350Q186 1344 208 1366M425 1325Q437 1330 479 1322M430 1352Q462 1343 491 1353M435 1371Q455 1357 485 1368"/>
+    </g>
+    <g fill="#dfcfc1" opacity=".24">
+      <path d="M151 1052Q136 1108 156 1220L155 1170L164 1188Q150 1130 151 1052M211 1066Q217 1151 205 1223Q230 1101 211 1066M155 1340Q180 1329 211 1346L184 1340ZM165 1467Q164 1432 178 1419L171 1460Z"/>
+      <path d="M359 1048L393 1190L376 1090ZM404 1044Q438 1127 454 1221L432 1079ZM428 1336L495 1327Q464 1341 428 1336M446 1380Q470 1367 492 1374L454 1376ZM456 1404Q477 1419 485 1456L459 1417Z"/>
+    </g>
+    <path fill="#fbe6ce" opacity=".54" d="M163 1476Q171 1484 185 1486Q172 1487 163 1476M497 1472Q515 1479 524 1498L516 1489Z"/>
+  </g>
+  <g id="fw-bit" fill="none" stroke="url(#fw-buckle)" stroke-width="3.4">
+    <circle cx="7" cy="7" r="6"/><circle cx="47" cy="7" r="6"/>
+    <path d="M12 7Q20 3 27 7T42 7M27 5V9"/>
+  </g>
+  <g id="loafers">
+    <!-- Sculpted apron and brass bit. -->
+    <g stroke="#120e0e" stroke-width="2">
+      <path fill="#151317" d="M146 1465Q145 1498 158 1506Q180 1520 213 1510Q232 1503 230 1471ZM432 1411L439 1458L468 1468L472 1460L483 1491Q506 1515 533 1501L535 1477Z"/>
+      <path fill="url(#fw-ink)" d="M161 1369Q158 1396 176 1403L211 1399L218 1361Q233 1376 226 1415L230 1467Q234 1504 197 1506Q146 1508 147 1471L155 1406Q153 1382 161 1369Z"/>
+      <path fill="url(#fw-ink)" d="M435 1363Q439 1396 461 1403L494 1396L494 1368Q506 1384 506 1400L532 1457Q545 1489 525 1498Q511 1504 485 1490L451 1444Q416 1426 435 1363Z"/>
+      <path fill="url(#fw-toe)" d="M160 1423L168 1394Q187 1382 211 1392L219 1423L223 1469Q223 1494 192 1495Q155 1496 154 1471Z"/>
+      <path fill="url(#fw-toe)" d="M464 1422L456 1399Q469 1384 493 1388L510 1425L529 1465Q537 1487 517 1489Q482 1489 464 1422Z"/>
+      <path fill="url(#fw-wax)" d="M154 1413Q193 1402 224 1414L228 1437Q190 1422 149 1438ZM446 1429Q465 1406 507 1409L516 1431Q487 1424 458 1448Z"/>
+    </g>
+    <g fill="none" stroke="#ac9581">
+      <path stroke-dasharray="2 3" d="M162 1440L158 1471Q160 1496 196 1491Q221 1489 219 1468L216 1439M474 1442Q494 1486 516 1485Q534 1484 519 1456L509 1435"/>
+      <path d="M149 1482Q156 1513 211 1504M477 1479Q510 1512 536 1490"/>
+    </g>
+    <path fill="#fff3e7" opacity=".56" d="M164 1474Q175 1467 192 1473L177 1471L165 1478ZM500 1468L516 1477L505 1468Z"/>
+    <use href="#fw-bit" transform="translate(161 1412)"/>
+    <use href="#fw-bit" transform="translate(455 1424) rotate(-17)"/>
+  </g>
+  <!-- Man's footwear faces slightly outwards, mirrored around x=759. -->
+  <g id="fw-runner" stroke="#746963" stroke-width="1.7">
+    <path fill="#473c35" d="M590 1486Q585 1523 670 1513L706 1462L703 1432Z"/>
+    <path fill="url(#fw-rubber)" d="M595 1450L668 1420L705 1417L705 1453Q693 1477 678 1503Q662 1519 617 1513Q577 1508 595 1450Z"/>
+    <path fill="#f2ede6" d="M634 1355Q633 1387 656 1399Q689 1396 692 1353L700 1360L706 1429L680 1478Q657 1508 608 1495Q582 1488 594 1456L615 1413Z"/>
+    <path fill="url(#fw-nappa)" d="M617 1410L635 1382Q643 1370 664 1378L678 1390L683 1460Q681 1491 643 1496Q600 1498 592 1479Q591 1456 617 1410Z"/>
+    <path fill="#d2c7ba" d="M603 1440Q632 1426 675 1450Q682 1479 657 1485Q610 1494 596 1472Z"/>
+    <path fill="url(#fw-nappa)" d="M605 1438Q627 1434 670 1450L666 1470Q621 1494 600 1466Z"/>
+    <path fill="url(#fw-rubber)" d="M631 1356Q623 1393 602 1437L615 1435L642 1386Z"/>
+    <path fill="url(#fw-nappa)" d="M691 1350Q687 1389 664 1385L655 1446L671 1451L679 1475L705 1427L703 1384L698 1353Z"/>
+    <path fill="#273047" d="M697 1364L692 1396L703 1408L703 1371Z"/>
+    <g fill="none">
+      <path stroke="#9b9189" stroke-dasharray="2 3" d="M594 1487Q623 1512 671 1494L701 1457M687 1398L698 1418L682 1450M641 1387L624 1431"/>
+      <path id="fw-lace" d="M633 1393L671 1397M627 1402L669 1408M621 1412L667 1418M616 1421L666 1429M611 1430L664 1440"/>
+      <use href="#fw-lace" stroke-width="6" stroke="#91887f"/><use href="#fw-lace" stroke-width="4" stroke="#fffdf2"/>
+      <path stroke="#fefbf6" stroke-width="4" d="M637 1387Q626 1371 653 1396Q673 1377 665 1394Q660 1398 645 1395L628 1412M653 1396L676 1422"/>
+      <path stroke="#978c80" stroke-width="2" d="M613 1449L613 1449.5M616 1459L616 1459.5M626 1451V1451.5M628 1460V1460.5M638 1453V1453.5M640 1462V1462.5M650 1455V1455.5M652 1464V1464.5"/>
+    </g>
+  </g>
+  <g id="sneakers"><use href="#fw-runner"/><use href="#fw-runner" transform="translate(1518 0) scale(-1 1)"/></g>
+  <g id="fw-boot">
+    <g stroke="#190f0d" stroke-width="2">
+      <path fill="#211717" d="M596 1466Q582 1505 607 1513Q644 1526 674 1507L685 1472L701 1464L709 1438L706 1418Z"/>
+      <path fill="#57392b" d="M593 1467Q592 1495 614 1500Q645 1510 677 1492L703 1436L708 1447L679 1505Q648 1520 611 1510Q589 1504 593 1467Z"/>
+      <path fill="#2a1b16" d="M676 1293L680 1264Q692 1257 695 1265L688 1299Z"/>
+      <path fill="url(#fw-chestnut)" d="M622 1283Q660 1295 696 1283L700 1359Q709 1386 704 1437L682 1484Q667 1513 608 1498Q576 1486 616 1419L625 1370Q618 1346 624 1324Z"/>
+      <path fill="url(#fw-gore)" d="M671 1298L691 1292L691 1356Q686 1385 674 1381Q666 1372 671 1298Z"/>
+    </g>
+    <path fill="url(#fw-oxblood)" d="M625 1364Q661 1373 682 1409L681 1481Q664 1509 608 1496Q577 1486 617 1418Z"/>
+    <g fill="none">
+      <path stroke="#321e1c" stroke-width="3" d="M626 1341Q638 1353 662 1351M628 1362Q650 1365 666 1380M622 1379Q643 1392 664 1389M619 1399Q637 1394 654 1407"/>
+      <path stroke="#e1a97a" stroke-opacity=".52" d="M625 1288Q658 1298 693 1288M629 1364Q649 1369 657 1377M619 1401Q641 1402 650 1407"/>
+      <path stroke="#c39674" stroke-dasharray="2 3" d="M666 1299Q660 1390 676 1387Q699 1385 695 1300M592 1484Q601 1513 673 1497L705 1436"/>
+      <path stroke="#190e0d" d="M676 1391Q682 1408 680 1481M680 1467L700 1434"/>
+    </g>
+    <path fill="#ffdab4" opacity=".26" d="M647 1301L652 1344L657 1303ZM605 1467Q623 1451 661 1467Q629 1460 605 1473Z"/>
+  </g>
+  <g id="chelsea"><use href="#fw-boot"/><use href="#fw-boot" transform="translate(1518 0) scale(-1 1)"/></g>
+</g>
   </defs>
 </svg>
 <template id="fit-figure">
-  <svg class="fit-figure" viewBox="0 0 400 640" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-    <ellipse cx="168" cy="599" rx="194" ry="19" fill="url(#floor)"/>
-    <ellipse cx="276" cy="602" rx="78" ry="7" fill="url(#floor)"/>
-    <ellipse cx="77" cy="594" rx="56" ry="7" fill="url(#floor)"/>
-    <use href="#legs" fill="url(#skin)"/>
-    <use href="#legs" class="fit-tint"/>
-    <use href="#legs" class="fit-print"/>
-    <use href="#legs" fill="url(#shape)"/>
-    <use href="#legs" fill="url(#glaze)"/>
-    <use href="#waist"/>
-    <use data-piece="shoe" href="#pumps"/>
-    <use data-piece="cut" href="#mini"/>
-    <use href="#purse"/>
+  <svg class="fit-figure" viewBox="-122 -46 786 1640" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <ellipse data-layer="shadow" cx="308" cy="1506" rx="341" ry="32" fill="url(#floor)"/>
+    <g data-layer="body"><use data-layer="plate" href="#fit-woman"/></g>
+    <use data-layer="sock" href="#fit-woman-sock" fill="url(#fit-ankle)" mask="url(#fit-foot-fade)" visibility="hidden"/>
+    <g class="fit-tint">
+      <use data-layer="legs" href="#fit-woman-legs"/>
+      <use data-layer="feet" href="#fit-woman-feet"/>
+    </g>
+    <g class="fit-print" fill="none">
+      <use data-layer="legs" href="#fit-woman-legs"/>
+      <use data-layer="feet" href="#fit-woman-feet"/>
+    </g>
+    <use data-layer="legs" href="#fit-woman-legs" fill="url(#fit-calf)" mask="url(#fit-shine)"/>
+    <use data-layer="shoe" href="#fit-original-shoes"/>
+    <use data-layer="cut" href="#fit-mini"/>
   </svg>
 </template><!-- /tonko-figure -->
 <section id="looks" class="pair-shelf portal-container" aria-labelledby="looks-title">
   <div class="pair-heading"><h2 id="looks-title">Мои образы</h2><a class="pair-primary" href="fitting.html">В примерочную →</a></div>
   <p id="looks-empty">Соберите образ в примерочной и сохраните его здесь. Позже можно поменять любую деталь.</p>
   <div id="saved-looks"></div><p role="status" id="looks-status"></p>
-</section><section class="portal-section" id="outfit"><div class="portal-container tool-layout"><div class="tool-card"><p class="portal-eyebrow">Подбор моделей</p><h2>Погода, задача и внешний вид</h2><form class="tool-form" id="outfit-form"><label>Погода<select id="outfit-weather"><option value="warm">Тепло</option><option value="mild" selected>Прохладно</option><option value="cold">Холодно</option><option value="frost">Мороз</option></select></label><label>Задача<select id="outfit-occasion"><option value="office">Офис и город</option><option value="evening">Вечер</option><option value="active">Активный день</option><option value="travel">Поездка</option></select></label><label>Внешний вид<select id="outfit-look"><option value="natural">Естественный</option><option value="matte" selected>Матовый</option><option value="color">Цветной акцент</option></select></label><button class="portal-button portal-button-primary" type="submit">Подобрать три модели</button></form></div><div class="tool-result" id="outfit-result"><h3>Здесь появятся варианты</h3><p>Мы сопоставим ваш ответ с моделями, у которых есть подтверждённая плотность.</p></div></div></section><section id="saved-models" class="portal-section portal-section-soft"><div class="portal-container"><div class="portal-section-head"><div><p class="portal-eyebrow">Избранное</p><h2>Мой список моделей и брендов</h2></div><p id="saved-count" aria-live="polite">0 сохранено</p></div><div class="saved-list" id="saved-list"></div></div></section><section class="portal-section"><div class="portal-container tool-layout"><div class="tool-card"><p class="portal-eyebrow">Размер Snag</p><h2>Curvilicious или Athletic</h2><form class="tool-form" id="snag-size-form"><label>Размер одежды<select id="snag-clothes"><option value="0">4/6</option><option value="1">8/10</option><option value="2" selected>12/14</option><option value="3">16/18</option><option value="4">20/22</option><option value="5">24/26</option><option value="6">28–36</option></select></label><label>Рост<select id="snag-height"><option value="0">До 160 см</option><option value="1" selected>От 163 до 173 см</option><option value="2">От 175 до 196 см</option></select></label><label>Тип фигуры<select id="snag-shape"><option value="curvy">Curvilicious · выраженные бёдра или живот</option><option value="athletic">Athletic · менее выраженные бёдра или живот</option></select></label><button class="portal-button portal-button-primary" type="submit">Рассчитать размер Snag</button></form></div><div class="tool-result" id="snag-size-result"><h3>Размер по буквенной системе</h3><p>Snag использует тип фигуры и рост вместо обычной универсальной конвертации.</p></div></div></section><section class="portal-section portal-section-soft"><div class="portal-container tool-layout"><div class="tool-card"><p class="portal-eyebrow">Экономика гардероба</p><h2>Цена одной носки</h2><form class="tool-form" id="cost-form"><div class="tool-form-row"><label>Цена, ₽<input id="cost-price" type="number" min="1" step="1" value="2500" required></label><label>Число носок<input id="cost-wears" type="number" min="1" step="1" value="20" required></label></div><button class="portal-button portal-button-primary" type="submit">Рассчитать</button></form></div><div class="tool-result" id="cost-result"><h3>125 ₽ за носку</h3><p>Измените цену и количество использований. Это расчёт, а не обещание долговечности.</p></div></div></section><!-- video-shelf --><section class="portal-container experience-related"><h2>Ваша видеоподборка</h2><p>Ролики, к которым хочется вернуться, собраны в видеотеке.</p><a href="videos.html?saved=1">Смотреть позже →</a></section><!-- /video-shelf --></main><footer class="portal-footer"><div class="portal-container portal-footer-bottom"><span>© 2026 ТОНКО</span><span>Данные хранятся только на устройстве</span><a href="compare.html">Сравнить модели</a></div></footer><script src="data/brands.js"></script><script src="data/brand-research.js"></script><script src="data/journal.js"></script><script src="pairs.js?v=20261212"></script><script src="fitting.js?v=8b6384d1a663"></script><script src="tools.js?v=20261212"></script><script src="portal.js?v=97782676fac9"></script><script src="tonko.js"></script><script src="experience.js"></script><!-- tonko-assistant:script --><script src="assistant.js?v=3" defer></script><!-- /tonko-assistant --></body></html>
+</section><section class="portal-section" id="outfit"><div class="portal-container tool-layout"><div class="tool-card"><p class="portal-eyebrow">Подбор моделей</p><h2>Погода, задача и внешний вид</h2><form class="tool-form" id="outfit-form"><label>Погода<select id="outfit-weather"><option value="warm">Тепло</option><option value="mild" selected>Прохладно</option><option value="cold">Холодно</option><option value="frost">Мороз</option></select></label><label>Задача<select id="outfit-occasion"><option value="office">Офис и город</option><option value="evening">Вечер</option><option value="active">Активный день</option><option value="travel">Поездка</option></select></label><label>Внешний вид<select id="outfit-look"><option value="natural">Естественный</option><option value="matte" selected>Матовый</option><option value="color">Цветной акцент</option></select></label><button class="portal-button portal-button-primary" type="submit">Подобрать три модели</button></form></div><div class="tool-result" id="outfit-result"><h3>Здесь появятся варианты</h3><p>Мы сопоставим ваш ответ с моделями, у которых есть подтверждённая плотность.</p></div></div></section><section id="saved-models" class="portal-section portal-section-soft"><div class="portal-container"><div class="portal-section-head"><div><p class="portal-eyebrow">Избранное</p><h2>Мой список моделей и брендов</h2></div><p id="saved-count" aria-live="polite">0 сохранено</p></div><div class="saved-list" id="saved-list"></div></div></section><section class="portal-section"><div class="portal-container tool-layout"><div class="tool-card"><p class="portal-eyebrow">Размер Snag</p><h2>Curvilicious или Athletic</h2><form class="tool-form" id="snag-size-form"><label>Размер одежды<select id="snag-clothes"><option value="0">4/6</option><option value="1">8/10</option><option value="2" selected>12/14</option><option value="3">16/18</option><option value="4">20/22</option><option value="5">24/26</option><option value="6">28–36</option></select></label><label>Рост<select id="snag-height"><option value="0">До 160 см</option><option value="1" selected>От 163 до 173 см</option><option value="2">От 175 до 196 см</option></select></label><label>Тип фигуры<select id="snag-shape"><option value="curvy">Curvilicious · выраженные бёдра или живот</option><option value="athletic">Athletic · менее выраженные бёдра или живот</option></select></label><button class="portal-button portal-button-primary" type="submit">Рассчитать размер Snag</button></form></div><div class="tool-result" id="snag-size-result"><h3>Размер по буквенной системе</h3><p>Snag использует тип фигуры и рост вместо обычной универсальной конвертации.</p></div></div></section><section class="portal-section portal-section-soft"><div class="portal-container tool-layout"><div class="tool-card"><p class="portal-eyebrow">Экономика гардероба</p><h2>Цена одной носки</h2><form class="tool-form" id="cost-form"><div class="tool-form-row"><label>Цена, ₽<input id="cost-price" type="number" min="1" step="1" value="2500" required></label><label>Число носок<input id="cost-wears" type="number" min="1" step="1" value="20" required></label></div><button class="portal-button portal-button-primary" type="submit">Рассчитать</button></form></div><div class="tool-result" id="cost-result"><h3>125 ₽ за носку</h3><p>Измените цену и количество использований. Это расчёт, а не обещание долговечности.</p></div></div></section><!-- video-shelf --><section class="portal-container experience-related"><h2>Ваша видеоподборка</h2><p>Ролики, к которым хочется вернуться, собраны в видеотеке.</p><a href="videos.html?saved=1">Смотреть позже →</a></section><!-- /video-shelf --></main><footer class="portal-footer"><div class="portal-container portal-footer-bottom"><span>© 2026 ТОНКО</span><span>Данные хранятся только на устройстве</span><a href="compare.html">Сравнить модели</a></div></footer><script src="data/brands.js"></script><script src="data/brand-research.js"></script><script src="data/journal.js"></script><script src="pairs.js?v=20261212"></script><script src="fitting.js?v=4051bb5c2c28"></script><script src="tools.js?v=20261212"></script><script src="portal.js?v=97782676fac9"></script><script src="tonko.js"></script><script src="experience.js"></script><!-- tonko-assistant:script --><script src="assistant.js?v=3" defer></script><!-- /tonko-assistant --></body></html>

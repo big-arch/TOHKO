@@ -13,7 +13,7 @@ class EditionTests(unittest.TestCase):
     def test_copied_shell_keeps_navigation_without_home_controls(self):
         with tempfile.TemporaryDirectory() as tmp:
             site = Path(tmp)
-            for name in ['edition.css', 'edition.js', 'chapters.css', 'portal.js', 'fitting.js']:
+            for name in ['edition.css', 'edition.js', 'chapters.css', 'portal.js', 'fitting.js', 'fitting.css']:
                 (site / name).write_text('test', 'utf-8')
             page = site / 'index.html'
             page.write_text(

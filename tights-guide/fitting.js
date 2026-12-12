@@ -7,30 +7,63 @@
     print: {plain:'Гладкие', dot:'Горошек', net:'Сетка', star:'Звёзды', argyle:'Ромбы'},
     den: {10:'10',20:'20',40:'40',80:'80'}
   };
+  const menswear = {
+    ...choices,
+    cut: {short:'Короткие',regular:'Средние',bermuda:'Бермуды'},
+    shoe: {loafers:'Лоферы',sneakers:'Кеды',chelsea:'Челси'}
+  };
+  const forModel = model => model === 'man' ? menswear : choices;
   const legends = {cut:'Одежда',shoe:'Обувь',tone:'Цвет',print:'Рисунок',den:'Плотность, DEN'};
   const colors = {black:'#17151d', coffee:'#63372a', wine:'#711732', cherry:'#bb1830', blue:'#243c7b', ivory:'#fff6e3'};
   const opacity = {10:.27,20:.48,40:.72,80:.94};
-  const models = [
+  const womensLooks = [
     {cut:'mini', shoe:'pumps', tone:'black', print:'dot', den:'20'},
     {cut:'mini', shoe:'boots', tone:'wine', print:'plain', den:'40'},
     {cut:'shorts', shoe:'loafers', tone:'blue', print:'argyle', den:'40'},
     {cut:'midi', shoe:'pumps', tone:'cherry', print:'plain', den:'80'},
     {cut:'mini', shoe:'boots', tone:'black', print:'plain', den:'40'}
   ];
-  const names = ['Горошек и мини','Винный акцент','Городские шорты','Вишня и миди','Чёрная классика'];
+  const mensLooks = [
+    {model:'man', cut:'regular', shoe:'loafers', tone:'black', print:'dot', den:'20'},
+    {model:'man', cut:'short', shoe:'sneakers', tone:'black', print:'plain', den:'20'},
+    {model:'man', cut:'bermuda', shoe:'loafers', tone:'blue', print:'argyle', den:'40'},
+    {model:'man', cut:'regular', shoe:'chelsea', tone:'coffee', print:'plain', den:'40'},
+    {model:'man', cut:'short', shoe:'loafers', tone:'wine', print:'plain', den:'80'}
+  ];
+  const galleries = {
+    woman: {looks:womensLooks, names:['Горошек и мини','Винный акцент','Городские шорты','Вишня и миди','Чёрная классика']},
+    man: {looks:mensLooks, names:['Горошек и лоферы','Шорты и белые кеды','Бермуды и ромбы','Челси и кофе','Винный акцент']}
+  };
+  const gender = look => look.model === 'man' ? 'man' : 'woman';
   const keys = Object.keys(choices);
   const base = 'tonko-look.v1.';
-  const params = look => new URLSearchParams(keys.map(k => [k,look[k]])).toString();
-  const describe = look => keys.map(k => choices[k][look[k]] + (k === 'den' ? ' DEN' : '')).join(' · ');
+  // Omitting model on women's looks preserves all existing localStorage keys and links.
+  const params = look => {
+    const query = new URLSearchParams(keys.map(k => [k,look[k]]));
+    if (look.model === 'man') query.set('model','man');
+    return query.toString();
+  };
+  const describe = look => {
+    const options = forModel(look.model);
+    return [look.model === 'man' ? 'Парень' : 'Девушка',
+      ...keys.map(k => options[k][look[k]] + (k === 'den' ? ' DEN' : ''))].join(' · ');
+  };
   function fromQuery(query) {
     const input = new URLSearchParams(query);
-    return Object.fromEntries(keys.map(k => [k, Object.hasOwn(choices[k],input.get(k)) ? input.get(k) : models[0][k]]));
+    const male = input.get('model') === 'man';
+    const available = forModel(input.get('model'));
+    const defaults = male ? mensLooks[0] : womensLooks[0];
+    const clean = {...defaults};
+    for (const key of keys) {
+      if (Object.hasOwn(available[key], input.get(key))) clean[key] = input.get(key);
+    }
+    return clean;
   }
   function compare(look) {
     return [look, {...look, print:'plain', den: Number(look.den) >= 40 ? '10' : '80'},
       {...look, print:look.print === 'dot' ? 'net' : 'dot', den:'20'}];
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = {choices, fromQuery, params, compare, describe};
+  if (typeof module !== 'undefined' && module.exports) module.exports = {choices, forModel, fromQuery, params, compare, describe};
   if (!win) return;
 
   const $ = id => document.getElementById(id);
@@ -87,7 +120,9 @@
       illustration(swatch, look);
       const info = document.createElement('div');
       const title = document.createElement('h3');
-      title.textContent = choices.cut[look.cut] + ' и ' + choices.shoe[look.shoe].toLowerCase();
+      const options = forModel(look.model);
+      const outfit = options.cut[look.cut] + (['short','regular'].includes(look.cut) ? ' шорты' : '');
+      title.textContent = outfit + ' и ' + options.shoe[look.shoe].toLowerCase();
       const label = document.createElement('p');
       label.textContent = [choices.tone[look.tone],choices.print[look.print],look.den + ' DEN'].join(' · ');
       const actions = document.createElement('div');
@@ -117,11 +152,16 @@
   }
 
   let look = fromQuery(location.search);
-  let preset = Math.max(0,models.findIndex(m => params(m) === params(look)));
+  const lastClothes = {woman:womensLooks[0], man:mensLooks[0]};
+  const presetFor = state => galleries[gender(state)].looks.findIndex(item => params(item) === params(state));
+  let preset = Math.max(0,presetFor(look));
   const status = $('fit-status');
   const save = $('fit-save');
   const dialog = $('fit-dialog');
   const advice = {
+    short:'Короткие шорты открывают бедро. Сравните мелкий рисунок с гладкой парой и посмотрите, как меняется силуэт.',
+    regular:'Шорты до середины бедра оставляют место для рисунка. Попробуйте белые кеды для контраста или лоферы в тон.',
+    bermuda:'Бермуды доходят до колена. Лоферы оставляют открытой щиколотку, а челси продолжают линию тёмных колготок.',
     mini:'С коротким подолом хорошо виден рисунок на бедре. Посмотрите, как меняется его масштаб вблизи.',
     midi:'В разрезе миди заметнее всего цвет. Попробуйте оттенок в тон обуви, а затем контрастный.',
     shorts:'Широкий край шорт оставляет много места для геометрии. Сравните сетку с мелким горошком.'
@@ -136,15 +176,30 @@
       pattern.setAttribute('fill', fill);
       if (fill !== 'none' && !reduced.matches && host === current) pattern.animate?.([{opacity:0},{opacity:1}],{duration:240});
     }
-    for (const piece of figure.querySelectorAll('[data-piece]')) {
-      const key = piece.dataset.piece;
-      if (piece.getAttribute('href') === '#' + state[key]) continue;
-      piece.setAttribute('href', '#' + state[key]);
-      if (!reduced.matches && host === current) {
-        piece.getAnimations?.().forEach(a => a.cancel());
-        piece.animate?.([{opacity:.32, transform:key === 'cut' ? 'translateY(-13px)' : 'translateX(13px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});
-      }
+    const male = state.model === 'man';
+    const model = gender(state);
+    const original = male ? state.shoe === 'loafers' : state.shoe === 'pumps';
+    const plate = {shorts:'woman-tailored',midi:'woman-tailored',short:'man-cropped',bermuda:'man-long'}[state.cut] || model;
+    const layers = {
+      plate:'fit-' + plate,
+      cut:'fit-' + state.cut,
+      legs:state.cut === 'short' ? 'fit-short-tights' : 'fit-' + model + '-legs',
+      shoe:original ? 'fit-original-shoes' : state.shoe,
+      sock:'fit-' + model + '-sock',
+      feet:'fit-' + model + (original ? '-feet' : '-sock')
+    };
+    figure.setAttribute('viewBox', male ? '380 -46 786 1640' : '-122 -46 786 1640');
+    figure.querySelector('[data-layer="body"]').setAttribute('clip-path',original ? 'none' : 'url(#fit-at-ankle)');
+    figure.querySelector('[data-layer="sock"]').setAttribute('visibility',original ? 'hidden' : 'visible');
+    figure.querySelector('[data-layer="shadow"]').setAttribute('cx',male ? 772 : 317);
+    for (const piece of figure.querySelectorAll('use[data-layer]')) {
+      const href = '#' + layers[piece.dataset.layer];
+      if (piece.getAttribute('href') !== href) piece.setAttribute('href',href);
     }
+    if (host === current && !reduced.matches && figure.dataset.model && figure.dataset.model !== model) {
+      figure.animate?.([{opacity:.35},{opacity:1}],{duration:210,easing:'ease-out'});
+    }
+    figure.dataset.model = model;
   }
   function showSaved() {
     let saved = false;
@@ -157,11 +212,14 @@
   function render() {
     illustration(current, look);
     current.setAttribute('aria-label', 'Эскиз. ' + describe(look));
-    for (const input of controls.querySelectorAll('input')) input.checked = look[input.name] === input.value;
+    if (controls.dataset.model !== gender(look)) buildOptions();
+    for (const input of controls.querySelectorAll('input')) {
+      input.checked = (input.name === 'model' ? gender(look) : look[input.name]) === input.value;
+    }
     $('fit-tone').textContent = choices.tone[look.tone];
     $('fit-catalog').textContent = 'Колготки ' + look.den + ' DEN →';
     $('fit-catalog').href = 'catalog.html?' + new URLSearchParams({kind:'колготки',den:look.den}) + '#catalog-collection';
-    $('fit-preset').textContent = params(models[preset]) === params(look) ? names[preset] : 'Мой вариант';
+    $('fit-preset').textContent = galleries[gender(look)].names[presetFor(look)] || 'Мой вариант';
     $('fit-advice').textContent = look.cut === 'midi' && look.shoe === 'boots' ?
       'Сапоги закрывают почти всю пару. Смените их на лодочки, чтобы увидеть рисунок от подола до щиколотки.' :
       look.print !== 'plain' && look.den === '80' ? 'На плотном тёмном фоне рисунок выглядит сдержаннее. Выберите 20 DEN, чтобы усилить контраст.' :
@@ -171,15 +229,15 @@
   }
   function choose(next) {
     look = {...next};
-    const matching = models.findIndex(m => params(m) === params(look));
+    const matching = presetFor(look);
     if (matching >= 0) preset = matching;
     history.replaceState(null, '', location.pathname + '?' + params(look));
     render();
   }
-  for (const key of keys) {
+  function addOptions(key, title, values, host) {
     const fieldset = document.createElement('fieldset');
     const legend = document.createElement('legend');
-    legend.textContent = legends[key];
+    legend.textContent = title;
     const options = document.createElement('div');
     options.className = 'fit-choices fit-' + key;
     if (key === 'tone') {
@@ -187,7 +245,7 @@
       tone.id = 'fit-tone';
       legend.append(tone);
     }
-    for (const [value,text] of Object.entries(choices[key])) {
+    for (const [value,text] of Object.entries(values)) {
       const label = document.createElement('label');
       const input = document.createElement('input');
       input.type = 'radio'; input.name = key; input.value = value;
@@ -198,14 +256,35 @@
         label.style.setProperty('--chip',colors[value]);
         label.title = text;
       }
-      input.addEventListener('change', () => { if (input.checked) choose({...look, [key]:value}); });
+      input.addEventListener('change', () => {
+        if (!input.checked) return;
+        if (key === 'model') {
+          lastClothes[gender(look)] = look;
+          const {tone, print, den} = look;
+          preset = 0;
+          choose({...lastClothes[value], tone, print, den});
+        } else choose({...look, [key]:value});
+      });
       label.append(input,name);
       options.append(label);
     }
     fieldset.append(legend, options);
-    controls.append(fieldset);
+    host.append(fieldset);
   }
-  function changePreset(i) {
+  addOptions('model','Модель',{woman:'Девушка',man:'Парень'},controls);
+  const garments = document.createElement('div');
+  garments.className = 'fit-garments';
+  controls.append(garments);
+  for (const key of ['tone','print','den']) addOptions(key, legends[key],choices[key],controls);
+  function buildOptions() {
+    const options = forModel(look.model);
+    garments.replaceChildren();
+    addOptions('cut',look.model === 'man' ? 'Длина шорт' : legends.cut,options.cut,garments);
+    addOptions('shoe',legends.shoe,options.shoe,garments);
+    controls.dataset.model = gender(look);
+  }
+  function changePreset(i, model = gender(look)) {
+    const models = galleries[model].looks;
     preset = (i + models.length) % models.length;
     choose(models[preset]);
   }
@@ -213,7 +292,7 @@
   $('fit-forward').onclick = () => changePreset(preset+1);
   document.querySelectorAll('[data-fit-preset]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
-    changePreset(Number(a.dataset.fitPreset));
+    changePreset(Number(a.dataset.fitPreset),a.dataset.model || 'woman');
     $('fit-title').tabIndex = -1;
     $('fit-title').focus({preventScroll:true});
     document.querySelector('.fit-room').scrollIntoView({block:'start', behavior:reduced.matches?'instant':'smooth'});

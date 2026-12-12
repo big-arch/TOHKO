@@ -1,0 +1,122 @@
+<g id="fit-footwear" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Light from the upper left. All coordinates use the 1024 × 1536 fashion plate. -->
+  <linearGradient id="fw-ink">
+    <stop stop-color="#0f0e14"/><stop offset=".1" stop-color="#393539"/><stop offset=".22" stop-color="#242126"/>
+    <stop offset=".46" stop-color="#100f13"/><stop offset=".67" stop-color="#1b191c"/><stop offset=".84" stop-color="#403b3c"/>
+    <stop offset=".94" stop-color="#201f23"/><stop offset="1" stop-color="#0b0a10"/>
+  </linearGradient>
+  <linearGradient id="fw-calf" x1="0" x2="0" y1="0" y2="1">
+    <stop stop-color="#09070a" stop-opacity=".48"/><stop offset=".21" stop-color="#9e9087" stop-opacity=".12"/>
+    <stop offset=".56" stop-color="#0f0d0c" stop-opacity=".06"/><stop offset=".8" stop-color="#080709" stop-opacity=".45"/>
+    <stop offset=".89" stop-color="#baada9" stop-opacity=".15"/><stop offset="1" stop-color="#09070a" stop-opacity=".36"/>
+  </linearGradient>
+  <linearGradient id="fw-wax" x1="0" x2=".28" y1="0" y2=".98">
+    <stop stop-color="#353136"/><stop offset=".33" stop-color="#131216"/><stop offset=".53" stop-color="#4d4648"/>
+    <stop offset=".63" stop-color="#262024"/><stop offset=".76" stop-color="#100e10"/><stop offset=".93" stop-color="#554e50"/><stop offset="1" stop-color="#151316"/>
+  </linearGradient>
+  <radialGradient id="fw-toe" cx=".38" cy=".65" r=".59">
+    <stop stop-color="#75696a"/><stop offset=".23" stop-color="#473f42"/><stop offset=".65" stop-color="#211e21"/><stop offset=".88" stop-color="#131216"/><stop offset="1" stop-color="#08070a"/>
+  </radialGradient>
+  <linearGradient id="fw-buckle" x2=".88" y2=".44">
+    <stop stop-color="#ba895a"/><stop offset=".2" stop-color="#ffedc0"/><stop offset=".48" stop-color="#af7548"/>
+    <stop offset=".73" stop-color="#f9d49c"/><stop offset="1" stop-color="#a96d3d"/>
+  </linearGradient>
+  <linearGradient id="fw-chestnut">
+    <stop stop-color="#231414"/><stop offset=".21" stop-color="#55342c"/><stop offset=".41" stop-color="#36201e"/>
+    <stop offset=".65" stop-color="#664438"/><stop offset=".77" stop-color="#88634d"/><stop offset="1" stop-color="#271817"/>
+  </linearGradient>
+  <radialGradient id="fw-oxblood" cx=".55" cy=".68" r=".55">
+    <stop stop-color="#946550"/><stop offset=".3" stop-color="#684134"/><stop offset=".71" stop-color="#3c221d"/><stop offset="1" stop-color="#241617"/>
+  </radialGradient>
+  <linearGradient id="fw-nappa" x1="0" x2=".93" y1=".05" y2=".42">
+    <stop stop-color="#b7ada0"/><stop offset=".23" stop-color="#eee9e4"/><stop offset=".6" stop-color="#fffdf4"/><stop offset=".83" stop-color="#dfd7cc"/><stop offset="1" stop-color="#a49b92"/>
+  </linearGradient>
+  <linearGradient id="fw-rubber" x2=".14" y2="1">
+    <stop stop-color="#8b8179"/><stop offset=".21" stop-color="#c7bdb3"/><stop offset=".66" stop-color="#f3ece5"/><stop offset="1" stop-color="#b1a69c"/>
+  </linearGradient>
+  <pattern id="fw-gore" width="3.2" height="7" patternUnits="userSpaceOnUse">
+    <rect width="3.2" height="7" fill="#251a1a"/><path d="M1 0V7" stroke="#5d4338" stroke-width=".85"/>
+  </pattern>
+  <g id="boots">
+    <path fill="#171319" stroke="#0b080c" stroke-width="2" d="M154 1398L163 1472H182L186 1405ZM431 1392Q455 1420 454 1487H467L469 1409Z"/>
+    <path fill="#8f7870" d="M438 1401Q456 1430 456 1484H459L455 1434Z"/>
+    <path fill="#0f0d10" d="M154 1468Q152 1492 163 1501L194 1517Q221 1507 225 1493L226 1470ZM459 1473L467 1497Q488 1509 534 1514L530 1492Z"/>
+    <g id="fw-boots-upper">
+      <path d="M132 1034Q183 1046 230 1035L225 1090C231 1162 212 1246 212 1301L217 1327L214 1336Q223 1355 219 1373Q214 1407 225 1464Q231 1490 195 1510Q146 1493 155 1457L158 1402Q150 1375 155 1360L149 1349L153 1332C139 1219 119 1138 126 1094Z"/>
+      <path d="M333 1041Q387 1042 434 1016L450 1085C469 1137 471 1211 490 1313L497 1326L493 1335Q505 1350 501 1366C500 1407 508 1448 523 1476L533 1508Q471 1500 465 1482Q459 1438 435 1416Q421 1404 425 1384L429 1368L424 1353L427 1343Q414 1331 420 1322L395 1251C352 1166 363 1148 350 1102Z"/>
+    </g>
+    <use href="#fw-boots-upper" fill="url(#fw-ink)" stroke="#100c11" stroke-width="2"/>
+    <use href="#fw-boots-upper" fill="url(#fw-calf)"/>
+    <g fill="none">
+      <path stroke="#8f7e75" d="M132 1039Q180 1051 229 1040M335 1046Q386 1047 434 1022"/>
+      <path stroke="#08070a" stroke-width="2" d="M137 1042Q126 1116 141 1210L161 1325M342 1046Q357 1094 368 1160T428 1329M155 1415Q189 1406 219 1416M433 1411Q455 1384 501 1396"/>
+      <path stroke="#837372" stroke-dasharray="2 3" d="M141 1043Q130 1116 145 1210L165 1325M347 1047Q364 1100 373 1160T431 1328M155 1419Q189 1410 219 1420M436 1414Q455 1388 501 1400"/>
+      <path stroke="#09080b" stroke-width="4" d="M157 1323Q176 1334 210 1333M153 1350Q186 1344 208 1366M425 1325Q437 1330 479 1322M430 1352Q462 1343 491 1353M435 1371Q455 1357 485 1368"/>
+    </g>
+    <g fill="#dfcfc1" opacity=".24">
+      <path d="M151 1052Q136 1108 156 1220L155 1170L164 1188Q150 1130 151 1052M211 1066Q217 1151 205 1223Q230 1101 211 1066M155 1340Q180 1329 211 1346L184 1340ZM165 1467Q164 1432 178 1419L171 1460Z"/>
+      <path d="M359 1048L393 1190L376 1090ZM404 1044Q438 1127 454 1221L432 1079ZM428 1336L495 1327Q464 1341 428 1336M446 1380Q470 1367 492 1374L454 1376ZM456 1404Q477 1419 485 1456L459 1417Z"/>
+    </g>
+    <path fill="#fbe6ce" opacity=".54" d="M163 1476Q171 1484 185 1486Q172 1487 163 1476M497 1472Q515 1479 524 1498L516 1489Z"/>
+  </g>
+  <g id="fw-bit" fill="none" stroke="url(#fw-buckle)" stroke-width="3.4">
+    <circle cx="7" cy="7" r="6"/><circle cx="47" cy="7" r="6"/>
+    <path d="M12 7Q20 3 27 7T42 7M27 5V9"/>
+  </g>
+  <g id="loafers">
+    <!-- Sculpted apron and brass bit. -->
+    <g stroke="#120e0e" stroke-width="2">
+      <path fill="#151317" d="M146 1465Q145 1498 158 1506Q180 1520 213 1510Q232 1503 230 1471ZM432 1411L439 1458L468 1468L472 1460L483 1491Q506 1515 533 1501L535 1477Z"/>
+      <path fill="url(#fw-ink)" d="M161 1369Q158 1396 176 1403L211 1399L218 1361Q233 1376 226 1415L230 1467Q234 1504 197 1506Q146 1508 147 1471L155 1406Q153 1382 161 1369Z"/>
+      <path fill="url(#fw-ink)" d="M435 1363Q439 1396 461 1403L494 1396L494 1368Q506 1384 506 1400L532 1457Q545 1489 525 1498Q511 1504 485 1490L451 1444Q416 1426 435 1363Z"/>
+      <path fill="url(#fw-toe)" d="M160 1423L168 1394Q187 1382 211 1392L219 1423L223 1469Q223 1494 192 1495Q155 1496 154 1471Z"/>
+      <path fill="url(#fw-toe)" d="M464 1422L456 1399Q469 1384 493 1388L510 1425L529 1465Q537 1487 517 1489Q482 1489 464 1422Z"/>
+      <path fill="url(#fw-wax)" d="M154 1413Q193 1402 224 1414L228 1437Q190 1422 149 1438ZM446 1429Q465 1406 507 1409L516 1431Q487 1424 458 1448Z"/>
+    </g>
+    <g fill="none" stroke="#ac9581">
+      <path stroke-dasharray="2 3" d="M162 1440L158 1471Q160 1496 196 1491Q221 1489 219 1468L216 1439M474 1442Q494 1486 516 1485Q534 1484 519 1456L509 1435"/>
+      <path d="M149 1482Q156 1513 211 1504M477 1479Q510 1512 536 1490"/>
+    </g>
+    <path fill="#fff3e7" opacity=".56" d="M164 1474Q175 1467 192 1473L177 1471L165 1478ZM500 1468L516 1477L505 1468Z"/>
+    <use href="#fw-bit" transform="translate(161 1412)"/>
+    <use href="#fw-bit" transform="translate(455 1424) rotate(-17)"/>
+  </g>
+  <!-- Man's footwear faces slightly outwards, mirrored around x=759. -->
+  <g id="fw-runner" stroke="#746963" stroke-width="1.7">
+    <path fill="#473c35" d="M590 1486Q585 1523 670 1513L706 1462L703 1432Z"/>
+    <path fill="url(#fw-rubber)" d="M595 1450L668 1420L705 1417L705 1453Q693 1477 678 1503Q662 1519 617 1513Q577 1508 595 1450Z"/>
+    <path fill="#f2ede6" d="M634 1355Q633 1387 656 1399Q689 1396 692 1353L700 1360L706 1429L680 1478Q657 1508 608 1495Q582 1488 594 1456L615 1413Z"/>
+    <path fill="url(#fw-nappa)" d="M617 1410L635 1382Q643 1370 664 1378L678 1390L683 1460Q681 1491 643 1496Q600 1498 592 1479Q591 1456 617 1410Z"/>
+    <path fill="#d2c7ba" d="M603 1440Q632 1426 675 1450Q682 1479 657 1485Q610 1494 596 1472Z"/>
+    <path fill="url(#fw-nappa)" d="M605 1438Q627 1434 670 1450L666 1470Q621 1494 600 1466Z"/>
+    <path fill="url(#fw-rubber)" d="M631 1356Q623 1393 602 1437L615 1435L642 1386Z"/>
+    <path fill="url(#fw-nappa)" d="M691 1350Q687 1389 664 1385L655 1446L671 1451L679 1475L705 1427L703 1384L698 1353Z"/>
+    <path fill="#273047" d="M697 1364L692 1396L703 1408L703 1371Z"/>
+    <g fill="none">
+      <path stroke="#9b9189" stroke-dasharray="2 3" d="M594 1487Q623 1512 671 1494L701 1457M687 1398L698 1418L682 1450M641 1387L624 1431"/>
+      <path id="fw-lace" d="M633 1393L671 1397M627 1402L669 1408M621 1412L667 1418M616 1421L666 1429M611 1430L664 1440"/>
+      <use href="#fw-lace" stroke-width="6" stroke="#91887f"/><use href="#fw-lace" stroke-width="4" stroke="#fffdf2"/>
+      <path stroke="#fefbf6" stroke-width="4" d="M637 1387Q626 1371 653 1396Q673 1377 665 1394Q660 1398 645 1395L628 1412M653 1396L676 1422"/>
+      <path stroke="#978c80" stroke-width="2" d="M613 1449L613 1449.5M616 1459L616 1459.5M626 1451V1451.5M628 1460V1460.5M638 1453V1453.5M640 1462V1462.5M650 1455V1455.5M652 1464V1464.5"/>
+    </g>
+  </g>
+  <g id="sneakers"><use href="#fw-runner"/><use href="#fw-runner" transform="translate(1518 0) scale(-1 1)"/></g>
+  <g id="fw-boot">
+    <g stroke="#190f0d" stroke-width="2">
+      <path fill="#211717" d="M596 1466Q582 1505 607 1513Q644 1526 674 1507L685 1472L701 1464L709 1438L706 1418Z"/>
+      <path fill="#57392b" d="M593 1467Q592 1495 614 1500Q645 1510 677 1492L703 1436L708 1447L679 1505Q648 1520 611 1510Q589 1504 593 1467Z"/>
+      <path fill="#2a1b16" d="M676 1293L680 1264Q692 1257 695 1265L688 1299Z"/>
+      <path fill="url(#fw-chestnut)" d="M622 1283Q660 1295 696 1283L700 1359Q709 1386 704 1437L682 1484Q667 1513 608 1498Q576 1486 616 1419L625 1370Q618 1346 624 1324Z"/>
+      <path fill="url(#fw-gore)" d="M671 1298L691 1292L691 1356Q686 1385 674 1381Q666 1372 671 1298Z"/>
+    </g>
+    <path fill="url(#fw-oxblood)" d="M625 1364Q661 1373 682 1409L681 1481Q664 1509 608 1496Q577 1486 617 1418Z"/>
+    <g fill="none">
+      <path stroke="#321e1c" stroke-width="3" d="M626 1341Q638 1353 662 1351M628 1362Q650 1365 666 1380M622 1379Q643 1392 664 1389M619 1399Q637 1394 654 1407"/>
+      <path stroke="#e1a97a" stroke-opacity=".52" d="M625 1288Q658 1298 693 1288M629 1364Q649 1369 657 1377M619 1401Q641 1402 650 1407"/>
+      <path stroke="#c39674" stroke-dasharray="2 3" d="M666 1299Q660 1390 676 1387Q699 1385 695 1300M592 1484Q601 1513 673 1497L705 1436"/>
+      <path stroke="#190e0d" d="M676 1391Q682 1408 680 1481M680 1467L700 1434"/>
+    </g>
+    <path fill="#ffdab4" opacity=".26" d="M647 1301L652 1344L657 1303ZM605 1467Q623 1451 661 1467Q629 1460 605 1473Z"/>
+  </g>
+  <g id="chelsea"><use href="#fw-boot"/><use href="#fw-boot" transform="translate(1518 0) scale(-1 1)"/></g>
+</g>
