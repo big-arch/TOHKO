@@ -23,7 +23,13 @@
     const {section}=view,list=section.querySelector('.live-list');
     const selected=current.items.filter(i=>(section.dataset.liveFeed!=='men'||i.men)&&(view.filter==='all'||(view.filter==='ru'?i.language==='ru':i.language!=='ru')));
     const fragment=document.createDocumentFragment();
-    const covers=new Set();
+    // Also reserve the home edition's photos when filtering or refreshing in place.
+    const covers = new Set();
+    if (section.dataset.liveFeed === 'home') {
+      for (const image of document.querySelectorAll('main img[src]')) {
+        if (!section.contains(image)) covers.add(image.getAttribute('src'));
+      }
+    }
     for(const item of selected.slice(0,view.limit)){
       const article=node('article',null,'live-item');article.dataset.liveItem=item.id;
       if(item.image&&/^assets\/[a-zA-Z0-9/_\-.]+$/.test(item.image.src)&&!covers.has(item.image.src)){

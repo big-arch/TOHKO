@@ -76,6 +76,10 @@ class LiveSections(unittest.TestCase):
             self.assertEqual(markup.count('src="assets/news/cover.webp"'),1)
             self.assertIn('data-live-item="first"',markup)
             self.assertIn('data-live-item="second"',markup)
+        reserved=live.block(feed,'home','News',reserved=['assets/news/cover.webp'])
+        self.assertNotIn('src="assets/news/cover.webp"',reserved)
+        self.assertIn('data-live-item="first"',reserved)
+        self.assertIn('data-live-item="second"',reserved)
 
     def test_pipeline_checks_built_data_and_no_paid_news_stage(self):
         workflow=(ROOT/'.github/workflows/pages.yml').read_text(encoding='utf-8')

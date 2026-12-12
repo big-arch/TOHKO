@@ -46,6 +46,12 @@ class EditionTests(unittest.TestCase):
         self.assertEqual(section.count('id="fit-start"'), 1)
         for image in re.findall(r'assets/responsive/[\w-]+\.webp', section):
             self.assertTrue((edition.SITE / image).is_file(), image)
+        main = html.split('<main', 1)[1].split('</main>', 1)[0]
+        # Live cards have their own duplicate guard. Check the fixed photography independently.
+        main = re.sub(r'<!-- live-sections -->.*?<!-- /live-sections -->', '', main, flags=re.S)
+        images = re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', main)
+        self.assertGreater(len(images), 12)
+        self.assertEqual(len(images), len(set(images)), 'reused cover on the homepage')
         for group in ['style', 'fabric', 'practice']:
             self.assertEqual(html.count(f'id="issue-{group}"'), 1)
             self.assertEqual(html.count(f'aria-controls="issue-{group}"'), 1)

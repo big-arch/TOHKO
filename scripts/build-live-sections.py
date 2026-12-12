@@ -75,9 +75,9 @@ def render_item(item, show_image=True):
             + f'<a class="live-link" href="{H(item["url"])}"{external}>{"Читать на ТОНКО →" if item["ready"] else "Открыть через Google News ↗" if item.get("via") else "Полный текст у источника ↗"}</a></article>')
 
 
-def block(data, audience, title):
+def block(data, audience, title, reserved=()):
     items = [p for p in data['items'] if audience != 'men' or p['men']]
-    covers = set()
+    covers = set(reserved)
     cards = []
     for item in items[:6]:
         image = item['image']
@@ -106,7 +106,7 @@ def build():
                '<p class="live-photo-status"></p><div class="live-photos">' + ''.join(
                    f'<figure><a href="lookbook.html?filter=updates#photo-{p["id"]}"><img src="{H(p["image"])}" alt="{H(p["alt"])}" width="{p["width"]}" height="{p["height"]}" loading="lazy" srcset="{H(p.get("srcset", ""))}" sizes="(max-width:700px) 45vw, 30vw"></a><figcaption>{H(p["author"])} · {publication_markup(p.get("publishedAt"))}</figcaption></figure>' for p in data['photos'][:3])
                + '</div><a class="live-link" href="lookbook.html?filter=updates#photo-collection">Все поступления →</a></section>')
-    sections = {'index.html': block(data, 'home', 'Читайте на ТОНКО'),
+    sections = {'index.html': None,
                 'journal.html': block(data, 'journal', 'Новые публикации'),
                 'men.html': block(data, 'men', 'Новое о мужском гардеробе'), 'lookbook.html': gallery}
     seed = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
@@ -119,7 +119,10 @@ def build():
         text = re.sub(r'<script src="live-sections\.js[^"]*"[^>]*></script>|<link rel="stylesheet" href="live-sections\.css[^"]*">', '', text)
         if filename == 'index.html':
             anchor = '<div class="news-toolbar">'
-            # A secondary free source feed belongs to the existing fashion section.
+            # Reserve the homepage's own photography before placing the news feed.
+            main = text.split('<main', 1)[1].split('</main>', 1)[0]
+            reserved = re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', main)
+            content = block(data, 'home', 'Читайте на ТОНКО', reserved)
             content = content.replace('class="portal-container live-section"', 'class="live-section live-home"')
             if anchor not in text:
                 raise ValueError('Fashion feed insertion point missing')
