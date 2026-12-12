@@ -129,7 +129,140 @@ def archive_article(journal, item):
     return article(journal, title, item["lead"], item["image"], template("one-from-the-archive", values))
 
 
+def inspiration_data():
+    stories = json.loads((TEMPLATES / "inspiration.json").read_text("utf-8"))
+    for key, story in stories.items():
+        story.update(json.loads((TEMPLATES / f"inspire-{key}.json").read_text("utf-8")))
+        words = len(story["lead"].split()) + sum(len(p.split()) for _, ps in story["chapters"] for p in ps)
+        story.update(url=f"inspire-{key}.html", minutes=str((words + 159) // 160))
+    return stories
+
+
+STORIES = inspiration_data()
+for key, meta in json.loads((TEMPLATES / "inspiration-media.json").read_text("utf-8")).items():
+    if "sizes" in meta:
+        meta["responsive"] = [{"src": f"assets/inspiration/{key}-{w}.webp", "width": w} for w in meta["sizes"]]
+    else:
+        meta["responsive"] = [{"src": meta["image"], "width": meta["width"]}]
+    MEDIA[key] = meta
+
+
+def photo_credit(key):
+    meta = MEDIA[key]
+    link = f'<a href="{escape(meta["source"])}" target="_blank" rel="noopener">{escape(meta["author"])} ↗</a>'
+    if isinstance(meta.get("license"), list):
+        label, url = meta["license"]
+        link += f' · <a href="{escape(url)}" target="_blank" rel="license noopener">{escape(label)}</a>'
+    return link
+
+
+def story_photo(key, caption, eager):
+    label = escape(MEDIA[key]["alt"])
+    return f'''<figure class="inspire-photo" data-image="{key}">
+      <a href="{MEDIA[key]['image']}" aria-label="Открыть оригинал. {label}" target="_blank" rel="noopener">
+        {photo(key, eager)}<span>Оригинал ↗</span>
+      </a>
+      <figcaption>{escape(caption)} {photo_credit(key)}</figcaption>
+    </figure>'''
+
+
+def inspiration_shelf():
+    links = []
+    for story in STORIES.values():
+        links.append(f'''<a href="{story['url']}"><div>{photo(story["portrait"])}</div>
+          <p>{escape(story["era"])}</p><h3>{escape(story["title"])}</h3>
+          <span>{escape(story["name"])} · {story["minutes"]} мин →</span></a>''')
+    return f'''<section class="portal-container inspire-shelf" id="inspiration" aria-labelledby="inspire-title">
+      <h2 id="inspire-title">Истории <em>вдохновения</em></h2>
+      <div class="inspire-list">{"".join(links)}</div></section>'''
+
+
+def inspiration_cover(keys, category, jump, jump_title):
+    buttons, pages, alternatives = [], [], []
+    for n, key in enumerate(keys):
+        story = STORIES[key]
+        src, url, name = story["cover"], story["url"], escape(story["name"])
+        title, teaser = escape(story["title"]), escape(story["teaser"])
+        label = f'<span>{escape(story["coverLabel"])}</span>' if story.get("coverLabel") else ""
+        mobile_portrait = ""
+        if key == "quant":
+            # Two upright archive frames fit the horizontal phone cover without cropping the skirt.
+            portrait = photo(story["portrait"]).replace('loading="lazy"', 'loading="lazy" class="inspire-diptych"')
+            mobile_portrait = portrait + '<span class="inspire-diptych">Мэри Куант, 1966</span>'
+        buttons.append(f'<button type="button" aria-pressed="{str(n == 0).lower()}" aria-controls="feature-{key}">{name}</button>')
+        pages.append(f'''<article id="feature-{key}" class="inspire-panel" {'hidden' if n else ''}>
+          <div class="inspire-blurb"><p class="inspire-era">{escape(story['era'])}</p>
+            <h2>{title}</h2><p>{teaser}</p>
+            <a class="inspire-read" href="{url}">Читать историю <span>· {story["minutes"]} мин</span> →</a>
+          </div>
+          <figure class="inspire-visual" data-image="{src}">
+            <a href="{url}" tabindex="-1" aria-hidden="true">{mobile_portrait}{photo(src, n == 0)}{label}</a>
+            <figcaption>{photo_credit(src)}</figcaption>
+          </figure>
+        </article>''')
+        alternatives.append(f'<a href="{url}">{title} →</a>')
+    return f'''<section class="portal-container inspire-cover" id="inspiration">
+      <div class="inspire-heading"><p class="portal-eyebrow">{category} · ТОНКО</p>
+        <h1>Истории <em>вдохновения</em></h1>
+        <div class="inspire-pick" role="group" aria-label="Выбрать историю" hidden>{"".join(buttons)}</div>
+      </div>
+      <div class="inspire-pages" aria-live="polite">{"".join(pages)}</div>
+      <div class="inspire-jump"><a href="#{jump}">{jump_title} ↓</a><a href="journal.html#inspiration">Все истории →</a></div>
+      <noscript>{" ".join(alternatives[1:])}</noscript>
+    </section>'''
+
+
+def cover_page(page, *args):
+    # Both legacy page builders can recreate the old intro before this step.
+    intro = r'<section class="(?:editorial-intro portal-container(?: history-intro)?|portal-container inspire-cover)"[^>]*>.*?</section>'
+    if len(re.findall(intro, page, re.S)) != 1:
+        raise ValueError("Expected one introductory spread")
+    return re.sub(intro, lambda _: inspiration_cover(*args), page, count=1, flags=re.S)
+
+
+def inspiration_article(journal, key, following):
+    story, other = STORIES[key], STORIES[following]
+    contents, chapters = [], []
+    for index, (title, paragraphs) in enumerate(story["chapters"]):
+        anchor = "section-" + ("one", "two", "three", "four")[index]
+        contents.append(f'<a href="#{anchor}">{escape(title)}</a>')
+        body = "".join(f'<p>{escape(p)}</p>' for p in paragraphs)
+        chapters.append(f'<section class="story-section" id="{anchor}" data-reading-section>'
+                        f'<p class="section-number">{index+1:02}</p><h2>{escape(title)}</h2>{body}</section>')
+        if index == 1 and story.get("inset"):
+            chapters.append(story_photo(story["inset"], story["insetCaption"], False))
+    sources = "".join(f'<li><a href="{escape(url)}" target="_blank" rel="noopener">{escape(title)} ↗</a></li>'
+                      for title, url in story["sources"])
+    values = {k: escape(story[k]) for k in ("title", "minutes", "lead", "era", "question", "reveal")}
+    parent = "history" if story["topic"] == "История" else "business"
+    values.update(key=key, contents="".join(contents), chapters="".join(chapters), sources=sources,
+                  cover=story_photo(story["image"], story["caption"], True),
+                  back=parent+".html#feature-"+key, back_label=story["topic"]+" · Истории вдохновения",
+                  try_label=escape(story["link"][0]), try_link=escape(story["link"][1]),
+                  next_link=other["url"], next_title=escape(other["title"]))
+    page = article(journal, story["title"], story["teaser"], MEDIA[story["image"]]["image"],
+                   template("inspiration", values))
+    scripts = (f'<script src="{versioned("data/inspiration.js")}"></script>'
+               f'<script src="{versioned("experience.js")}" defer></script>')
+    return before(page, '</body>', scripts)
+
+
+def inspiration_index():
+    entries = [{"id": "inspire-"+key, "title": s["title"], "short": s["name"], "theme": s["topic"],
+                "description": s["teaser"], "keywords": "Истории вдохновения "+s["tags"], "url": s["url"]} for key, s in STORIES.items()]
+    # Keep the six rolling editorials and the permanent features in separate source collections.
+    save(SITE / "data/inspiration.js", "window.TONKO_JOURNAL = (window.TONKO_JOURNAL || []).concat(" +
+         json.dumps(entries, ensure_ascii=False, indent=2) + ");\n")
+
+
+def index_before(page, script):
+    page = clear_block(page, "inspiration-index")
+    ref = f'<script src="{versioned("data/inspiration.js")}"></script>'
+    return before(page, '<script src="' + script, block("inspiration-index", ref))
+
+
 def build():
+    inspiration_index()
     journal_path = SITE / "journal.html"
     journal = clear_block(journal_path.read_text("utf-8"), "journal-series")
     covers = f'''<section class="portal-container journal-series" id="journal-series" aria-labelledby="series-title">
@@ -140,7 +273,29 @@ def build():
   </div></section>'''
     end = journal.index("</section>", journal.index('<section class="journal-cover')) + len("</section>")
     journal = assets(journal[:end] + block("journal-series", covers) + journal[end:], False)
+    journal = index_before(journal, "experience.js")
+    journal = re.sub(r'(<nav class="experience-nav[^>]*>)<a href="journal\.html">Журнал</a>',
+                     r'\1<a href="#inspiration">Истории вдохновения</a>', journal, count=1)
+    journal = clear_block(journal, "inspiration-shelf")
+    journal = before(journal, "<!-- /journal-series -->", block("inspiration-shelf", inspiration_shelf()))
     save(journal_path, journal)
+
+    search_path = SITE / "search.html"
+    search = index_before(search_path.read_text("utf-8"), "tools.js")
+    if "<option>Журнал</option>" not in search:
+        search = search.replace("<option>Бренд</option>", "<option>Журнал</option><option>Бренд</option>", 1)
+    save(search_path, search)
+    history_path = SITE / "history.html"
+    history = cover_page(history_path.read_text("utf-8"), ("quant", "gant"), "История колготок",
+                         "brand-archive", "Хронология марок")
+    # Align the section navigation on both landing pages below the story.
+    history = re.sub(r'<div class="portal-topline">Историческая хроника[^<]*</div>', '', history, count=1)
+    history = re.sub(r'(<nav class="experience-nav[^>]*>.*?</nav>)(<section class="portal-container inspire-cover".*?</section>)',
+                     r'\2\1', history, count=1, flags=re.S)
+    save(history_path, assets(history, True))
+    keys = list(STORIES)
+    for key, following in zip(keys, keys[1:] + keys[:1]):
+        save(SITE / STORIES[key]["url"], inspiration_article(journal, key, following))
 
     wear = template("five-wears", {"wear_photo": photo("wolford-3", True), "wear_credit": MEDIA["wolford-3"]["source"],
                                    "wear_days": wear_days(), "wear_uploads": wear_uploads()})
@@ -155,6 +310,8 @@ def build():
     business = before(business, '<a href="#business-cases">', block("industry-contents", links))
     dossier = template("industry", {"factory_photo": photo("swedish-factory"), "factory_credit": MEDIA["swedish-factory"]["source"]})
     business = before(business, '<section class="portal-container business-cases"', block("industry-dossier", dossier))
+    business = cover_page(business, ("snag", "spanx"), "Индустрия и бизнес",
+                          "business-chain", "Как устроен бизнес")
     save(path, assets(business, True))
     print("Journal series and industry dossier built.")
 

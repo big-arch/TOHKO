@@ -242,7 +242,7 @@
     ];
     const entries = [
       ...(window.TONKO_VIDEOS || []).map(v=>({title:v.title,text:v.description+' '+v.author+' '+v.originalTitle,url:'videos.html?video='+v.id,kind:'Видео'})),
-      ...(window.TONKO_JOURNAL || []).map(s=>({title:s.title,text:s.description+' '+s.short+' '+s.theme,url:s.url,kind:'Журнал'})),
+      ...(window.TONKO_JOURNAL || []).map(s=>({title:s.title,text:s.description,keywords:[s.short,s.theme,s.keywords].join(' '),url:s.url,kind:'Журнал'})),
       ...pages.map(([title,text,url,kind]) => ({title,text,url,kind})),
       ...brands.map((item) => ({title:item.name,text:`${item.summary} ${item.models.map((model) => model.name).join(' ')}`,url:`brand.html?brand=${item.slug}`,kind:'Бренд'})),
       ...business.map((item) => ({title:`${item.name} · ${item.company}`,text:`${item.story} ${item.figure}`,url:`business.html#profile-${item.id}`,kind:'Бизнес'})),
@@ -250,8 +250,8 @@
     ];
     const render = () => {
       const query = input.value.trim().toLowerCase();
-      const list = entries.filter((entry) => (type.value === 'all' || entry.kind === type.value) && (!query || `${entry.title} ${entry.text}`.toLowerCase().includes(query))).slice(0,40);
-      count.textContent = query ? `Найдено ${list.length} результатов` : `Популярные материалы и страницы`;
+      const list = entries.filter((entry) => (type.value === 'all' || entry.kind === type.value) && (!query || `${entry.title} ${entry.text} ${entry.keywords || ""}`.toLowerCase().includes(query))).slice(0,40);
+      count.textContent = query ? `Показано материалов · ${list.length}` : `Популярные материалы и страницы`;
       results.innerHTML = list.map((entry) => `<a class="search-result" href="${entry.url}"><span class="portal-chip">${entry.kind}</span><h2>${entry.title}</h2><p>${entry.text.length > 240 ? `${entry.text.slice(0,240)}…` : entry.text}</p><span class="tool-link">Открыть материал <i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>`).join('');
     };
     input.addEventListener('input',render);

@@ -18,7 +18,9 @@ class JournalSeriesTests(unittest.TestCase):
     def test_rebuild_preserves_neighbouring_feed_and_emits_each_object_once(self):
         with tempfile.TemporaryDirectory() as directory:
             site = Path(directory)
-            for name in ("journal.html", "business.html", "journal-series.js", "journal-series.css"):
+            (site / "data").mkdir()
+            for name in ("journal.html", "history.html", "business.html", "search.html", "experience.js",
+                         "journal-series.js", "journal-series.css"):
                 shutil.copyfile(series.SITE / name, site / name)
             journal_path = site / "journal.html"
             # A feed builder may replace the whole early section before this collection is rebuilt.
@@ -38,6 +40,40 @@ class JournalSeriesTests(unittest.TestCase):
             for anchor in ("factory-floor", "private-label", "batch-plan", "unit-economics"):
                 self.assertEqual(industry.count(f'id="{anchor}"'), 1)
                 self.assertIn(f'href="#{anchor}"', industry)
+            history = (site / "history.html").read_text("utf-8")
+            search = (site / "search.html").read_text("utf-8")
+            index = (site / "data/inspiration.js").read_text("utf-8")
+            self.assertEqual(index.count("Истории вдохновения"), len(series.STORIES))
+            self.assertIn('href="#inspiration"', journal)
+            self.assertLess(history.index('id="inspiration"'), history.index('class="experience-nav'))
+            for page in (journal, history, industry):
+                self.assertEqual(page.count('id="inspiration"'), 1)
+            for page, script in ((journal, "experience.js"), (search, "tools.js")):
+                self.assertEqual(page.count('src="data/inspiration.js'), 1)
+                self.assertLess(page.index('src="data/inspiration.js'), page.index('src="' + script))
+            self.assertEqual(search.count("<option>Журнал</option>"), 1)
+            for key, story in series.STORIES.items():
+                front = history if story["topic"] == "История" else industry
+                self.assertEqual(front.count(f'id="feature-{key}"'), 1)
+                self.assertEqual(front.count(f'aria-controls="feature-{key}"'), 1)
+                self.assertIn(story["url"], front)
+                self.assertEqual(journal.count('href="' + story["url"] + '"'), 1)
+                self.assertEqual(index.count(story["url"]), 1)
+                article = (site / story["url"]).read_text("utf-8")
+                self.assertIn(f'data-reader="inspire-{key}"', article)
+                self.assertIn(f'.html#feature-{key}"', article)
+                self.assertEqual(article.count('data-reading-section'), 4)
+                self.assertEqual(article.count('id="article-sources"'), 1)
+                self.assertIn(story["sources"][0][1], article)
+                self.assertIn(story["question"], article)
+                self.assertNotIn("{{", article)
+                for field in ("image", "inset", "portrait", "cover"):
+                    if field not in story:
+                        continue
+                    media = series.MEDIA[story[field]]
+                    self.assertTrue((series.SITE / media["image"]).is_file())
+                    for desc in media["responsive"]:
+                        self.assertTrue((series.SITE / desc["src"]).is_file())
             for obj in series.ARCHIVE:
                 article = (site / (obj["slug"] + ".html")).read_text("utf-8")
                 self.assertEqual(article.count('id="archive-viewer"'), 1)

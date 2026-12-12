@@ -1,0 +1,59 @@
+{
+  "quant": {
+    "topic": "История",
+    "cover": "show",
+    "portrait": "mary",
+    "image": "mary",
+    "inset": "show",
+    "caption": "Мэри Куант в аэропорту Схипхол, 16 декабря 1966 года.",
+    "insetCaption": "На показе Мэри Куант в Утрехте, 24 марта 1969 года. На повороте видно, как короткая юбка работает вместе с колготками.",
+    "link": [
+      "Попробовать цвет в примерочной",
+      "fitting.html?tone=cherry&cut=mini&den=40&print=plain"
+    ],
+    "tags": "Mary Quant Лондон мини-юбка цветные колготки Bazaar сетка",
+    "coverLabel": "Показ Мэри Куант · Утрехт, 1969"
+  },
+  "gant": {
+    "topic": "История",
+    "cover": "ad",
+    "portrait": "ad",
+    "image": "ad",
+    "caption": "Panti-Legs в студенческой газете The Cornell Daily Sun, 23 марта 1961 года. Внизу указаны цены для пар со швом и без него.",
+    "link": [
+      "Сравнить две конструкции на фото",
+      "guide.html#photo-lab"
+    ],
+    "tags": "Ганты Glen Raven Panti-Legs США изобретение колготок чулки ластовица"
+  },
+  "snag": {
+    "topic": "Бизнес",
+    "cover": "snag-style",
+    "portrait": "snag-portrait",
+    "image": "snag-portrait",
+    "inset": "snag-style",
+    "caption": "Бри Рид, основательница Snag. Портрет из материала бренда о руководительницах компании.",
+    "insetCaption": "Шорты, высокие сапоги и коричневые колготки. Современная съёмка Snag из публикации о том, в какой одежде нам удобно.",
+    "link": [
+      "Рассчитать партию по размерам",
+      "business.html#batch-plan"
+    ],
+    "tags": "Snag Brie Read Бри Рид размеры сообщество клиенты производство предзаказ",
+    "coverLabel": "Съёмка Snag"
+  },
+  "spanx": {
+    "topic": "Бизнес",
+    "cover": "spanx-hosiery",
+    "portrait": "sara-blakely",
+    "image": "sara-blakely",
+    "inset": "spanx-hosiery",
+    "caption": "Сара Блейкли, основательница SPANX. Портрет из интервью Virgin.",
+    "insetCaption": "Современные колготки SPANX с плотным верхом. На бедре видна граница между двумя участками вязки. На фото модель со стопой.",
+    "link": [
+      "Посчитать, что остаётся с продажи",
+      "business.html#unit-economics"
+    ],
+    "tags": "SPANX Sara Blakely Блейкли первая продажа корректирующие колготки патент",
+    "coverLabel": "Модель из каталога SPANX"
+  }
+}

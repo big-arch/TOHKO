@@ -1,0 +1,56 @@
+{
+  "mary": {
+    "image": "assets/inspiration/mary.jpg",
+    "alt": "Мэри Куант с пальто на плече в коротком платье и сапогах",
+    "width": 2406,
+    "height": 3648,
+    "sizes": [
+      360,
+      800,
+      1280
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Aankomst_Mary_Quant_(Engelse_mode-koningin)_op_Schiphol,_Bestanddeelnr_919-8890.jpg",
+    "author": "Jack de Nijs / Anefo · Nationaal Archief, 919-8890",
+    "license": [
+      "CC0 1.0",
+      "https://creativecommons.org/publicdomain/zero/1.0/"
+    ]
+  },
+  "show": {
+    "image": "assets/inspiration/show.jpg",
+    "alt": "Модель поворачивается на показе Мэри Куант в мини-юбке и колготках",
+    "width": 1500,
+    "height": 2000,
+    "sizes": [
+      360,
+      800,
+      1280
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Twirling_model_in_miniskirt_and_tights_at_Mary_Quant_fashion_show,_Utrecht,_24_March_1969_crop.jpg",
+    "author": "Jack de Nijs / Anefo · Nationaal Archief, фрагмент из Wikimedia Commons",
+    "license": [
+      "CC BY-SA 3.0 NL",
+      "https://creativecommons.org/licenses/by-sa/3.0/nl/"
+    ]
+  },
+  "ad": {
+    "image": "assets/inspiration/ad.png",
+    "alt": "Реклама Panti-Legs с рисунками повседневной одежды и ценами в долларах",
+    "width": 527,
+    "height": 781,
+    "sizes": [
+      360,
+      527
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Panti-Legs_advertisement.png",
+    "author": "The Cornell Daily Sun · Wikimedia Commons, общественное достояние в США"
+  },
+  "snag-style": {
+    "image": "assets/news/snag-clothing-comfort.webp",
+    "alt": "Модель Snag в коричневых колготках, шортах и высоких сапогах",
+    "width": 1222,
+    "height": 1800,
+    "source": "https://snagtights.com/blogs/news/clothing-as-a-safe-space",
+    "author": "Snag · Clothing as a Safe Space"
+  }
+}

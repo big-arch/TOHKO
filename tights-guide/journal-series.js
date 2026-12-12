@@ -296,6 +296,41 @@
     });
   }
 
+  function initInspiration() {
+    const cover = document.querySelector('.inspire-cover');
+    if (!cover) return;
+    const picker = cover.querySelector('.inspire-pick');
+    const buttons = Array.from(picker.querySelectorAll('button'));
+    const panels = buttons.map(b => document.getElementById(b.getAttribute('aria-controls')));
+    const select = (index) => {
+      buttons.forEach((b, i) => {
+        b.setAttribute('aria-pressed', String(index === i));
+        panels[i].hidden = index !== i;
+      });
+    };
+    buttons.forEach((button, i) => {
+      button.addEventListener('click', () => {
+        select(i);
+        history.replaceState(history.state, '', '#' + panels[i].id);
+      });
+      button.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        const next = buttons[(i + (event.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length];
+        next.focus();
+        next.click();
+      });
+    });
+    const sync = () => {
+      const index = panels.findIndex(p => location.hash === '#' + p.id);
+      if (index >= 0) select(index);
+    };
+    picker.hidden = false;
+    sync();
+    window.addEventListener('hashchange', sync);
+  }
+
+  initInspiration();
   initArchive();
   initBatch();
   initDiary();

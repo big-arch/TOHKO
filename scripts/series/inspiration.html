@@ -1,0 +1,37 @@
+<div class="reader-progress" role="progressbar" aria-label="Прочитано" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+<article class="inspire-article" data-reader="inspire-{{key}}">
+  <header class="portal-container story-cover">
+    <div>
+      <a class="experience-back" href="{{back}}">← {{back_label}}</a>
+      <p class="portal-eyebrow">{{era}} · {{minutes}} мин чтения</p>
+      <h1>{{title}}</h1>
+      <p class="editorial-lead">{{lead}}</p>
+      <p class="story-byline">Редакция ТОНКО · <time datetime="2026-12-12">12 декабря 2026</time></p>
+      <a class="reader-resume" hidden href="#section-one">Продолжить с сохранённого места ↓</a>
+    </div>
+    {{cover}}
+  </header>
+  <div class="reader-layout portal-container">
+    <aside class="reader-aside">
+      <nav aria-label="Оглавление истории">{{contents}}<a href="#article-sources">Источники</a></nav>
+      <div class="reader-size" role="group" aria-label="Размер текста">
+        <button type="button" aria-pressed="true" data-reading-size="normal" aria-label="Обычный текст">А</button>
+        <button type="button" aria-pressed="false" data-reading-size="large" aria-label="Увеличенный текст">А+</button>
+      </div>
+      <p class="experience-small">Место чтения сохраняется в этом браузере.</p>
+    </aside>
+    <div class="story-prose">
+      {{chapters}}
+      <aside class="inspire-turn">
+        <p class="portal-eyebrow">Ваша очередь</p>
+        <h2>{{question}}</h2>
+        <details><summary>Идея для проверки</summary><p>{{reveal}}</p><a href="{{try_link}}">{{try_label}} →</a></details>
+      </aside>
+      <section id="article-sources" class="story-sources"><h2>Источники истории</h2><ol>{{sources}}</ol></section>
+    </div>
+  </div>
+</article>
+<nav class="portal-container inspire-follow" aria-label="Продолжить чтение">
+  <a href="journal.html#inspiration">Все истории вдохновения</a>
+  <a href="{{next_link}}">{{next_title}} →</a>
+</nav>
