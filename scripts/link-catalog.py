@@ -21,7 +21,7 @@ def main():
     catalogue = json.loads((SITE / 'data/catalog.json').read_text('utf-8'))
     items = catalogue['items']
     count, brands = len(items), len({item['brand'] for item in items})
-    entry = f'''<!-- tonko-catalog --><section class="portal-container home-looks home-catalog"><div class="looks-heading"><div><p class="portal-eyebrow">Модели. Бренды. Цены.</p><h2>Найти свою пару.</h2></div><p>{count} моделей, {brands} брендов. Колготки и чулки из каталога «Лоретты»: сравните плотность, выберите ценовой диапазон и рассмотрите фотографии. Рядом с ценой в рублях — справочная сумма в долларах.</p></div><a class="experience-text-link" href="catalog.html">Каталог колготок и чулок →</a></section><!-- /tonko-catalog -->'''
+    entry = f'''<!-- tonko-catalog --><section class="portal-container home-looks home-catalog"><div class="looks-heading"><div><p class="portal-eyebrow">Модели. Бренды. Цены.</p><h2>Найти свою пару.</h2></div><p>Моделей в каталоге «Лоретты» — {count}, брендов — {brands}. Сравните плотность и рисунок, задайте диапазон цен и сохраните понравившиеся пары.</p></div><a class="experience-text-link" href="catalog.html">Каталог колготок и чулок →</a></section><!-- /tonko-catalog -->'''
     for path in SITE.glob('*.html'):
         old = path.read_text('utf-8')
         text = old
@@ -54,4 +54,7 @@ def main():
 
 
 if __name__ == '__main__':
+    import edition
+
     main()
+    edition.mount()

@@ -1,0 +1,32 @@
+<header class="portal-header">
+  <div class="portal-nav-shell issue-bar">
+    <div class="issue-tools">
+      <button class="portal-menu-toggle" data-nav-toggle type="button" aria-controls="issue-menu" aria-expanded="false" aria-haspopup="dialog" aria-label="Открыть меню">
+        <svg viewBox="0 0 28 20" width="27" height="20" aria-hidden="true"><path d="M1 6h26M1 14h26"/></svg>Меню
+      </button>
+      <a href="journal.html">Журнал</a><a href="catalog.html">Каталог</a><a href="lookbook.html">Галерея</a>
+    </div>
+    <a class="portal-logo" href="index.html" aria-label="ТОНКО, главная">ТОНКО</a>
+    <div class="issue-tools">
+      <a href="guide.html">Как выбрать</a><a href="fitting.html">Примерочная</a>
+      <a class="issue-icon" href="search.html" aria-label="Поиск" title="Поиск"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg></a>
+      <a class="issue-icon" href="wardrobe.html" aria-label="Избранное" title="Избранное"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.9 13C-2.5 6.4 6.5-1 12 5.6 17.5-1 26.5 6.4 20.1 13Z"/></svg></a>
+    </div>
+    <dialog id="issue-menu" aria-label="Разделы ТОНКО">
+      <div class="issue-menu-head">
+        <button type="button" data-menu-close aria-label="Закрыть меню" autofocus><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m3 3 18 18M3 21 21 3"/></svg>Закрыть</button>
+        <a class="portal-logo" href="index.html" aria-label="ТОНКО, главная">ТОНКО</a>
+      </div>
+      <div class="issue-directory">
+        <div>
+          {{nav}}
+          <div class="issue-more"><a href="fitting.html">Примерочная</a><a href="wardrobe.html">Избранное</a><a href="five-wears.html">После пяти носок</a><a href="history.html">История</a><a href="textures.html">Под лупой</a><a href="one-from-the-archive.html">Одна вещь из архива</a></div>
+        </div>
+        <a class="issue-pick" href="read-patterns.html">
+          <img src="assets/responsive/ss-argyle-960.webp" loading="lazy" alt="Ромбы и чёрная классика, Swedish Stockings" width="960" height="540">
+          <span>Как носить узор <b aria-hidden="true">↗</b></span>
+        </a>
+      </div>
+    </dialog>
+  </div>
+</header>

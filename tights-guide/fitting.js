@@ -54,9 +54,9 @@
       for (const item of zoom.children) item.setAttribute('aria-pressed', String(item.dataset.crop === key));
       original.style.transformOrigin = points[key];
       home.classList.toggle('is-detail', key !== 'all');
-      original.sizes = key === 'all' ? '(max-width: 540px) 100vw, 50vw' : '1200px';
+      original.sizes = key === 'all' ? '(max-width: 760px) 100vw, 58vw' : '1200px';
       link.href = 'fitting.html' + (key === 'all' ? '' : '?print=' + key);
-      link.textContent = key === 'all' ? 'Открыть примерочную →' : 'Примерить ' + ({dot:'горошек',net:'сетку',star:'звёзды'})[key] + ' →';
+      link.textContent = key === 'all' ? 'Открыть примерочную' : 'Примерить ' + ({dot:'горошек',net:'сетку',star:'звёзды'})[key];
     });
     return;
   }

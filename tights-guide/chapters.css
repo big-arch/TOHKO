@@ -1,0 +1,153 @@
+/* Внутренние разделы ТОНКО. У каждого раздела остаётся собственная сетка. */
+:where(body:not(.tonko-home)) main {
+  --chapter-rule: #d6d2cf;
+  --chapter-mat: #efede9;
+  --chapter-wine: var(--portal-wine, #762338);
+  --edit-ink: #171616;
+  --edit-line: var(--chapter-rule);
+  --edit-muted: #595654;
+  --edit-soft: var(--chapter-mat);
+  --exp-line: var(--chapter-rule);
+  --exp-muted: var(--edit-muted);
+  --exp-wine: var(--chapter-wine);
+  --video-ink: var(--edit-ink);
+  --video-line: var(--chapter-rule);
+  --video-muted: var(--edit-muted);
+  --video-paper: #f8f7f4;
+  --video-accent: var(--chapter-wine);
+}
+
+/* Обложки */
+:where(body:not(.tonko-home)) main :is(.catalog-intro, .pack-intro, .editorial-intro,
+  .video-intro, .journal-cover, .studio-hero, .gallery-feature, .story-cover, .series-cover,
+  .portal-page-hero, .tool-hero) .portal-eyebrow::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 2.6em;
+  height: 1px;
+  background: currentColor;
+}
+:where(body:not(.tonko-home)) main :is(.journal-cover, .studio-hero) h1 em,
+:where(body:not(.tonko-home)) main :is(.gallery-feature, .editorial-intro, .portal-page-hero) h1:has(br)::first-line {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -.025em;
+  color: var(--chapter-wine);
+}
+:where(body:not(.tonko-home)) main :is(.gallery-feature, .journal-cover, .studio-hero) {
+  padding-block: clamp(30px, 4vw, 62px);
+}
+:where(body:not(.tonko-home)) main :is(.catalog-intro, .pack-intro, .video-intro) {
+  padding-block: clamp(30px, 4vw, 62px) clamp(24px, 3vw, 40px);
+}
+:where(body:not(.tonko-home)) main :is(.catalog-intro, .pack-intro, .video-intro) h1 {
+  max-width: none;
+  font-size: clamp(34px, 5.7vw, 84px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+:where(body:not(.tonko-home)) main :is(.editorial-intro, .journal-cover, .studio-hero, .story-cover) h1 {
+  overflow-wrap: anywhere;
+}
+:where(body:not(.tonko-home)) main :is(.story-cover h1, .live-item h3, .journal-row h2,
+  .video-feature-copy h2, .reading-section h2, .men-look-intro h2) {
+  text-wrap: balance;
+  line-height: 1.18;
+}
+:where(body:not(.tonko-home)) main :is(.chapter-nav, .experience-nav) a {
+  text-underline-offset: .45em;
+  text-decoration-thickness: 1px;
+}
+:where(body:not(.tonko-home)) main :is(.chapter-nav, .experience-nav, .journal-row, .live-item) a:hover {
+  color: var(--chapter-wine);
+}
+
+@media (min-width: 1060px) {
+  :where(body:not(.tonko-home)) main .editorial-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    column-gap: 5%;
+    align-items: end;
+    padding-block: clamp(48px, 5vw, 76px);
+  }
+  :where(body:not(.tonko-home)) main .editorial-intro .portal-eyebrow { grid-column: 1 / -1; }
+  :where(body:not(.tonko-home)) main .editorial-intro h1 {
+    max-width: none;
+    margin: 0;
+    font-size: clamp(50px, 4.9vw, 68px);
+  }
+  :where(body:not(.tonko-home)) main .editorial-intro .editorial-lead {
+    margin: 0;
+    padding-block: 18px 4px;
+    border-top: 1px solid var(--chapter-rule);
+    font-size: 16px;
+  }
+  :where(body:not(.tonko-home)) main .journal-row { grid-template-columns: 31% minmax(0, 1fr); gap: 5%; }
+  :where(body:not(.tonko-home)) main .journal-thumb img { height: auto; aspect-ratio: 6/5; }
+  :where(body:not(.tonko-home)) main .catalog-image { height: clamp(300px, 25vw, 370px); }
+}
+
+/* Фотографии, подписи и поля выбора */
+:where(body:not(.tonko-home)) main :is(.catalog-image, .pack-open, .gallery-open, .studio-hero figure img,
+  .editorial-update-card > img, .editorial-practice, .live-item > img) {
+  background-color: var(--chapter-mat);
+}
+:where(body:not(.tonko-home)) main :is(.gallery-feature-image, .gallery-open, .pack-open) { overflow: hidden; }
+:where(body:not(.tonko-home)) main :is(.catalog-brand, .pack-card > p, .video-card-meta, .live-meta) {
+  color: var(--chapter-wine);
+  letter-spacing: .09em;
+}
+:where(body:not(.tonko-home)) main :is(.gallery-item h2, .catalog-card h3, .pack-card h3) {
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+:where(body:not(.tonko-home)) main :is(.catalog-tools, .pack-tools, .video-search-row) :is(input, select) {
+  background-color: #fff;
+  color: var(--edit-ink);
+  border-color: var(--chapter-rule);
+  border-radius: 0;
+}
+:where(body:not(.tonko-home)) main :is(.catalog-tools, .pack-tools) label { color: var(--edit-muted); }
+:where(body:not(.tonko-home)) main :is(.catalog-tools, .pack-tools, .video-search-row) :is(input, select):focus-visible {
+  outline: 2px solid var(--chapter-wine);
+  outline-offset: 2px;
+}
+:where(body:not(.tonko-home)) main :is(.editorial-filters, .journal-filters, .live-filters, .video-filters,
+  .route-options, .studio-compare-options) button[aria-pressed="true"],
+:where(body:not(.tonko-home)) main .studio-options input:checked + span {
+  background-color: var(--chapter-wine);
+  border-color: var(--chapter-wine);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(body:not(.tonko-home)) main :is(.editorial-filters, .journal-filters, .live-filters, .video-filters,
+    .route-options, .studio-compare-options) button {
+    transition: background-color .16s, border-color .16s, color .16s;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :where(body:not(.tonko-home)) main :is(.gallery-open, .gallery-feature-image, .catalog-image, .pack-open) img {
+    transition: transform .55s cubic-bezier(.22, 1, .36, 1);
+  }
+  :where(body:not(.tonko-home)) main :is(.gallery-open, .gallery-feature-image, .catalog-open, .pack-open):hover img {
+    transform: scale(1.035);
+  }
+}
+@media (max-width: 540px) {
+  :where(body:not(.tonko-home)) main .journal-cover h1 { font-size: clamp(43px, 12vw, 58px); }
+  :where(body:not(.tonko-home)) main .studio-hero h1 { font-size: clamp(34px, 10vw, 48px); }
+  :where(body:not(.tonko-home)) main .editorial-intro h1 { font-size: clamp(32px, 9vw, 44px); }
+  :where(body:not(.tonko-home)) main .gallery-item p { font-size: 11px; }
+}
+
+/* Long product names and URLs must not widen the search list. */
+#search-results {grid-template-columns:minmax(0,1fr)}
+#search-results .search-result {min-width:0;overflow-wrap:anywhere;border-radius:0}
+.search-box-large select {min-height:44px;padding:6px 12px;background:white;border:1px solid var(--chapter-rule)}
+@media (max-width:540px) {
+  #search-results .search-result {padding:18px}
+}

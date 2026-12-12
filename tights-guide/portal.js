@@ -32,6 +32,50 @@ function initPortalNavigation() {
   const toggle = portal$('[data-nav-toggle]');
   const nav = portal$('.portal-nav');
   if (!toggle || !nav) return;
+  const menu = nav.closest('dialog');
+  if (menu) {
+    const preview = menu.querySelector('.issue-pick');
+    const photos = {
+      journal:'omsa-studio', catalog:'golden-lady-studio', brands:'ss-argyle', lookbook:'ss-clara',
+      packaging:'ss-pack', videos:'swedish-rib', men:'style-better-sneakers', leggings:'wolford-leggings',
+      business:'swedish-factory', guide:'ss-lace', search:'gabriella-arctic'
+    };
+    // Load only the requested preview. A slower previous photo must never overwrite a later choice.
+    let selection;
+    const previewLink = event => {
+      const link = event.target.closest('a');
+      if (!link || !preview?.offsetWidth || link === selection) return;
+      const photo = photos[link.getAttribute('href').split('.')[0]];
+      if (!photo) return;
+      selection = link;
+      const image = new Image(960, 540);
+      image.alt = '';
+      image.onload = () => {
+        if (selection !== link) return;
+        preview.querySelector('img').replaceWith(image);
+        preview.href = link.href;
+        preview.querySelector('span').firstChild.textContent = link.textContent + ' ';
+      };
+      image.onerror = () => { if (selection === link) selection = null; };
+      image.src = 'assets/responsive/' + photo + '-960.webp';
+    };
+    nav.addEventListener('pointerover', previewLink);
+    nav.addEventListener('focusin', previewLink);
+    toggle.addEventListener('click', () => {
+      menu.showModal();
+      menu.scrollTop = 0;
+      toggle.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('portal-menu-open');
+    });
+    menu.addEventListener('click', event => {
+      if (event.target.closest('[data-menu-close], a') || event.clientY > menu.getBoundingClientRect().bottom) menu.close();
+    });
+    menu.addEventListener('close', () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('portal-menu-open');
+    });
+    return;
+  }
   const mobile = matchMedia('(max-width: 768px)');
   let open = false;
   const syncInert = () => { nav.inert = mobile.matches && !open; };
