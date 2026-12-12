@@ -24,9 +24,9 @@ def build():
 
     def choices(name,legend,options):
         return f'<fieldset><legend>{legend}</legend><div class="studio-options">'+''.join(f'<label><input type="radio" name="{name}" value="{value}" {"checked" if n==0 else ""}><span>{label}</span></label>' for n,(value,label) in enumerate(options))+'</div></fieldset>'
-    form=choices('occasion','Куда собираетесь?',[('daily','На каждый день'),('evening','На выход'),('under','Под брюки'),('sport','На тренировку')])
+    form=choices('occasion','Для какого случая?',[('daily','На каждый день'),('evening','На выход'),('under','Под брюки'),('sport','На тренировку')])
     form+=choices('look','Какой эффект нравится?',[('sheer','Прозрачность'),('opaque','Плотная фактура'),('pattern','Рисунок')])
-    form+=choices('weather','Какие будут условия?',[('inside','В помещении'),('mild','В тёплую погоду'),('cold','На улице в холод')])
+    form+=choices('weather','Где будете носить?',[('inside','В помещении'),('mild','В тёплую погоду'),('cold','В прохладу')])
     form+=choices('priority','Что важнее при примерке?',[('waist','Удобный пояс'),('seams','Плоские швы'),('wear','Долгая носка')])
     hero=f'''
     <section class="portal-container studio-hero">
@@ -56,21 +56,40 @@ def build():
     nav='<nav class="chapter-nav studio-nav" aria-label="Содержание мастерской">'+''.join(f'<a href="#{key}">{label}</a>' for key,label in chapters)+'<a href="fitting.html">Примерочная →</a><span id="tonko-help-slot"></span></nav>'
     picker=f'''
     <section class="portal-container studio-section" id="picker">
-      <div class="studio-heading"><p class="portal-eyebrow">01 / Подбор</p><h2>Пара под ваш день</h2>
-        <p>Измените любой из четырёх ответов. Подбор обновится сразу.</p>
+      <div class="studio-heading"><p class="portal-eyebrow">01 / Подбор</p><h2>Пара под ваш стиль</h2>
+        <p>Меняйте ответы, чтобы увидеть образ и получить советы по примерке.</p>
       </div>
       <div class="studio-picker">
         <form id="studio-picker">
+          <a class="studio-result-jump" href="#studio-choice-preview">
+            {image("outfit-soft-knit",sizes="76px")}{image("conte-waist",sizes="36px",attrs='class="jump-detail"')}<span><strong></strong><small></small><b>Смотреть образ ↓</b></span>
+          </a>
           {form}
-          <a class="studio-result-jump" href="#studio-choice-preview">Мой выбор ↓</a>
           <div class="studio-form-actions"><button type="button" id="studio-save">Сохранить выбор</button><button type="reset">Сбросить</button></div>
           <p id="studio-save-status" class="studio-small" role="status">Выбор можно сохранить в этом браузере.</p>
         </form>
         <aside id="studio-choice-preview" class="studio-result" aria-label="Ваш ориентир" tabindex="-1">
-          <figure id="studio-choice-photo">{image('wolford-1')}<figcaption>{credit('wolford-1')}</figcaption></figure>
-          <div id="studio-result" aria-live="polite"><h3>Прозрачная пара</h3><p>Проверьте посадку и мысок в вашей обуви.</p><a href="read-product-card.html">Как прочитать карточку модели →</a></div>
+          <figure id="studio-choice-photo">
+            <a href="lookbook.html#photo-outfit-soft-knit">{image('outfit-soft-knit',sizes='(max-width:700px) 90vw, 30vw')}<span>Увеличить ＋</span></a>
+            <figcaption>Пример образа</figcaption>
+          </figure>
+          <div id="studio-result" aria-live="polite" aria-atomic="true">
+            <p class="portal-eyebrow">Для начала · 20 DEN</p>
+            <h3>Прозрачная пара</h3>
+            <p id="choice-style">Сравните оттенок на голени и на согнутом колене при дневном свете.</p>
+            <p id="choice-weather"></p>
+            <div id="choice-detail">{image("conte-waist",sizes="78px")}<p><strong></strong><span></span></p></div>
+            <a class="studio-primary" href="read-product-card.html">Как прочитать карточку модели →</a>
+            <a id="choice-fit" href="fitting.html?den=20&amp;print=plain">Примерить →</a>
+          </div>
+          <div id="choice-next"><a id="choice-lab" href="#den-lab">Посмотреть ткань</a><a id="choice-read" href="read-construction.html">Как проверить посадку →</a></div>
         </aside>
       </div>
+      <dialog id="studio-zoom" aria-labelledby="zoom-caption">
+        <header><p id="zoom-caption"></p><button type="button" autofocus>Закрыть ×</button></header>
+        <div tabindex="0" role="region" aria-label="Фотография с прокруткой"></div>
+        <footer><button type="button" aria-pressed="false">Крупнее ×2</button><a>Оригинал ↗</a></footer>
+      </dialog>
       <details class="studio-size">
         <summary>Как проверить размер перед покупкой</summary>
         <ol>
@@ -84,32 +103,41 @@ def build():
     compare=f'''
     <section class="studio-band" id="photo-lab">
       <div class="portal-container studio-section">
-        <div class="studio-heading"><p class="portal-eyebrow">02 / Фотолаборатория</p><h2>Сравните две пары</h2>
-          <p>Проведите по снимку или сдвиньте ползунок. Чтобы увидеть оба кадра целиком, нажмите «Рядом».</p>
+        <div class="studio-heading"><p class="portal-eyebrow">02 / Сравнение на фото</p><h2>В чём разница?</h2>
+          <p>Нажмите на снимок, чтобы рассмотреть детали.</p>
         </div>
-        <div class="studio-compare-options" role="group" aria-label="Выбрать фотографии">
-          <button type="button" data-compare="surface" aria-pressed="true">Фактура и блеск</button>
-          <button type="button" data-compare="den" aria-pressed="false">10 и 20 DEN</button>
-          <button type="button" data-compare="pattern" aria-pressed="false">Кружево и ромбы</button>
+        <div class="studio-compare-options" role="group" aria-label="Что сравнить">
+          <button type="button" data-compare="den" aria-pressed="true">10 или 20 DEN</button>
+          <button type="button" data-compare="surface" aria-pressed="false">Матовые или с блеском</button>
+          <button type="button" data-compare="pattern" aria-pressed="false">Кружево или ромбы</button>
         </div>
-        <div class="studio-photo-lab"><div>
-          <div class="studio-compare-stage" id="studio-compare-stage">
-            {image('cdr-gloss',attrs='id="compare-back"')}
-            <div id="compare-front">{image('wolford-3')}</div>
-            <div id="compare-line" aria-hidden="true"><span>↔</span></div>
+        <div class="studio-photo-lab">
+          <div class="compare-photos">
+            <div class="studio-compare-stage is-pair" id="studio-compare-stage" data-pair="den">
+              <div id="compare-front">{image('wolford-1')}</div>
+              <div id="compare-back">{image('tummy')}</div>
+              <div id="compare-line" aria-hidden="true"><span>↔</span></div>
+            </div>
+            <div id="compare-zoom">
+              <a href="lookbook.html#photo-wolford-1">10 DEN</a><a href="lookbook.html#photo-tummy">20 DEN</a>
+            </div>
+            <div id="photo-control" hidden>
+              <label for="photo-boundary" class="studio-range">Доля кадра с 10 DEN <output id="photo-boundary-value" for="photo-boundary">50%</output></label>
+              <input id="photo-boundary" type="range" min="0" max="100" value="50">
+            </div>
+            <div class="studio-form-actions">
+              <button type="button" id="compare-mode" aria-controls="studio-compare-stage photo-control">Наложить снимки</button>
+              <button type="button" id="compare-reset" hidden>Вернуть в центр</button>
+            </div>
           </div>
-          <div id="photo-control">
-            <label class="studio-range" for="photo-boundary">Граница сравнения <output id="photo-boundary-value">50%</output></label>
-            <input id="photo-boundary" type="range" min="0" max="100" value="50" aria-describedby="compare-note">
+          <div class="studio-compare-copy" aria-live="polite">
+            <h3 id="compare-title">Как выбрать под короткую юбку?</h3>
+            <div id="compare-verdict"></div>
+            <p id="compare-note">У этих моделей отличается и верхняя часть. Посмотрите, где проходит её край.</p>
+            <a id="compare-read" href="read-product-card.html">Как читать карточку модели →</a>
+            <div id="compare-credits">{credit('wolford-1')}{credit('tummy')}</div>
           </div>
-          <div class="studio-form-actions"><button type="button" id="compare-mode" aria-pressed="false">Рядом</button><button type="button" id="compare-reset">Вернуть в центр</button></div>
         </div>
-        <div class="studio-compare-copy">
-          <p class="portal-eyebrow">На что смотреть</p><h3 id="compare-title">Как полотно ловит свет</h3>
-          <p id="compare-note">Обратите внимание на светлые полосы и участки натяжения.</p>
-          <div id="compare-credits">{credit('wolford-3')}{credit('cdr-gloss')}</div>
-          <a href="textures.html">Рассмотреть под лупой →</a>
-        </div></div>
       </div>
     </section>'''
     clips=''
@@ -147,7 +175,13 @@ def build():
     sources='''<div class="portal-container studio-sources"><p><a href="sources.html#photography">Фото на обложке из подборки владельца ТОНКО</a>. Описание моделей <a href="https://www.wolford.com/en-ie/tights-and-hosiery/shop-by-category/tights/individual-10-tights-183827005.html" target="_blank" rel="noopener noreferrer">Wolford Individual 10</a> и <a href="https://wolford.ru/catalog/tights/kolgotki62/tummy-20-korrektiruyushchie-kolgotki/" target="_blank" rel="noopener noreferrer">Tummy Control Top 20</a>. Советы по уходу от <a href="https://snagtights.eu/blogs/snag-it-yourself/how-to-care-for-your-tights-to-help-them-last-longer" target="_blank" rel="noopener noreferrer">Snag</a>. Указания на ярлыке конкретной пары имеют приоритет. Посадка зависит от модели и размера. Медицинские компрессионные изделия требуют отдельного подбора.</p></div>'''
     body=hero+nav+picker+compare+den+motion+anatomy+practice+sources
     text=re.sub(r'<main\b[^>]*>.*?</main>','<main id="content">'+body+'</main>',text,flags=re.S)
-    config={'photos':{k:{field:p[field] for field in ('image','alt','width','height','source','author','srcset')} for k,p in media.items() if k in ['wolford-1','wolford-3','tummy','cdr-gloss','noq-lace','ss-argyle','swedish-rib','nike-leggings','style-nylo-white-shirt','campaign-red']}}
+    photo_ids=set('''wolford-1 wolford-2 wolford-3 wolford-5 tummy cdr-gloss noq-lace adrian-pattern
+        swedish-rib nike-leggings campaign-red conte-waist toe wolford-leggings-detail wolford-leggings
+        outfit-soft-knit outfit-street-leather outfit-city-heels outfit-lace-lakeside outfit-pattern-walk
+        gabriella-arctic golden-lady-studio swedish-lace calzedonia-glitter noq-cocoa tezenis ss-clara ss-argyle
+        cdr-gemini'''.split())
+    config={'photos':{k:{field:p[field] for field in ('image','alt','width','height','source','author','srcset')} for k,p in media.items() if k in photo_ids}}
+    config['photos']['cdr-gloss']['source']='https://www.ceciliaderafael.com/en/tights/eterno-super-lucido-10/'
     config['fabricVersion']=sha256((SITE/'guide-fabric.mjs').read_bytes()).hexdigest()[:12]
     version=sha256((SITE/'editorial.js').read_bytes()).hexdigest()[:12]
     text=re.sub(r'src="editorial\.js(?:\?v=[^"]*)?"',f'src="editorial.js?v={version}"',text)

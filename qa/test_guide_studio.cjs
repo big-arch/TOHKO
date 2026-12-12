@@ -79,3 +79,22 @@ test('Образцы ткани используют локальный Three.js
   assert.equal(seed.split('data-knit=').length,4);
   assert.equal(seed.split('data-light=').length,3);
 });
+
+test('Погода, случай и фактура меняют образ, приоритет меняет деталь примерки', () => {
+  const sample = {occasion:'daily', look:'sheer', weather:'inside', priority:'waist'};
+  for (const occasion of options.occasion) for (const look of options.look) {
+    const picks = options.weather.map(weather => recommend({...sample, occasion, look, weather}));
+    assert.equal(new Set(picks.map(r => r.tips[0])).size, 3);
+    if (occasion !== 'sport') assert.equal(new Set(picks.map(r => r.photo)).size, 3);
+    for (const weather of options.weather) {
+      const results = options.priority.map(priority => recommend({occasion, look, weather, priority}));
+      assert.ok(results.every(r => r.detail && photos[r.detailPhoto]?.srcset));
+      assert.equal(new Set(results.map(r => r.detail)).size, 3);
+      assert.equal(new Set(results.map(r => r.tips[1])).size, 3);
+      if (occasion === 'sport') continue;
+      assert.equal(new Set(results.map(r => r.detailPhoto)).size, 3);
+      const variants = options.look.map(effect => recommend({...sample, occasion, weather, look:effect}));
+      assert.equal(new Set(variants.map(r => r.photo)).size, 3);
+    }
+  }
+});

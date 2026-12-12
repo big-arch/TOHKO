@@ -119,12 +119,12 @@ def text_fields(value):
     if re.search(r'<[^>]*>|https?://|www\.|sk-(?:proj-)?[A-Za-z0-9_-]{12,}',combined):raise ValueError('Unexpected markup or URL')
     return combined
 
-def validate_result(value,source_text):
+def validate_result(value,source_text,*,max_words=230):
     if not isinstance(value,dict) or value.get('usable') is not True:raise ValueError('Insufficient facts')
     combined=text_fields(value)
     if not is_ready(value):raise ValueError('Incomplete readable article')
     output_words=words(combined);input_words=words(source_text)
-    if not 70<=len(output_words)<=min(230,int(len(input_words)*.65)):raise ValueError('Inappropriate summary length')
+    if not 70<=len(output_words)<=min(max_words,int(len(input_words)*.65)):raise ValueError('Inappropriate summary length')
     # Reject long verbatim passages rather than republishing the source article.
     source_runs={' '.join(input_words[i:i+14]) for i in range(max(0,len(input_words)-13))}
     if any(' '.join(output_words[i:i+14]) in source_runs for i in range(max(0,len(output_words)-13))):raise ValueError('Verbatim passage')

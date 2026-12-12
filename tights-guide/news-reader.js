@@ -17,7 +17,7 @@
     const words=[item.summary||item.excerpt||'',...sections.flatMap(s=>s.paragraphs||[])].join(' ').trim().split(/\s+/).length;
     const article=el('article','','reader-article'),head=el('header','','reader-head');
     const meta=el('p','','news-meta');
-    meta.append(el('span',item.source),window.TonkoPublication.create(item.publishedAt),el('span',`${expanded?Math.max(2,Math.ceil(words/160))+' мин чтения':'Короткая новость'}${item.ai?' · AI-пересказ':''}`));
+    meta.append(el('span',item.source),window.TonkoPublication.create(item.publishedAt),el('span',`${expanded?Math.max(1,Math.ceil(words/160))+' мин чтения':'Короткая новость'}${item.ai?' · AI-пересказ':''}`));
     head.append(el('p',item.ai?'ТОНКО / Новости':expanded?'ТОНКО / Разбор':'ТОНКО / Лента','portal-eyebrow'),meta);
     const heading=el('h2',item.displayTitle||item.title);heading.id='reader-title';heading.lang=item.displayTitle?'ru':item.language;head.append(heading);
     const lead=el('p',item.summary||item.excerpt||'Издание опубликовало материал на эту тему. В его ленте доступен только заголовок; развёрнутый текст для чтения на ТОНКО пока не подготовлен.','reader-excerpt');lead.lang=item.summary?'ru':item.language;head.append(lead);
@@ -32,6 +32,17 @@
       visual.append(img,caption);layout.append(visual);
     }
     sections.forEach(s=>{const section=el('section');if(s.heading)section.append(el('h3',s.heading));(s.paragraphs||[]).forEach(p=>section.append(el('p',p)));copy.append(section);});
+    // Match only explicit cues from the headline. Links and advice come from
+    // our own template, never publisher HTML or fields supplied by the feed.
+    const wordsInTitle=heading.textContent.toLowerCase().match(/[а-яёa-z0-9]+/g)||[];
+    const tips=document.getElementById('reader-tips')?.content.children||[];
+    for(const tip of tips){
+      const cues=tip.dataset.cues.split(' ');
+      if(wordsInTitle.some(word=>cues.some(prefix=>word.startsWith(prefix)))){
+        copy.append(tip.cloneNode(true));
+        break;
+      }
+    }
     const credits=el('footer','','reader-credits');
     credits.append(el('p',item.ai?'Автоматический пересказ ТОНКО с помощью AI по тексту источника. Может содержать неточности; подробности и актуальные условия — в оригинале.':expanded?'Разбор ТОНКО по указанным источникам. Рекомендации редакции отделены от сообщений изданий.':'Короткий анонс из ленты источника. Полный текст издания здесь не перепечатывается.','reader-credit'));
     if(item.localSummary)credits.firstElementChild.textContent='Самостоятельный обзор ТОНКО по материалу указанного источника. Подготовлен на русском с помощью локальной модели; возможны неточности. Дата относится к оригинальной публикации.';

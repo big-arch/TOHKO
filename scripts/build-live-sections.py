@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 import json
 import re
 from news_publication import is_ready
-from news_render import newest_publications, publication_markup, publication_time
+from news_render import reader_template, newest_publications, publication_markup, publication_time
 
 SITE = Path(__file__).resolve().parents[1] / 'tights-guide'
 MEN = re.compile(r'мужск|мужчин|\bmen\b|\bmens\b|\bmale\b|męsk', re.I)
@@ -147,6 +147,7 @@ def build():
                 text=text.replace('</head>','<link rel="stylesheet" href="news-reader.css?v=20261117-17"></head>')
             if 'src="news-reader.js' not in text:
                 text=text.replace('<script id="live-seed"','<script src="news-reader.js" defer></script><script id="live-seed"')
+            text=reader_template(text)
             version=sha256((SITE/'news-reader.js').read_bytes()).hexdigest()[:12]
             text=re.sub(r'news-reader\.js(?:\?v=[^"\s]+)?','news-reader.js?v='+version,text)
         path.write_text(text, encoding='utf-8')

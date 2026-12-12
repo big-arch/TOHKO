@@ -1,5 +1,7 @@
 """Accessible static equivalent of the on-site reader, including full editorials."""
 from html import escape
+from pathlib import Path
+from hashlib import sha256
 from math import ceil
 from datetime import datetime, timedelta, timezone
 import re
@@ -56,12 +58,78 @@ def link(label,url,cls='reader-source'):
         return f'<a class="{cls}" href="{H(url)}">{H(label)} →</a>'
     return ''
 
+# Only explicit title cues qualify. The same ordered list and markup are used
+# by the static archive and the reader, including items arriving after a refresh.
+READING_TIPS = (
+    ('истори архив хронолог основател', 'archive#section-date', 'Как проверить дату в истории бренда',
+     'Выпишите событие рядом с годом. Изобретение волокна, запуск производства и выход первой пары в продажу могут приходиться на разные даты.'),
+    ('фабрик производств переработ отрасл', 'making#section-economics', 'Как устроено производство колготок',
+     'Уточните, о каком этапе говорит производитель. Изготовление нити, вязка, окрашивание и упаковка одной пары могут проходить на разных предприятиях.'),
+    ('стирк стира сушить уход хранени', 'product-card#section-laundry', 'Где искать указания по уходу',
+     'Сфотографируйте ярлык вместе с названием модели. При следующей стирке вы сможете сверить способ сушки и температуру именно для этой пары.'),
+    ('блеск блест матов глян блик', 'light#section-look', 'Как свет меняет фактуру',
+     'Повернитесь боком к окну, затем встаньте лицом к нему. Посмотрите, где на голени появляется светлая полоса и как меняется её ширина.'),
+    ('кружев рисун узор ромб горош клетк сетк рубчик декоратив', 'patterns#section-scale', 'Как выбрать масштаб рисунка',
+     'Оцените узор с двух расстояний. Вблизи видны отдельные петли, а с пары шагов мелкие детали могут сливаться в сплошной тон.'),
+    ('бордо цвет серые контраст фактур', 'patterns#section-context', 'Как сочетать цвет и рисунок',
+     'Оставьте обувь и одежду прежними. Сравните две пары, сначала в тон обуви, затем контрастную. Посмотрите, как изменится акцент у щиколотки.'),
+    ('посадк сполза пояс сидеть', 'construction#section-waist', 'Как проверить посадку пояса',
+     'Присядьте и снова встаньте. Если пояс сместился вместе со всей парой, проверьте запас длины в шаговой зоне, прежде чем искать более тугую резинку.'),
+    ('обув мысок мыск ботфорт штрипк вшитым', 'construction#section-foot', 'Как выбрать нижний край под обувь',
+     'Примеряйте пару с той обувью, с которой будете её носить. Пройдитесь и проверьте, где шов или край полотна соприкасается с ремешком и пальцами.'),
+    ('зацепок надеть надева снять рвутся порвал чемодан', 'product-card#section-claims', 'Что проверить перед первой ноской',
+     'Снимите кольца и проведите пальцами по внутренним швам обуви. Если зацепки появляются в одном месте, посмотрите, что касается полотна в этой точке.'),
+    ('размер росту весу возврат', 'product-card#section-size', 'Как читать размерную таблицу',
+     'Найдите свои параметры в таблице конкретной модели. На границе двух размеров проверьте подсказку марки и условия примерки до вскрытия упаковки.'),
+    ('брюк джинс шорт', 'construction#section-wardrobe', 'Как проверить пару под одеждой',
+     'Посмотрите на край одежды стоя и сидя. Когда подол или штанина поднимается, иногда становятся видны усиленная зона или резинка гольфов.'),
+    ('шерст хлопок волокн спандекс микрофибр тёпл тепл ворс состав', 'product-card#section-material', 'Что можно узнать из состава',
+     'Найдите на этикетке долю каждого волокна. Посмотрите и на изнанку. При похожем составе гладкая вязка и ворс по-разному ощущаются на коже.'),
+    ('прозрач непрозрач den', 'light#section-thread', 'Почему DEN недостаточно для сравнения',
+     'Рассмотрите ткань на двух участках с разным натяжением. Для колготок удобно сравнить сгиб колена и голень, для тонких носков — подъём и щиколотку.'),
+    ('гольф терминолог', 'product-card#section-type', 'Как различать виды изделий',
+     'Сверьте название с фотографией в полный рост. Посмотрите, где заканчивается верхний край и закрыта ли стопа. Так проще отличить гольфы, чулки и колготки.'),
+    ('ассортимент линейке упаковк выбрать сравн различ отличают', 'product-card#section-type', 'Как сравнивать модели по карточкам',
+     'Сверьте название линейки, артикул и тип изделия. Похожая фотография на двух упаковках ещё не означает, что совпадают посадка и конструкция стопы.'),
+)
+
+
+def tip_markup(tip, *, template=False):
+    keywords, chapter, title, advice = tip
+    page, section = chapter.split("#")
+    cues = f' data-cues="{H(keywords)}"' if template else ''
+    return (f'<aside class="reader-tip" aria-label="По теме"{cues}>'
+            f'<h3>По теме · ТОНКО</h3><p>{H(advice)}<br>'
+            f'<a class="experience-text-link" href="read-{H(page)}.html#{H(section)}">{H(title)} →</a></p></aside>')
+
+
+def reading_tip(item):
+    words = re.findall('[а-яёa-z0-9]+', (item.get('displayTitle') or item.get('title') or '').lower())
+    for tip in READING_TIPS:
+        prefixes = tuple(tip[0].split())
+        if any(word.startswith(prefixes) for word in words):
+            return tip_markup(tip)
+    return ''
+
+
+def reader_template(text):
+    text = re.sub(r'<template id="reader-tips">.*?</template>', '', text, flags=re.S)
+    css = Path(__file__).resolve().parents[1] / 'tights-guide/news-reader.css'
+    version = sha256(css.read_bytes()).hexdigest()[:12]
+    text = re.sub(r'news-reader\.css(?:\?v=[^"\s]+)?', 'news-reader.css?v='+version, text)
+    anchor = '<script src="news-reader.js'
+    if anchor not in text:
+        return text
+    entries = ''.join(tip_markup(tip, template=True) for tip in READING_TIPS)
+    return text.replace(anchor, f'<template id="reader-tips">{entries}</template>'+anchor, 1)
+
+
 def story(item):
     if not is_ready(item):return ''
     sections=item.get('sections',[])
     brief=item.get('summary') or item.get('excerpt') or 'В ленте источника доступен только заголовок. Развёрнутый материал для чтения на ТОНКО пока не подготовлен.'
     words=len((brief+' '+' '.join(p for s in sections for p in s['paragraphs'])).split())
-    length=f'{max(2,ceil(words/160))} мин чтения' if sections else 'Короткая новость'
+    length=f'{max(1,ceil(words/160))} мин чтения' if sections else 'Короткая новость'
     if item.get('ai'):length+=' · AI-пересказ'
     if item.get('localSummary'):length+=' · Обзор на русском'
     body=''.join('<section><h3>'+H(s['heading'])+'</h3>'+''.join('<p>'+H(p)+'</p>' for p in s['paragraphs'])+'</section>' for s in sections)
@@ -76,4 +144,4 @@ def story(item):
     if item.get('localSummary'):credit='Самостоятельный обзор ТОНКО по материалу указанного источника. Подготовлен на русском с помощью локальной модели; возможны неточности. Дата относится к оригинальной публикации.'
     if item.get('localSummary',{}).get('sourceExcerpt'):credit+=' Обзор подготовлен по фрагменту длинного материала и не охватывает весь оригинал.'
     refs=link('Первоисточник: '+item['source'],item.get('publisherUrl') or item['url'])+''.join(link(r['label'],r['url']) for r in item.get('references',[]))
-    return f'''<article class="news-fallback" id="story-{H(item['id'])}"><div class="reader-article"><header class="reader-head"><p class="portal-eyebrow">ТОНКО / {'Разбор' if sections else 'Лента'}</p><p class="news-meta"><span>{H(item['source'])}</span>{publication_markup(item.get('publishedAt'))}<span>{length}</span></p><h2>{H(item.get('displayTitle') or item['title'])}</h2><p class="reader-excerpt">{H(brief)}</p></header><div class="news-story-layout">{visual}<div class="reader-copy">{body}<footer class="reader-credits"><p class="reader-credit">{H(credit)}</p>{refs}</footer></div></div><a class="news-return" href="index.html#fashion-news">← Вернуться к ленте</a></div></article>'''
+    return f'''<article class="news-fallback" id="story-{H(item['id'])}"><div class="reader-article"><header class="reader-head"><p class="portal-eyebrow">ТОНКО / {'Разбор' if sections else 'Лента'}</p><p class="news-meta"><span>{H(item['source'])}</span>{publication_markup(item.get('publishedAt'))}<span>{length}</span></p><h2>{H(item.get('displayTitle') or item['title'])}</h2><p class="reader-excerpt">{H(brief)}</p></header><div class="news-story-layout">{visual}<div class="reader-copy">{body}{reading_tip(item)}<footer class="reader-credits"><p class="reader-credit">{H(credit)}</p>{refs}</footer></div></div><a class="news-return" href="index.html#fashion-news">← Вернуться к ленте</a></div></article>'''

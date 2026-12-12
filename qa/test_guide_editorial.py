@@ -79,11 +79,33 @@ class PublishedGuide(unittest.TestCase):
         text = (ROOT/'tights-guide/guide.html').read_text(encoding='utf-8')
         import re
         data = json.loads(re.search(r'id="guide-studio-data">(.*?)</script>', text).group(1))
-        self.assertEqual(len(data['photos']), 10)
+        self.assertTrue({'wolford-1','tummy','noq-lace','adrian-pattern','cdr-gloss'} <= data['photos'].keys())
+        media = {p['id']:p for p in json.loads((ROOT/'tights-guide/data/editorial-media.json').read_text('utf-8'))}
         for key, photo in data['photos'].items():
             with self.subTest(photo=key):
                 self.assertTrue((ROOT/'tights-guide'/photo['image']).is_file())
-                self.assertTrue(photo['source'].startswith('https://') or key=='campaign-red')
+                self.assertEqual(photo['image'],media[key]['image'])
+                if photo['source']=='sources.html#photography':
+                    self.assertEqual(media[key].get('origin'),'user')
+                else:
+                    self.assertTrue(photo['source'].startswith('https://'))
+
+    def test_authored_chapters_have_navigation_sources_and_no_duplicates(self):
+        self.assertEqual(set(updates.CHAPTERS), set(updates.TOPICS))
+        for topic, additions in updates.CHAPTERS.items():
+            with self.subTest(topic=topic):
+                text = (ROOT/'tights-guide'/f'read-{topic}.html').read_text('utf-8')
+                self.assertGreaterEqual(len(additions['sections']), 3)
+                for key, title, paragraphs in additions['sections']:
+                    self.assertEqual(text.count(f'id="section-{key}"'), 1)
+                    self.assertIn(f'href="#section-{key}"', text)
+                    self.assertIn(updates.H(title), text)
+                    for paragraph in paragraphs:
+                        self.assertIn(updates.H(paragraph), text)
+                self.assertTrue(additions['sources'])
+                for label, url in additions['sources']:
+                    self.assertTrue(url.startswith('https://'))
+                    self.assertIn(updates.H(url), text)
 
     def test_loops_load_only_on_request_and_have_offline_posters(self):
         from html.parser import HTMLParser

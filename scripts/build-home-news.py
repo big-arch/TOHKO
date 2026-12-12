@@ -6,7 +6,7 @@ from pathlib import Path
 from datetime import datetime
 from hashlib import sha256
 from news_editorial import apply_editorial
-from news_render import story,newest_publications,publication_markup,refresh_publication_badges
+from news_render import reader_template,story,newest_publications,publication_markup,refresh_publication_badges
 from news_publication import is_ready,sync_publication
 
 ROOT=Path(__file__).resolve().parents[1]/'tights-guide'
@@ -73,12 +73,13 @@ news_version=sha256((ROOT/'news.js').read_bytes()).hexdigest()[:12]
 text=re.sub(r'news\.js\?v=[^"\s]+','news.js?v='+news_version,text)
 text=re.sub(r'<script src="publication-dates\.js[^\"]*"[^>]*></script>','',text)
 text=text.replace('</head>','<script src="publication-dates.js?v=20261117-17" defer></script></head>')
-p.write_text(text,encoding='utf-8')
+p.write_text(reader_template(text),encoding='utf-8')
 # A readable, linkable fallback also works without JavaScript.
 stories=[story(i) for i in published]
 fallback=re.sub(r'<main\b[^>]*>.*?</main>',lambda m:'<main id="content" class="portal-container news-archive"><p class="portal-eyebrow">Лента публикаций</p><h1>В фокусе чулочной моды.</h1><p class="publication-order">Сначала новые · «Новое» — публикации за последние 7 дней</p>'+''.join(stories)+'</main>',text,flags=re.S)
 fallback=re.sub(r'<script[^>]*(?:news-seed|news-reader\.js|news\.js)[^>]*>.*?</script>','',fallback,flags=re.S)
 fallback=re.sub(r'<script[^>]*(?:live-seed|live-sections\.js)[^>]*>.*?</script>|<link[^>]+href="live-sections\.css[^"]*"[^>]*>','',fallback,flags=re.S)
+fallback=reader_template(fallback)
 fallback=re.sub(r'<title>.*?</title>','<title>Новости чулочной моды — ТОНКО</title>',fallback)
 (ROOT/'news.html').write_text(fallback,encoding='utf-8')
 for page in [ROOT/'journal.html',*ROOT.glob('read-*.html')]:

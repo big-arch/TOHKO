@@ -13,7 +13,7 @@ async page => {
       assert(await p.locator('.studio-clip video').evaluateAll(v=>v.every(e=>!e.src&&e.paused&&!e.loop)),'no autoplay or default loop with reduced motion '+width);
       await p.locator('input[name="occasion"][value="sport"]').focus();await p.keyboard.press('Space');
       assert((await p.locator('#studio-result h3').textContent()).includes('легинсы'),'keyboard selection changes result '+width);
-      assert(await p.locator('#studio-result>a').getAttribute('href')==='leggings.html','sport has a relevant next step '+width);
+      assert(await p.locator('#studio-result>a:visible').getAttribute('href')==='leggings.html','sport has a relevant next step '+width);
       await p.locator('input[name="look"][value="pattern"]').focus();await p.keyboard.press('Space');
       assert((await p.locator('#studio-result h3').textContent()).includes('легинсы'),'sport result survives decorative preference '+width);
       await p.locator('#studio-save').click();await p.reload({waitUntil:'domcontentloaded'});
@@ -29,6 +29,10 @@ async page => {
         await p.waitForFunction(()=>[...document.querySelectorAll('#studio-compare-stage img')].every(i=>i.complete&&i.naturalWidth>0));
         assert(await p.locator('#compare-credits a').count()===2,'photo credits '+key+' '+width);
       }
+      assert(await p.locator('#photo-control').isHidden(),'unmatched poses are never spliced '+width);
+      await p.locator('[data-compare="den"]').click();
+      assert(await p.locator('#photo-control').isHidden(),'full photos by default '+width);
+      await p.locator('#compare-mode').click();
       await p.locator('#photo-boundary').focus();await p.keyboard.press('End');
       assert(await p.locator('#photo-boundary-value').textContent()==='100%','range reaches right edge '+width);
       await p.keyboard.press('Home');

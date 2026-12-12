@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from news_feed import parse_feed, merge_items, collect, safe_url
 from news_editorial import apply_editorial
-from news_render import story
+from news_render import READING_TIPS, reader_template, reading_tip, story
 spec=importlib.util.spec_from_file_location('update_news',Path(__file__).resolve().parents[1]/'scripts/update-news.py')
 updater=importlib.util.module_from_spec(spec);spec.loader.exec_module(updater)
 
@@ -44,6 +44,34 @@ class NewsTests(unittest.TestCase):
         self.assertNotIn('<script>',rendered)
         self.assertIn('&lt;script&gt;',rendered)
         self.assertIn('https://example.org/story',rendered)
+    def test_tip_is_separate_and_time_matches_article_length(self):
+        item = parse_feed(rss(), SOURCE, NOW)[0]
+        item.update(displayTitle='Колготки и мягкий блеск', summary='Введение в статью об отражениях на ткани.',
+                    sections=[{'heading':'Съёмка', 'paragraphs':['Фотограф разместил источник света справа от модели. '*10]}])
+        page = story(item)
+        self.assertIn('1 мин чтения', page)
+        self.assertIn('</section><aside class="reader-tip"', page)
+        self.assertIn('href="read-light.html#section-look"', page)
+        self.assertIn('</aside><footer', page)
+        item['sections'][0]['paragraphs'][0] *= 4
+        self.assertIn('2 мин чтения', story(item))
+        item['displayTitle'] = 'Кристаллы для скульптуры'
+        self.assertNotIn('reader-tip', story(item))
+
+    def test_tip_destinations_and_dynamic_template_are_consistent(self):
+        site = Path(__file__).resolve().parents[1]/'tights-guide'
+        script = '<script src="news-reader.js?v=abc" defer></script>'
+        rendered = reader_template(script)
+        self.assertEqual(reader_template(rendered), rendered)
+        self.assertEqual(reader_template(rendered.replace(script,'')), '')
+        for cues, target, title, advice in READING_TIPS:
+            page, section = target.split('#')
+            self.assertIn('id="'+section+'"', (site/('read-'+page+'.html')).read_text('utf-8'))
+            self.assertIn('data-cues="'+cues+'"', rendered)
+            self.assertIn(title, rendered)
+            self.assertIn(advice, rendered)
+            self.assertIn(title, reading_tip({'displayTitle':cues.split()[0].upper()}))
+
     def test_news_layout_is_independent_and_photo_dimensions_are_safe(self):
         item=parse_feed(rss(),SOURCE,NOW)[0]
         item.update(summary='A complete introduction to this news article.',sections=[{'heading':'Details','paragraphs':['Useful editorial text explaining the reported story. '*12]}])

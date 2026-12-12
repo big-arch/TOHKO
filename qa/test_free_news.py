@@ -12,6 +12,51 @@ SOURCE={'id':'example','site':'https://example.org','name':'Example'}
 
 
 class FreeNews(unittest.TestCase):
+    def test_long_source_allows_more_detail_only_for_free_reviews(self):
+        # Distinct numbered observations exercise the word budget and number checks together.
+        source=' '.join(f'Observation {i} describes the fabric from several angles under studio lighting.' for i in range(80))
+        def section(start):
+            return {'heading':f'Образец {start}', 'paragraphs':[' '.join(
+                f'На снимке {i} показан один из вариантов освещения полотна при студийной съёмке.'
+                for i in range(start,start+6))]}
+        article={'usable':True,'displayTitle':'Как освещали образцы полотна для каталога',
+                 'summary':'В каталоге собраны снимки ткани при разном освещении и с разных точек.',
+                 'sections':[section(0),section(6),section(12),section(18)]}
+        with self.assertRaisesRegex(ValueError,'summary length'):
+            free.validate_result(article,source)
+        self.assertEqual(free.validate(article,source)['sections'],article['sections'])
+        # A long source may contain only a short passage relevant to hosiery.
+        brief={**article,'sections':article['sections'][:1]}
+        self.assertEqual(free.validate(brief,source)['sections'],brief['sections'])
+        with self.assertRaisesRegex(ValueError,'summary length'):
+            free.validate(article,' '.join(source.split()[:400]))
+        with self.assertRaisesRegex(ValueError,'Verbatim'):
+            free.validate(article,source+' '+article['sections'][0]['paragraphs'][0])
+        with self.assertRaisesRegex(ValueError,'numerical'):
+            free.validate({**article,'summary':article['summary']+' Снято 999 образцов.'},source)
+        article['sections'][0]['paragraphs'].append(article['sections'][0]['paragraphs'][0])
+        with self.assertRaisesRegex(ValueError,'summary length'):
+            free.validate(article,source)
+
+    def test_both_passes_adapt_to_the_source_without_padding_short_news(self):
+        reply={'done':True,'response':'{"usable": false}',
+               'choices':[{'finish_reason':'stop','message':{'content':'{"usable": false}'}}]}
+        with patch.object(free,'urlopen') as network:
+            network.return_value.__enter__.return_value.read.return_value=json.dumps(reply).encode()
+            for engine in ('llama','ollama'):
+                for draft in (None,{'usable':True,'summary':'draft'}):
+                    for count,target,sections,budget in ((140,80,'1–2',1000),(360,180,'2–3',1000),(950,320,'3–4',1450)):
+                        with self.subTest(engine=engine,draft=bool(draft),words=count):
+                            free.ask_local({'title':'Tights','source':'Brand'},'word '*count,'model',
+                                           'http://localhost:11434',engine,draft=draft)
+                            data=json.loads(network.call_args.args[0].data)
+                            prompt=data['system'] if engine=='ollama' else data['messages'][0]['content']
+                            tokens=data['options']['num_predict'] if engine=='ollama' else data['max_tokens']
+                            self.assertIn(f'около {target} слов',prompt)
+                            self.assertIn('можно короче',prompt)
+                            self.assertIn(f'{sections} раздела',prompt)
+                            self.assertEqual(tokens,budget)
+
     def test_chafing_is_not_translated_as_scratching(self):
         fields={'displayTitle':'Советы по уходу за одеждой','summary':'Бренд делится рекомендациями по обращению с антицарапающими шортами.',
                 'sections':[{'heading':'Бережное обращение','paragraphs':['Русское описание изделия с конкретными советами из публикации производителя.']}]}
@@ -27,7 +72,7 @@ class FreeNews(unittest.TestCase):
             free.ask_local({'title':'Tights','source':'Brand'},'Original source','model','http://127.0.0.1:11435','llama',draft={'usable':True,'summary':'draft'},timeout=115)
             request=network.call_args.args[0];data=json.loads(request.data)
             self.assertEqual(network.call_args.kwargs['timeout'],115)
-            self.assertEqual(data['messages'][0]['content'],free.REVIEW_INSTRUCTIONS)
+            self.assertEqual(data['messages'][0]['content'],free.review_scope('Original source')[0]+free.REVIEW_INSTRUCTIONS)
             context=json.loads(data['messages'][1]['content'])
             self.assertEqual(context['SOURCE'],'Original source')
             self.assertEqual(context['DRAFT']['summary'],'draft')

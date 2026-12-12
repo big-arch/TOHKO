@@ -5,10 +5,46 @@
     occasion:['daily','evening','under','sport'], look:['sheer','opaque','pattern'],
     weather:['inside','mild','cold'], priority:['waist','seams','wear']
   };
+  // Photographs illustrate a look or a detail, never a measured DEN value.
+  // Each row goes from indoors to warm weather to a cool day.
+  const outfits = {
+    daily:{
+      sheer:['outfit-soft-knit','outfit-street-leather','outfit-lace-lakeside'],
+      opaque:['ss-argyle','golden-lady-studio','gabriella-arctic'],
+      pattern:['noq-lace','outfit-pattern-walk','adrian-pattern']
+    },
+    evening:{
+      sheer:['outfit-city-heels','cdr-gloss','wolford-5'],
+      opaque:['golden-lady-studio','ss-argyle','swedish-rib'],
+      pattern:['calzedonia-glitter','swedish-lace','noq-cocoa']
+    },
+    under:{
+      sheer:['wolford-3','cdr-gemini','tummy'],
+      opaque:['wolford-leggings-detail','wolford-leggings','gabriella-arctic'],
+      pattern:['tezenis','calzedonia-glitter','ss-clara']
+    }
+  };
+  const examples={
+    daily:{
+      sheer:'С трикотажем и юбкой попробуйте гладкую пару. Если туфли тёмные, сравните их с оттенком колготок у щиколотки.',
+      opaque:'Подберите обувь в тон колготкам, чтобы переход у щиколотки был мягче. Согните колено и проверьте просвет.',
+      pattern:'Оставьте между обувью и подолом хотя бы один целый мотив. Так легче понять, читается ли рисунок в движении.'
+    },
+    evening:{
+      sheer:'К атласу попробуйте матовую пару. Если хочется блеска, посмотрите на голень при боковом свете и со вспышкой.',
+      opaque:'К короткому платью примерьте плотную пару с туфлями того же цвета. Присядьте и проверьте, где виден край усиленного верха.',
+      pattern:'К однотонному платью попробуйте выразительный рисунок. Отойдите от зеркала на два шага и оцените весь силуэт.'
+    },
+    under:{
+      sheer:'Для скользящей подкладки попробуйте гладкое полотно без объёмного рисунка. Пройдитесь и посмотрите, свободно ли падает штанина.',
+      opaque:'Проверьте, хватает ли места в колене для второго слоя. Для узких брюк сравните гладкую пару и легинсы без объёмных швов.',
+      pattern:'К укороченным брюкам подберите мелкий узор. Сядьте и проверьте, какая часть рисунка открывается над обувью.'
+    }
+  };
   const priorities = {
-    waist:'Присядьте и наклонитесь. Если пояс скручивается, сравните другую высоту посадки.',
-    seams:'Наденьте свою обувь и одежду. Проверьте, где проходит шов и не давит ли он.',
-    wear:'Проверьте усиление мыска и внутренние швы обуви. Большее число DEN само по себе не защищает от зацепок.'
+    waist:['Пояс','Присядьте и наклонитесь. Если пояс скручивается, сравните другую высоту посадки.','conte-waist'],
+    seams:['Швы','Встаньте боком к окну в облегающей одежде. Если видна линия шва, сравните плоский шов и бесшовную модель.','wolford-2'],
+    wear:['Мысок','Проверьте усиление мыска и внутренние швы обуви. Значение DEN само по себе не защищает от зацепок.','toe']
   };
   function recommend({occasion,look,weather,priority}) {
     if (occasion==='sport') {
@@ -20,36 +56,41 @@
       const training = {
         inside:'Для зала проверьте свободу движений на двух привычных упражнениях.',
         mild:'Для тёплой улицы сравните длину до щиколотки и укороченную модель.',
-        cold:'Для прохлады сравните тайтсы с начёсом и гладкой изнанкой. Важно, как вы ощущаете их после разминки.'
+        cold:'В прохладу сравните тайтсы с начёсом и гладкой изнанкой после разминки.'
       };
-      return {title:'Спортивные легинсы или тайтсы',photo:'nike-leggings',intro:training[weather],
-        tips:[finish[look],{waist:'Поднимите колено и наклонитесь. Пояс должен остаться на месте.',
-          seams:'Проверьте швы на внутренней стороне бедра в движении.',
-          wear:'Посмотрите, где ткань касается скамьи, коврика или снаряда. Проверьте плотность этих участков.'}[priority]],
+      const [detail,tip] = {
+        waist:['Пояс','Поднимите колено и наклонитесь. Пояс должен остаться на месте.'],
+        seams:['Швы','Сделайте выпад и проверьте швы на внутренней стороне бедра.'],
+        wear:['Зоны трения','Проверьте участки, которые касаются скамьи, коврика или снаряда.']
+      }[priority];
+      return {title:'Спортивные легинсы',photo:'nike-leggings',intro:finish[look],
+        label:{sheer:'Сетка на голени',opaque:'Плотная вязка',pattern:'Рисунок в движении'}[look],
+        detail,detailPhoto:'nike-leggings',tips:[training[weather],tip],
         url:'leggings.html',link:'Сравнить спортивные модели →'};
     }
-    const style = {
-      sheer:{title:'Прозрачная пара',photo:'wolford-1',tip:'Сравните оттенок на голени и на согнутом колене при дневном свете.'},
-      opaque:{title:'Плотная пара',photo:'swedish-rib',tip:'Согните колено. Проверьте, насколько равномерно полотно закрывает кожу на сгибе.'},
-      pattern:{title:'Колготки с рисунком',photo:'campaign-red',tip:'Проверьте, где узор встречается с краем одежды и верхом обуви.'}
-    }[look];
-    const intro = {
-      daily:'Пройдитесь и присядьте в привычной обуви. Проверьте, не сползает ли пара.',
-      evening:'Посмотрите на пару в вечернем свете. Блики могут изменить вид даже гладкой поверхности.',
-      under:'Сядьте в брюках. Проверьте, не цепляются ли ткани друг за друга и не мешают ли два пояса.'
-    }[occasion];
+    const title={sheer:'Прозрачная пара',opaque:'Плотная пара',pattern:'Колготки с рисунком'}[look];
     const outside = {
-      inside:'В помещении оцените комфорт после нескольких минут в полном образе.',
-      mild:'Для тёплой улицы сравните ощущения на солнце и в тени.',
-      cold:look==='sheer'?'Для прохлады добавьте тёплый слой или сравните с плотной парой. Прозрачные колготки не гарантируют тепла.':'В прохладу проверьте состав и вязку. По числу DEN нельзя определить, насколько вам будет тепло.'
+      inside:'Проверьте посадку после нескольких минут в кресле.',
+      mild:'На улице сравните прозрачность в тени и на солнце.',
+      cold:look==='sheer'?'В прохладу для тепла понадобится дополнительный слой.':'За тепло отвечают также состав и вязка.'
     }[weather];
     const den = {sheer:occasion==='evening' && weather!=='cold'?10:20,opaque:weather==='cold'?80:40,pattern:weather==='cold'?40:20}[look];
-    const print = look==='pattern' ? (occasion==='evening'?'star':'dot') : 'plain';
+    const rationale = {
+      10:'10 DEN — отправная точка для едва заметного слоя.',
+      20:look==='pattern'?'На тонком фоне лучше виден контраст узора с кожей.':'Начните с 20 DEN для мягкого перехода от кожи к обуви.',
+      40:look==='pattern'?'Для прохлады попробуйте узор на более плотном фоне.':'При 40 DEN на сгибе ещё может быть видна кожа.',
+      80:'Для более ровного тёмного тона попробуйте 80 DEN.'
+    }[den];
+    const print = look==='pattern' ? (occasion==='evening'?'star':weather==='cold'?'argyle':'dot') : 'plain';
     const query = new URLSearchParams({kind:'колготки',den});
     if (look==='pattern') query.set('q','фантазия');
-    return {title:style.title, photo:occasion==='under' && look==='sheer'?'style-nylo-white-shirt':style.photo, intro, tips:[style.tip,outside,priorities[priority]],den,
+    const [detail,tip,detailPhoto]=priorities[priority];
+    const outfit=new URLSearchParams({den,print,cut:occasion==='under'?'shorts':occasion==='daily'?'midi':'mini',
+      shoe:weather==='cold'?'boots':occasion==='evening'?'pumps':'loafers'});
+    return {title,photo:outfits[occasion][look][options.weather.indexOf(weather)],intro:examples[occasion][look],
+      detail,detailPhoto,tips:[rationale+' '+outside,tip],den,label:den+' DEN',
       url:'catalog.html?'+query+'#catalog-collection',link:'В каталог · '+den+' DEN →',
-      fit:'fitting.html?den='+den+'&print='+print};
+      fit:'fitting.html?'+outfit};
   }
   if (typeof module==='object' && module.exports) {module.exports={recommend,options};return;}
   const $ = id => document.getElementById(id);
@@ -132,21 +173,105 @@
     }
     img.alt=p.alt;img.width=p.width;img.height=p.height;img.srcset=p.srcset;img.src=p.image;
   }
-  function link(text,url,cls){
-    const a=node('a',text,cls);a.href=url;return a;
+  const gallery=key=>'lookbook.html#photo-'+key;
+  // The guide contains more images than the standalone magnifier. Keep the
+  // selection and the reader's scroll position while opening the original.
+  const viewer=$('studio-zoom'), viewport=viewer.querySelector('div');
+  const magnify=viewer.querySelector('footer button');
+  function enlarge(active){
+    magnify.setAttribute('aria-pressed',String(active));
+    magnify.textContent=active?'Весь снимок':'Крупнее ×2';
+    viewport.classList.toggle('is-large',active);
+    viewport.scrollLeft=(viewport.scrollWidth-viewport.clientWidth)/2;
+    viewport.scrollTop=(viewport.scrollHeight-viewport.clientHeight)/2;
   }
-  function render(){
-    const choice=recommend(state()),box=$('studio-result'),list=node('ul');
-    choice.tips.forEach(t=>list.append(node('li',t)));
-    const hint=choice.den?'Начните с '+choice.den+' DEN':'Для тренировки';
-    box.replaceChildren(node('p',hint,'portal-eyebrow'),node('h3',choice.title),node('p',choice.intro),list,
-      link(choice.link,choice.url,'studio-primary'));
-    if(choice.fit)box.append(link('В примерочную →',choice.fit));
-    form.querySelector('.studio-result-jump').textContent=(choice.den?choice.title+' · '+choice.den+' DEN':'Спортивные легинсы')+' ↓';
-    const figure=$('studio-choice-photo');
+  magnify.onclick=()=>enlarge(!viewport.classList.contains('is-large'));
+  viewport.onclick=magnify.onclick;
+  viewer.querySelector('header button').onclick=()=>viewer.close();
+  viewer.onclick=e=>{if(e.target===viewer)viewer.close();};
+  function zoomLink(anchor,key){
+    const p=config.photos[key];
+    anchor.href=gallery(key);
+    anchor.onclick=e=>{
+      if(!viewer.showModal||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      const image=node('img');
+      image.alt=p.alt;
+      image.width=p.width;
+      image.height=p.height;
+      image.src=p.image;
+      viewport.replaceChildren(image);
+      $('zoom-caption').textContent=p.alt;
+      viewer.querySelector('a').href=p.image;
+      viewer.showModal();
+      enlarge(false);
+    };
+  }
+  const fit=$('choice-fit');
+  function render(changed){
+    const answers=state(), choice=recommend(answers), box=$('studio-result');
+    const {occasion,look,priority,weather}=answers;
+    const sport=occasion==='sport', detail=$('choice-detail'), figure=$('studio-choice-photo');
+    const heading=box.querySelector('.portal-eyebrow');
+    heading.textContent=sport?choice.label:'Ориентир · '+choice.label;
+    box.querySelector('h3').textContent=choice.title;
+    $('choice-style').textContent=choice.intro;
+    $('choice-weather').textContent=choice.tips[0];
+    detail.querySelector('strong').textContent=choice.detail;
+    detail.querySelector('span').textContent=choice.tips[1];
+    detail.dataset.focus=priority;
+    photo(detail.querySelector('img'),choice.detailPhoto);
+    detail.querySelector('img').alt='';
+    figure.dataset.photo=choice.photo;
+    zoomLink(figure.querySelector('a'),choice.photo);
     photo(figure.querySelector('img'),choice.photo);
-    figure.querySelector('figcaption').replaceChildren(node('span','Пример фактуры · '),credit(config.photos[choice.photo]));
+    const p=config.photos[choice.photo];
+    figure.querySelector('figcaption').replaceChildren(node('span','Пример стиля · '),
+      credit(p,p.source==='sources.html#photography'?'Подборка ТОНКО':undefined));
+    const primary=box.querySelector('.studio-primary');
+    primary.href=choice.url;
+    primary.textContent=choice.link;
+
+    if(choice.fit){
+      fit.href=choice.fit;
+      fit.textContent=occasion==='under'?'Примерить с шортами →':'Примерить →';
+    }
+    // Only offer tools that model the recommended garment.
+    fit.hidden=sport;
+    $('choice-next').hidden=sport;
+    $('choice-lab').textContent='Образец '+choice.label+' в 3D ↓';
+    const [topic,label] = look==='pattern'?['patterns','Как сочетать рисунки']:
+      priority==='wear'?['product-card','Как читать этикетку']:['construction','Как проверить посадку'];
+    $('choice-read').href='read-'+topic+'.html';
+    $('choice-read').textContent=label+' →';
+
+    const jump=form.querySelector('.studio-result-jump');
+    photo(jump.querySelector('img'),choice.photo);
+    photo(jump.querySelector('.jump-detail'),choice.detailPhoto);
+    jump.querySelector('.jump-detail').alt='';
+    jump.querySelector('img').alt='';
+    jump.querySelector('strong').textContent=choice.title+' · '+choice.label.replace(' DEN','\u00a0DEN');
+    const setting=key=>form.querySelector('input[name="'+key+'"]:checked + span').textContent;
+    jump.querySelector('small').textContent=[setting('occasion'),setting('weather'),setting('priority')].join(' · ');
+    const focus={priority:detail,weather:$('choice-weather'),look:$('choice-style'),occasion:heading}[changed];
+    if(focus && !reduced.matches && !root.classList.contains('studio-keys') && focus.animate){
+      for(const item of [focus,jump.querySelector('span')]){
+        item.getAnimations().filter(a=>a.id==='tip-in').forEach(a=>a.cancel());
+        item.animate([{opacity:.48,translate:'0 5px'},{opacity:1,translate:'0 0'}],
+          {id:'tip-in',duration:240,easing:'ease-out'});
+      }
+    }
+    figure.style.setProperty('--sport-x',{sheer:'5%',opaque:'22%',pattern:'34%'}[look]);
+    figure.style.setProperty('--sport-scale',{inside:1,mild:1.12,cold:1.25}[weather]);
   }
+  $('choice-lab').addEventListener('click',()=>{
+    const answers=state(), {den}=recommend(answers);
+    if (!den) return;
+    $('lab-den').value=den;
+    $('lab-den').dispatchEvent(new Event('input',{bubbles:true}));
+    const sample=answers.look==='pattern'?'dot':'plain';
+    $('den-lab').querySelector('[data-knit="'+sample+'"]').click();
+  });
   try{
     const saved=JSON.parse(localStorage.getItem(profile));
     if(safeState(saved)){
@@ -154,7 +279,7 @@
       status.textContent='Ваш выбор восстановлен. Можно изменить любой ответ.';
     }
   }catch{}
-  form.addEventListener('change',()=>{render();status.textContent='Новый выбор пока не сохранён.';});
+  form.addEventListener('change',e=>{render(e.target.name);status.textContent='Новый выбор пока не сохранён.';});
   form.addEventListener('submit',e=>e.preventDefault());
   $('studio-save').onclick=()=>{
     try{
@@ -169,9 +294,33 @@
   });
   render();
   const comparisons={
-    surface:{front:'wolford-3',back:'cdr-gloss',title:'Как полотно ловит свет',note:'Слева — фактура Wolford Individual 10, справа — блеск в съёмке Cecilia de Rafael. Рассмотрите блики и участки натяжения. Различается и освещение: это примеры, а не лабораторное сравнение.',labels:['Фактура · Wolford','Блеск · Cecilia de Rafael']},
-    den:{front:'wolford-1',back:'tummy',title:'10 и 20 DEN на реальных моделях',note:'Слева — Wolford Individual 10, справа — Tummy Control Top 20. У второй модели другая верхняя часть. Сравнивайте прозрачность и конструкцию отдельно: эффект нельзя объяснить только числом DEN.',labels:['10 DEN · Individual 10','20 DEN · Tummy Control Top']},
-    pattern:{front:'noq-lace',back:'ss-argyle',title:'Разный ритм рисунка',note:'Кружево NOQ и геометрия Swedish Stockings по-разному распределяют акценты. Сравните масштаб рисунков и посмотрите, где линии расходятся на сгибе.',labels:['Кружево · NOQ','Ромбы · Swedish Stockings']}
+    den:{
+      title:'Что надеть под короткую юбку?',
+      sides:[
+        ['wolford-1','10 DEN','Individual 10','Для мини подойдёт ровный прозрачный верх. Если юбка поднимется, у края подола не покажутся плотные «шортики».'],
+        ['tummy','20 DEN','Tummy Control Top 20','Для поддержки в талии попробуйте модель с плотным верхом. Присядьте и проверьте, скрывает ли юбка его край.']
+      ],
+      note:'На голени обе пары прозрачные. Плотный верх у второй пары — особенность модели. По одной цифре DEN его не предсказать.',
+      read:['construction','Как устроены пояс и ластовица']
+    },
+    surface:{
+      title:'Какой блеск подойдёт к платью?',
+      sides:[
+        ['tummy','Матовые','Tummy Control Top 20','Свет мягко рассеивается. Попробуйте с атласным платьем или лаковой обувью, чтобы оставить главный блик на них.'],
+        ['cdr-gloss','С блеском','Eterno Super Lucido','Вдоль голени видна светлая полоса. С матовым платьем такой блик станет акцентом, особенно в движении.']
+      ],
+      note:'На снимках разный свет и оттенок. Сравнивайте форму блика. Перед выходом повернитесь у окна, затем под лампой.',
+      read:['light','Что меняется при боковом свете']
+    },
+    pattern:{
+      title:'Какой узор видно издалека?',
+      sides:[
+        ['noq-lace','Кружево','NOQ','Мелкие завитки вблизи видны отдельно, издали собираются в общую фактуру. Примерьте с гладкой юбкой и простой обувью.'],
+        ['adrian-pattern','Ромбы','Adrian','Крупные диагонали читаются на расстоянии. С бермудами оставьте над обувью место хотя бы для одного целого ромба.']
+      ],
+      note:'Оцените рисунок стоя и сидя. На сгибе колена линии расходятся, а подол может закрыть часть мотива.',
+      read:['patterns','Как выбрать масштаб узора']
+    }
   };
   const range=$('photo-boundary'), stage=$('studio-compare-stage'), mode=$('compare-mode');
   function boundary(){
@@ -179,31 +328,49 @@
     $('compare-front').style.clipPath='inset(0 '+(100-v)+'% 0 0)';
     $('compare-line').style.transform='translateX('+v+'%)';
     $('photo-boundary-value').value=v+'%';
-    range.setAttribute('aria-valuetext',v+'% левой фотографии');
+    range.setAttribute('aria-valuetext',v+'% кадра 10 DEN, '+(100-v)+'% кадра 20 DEN');
+  }
+  function sideBySide(pair){
+    stage.classList.toggle('is-pair',pair);
+    mode.textContent=pair?'Наложить снимки':'Показать рядом';
+    $('photo-control').hidden=$('compare-reset').hidden=pair;
+    range.value=50;
+    boundary();
   }
   function compare(key){
     const c=comparisons[key];
     if(!c)return;
     stage.dataset.pair=key;
-    photo($('compare-front').querySelector('img'),c.front);
-    photo($('compare-back'),c.back);
+    // Only this pair shares a pose and framing suitable for a wipe.
+    mode.hidden=key!=='den';
+    sideBySide(true);
     $('compare-title').textContent=c.title;
     $('compare-note').textContent=c.note;
-    $('compare-credits').replaceChildren(credit(config.photos[c.front],c.labels[0]+' ↗'),credit(config.photos[c.back],c.labels[1]+' ↗'));
+    $('compare-verdict').replaceChildren();
+    $('compare-credits').replaceChildren();
+    c.sides.forEach(([id,label,model,tip],index)=>{
+      const p=config.photos[id],zoom=$('compare-zoom').children[index];
+      photo(stage.querySelectorAll('img')[index],id);
+      zoomLink(zoom,id);
+      stage.querySelectorAll('img')[index].parentElement.onclick=()=>{
+        if (stage.classList.contains('is-pair')) zoom.click();
+      };
+      zoom.textContent=label+' ＋';
+      zoom.setAttribute('aria-label','Увеличить фото · '+label+' · '+model);
+      const verdict=node('p');
+      verdict.append(node('strong',label),node('span',tip));
+      $('compare-verdict').append(verdict);
+      $('compare-credits').append(credit(p,model+' ↗'));
+    });
     root.querySelectorAll('[data-compare]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.compare===key)));
-    root.querySelector('.studio-compare-copy>a').href='textures.html?photo='+c.front;
-    range.value=50;boundary();
+    $('compare-read').href='read-'+c.read[0]+'.html';
+    $('compare-read').textContent=c.read[1]+' →';
   }
   root.querySelectorAll('[data-compare]').forEach(b=>b.onclick=()=>compare(b.dataset.compare));
   range.oninput=boundary;
   $('compare-reset').onclick=()=>{range.value=50;boundary();};
-  mode.onclick=()=>{
-    const pair=stage.classList.toggle('is-pair');
-    mode.setAttribute('aria-pressed',String(pair));
-    mode.textContent=pair?'Вернуть ползунок':'Рядом';
-    $('photo-control').hidden=$('compare-reset').hidden=pair;
-  };
-  compare('surface');
+  mode.onclick=()=>sideBySide(!stage.classList.contains('is-pair'));
+  compare('den');
   function drag(event){
     const rect=stage.getBoundingClientRect();
     range.value=Math.round((event.clientX-rect.left)/rect.width*100);
