@@ -103,7 +103,11 @@
       $('#lab-den-number').textContent=d+' DEN';$('#lab-stretch-number').textContent=s.toLocaleString('ru-RU')+'×';
       $('#lab-current-label').textContent=`${d} DEN · растяжение ${s.toLocaleString('ru-RU')}×`;
       $$('.fabric-swatch').forEach(el=>el.style.setProperty('--skin',{light:'#e2c9ad',medium:'#b98b67',deep:'#76513e'}[tone.value]));
-      const swatch=$('.fabric-swatch.variable');swatch.style.setProperty('--fabric-opacity',String(Math.min(.93,(.12+d*.0098)/s)));swatch.style.setProperty('--mesh-size',3*s+'px');
+      den.setAttribute('aria-valuetext',d+' DEN');
+      stretch.setAttribute('aria-valuetext',s.toLocaleString('ru-RU')+'×');
+      const swatch=$('.fabric-swatch.variable');
+      swatch.style.setProperty('--fabric-opacity',String(Math.min(.93,.12+d*.0098)/s));
+      swatch.style.setProperty('--stretch',s);
       $('#lab-den-text').textContent=d<=20?'Тонкая нить: обычно выбирают для лёгкого прозрачного эффекта. Растяжение меняет распределение петель и вид полотна.':d<=40?'Средний диапазон: прозрачность может заметно различаться между моделями. Сравнивайте реальные фотографии и состав.':'Более высокая линейная плотность нити. Она сама по себе не доказывает непрозрачность, тепло или медицинскую компрессию.';
       $$('[data-den]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.den)===d)));
     };
@@ -123,30 +127,108 @@
   const quiz=$('#fabric-quiz');
   if(quiz){
     const questions=[
-      ['Что означает 20 DEN?',['Массу 9000 метров нити: 20 граммов','Толщину полотна 20 микрон','20% эластана'],0,'DEN — единица линейной плотности нити. Это не процент состава и не толщина готовой ткани.'],
-      ['Две модели 40 DEN обязательно одинаково прозрачные?',['Да, число определяет всё','Нет, важны вязка, цвет и растяжение'],1,'Одинаковая линейная плотность не делает одинаковыми структуру полотна, цвет, посадку и освещение.'],
-      ['Высокий DEN доказывает медицинскую компрессию?',['Да, чем выше — тем лечебнее','Нет, это разные характеристики'],1,'Медицинская компрессия характеризуется давлением и назначением. Её не подбирают по DEN.'],
-      ['Как проверить легинсы для приседаний?',['Только посмотреть состав','Присесть в своём размере при хорошем освещении','Всегда купить на размер меньше'],1,'Важен вид ткани под натяжением, устойчивость пояса и свобода движения. Состав — лишь часть информации.'],
-      ['Для размера достаточно универсального совета «берите больше»?',['Нет, нужна таблица модели и примерка','Да, размер всегда решает всё'],0,'Рост, обхваты, длина и крой взаимодействуют. Слишком большой размер тоже может давать складки и сползать.']
+      {title:'Что означает 20 DEN?', options:['9 000 метров нити весят 20 граммов','Толщина полотна составляет 20 микрон','В составе 20% эластана'], answer:0,
+        why:'DEN показывает линейную плотность нити. Процент эластана указывают отдельно в составе.', topic:'Что означает DEN', url:'#den-lab'},
+      {title:'У двух пар по 40 DEN. Они одинаково прозрачные?', options:['Да, если число DEN совпадает','Не обязательно'], answer:1,
+        why:'На вид ткани влияют вязка, цвет, растяжение и освещение. Сравните фотографии при похожем свете.', topic:'Прозрачность на фото', url:'#photo-lab'},
+      {title:'Можно ли стирать все тонкие колготки в машине на деликатном режиме?', options:['Да, если положить их в мешок','Только если это допускает ярлык'], answer:1,
+        why:'Мешок защищает от зацепок, но подходящий режим и температуру нужно проверить на ярлыке пары.', topic:'Уход за колготками', url:'#care'},
+      {title:'Как проверить, просвечивают ли легинсы на тренировке?', options:['Прочитать состав','Присесть при хорошем освещении','Взять на размер меньше'], answer:1,
+        why:'При приседании трикотаж растягивается. Посмотрите в зеркало и заодно проверьте, остаётся ли пояс на месте.', topic:'Проверка легинсов в движении', url:'leggings.html#movement'},
+      {title:'Если колготки сползают, всегда нужен размер побольше?', options:['Нет, сначала нужно проверить посадку','Да, достаточно взять следующий размер'], answer:0,
+        why:'Проверьте длину, положение пояса и размерную сетку этой модели. Слишком свободная пара тоже может сползать.', topic:'Посадка и длина', url:'#anatomy'}
     ];
-    let index=0,score=0,answered=false;
-    const next=$('#quiz-next');
+    const title=$('#quiz-question'),options=$('#quiz-options'),next=$('#quiz-next');
+    const feedback=$('#quiz-feedback'),progress=$('#quiz-progress'),position=$('#quiz-position');
+    const missed=[];
+    let index=0;
+    progress.max=questions.length;
+    const showAnswer=(q,chosen)=>{
+      const right=chosen===q.answer;
+      if(!right)missed.push(q);
+      for(const button of options.children){
+        button.disabled=true;
+        const value=Number(button.dataset.answer);
+        if(value===q.answer)button.classList.add('correct');
+        else if(value===chosen)button.classList.add('incorrect');
+      }
+      feedback.textContent=(right?'Верно. ':'Верный ответ — «'+q.options[q.answer]+'». ')+q.why;
+      progress.value=index+1;
+      next.textContent=index+1===questions.length?'Посмотреть результат →':'Следующий вопрос →';
+      next.hidden=false;
+      next.focus();
+    };
     const render=()=>{
-      answered=false;next.hidden=true;$('#quiz-feedback').textContent='';$('#quiz-progress').value=index;
-      if(index===questions.length){$('#quiz-position').textContent='Готово';$('#quiz-question').textContent=`Верных ответов: ${score} из ${questions.length}`;$('#quiz-options').replaceChildren();$('#quiz-feedback').textContent='Теперь у вас есть опорные критерии. При выборе конкретной пары всё равно проверьте размер, состав и посадку.';next.textContent='Пройти ещё раз';next.hidden=false;return;}
-      const q=questions[index];$('#quiz-position').textContent=`Вопрос ${index+1} / ${questions.length}`;$('#quiz-question').textContent=q[0];
-      $('#quiz-options').innerHTML=q[1].map((t,i)=>`<button type="button" data-answer="${i}">${t}</button>`).join('');
-      $$('#quiz-options button').forEach(b=>b.onclick=()=>{
-        if(answered)return;answered=true;const correct=Number(b.dataset.answer)===q[2];if(correct)score++;
-        $$('#quiz-options button').forEach(x=>{x.disabled=true;if(Number(x.dataset.answer)===q[2])x.classList.add('correct');});if(!correct)b.classList.add('incorrect');
-        $('#quiz-feedback').textContent=(correct?'Верно. ':'Правильный ответ выделен. ')+q[3];$('#quiz-progress').value=index+1;next.textContent=index===4?'Посмотреть результат':'Следующий вопрос';next.hidden=false;next.focus({preventScroll:true});
+      options.replaceChildren();
+      feedback.textContent='';
+      progress.value=index;
+      next.hidden=true;
+      if(index===questions.length){
+        position.textContent='Готово';
+        title.textContent=`Верно ${questions.length-missed.length} из ${questions.length}`;
+        if(missed.length)options.append('Что стоит повторить');
+        for(const item of missed.length?missed:[{topic:'Подобрать пару',url:'#picker'}]){
+          const link=document.createElement('a');
+          link.href=item.url;
+          link.textContent=item.topic+' →';
+          options.append(link);
+        }
+        next.textContent='Пройти ещё раз';
+        next.hidden=false;
+        return;
+      }
+      const q=questions[index];
+      position.textContent=`Вопрос ${index+1} / ${questions.length}`;
+      title.textContent=q.title;
+      q.options.forEach((label,i)=>{
+        const button=document.createElement('button');
+        button.type='button';
+        button.textContent=label;
+        button.dataset.answer=i;
+        button.onclick=()=>showAnswer(q,i);
+        options.append(button);
       });
-    };next.onclick=()=>{if(index===questions.length){index=0;score=0;}else index++;render();const target=$('#quiz-options button')||next;target.focus({preventScroll:true});};render();
+    };
+    next.onclick=()=>{
+      if(index===questions.length){index=0;missed.length=0;}
+      else index++;
+      render();
+      title.focus();
+    };
+    render();
   }
   const care=$('#care-checklist');
-  if(care){const update=()=>$('#care-check-count').textContent=`Проверено: ${care.querySelectorAll('input:checked').length} из ${care.querySelectorAll('input').length}`;care.addEventListener('change',update);care.addEventListener('reset',()=>{$('#care-check-count').textContent=`Проверено: ${[...care.querySelectorAll('input')].filter(i=>i.defaultChecked).length} из ${care.querySelectorAll('input').length}`;});care.addEventListener('submit',e=>e.preventDefault());update();}
+  if(care){
+    const tasks=[...care.querySelectorAll('input[type=checkbox]')];
+    const update=(reset=false)=>{
+      const done=tasks.filter(t=>reset?t.defaultChecked:t.checked).length;
+      $('#care-check-count').textContent=`Выполнено ${done} из ${tasks.length}`;
+      care.style.setProperty('--care-progress',String(done/tasks.length));
+    };
+    care.addEventListener('change',()=>update());
+    care.addEventListener('reset',()=>update(true));
+    care.addEventListener('submit',e=>e.preventDefault());
+    update();
+  }
   const cost=$('#cost-wear');
-  if(cost){const update=()=>{const p=cost.elements.price,w=cost.elements.wears;$('#cost-wear-result').textContent=p.value!==''&&w.value!==''&&p.validity.valid&&w.validity.valid?money(Number(p.value)/Number(w.value))+' за одну носку':'Укажите цену от 0 и число носок от 1.';};cost.addEventListener('input',update);cost.addEventListener('submit',e=>e.preventDefault());update();}
+  if(cost){
+    const {price,wears}=cost.elements;
+    const out=$('#cost-wear-result'),presets=cost.querySelectorAll('[data-wears]');
+    const update=()=>{
+      const validPrice=price.validity.valid&&price.value!=='';
+      const validWears=wears.validity.valid&&wears.value!=='';
+      price.setAttribute('aria-invalid',String(!validPrice));
+      wears.setAttribute('aria-invalid',String(!validWears));
+      presets.forEach(b=>b.setAttribute('aria-pressed',String(wears.valueAsNumber===Number(b.dataset.wears))));
+      if(!validPrice)out.textContent='Укажите цену от 0 до 1 000 000 ₽ с точностью до копейки.';
+      else if(!validWears)out.textContent='Укажите целое число носок от 1 до 10 000.';
+      else out.textContent=money(price.valueAsNumber/wears.valueAsNumber)+' за одну носку';
+    };
+    presets.forEach(b=>b.onclick=()=>{wears.value=b.dataset.wears;update();});
+    cost.addEventListener('input',update);
+    cost.addEventListener('submit',e=>e.preventDefault());
+    update();
+  }
 
   const scenarios={
     leggings:{yoga:['Йога и растяжка','Проверьте свободу в глубоких наклонах, мягкость пояса и швы в зонах контакта с ковриком. Приседание помогает заметить просвечивание; большой процент эластана сам по себе не гарантирует удобство.'],run:['Бег','Пояс должен держаться в движении, карманы — удерживать вещи без раскачивания. Учитывайте погоду, длину, отвод влаги и видимость в темноте. Плотность и тепло оценивают по всей конструкции.'],gym:['Силовая тренировка','Проверьте приседание и выпад: не просвечивает ли ткань, не сползает ли пояс, не ограничивает ли шаговый шов. Соприкосновение с грубыми поверхностями ускоряет износ.'],city:['Город','Сравните трикотаж с более формованными моделями: матовость, карманы, длина и способность сохранять форму важнее спортивного названия. Проверяйте вид при дневном свете.']},

@@ -1,0 +1,62 @@
+<section class="portal-container studio-section" id="care" aria-labelledby="care-title">
+  <div class="studio-heading">
+    <p class="portal-eyebrow">05 / Уход</p>
+    <h2 id="care-title">Как продлить жизнь пары</h2>
+    <p>Отметьте, что уже сделали, и посчитайте, во сколько обходится один выход.</p>
+  </div>
+  <div class="care-layout">
+    <form id="care-checklist" aria-labelledby="care-steps">
+      <h3 id="care-steps">От примерки до стирки</h3>
+      <div class="care-tools">
+        <span id="care-check-count" role="status">Выполнено 0 из 5</span>
+        <button type="reset">Сбросить</button>
+      </div>
+      <div class="care-track" aria-hidden="true"></div>
+      <label><input type="checkbox">Снять кольца и проверить, нет ли заусенцев.</label>
+      <label><input type="checkbox">Собрать колготки до мыска и постепенно распределить ткань по ноге.</label>
+      <label><input type="checkbox">Проверить на ярлыке способ и температуру стирки.</label>
+      <label><input type="checkbox">Отделить от вещей с молниями, крючками и липучками.</label>
+      <label><input type="checkbox">Свериться с ярлыком перед сушкой.</label>
+      <details>
+        <summary>Как стирать вручную</summary>
+        <p>Если ярлык допускает ручную стирку, используйте чуть тёплую воду и мягкое средство. Аккуратно промокните колготки полотенцем, не выкручивая. Сушите вдали от батареи.</p>
+        <a href="https://snagtights.eu/blogs/snag-it-yourself/how-to-care-for-your-tights-to-help-them-last-longer" rel="noopener noreferrer" target="_blank">Советы Snag по уходу ↗</a>
+      </details>
+    </form>
+    <div class="care-cost">
+      <h3 id="cost-title">Цена одной носки</h3>
+      <p>Введите цену пары и укажите, сколько раз вы её надевали. Попробуйте разные числа и сравните результат.</p>
+      <form id="cost-wear" aria-labelledby="cost-title">
+        <div class="care-amounts">
+          <label>Цена, ₽<input name="price" type="number" inputmode="decimal" step="0.01" min="0" max="1000000" value="1200" required></label>
+          <label>Число носок<input name="wears" type="number" inputmode="numeric" min="1" max="10000" step="1" value="20" required></label>
+        </div>
+        <div class="care-presets" role="group" aria-label="Выбрать число носок">
+          <button type="button" data-wears="5">5 раз</button>
+          <button type="button" data-wears="10">10 раз</button>
+          <button type="button" data-wears="20" aria-pressed="true">20 раз</button>
+          <button type="button" data-wears="30">30 раз</button>
+        </div>
+        <output aria-live="polite" id="cost-wear-result">60 ₽ за одну носку</output>
+      </form>
+      <a href="five-wears.html#wear-diary">Вести дневник «После пяти носок» →</a>
+    </div>
+  </div>
+</section>
+<section class="studio-band" id="quiz" aria-labelledby="quiz-title">
+  <div class="portal-container studio-section quiz-layout">
+    <div class="studio-heading">
+      <p class="portal-eyebrow">06 / Проверка знаний</p>
+      <h2 id="quiz-title">Миф или факт?</h2>
+      <p>Пять вопросов о плотности, посадке и уходе. После каждого ответа вы увидите объяснение, а в конце сможете вернуться к сложным темам.</p>
+    </div>
+    <div class="quiz-panel" id="fabric-quiz">
+      <p id="quiz-position"></p>
+      <progress id="quiz-progress" max="5" value="0" aria-label="Пройдено вопросов"></progress>
+      <h3 id="quiz-question" tabindex="-1" aria-describedby="quiz-position"></h3>
+      <div id="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+      <p id="quiz-feedback"></p>
+      <button hidden id="quiz-next" type="button" aria-describedby="quiz-feedback">Следующий вопрос →</button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,111 @@
+/* Практика. Показываем ход задания, без анимации суммы. */
+#care .care-layout, #quiz .quiz-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 7vw, 110px);
+  align-items: start;
+}
+#care .care-layout h3, #quiz-question {
+  margin: 0 0 18px;
+  font-size: clamp(22px, 2vw, 30px);
+  letter-spacing: -.03em;
+  line-height: 1.28;
+}
+#care :is(a, summary), #quiz-options a {
+  color: var(--portal-wine);
+  font-size: 14px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+#care a, #quiz-options a { text-decoration: underline; }
+#care .care-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+#care .care-track {
+  height: 3px;
+  background: var(--edit-line);
+  margin-bottom: 6px;
+}
+#care .care-track::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--portal-wine);
+  transform: scaleX(var(--care-progress, 0));
+  transform-origin: left;
+}
+#care-checklist input { accent-color: var(--portal-wine); }
+#care-checklist label, #care-checklist input { cursor: pointer; }
+#care-checklist label:has(:checked) { color: var(--portal-wine); }
+#care-checklist summary { padding: 14px 0; }
+#care .care-amounts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+#cost-wear input { font-size: 16px; min-width: 0; }
+#cost-wear input[aria-invalid="true"] { border-color: var(--portal-wine); }
+#care .care-presets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+#care .care-presets button {
+  min-height: 44px;
+  background: transparent;
+  color: var(--edit-ink);
+  border: 1px solid #bfb7ad;
+  font-size: 13px;
+  padding: 4px 0;
+}
+#care .care-presets button[aria-pressed="true"] {
+  border-color: var(--portal-wine);
+  background: var(--portal-wine);
+  color: white;
+}
+#cost-wear-result {
+  margin: 24px 0 14px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+#cost-wear:invalid output { color: var(--portal-wine); font-size: 15px; }
+
+#quiz .studio-heading { margin-bottom: 0; }
+#quiz-position { margin: 0; }
+#quiz-progress {
+  display: block;
+  max-width: none;
+  height: 3px;
+  margin: 10px 0 24px;
+  accent-color: var(--portal-wine);
+}
+#quiz-question, #quiz-next { scroll-margin-block: 80px; }
+#quiz-options { font-size: 14px; }
+#quiz-options button { font-size: 14px; }
+#quiz-options button:disabled { opacity: 1; cursor: default; }
+#quiz-options a { width: fit-content; padding-block: 10px; }
+#quiz-feedback { margin: 18px 0; min-height: 0; }
+#quiz-next { background: var(--portal-wine); border-color: var(--portal-wine); }
+@media (hover: hover) {
+  #care .care-presets button:hover, #quiz-options button:enabled:hover { border-color: var(--portal-wine); }
+  #quiz-next:hover { background: #52162a; }
+}
+@media (max-width: 740px) {
+  #care .care-layout, #quiz .quiz-layout { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  #quiz-question, #quiz-next { scroll-margin-block: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #care .care-track::after { transition: transform 240ms var(--studio-ease); }
+  #care-checklist label { transition: color 180ms; }
+
+  #quiz-options > *, #quiz-feedback:not(:empty), #care-checklist details[open] p {
+    animation: practice-in 240ms var(--studio-ease);
+  }
+  @keyframes practice-in {
+    from { transform: translateY(7px); opacity: .55; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+}
