@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-03T22:11:42.369073Z",
-  "lastSuccessfulAt": "2026-12-03T22:11:42.369073Z",
+  "checkedAt": "2026-12-13T21:52:10.587940Z",
+  "lastSuccessfulAt": "2026-12-13T21:52:10.587940Z",
   "intervalMinutes": 15,
   "sources": [
     {
@@ -9,34 +9,34 @@
       "name": "Google News · выбранные издания",
       "site": "https://news.google.com",
       "language": "mixed",
-      "lastSuccessfulAt": "2026-12-03T22:11:42.369073Z",
+      "lastSuccessfulAt": "2026-12-13T21:52:10.587940Z",
       "status": "ok",
-      "matched": 33
+      "matched": 25
     },
     {
       "id": "whowhatwear",
       "name": "Who What Wear",
       "site": "https://www.whowhatwear.com",
       "language": "en",
-      "lastSuccessfulAt": "2026-12-03T22:11:42.369073Z",
+      "lastSuccessfulAt": "2026-12-13T21:52:10.587940Z",
       "status": "ok",
-      "matched": 1
+      "matched": 2
     },
     {
       "id": "fashionunited",
       "name": "FashionUnited",
       "site": "https://fashionunited.com",
       "language": "en",
-      "lastSuccessfulAt": "2026-12-03T22:11:42.369073Z",
+      "lastSuccessfulAt": "2026-12-13T21:52:10.587940Z",
       "status": "ok",
-      "matched": 1
+      "matched": 0
     },
     {
       "id": "swedish",
       "name": "Swedish Stockings",
       "site": "https://swedishstockings.com",
       "language": "en",
-      "lastSuccessfulAt": "2026-12-03T22:11:42.369073Z",
+      "lastSuccessfulAt": "2026-12-13T21:52:10.587940Z",
       "status": "ok",
       "matched": 17
     },
@@ -45,7 +45,7 @@
       "name": "Snag",
       "site": "https://snagtights.com",
       "language": "en",
-      "lastSuccessfulAt": "2026-12-03T22:11:42.369073Z",
+      "lastSuccessfulAt": "2026-12-13T21:52:10.587940Z",
       "status": "ok",
       "matched": 1
     },
@@ -54,7 +54,7 @@
       "name": "Bracatus",
       "site": "https://bracatus.com",
       "language": "ru",
-      "lastSuccessfulAt": "2026-12-03T22:11:42.369073Z",
+      "lastSuccessfulAt": "2026-12-13T21:52:10.587940Z",
       "status": "ok",
       "matched": 3
     },
@@ -63,7 +63,7 @@
       "name": "Better Tights",
       "site": "https://www.bettertights.com",
       "language": "en",
-      "lastSuccessfulAt": "2026-12-03T22:11:42.369073Z",
+      "lastSuccessfulAt": "2026-12-13T21:52:10.587940Z",
       "status": "ok",
       "matched": 21
     },
@@ -72,22 +72,684 @@
       "name": "NYLO Journal",
       "site": "https://nylo.us",
       "language": "en",
-      "lastSuccessfulAt": "2026-12-03T22:11:42.369073Z",
+      "lastSuccessfulAt": "2026-12-13T21:52:10.587940Z",
       "status": "ok",
-      "matched": 19
+      "matched": 21
     }
   ],
   "items": [
     {
-      "id": "dad58e160969b2da",
-      "title": "Black sheer socks men wear: the 1 denier and 10 denier packs",
-      "url": "https://nylo.us/blogs/journal/black-sheer-socks-men-1-denier-10-denier-packs",
-      "source": "NYLO Journal",
+      "id": "74c4ca5ff1a29fd8",
+      "title": "Как нас обманывают продавцы тёплых колготок: 7 маркетинговых уловок 2026 года",
+      "url": "https://bracatus.com/kak-nas-obmanyvayut-prodavtsy-tyoplyh-kolgotok-7-marketingovyh-ulovok-2026-goda",
+      "excerpt": "Тёплые колготки давно перестали быть просто плотными чулочно-носочными изделиями. Сегодня они обещают почти невозможное: выглядеть как тонкий капрон, согревать в мороз, моделировать фигуру, скрывать недостатки кожи и при этом не скатываться, не растягиваться и не рваться. В…",
+      "publishedAt": "2026-12-13T21:05:05Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-13T21:52:13.899450Z"
+      }
+    },
+    {
+      "id": "7fc7a22b49e2e573",
+      "title": "What to wear with brown trousers men: shoes and socks",
+      "url": "https://nylo.us/blogs/journal/what-to-wear-with-brown-trousers-men",
+      "excerpt": "Brown trousers go with brown leather shoes and dark socks that match the trousers, not the shoes. Here is where a sheer dress sock or sheer tights fit, and how to choose the shade and the pair. More",
+      "publishedAt": "2026-12-13T15:22:52Z",
       "sourceId": "nylo",
+      "source": "NYLO Journal",
       "sourceSite": "https://nylo.us",
       "via": null,
       "language": "en",
+      "publication": {
+        "status": "ready"
+      },
+      "displayTitle": "Как сочетать коричневые брюки: обувь и носки",
+      "summary": "Коричневые брюки занимают промежуточное положение между костюмом и чиносами, поэтому их можно носить как с пиджаком, так и с джемпером. Ключ к гармоничному образу лежит в деталях: выборе обуви и носков, которые должны правильно взаимодействовать с подолом брюк.",
+      "sections": [
+        {
+          "heading": "Основы сочетания обуви и брюк",
+          "paragraphs": [
+            "Коричневые брюки чаще всего требуют коричневой кожаной обуви. К классическим вариантам относятся оксфорды, дерби и ременные мокасины для деловых образов, а лоферы и челси подходят для повседневной носки. Важно выбирать оттенок обуви на один или два тона отличающийся от брюк: близкое сочетание выглядит богаче, чем полное совпадение. Темно-шоколадная обувь хорошо сочетается со светло-коричневыми брюками, а более светлая обувь — с темно-коричневыми. Черная обувь допустима только с самыми темными и холодными оттенками коричневого, но это рискованный выбор."
+          ]
+        },
+        {
+          "heading": "Правила выбора носков",
+          "paragraphs": [
+            "Классическое правило гласит: носки должны подходить к брюкам, а не к обуви. С коричневыми брюками это означает выбор темных носков, близких по тону к ткани брюк или темных нейтральных оттенков. Количество видимой ткани зависит от того, как подол брюк лежит на обуви: при малом или нулевом подвороте видна лишь полоска, а при складках ткань скрывает носок. Темные носки с темно-коричневыми брюками — самый надежный вариант."
+          ]
+        },
+        {
+          "heading": "Прозрачные носки и колготки",
+          "paragraphs": [
+            "Прозрачные черные носки из нейлона подходят к темным холодным коричневым брюкам и черной обуви. Они создают эффект классических черных носков, но при сидении подол может подниматься, обнажая ногу. Для создания эффекта «голой ноги» под брюками используются специальные колготки. Модель 10D подходит большинству мужчин по росту и весу, а 3D Comfort Fit рассчитана на более широкие комплекции. Тончайшие 1D создают иллюзию голых ног. Выбор модели зависит от параметров фигуры, а не от размера пояса."
+          ]
+        },
+        {
+          "heading": "Светлые оттенки и уход",
+          "paragraphs": [
+            "С бежевыми и светло-коричневыми брюками лучше сочетать коричневую замшу или более светлую кожу, сохраняя темные носки для контраста. Прозрачные черные носки в таком образе работают как акцентный элемент. Уход за изделиями требует ручной стирки в холодной воде без отбеливателя, сушки на воздухе и избегания нагревательных приборов. Заказ поступает в нейтральной упаковке, а на чеке отображается только название бренда."
+          ]
+        }
+      ],
+      "publisherUrl": "https://nylo.us/blogs/journal/what-to-wear-with-brown-trousers-men",
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2026-12-13T20:33:56.238506Z",
+        "sourceWords": 784,
+        "sourceHash": "b4602d2bbfbaf774fb296d64492cb2eabd4d266b8d49c30f6a4d6f9c59160f85",
+        "sourceLanguage": "en",
+        "sourceExcerpt": false,
+        "reviewPass": true
+      }
+    },
+    {
+      "id": "2095da0f7492ac9f",
+      "title": "Lululemon сворачивает обувное направление и возвращает ресурсы в трикотаж, легинсы и чулочно-носочную категорию",
+      "url": "https://bracatus.com/lululemon-svorachivaet-obuvnoe-napravlenie-i-vozvrashhaet-resursy-v-trikotazh-leginsy-i-chulochno-nosochnuyu-kategoriyu",
+      "excerpt": "Lululemon полностью прекратит продажи обуви в первой половине 2027 года. О решении объявила новый генеральный директор компании Хайди О’Нилл: разовые расходы на выход из категории заложены в размере 30–35 млн долларов и будут отражены в отчётности за IV квартал 2026 года.…",
+      "publishedAt": "2026-12-13T10:47:42Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-13T16:40:36.492907Z"
+      }
+    },
+    {
+      "id": "2ccd46e01fc6f6f0",
+      "title": "L.A. It Girls Know How to Make Leggings Look Chic—This is the Style They Keep Wearing With Trainers",
+      "url": "https://www.whowhatwear.com/fashion/celebrity-style/flared-leggings-trainer-trend-hailey-bieber-2026",
+      "excerpt": "Take note.",
+      "publishedAt": "2026-12-13T08:00:00Z",
+      "sourceId": "whowhatwear",
+      "source": "Who What Wear",
+      "sourceSite": "https://www.whowhatwear.com",
+      "via": null,
+      "language": "en",
+      "illustration": {
+        "src": "https://cdn.mos.cms.futurecdn.net/mm8qLVgiXn6wkBDgVkDmbL-1920-80.png",
+        "alt": "Иллюстрация к публикации Who What Wear",
+        "caption": "Изображение, приложенное изданием к этой публикации в RSS.",
+        "source": "https://www.whowhatwear.com/fashion/celebrity-style/flared-leggings-trainer-trend-hailey-bieber-2026"
+      },
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-13T16:40:36.492907Z"
+      }
+    },
+    {
+      "id": "7f84cbd063e50e0e",
+      "title": "Как выбрать тёплые колготки без примерки",
+      "url": "https://bracatus.com/kak-vybrat-tyoplye-kolgotki-bez-primerki",
+      "excerpt": "Покупка тёплых колготок в интернете — задача со звёздочкой. На студийном кадре модель может выглядеть изящно, а в посылке окажется плотное трикотажное полотно, больше напоминающее легинсы. И наоборот: карточка обещает «внушительные зимние колготки», а по факту трикотаж почти не…",
+      "publishedAt": "2026-12-12T21:05:35Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-12T22:22:57.664626Z"
+      }
+    },
+    {
+      "id": "86341a552086bf68",
+      "title": "NYLO pantyhose for men: every pair we make",
+      "url": "https://nylo.us/blogs/journal/nylo-pantyhose-for-men-every-pair",
+      "excerpt": "NYLO makes sheer pantyhose for men in three yarn weights, a Comfort Fit for broader builds, a dense fully covered pair, the 10D Sock Foot in tan, two sheer dress socks and more. Here is every pair: what it is made of, where it sits and whom it fits. More",
+      "publishedAt": "2026-12-12T15:49:48Z",
+      "sourceId": "nylo",
+      "source": "NYLO Journal",
+      "sourceSite": "https://nylo.us",
+      "via": null,
+      "language": "en",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-12T16:25:27.645254Z"
+      }
+    },
+    {
+      "id": "328626cd6236a21a",
+      "title": "Мужские колготы: кто их придумал и как менялась их конструкция",
+      "url": "https://bracatus.com/muzhskie-kolgoty-kto-ih-pridumal-i-kak-menyalas-ih-konstruktsiya",
+      "excerpt": "Ни в современных ГОСТ, ни в ГОСТ времён СССР не упоминаются мужские колготы. Вместо этого трикотажного изделия для мужчин существуют кюлоты. Кюлоты конструкционно напоминают легинсы. Как так вышло, что мужская одежда для ног сначала была чулками, а затем, после нескольких…",
+      "publishedAt": "2026-12-12T13:31:38Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-12T15:31:13.799294Z"
+      }
+    },
+    {
+      "id": "794ab9ba49733fac",
+      "title": "It's Tights and Minidress Season—This is the Shoe Trend Chic Petite Women Are Pairing With Theirs",
+      "url": "https://www.whowhatwear.com/fashion/celebrity-style/matching-tights-heels-petite-styling-trend-nicola-coughlan-2026",
+      "excerpt": "Keep this in your rotation.",
+      "publishedAt": "2026-12-12T11:23:58Z",
+      "sourceId": "whowhatwear",
+      "source": "Who What Wear",
+      "sourceSite": "https://www.whowhatwear.com",
+      "via": null,
+      "language": "en",
+      "illustration": {
+        "src": "https://cdn.mos.cms.futurecdn.net/ka8EwJUkUmZHito59XNG8Y-1920-80.jpg",
+        "alt": "Иллюстрация к публикации Who What Wear",
+        "caption": "Изображение, приложенное изданием к этой публикации в RSS.",
+        "source": "https://www.whowhatwear.com/fashion/celebrity-style/matching-tights-heels-petite-styling-trend-nicola-coughlan-2026"
+      },
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-12T11:39:38.662034Z"
+      }
+    },
+    {
+      "id": "60ece5f8bfa5ed9b",
+      "title": "Праздничные фактуры зимы 2026/27 в сезонных коллекциях и нишевых сериях: кашемировые смеси, равномерный шиммер и усиленный пояс на сетке",
+      "url": "https://bracatus.com/prazdnichnye-faktury-zimy-2026-27-v-sezonnyh-kollektsiyah-nishevyh-seriyah-kashemirovye-smesi-ravnomernyj-shimmer-usilennyj-poyas-na-setke",
+      "excerpt": "В декабрьских подборках чулочно-носочных изделий праздничная выразительность строится не на жёстком декоре, а на инженерной точности базовых узлов: составе пряжи, способе распределения блеска по нити и стабильности верхнего пояса. В актуальных сезонных релизах выделяются три…",
+      "publishedAt": "2026-12-12T08:08:05Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-12T09:46:54.865069Z"
+      }
+    },
+    {
+      "id": "bf0cc63b9e2c772c",
+      "title": "Существуют ли колготки, которые не покрываются катышками?",
+      "url": "https://bracatus.com/sushhestvuyut-li-kolgotki-kotorye-ne-pokryvayutsya-katyshkami",
+      "excerpt": "Да, такие колготки существуют, но абсолютной защиты «на 100% при любых условиях» не даёт ни одно волокно. Пиллинг (образование катышков) — это физический результат трения: короткие или слабые кончики волокон выбиваются из нити, спутываются и скатываются в шарики. Сообщение…",
+      "publishedAt": "2026-12-11T21:05:25Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-11T22:31:37.356695Z"
+      }
+    },
+    {
+      "id": "9d5cbcefb1de204c",
+      "title": "Блестящие колготки: как устроен праздничный блеск, чем люрекс отличается от глиттера и как выбрать свою пару",
+      "url": "https://bracatus.com/blestyashhie-kolgotki-kak-ustroen-prazdnichnyj-blesk-chem-lyureks-otlichaetsya-ot-glittera-kak-vybrat-svoyu-paru",
+      "excerpt": "У блестящих колготок гораздо больше разновидностей, чем может показаться на первый взгляд. Одни мерцают благодаря металлизированной нити, другие усыпаны мельчайшими блёстками, третьи переливаются радужными оттенками или сверкают кристаллами. Внешне эти модели могут быть похожи,…",
+      "publishedAt": "2026-12-11T13:14:31Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-11T20:33:38.822630Z"
+      }
+    },
+    {
+      "id": "8fd9c15a10169350",
+      "title": "Зимние фактуры сезона 2026/27: рельефная вязка, «швейцарский горошек» и графичный принт",
+      "url": "https://bracatus.com/zimnie-faktury-sezona-2026-27-relefnaya-vyazka-shvejtsarskij-goroshek-grafichnyj-print",
+      "excerpt": "В зимнем сезоне 2026/27 декоративные колготки и чулки смещаются от броского авангарда к выверенной работе с текстурой и мелким графичным раппортом. В сезонных обзорах закрепляются три устойчивых приёма: объёмные фактурные переплетения на плотной базе, классический мелкий горошек…",
+      "publishedAt": "2026-12-11T08:06:23Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-11T20:33:38.822630Z"
+      }
+    },
+    {
+      "id": "85e694282841bcf6",
+      "title": "Stocking stuffers for men: sheer dress socks and a gift card",
+      "url": "https://nylo.us/blogs/journal/stocking-stuffers-for-men-sheer-dress-socks-gift-card",
+      "excerpt": "A pack of sheer black dress socks fits a man's Christmas stocking and gets worn: below the knee, Standard size. For the man whose size in sheer tights you don't know, a gift card lets him choose. More",
+      "publishedAt": "2026-12-10T15:17:43Z",
+      "sourceId": "nylo",
+      "source": "NYLO Journal",
+      "sourceSite": "https://nylo.us",
+      "via": null,
+      "language": "en",
+      "publisherUrl": "https://nylo.us/blogs/journal/stocking-stuffers-for-men-sheer-dress-socks-gift-card",
+      "publication": {
+        "status": "ready"
+      },
+      "displayTitle": "Прозрачные носки для мужчин: тонкие гольфы и подарочная карта",
+      "summary": "Журнал NYLO рекомендует прозрачные мужские гольфы как практичный подарок, который будет использован в течение года. Статья описывает две модели, различающиеся плотностью ткани и назначением, а также предлагает решение для неопределенного размера через подарочную карту.",
+      "sections": [
+        {
+          "heading": "Два типа носков для разных ситуаций",
+          "paragraphs": [
+            "Автор выделяет два варианта прозрачных носков, различающихся по плотности нити и назначению. Модель 10D с плотностью 10 ден, выполненная из нейлона с лайкрой, предназначена для ежедневной носки в деловых костюмах благодаря повышенной устойчивости к разрывам. Вторая модель 1D имеет плотность всего 1 ден, что делает её более лёгкой и подходящей для вечерних мероприятий и торжественных случаев."
+          ]
+        },
+        {
+          "heading": "Решение проблемы размера и упаковки",
+          "paragraphs": [
+            "Из-за сложной системы подбора по росту и весу, а не по обхвату талии, выбор конкретной пары может быть затруднителен. В качестве альтернативы предлагается подарочная карта, позволяющая получателю самостоятельно выбрать размер, цвет и модель. Все товары отправляются в нейтральной упаковке без указания названия категории, что сохраняет интригу до момента распаковки."
+          ]
+        }
+      ],
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2026-12-11T04:53:17.488565Z",
+        "sourceWords": 887,
+        "sourceHash": "99948a63c3522bdf83e002267ad78be01c9dd2e83dcf2a3c91ad719c01b49c2f",
+        "sourceLanguage": "en",
+        "sourceExcerpt": false,
+        "reviewPass": true
+      },
+      "illustration": {
+        "src": "https://cdn.shopify.com/s/files/1/0976/3491/0580/files/NYLO_1D_SEAMLESS_3.jpg?v=1774294750",
+        "alt": "Иллюстрация к материалу: Stocking stuffers for men: sheer dress socks and a gift card",
+        "caption": "Обложка этой публикации у издателя.",
+        "source": "https://nylo.us/blogs/journal/stocking-stuffers-for-men-sheer-dress-socks-gift-card"
+      }
+    },
+    {
+      "id": "c89e0a2c363448b1",
+      "title": "Архитектура зимних акцентных колготок: кружево поверх цвета и матовый плотный трикотаж",
+      "url": "https://bracatus.com/arhitektura-zimnih-aktsentnyh-kolgotok-kruzhevo-poverh-tsveta-matovyj-plotnyj-trikotazh",
+      "excerpt": "В зимнем гардеробе 2026/27 акцентные колготки перестали быть исключительно вечерней деталью и перешли в разряд продуманной многослойной конструкции. В актуальных сезонных обзорах выделяются два ключевых приёма работы с ажурным трикотажным полотном, которые решают сразу две…",
+      "publishedAt": "2026-12-10T11:33:28Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-10T22:58:34.718150Z"
+      }
+    },
+    {
+      "id": "1e5afabdddf6e1db",
+      "title": "I Didn’t Think Flats and Thick Tights Worked—Kelly Rutherford Showed Me the Coolest Way to Wear the Pairing",
+      "url": "https://www.whowhatwear.com/fashion/celebrity-style/black-tights-flat-shoe-trend-kelly-rutherford-2026",
+      "excerpt": "Find me a better duo.",
+      "publishedAt": "2026-12-10T11:32:22Z",
+      "sourceId": "whowhatwear",
+      "source": "Who What Wear",
+      "sourceSite": "https://www.whowhatwear.com",
+      "via": null,
+      "language": "en",
+      "illustration": {
+        "src": "https://cdn.mos.cms.futurecdn.net/oogRrSsd3RFiTxKKinJGo4-1920-80.png",
+        "alt": "Иллюстрация к публикации Who What Wear",
+        "caption": "Изображение, приложенное изданием к этой публикации в RSS.",
+        "source": "https://www.whowhatwear.com/fashion/celebrity-style/black-tights-flat-shoe-trend-kelly-rutherford-2026"
+      },
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-10T22:58:34.718150Z"
+      }
+    },
+    {
+      "id": "081c95e5fc6cc9e2",
+      "title": "5 Winter Skirt Trends the Chicest Fashion People I Know Are Wearing Right Now",
+      "url": "https://www.whowhatwear.com/fashion/trends/winter-skirt-trends",
+      "excerpt": "Just add tights.",
+      "publishedAt": "2026-12-10T09:00:00Z",
+      "sourceId": "whowhatwear",
+      "source": "Who What Wear",
+      "sourceSite": "https://www.whowhatwear.com",
+      "via": null,
+      "language": "en",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-10T10:38:03.249364Z"
+      }
+    },
+    {
+      "id": "239ceba0a72f240e",
+      "title": "Как состав пряжи влияет на мягкость, эластичность и прочность колготок",
+      "url": "https://bracatus.com/kak-sostav-pryazhi-vliyaet-na-myagkost-elastichnost-prochnost-kolgotok",
+      "excerpt": "Колготки кажутся простым предметом гардероба, однако за их внешней лёгкостью и изящным видом стоит сложная текстильная технология. От того, какие волокна используются при производстве пряжи, как они сочетаются между собой и каким способом превращаются в трикотажное полотно,…",
+      "publishedAt": "2026-12-09T21:02:10Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-09T21:14:54.072196Z"
+      }
+    },
+    {
+      "id": "06eb54ccfb6644c8",
+      "title": "White socks with shorts: the 10D Sock Foot look for men",
+      "url": "https://nylo.us/blogs/journal/white-socks-with-shorts-sock-foot-look-for-men",
+      "excerpt": "White socks with shorts work, and our 10D Sock Foot gives that look in a pair of sheer pantyhose made for men: a sheer tan leg with a white sock knit in at the foot and ankle, worn with sneakers and a hem around mid-thigh. More",
+      "publishedAt": "2026-12-09T15:23:22Z",
+      "sourceId": "nylo",
+      "source": "NYLO Journal",
+      "sourceSite": "https://nylo.us",
+      "via": null,
+      "language": "en",
+      "publisherUrl": "https://nylo.us/blogs/journal/white-socks-with-shorts-sock-foot-look-for-men",
+      "publication": {
+        "status": "ready"
+      },
+      "displayTitle": "Мужские колготки с вшитым белым носком: стиль 10D Sock Foot",
+      "summary": "Журнал NYLO представляет мужские колготки 10D Sock Foot, сочетающие прозрачную бежевую ногу и вшитый белый носок. Автор утверждает, что этот образ требует строгого соблюдения пропорций: низ шорт должен находиться на середине бедра, а обувь — быть кроссовками.",
+      "sections": [
+        {
+          "heading": "Конструкция и особенности модели",
+          "paragraphs": [
+            "Модель 10D Sock Foot представляет собой единый комплект из прозрачных колготок бежевого оттенка, где в области стопы и щиколотки в процессе вязания формируется белый носок. Производитель подчеркивает, что это не два отдельных предмета гардероба, а одна пара, где носок является неотъемлемой частью изделия. Высота посадки эластичного пояса составляет среднюю, располагаясь около пупка, а доступность товара ограничена только бежевым цветом."
+          ]
+        },
+        {
+          "heading": "Правила создания образа",
+          "paragraphs": [
+            "Согласно автору, ключом к успеху является длина шорт: низ брючин должен сидеть ровно на середине бедра, иначе пропорции фигуры нарушатся. В качестве обуви рекомендуется выбирать чистые кроссовки, так как использование кожаных туфель кардинально меняет характер образа. Верхняя часть комплекта должна быть максимально простой: однотонная футболка или поло, чтобы не отвлекать внимание от акцента на ногах."
+          ]
+        }
+      ],
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2026-12-11T22:31:02.811293Z",
+        "sourceWords": 842,
+        "sourceHash": "1f2a6e34aa16906d71252c906f991d2c7335de7c7e476ae5c5fbd7e4524e476f",
+        "sourceLanguage": "en",
+        "sourceExcerpt": false,
+        "reviewPass": true
+      },
+      "illustration": {
+        "src": "assets/style/style-better-shorts.webp",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Мужской образ с курткой, светлыми шортами и прозрачными колготками.",
+        "caption": "Куртка, шорты и лоферы. Тематическая фотография из отдельной съёмки. Автор указан в источнике.",
+        "source": "https://www.bettertights.com/blogs/news/why-great-tights-dont-have-a-gender"
+      }
+    },
+    {
+      "id": "c814583a8038e258",
+      "title": "Sheer shirt for men: how to wear a sheer black tee",
+      "url": "https://nylo.us/blogs/journal/sheer-shirt-for-men-how-to-wear-sheer-black-tee",
+      "excerpt": "Our sheer shirt for men is the 10D Sheer T-shirt, a black short-sleeve crew neck in a sheer 10 denier knit. Wear it on its own, or tucked into dark trousers. More",
+      "publishedAt": "2026-12-08T15:19:46Z",
+      "sourceId": "nylo",
+      "source": "NYLO Journal",
+      "sourceSite": "https://nylo.us",
+      "via": null,
+      "language": "en",
+      "publisherUrl": "https://nylo.us/blogs/journal/sheer-shirt-for-men-how-to-wear-sheer-black-tee",
+      "publication": {
+        "status": "ready"
+      },
+      "displayTitle": "Черная прозрачная футболка NYLO 10D: как носить мужской топ из тонкого трикотажа",
+      "summary": "NYLO Journal представляет мужскую футболку из прозрачного черного трикотажа 10 DEN. Это не рубашка, а топ с круглым вырезом и короткими рукавами, где прозрачность обусловлена весом нити, а не крой. Автор предлагает два способа ношения: отдельно с расправленным низом для вечерних выходов или заправленной в темные брюки для более строгого образа. Для защиты деликатного полотна при надевании в комплекте идут одноразовые перчатки.",
+      "sections": [
+        {
+          "heading": "Способы ношения и сочетаемость",
+          "paragraphs": [
+            "Согласно источнику, прозрачность описывает именно трикотажную структуру, а не крой изделия. Футболка выпускается в черном цвете и доступна в размерах до XL. Автор рекомендует носить её либо как единственный верхний элемент с темными брюками и обувью, либо заправлять в штаны для более строгого образа. В первом случае акцент делается на простоте, во втором — на сочетании черного пояса футболки с темной тканью брюк."
+          ]
+        },
+        {
+          "heading": "Уход и особенности конструкции",
+          "paragraphs": [
+            "Изделие создано в Калифорнии и требует бережного обращения: его следует стирать вручную в холодной воде без отбеливателя и сушить в расправленном виде, исключая машинную сушку. В отличие от колготок, здесь речь идет о футболке, но принцип деликатности сохраняется. Для защиты ткани от зацепок при надевании в комплект входят одноразовые перчатки, что подчеркивает хрупкость материала. Также упоминается аналогичная модель с длинными рукавами, которая носится по тем же правилам."
+          ]
+        }
+      ],
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2026-12-08T20:59:53.309959Z",
+        "sourceWords": 820,
+        "sourceHash": "9ef63693f375b3c13c98f3841733e4e8cf21199f403c25af138a2b3fcf127e36",
+        "sourceLanguage": "en",
+        "sourceExcerpt": false,
+        "reviewPass": true
+      },
+      "illustration": {
+        "src": "https://cdn.shopify.com/s/files/1/0976/3491/0580/files/NYLO_1D_SEAMLESS_3.jpg?v=1774294750",
+        "alt": "Иллюстрация к материалу: Sheer shirt for men: how to wear a sheer black tee",
+        "caption": "Обложка этой публикации у издателя.",
+        "source": "https://nylo.us/blogs/journal/sheer-shirt-for-men-how-to-wear-sheer-black-tee"
+      }
+    },
+    {
+      "id": "d904bcec9d037d87",
+      "title": "FALKE предлагает дарить носки в ёлочном шаре",
+      "url": "https://bracatus.com/falke-predlagaet-darit-noski-v-yolochnom-share",
+      "excerpt": "В преддверии праздников в российском интернет-магазине FALKE появилась сезонная подарочная упаковка в форме ёлочного шарика. Стоит она 160 ₽ — заметно дешевле фирменных коробок марки, которые на той же площадке обходятся в 700–1 300 ₽, и даже тубуса за 300 ₽. Сообщение FALKE…",
+      "publishedAt": "2026-12-08T14:12:13Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-08T18:41:19.766035Z"
+      }
+    },
+    {
+      "id": "e0298a15e3f55b78",
+      "title": "Not Ankle Boots: Kate Moss Just Wore Flat-Shoe Trend That Works With Tights and Minidresses",
+      "url": "https://www.whowhatwear.com/fashion/celebrity-style/tights-ballet-flats-minidress-outfit-trend-kate-moss-2026",
+      "excerpt": "The chicest winter combo.",
+      "publishedAt": "2026-12-08T11:06:54Z",
+      "sourceId": "whowhatwear",
+      "source": "Who What Wear",
+      "sourceSite": "https://www.whowhatwear.com",
+      "via": null,
+      "language": "en",
+      "illustration": {
+        "src": "https://cdn.mos.cms.futurecdn.net/tfeWsLsg4fuCH4rMBHfu8H-1920-80.jpg",
+        "alt": "Иллюстрация к публикации Who What Wear",
+        "caption": "Изображение, приложенное изданием к этой публикации в RSS.",
+        "source": "https://www.whowhatwear.com/fashion/celebrity-style/tights-ballet-flats-minidress-outfit-trend-kate-moss-2026"
+      },
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-08T18:41:19.766035Z"
+      }
+    },
+    {
+      "id": "3fa8973b3fe39333",
+      "title": "Instead of Ankle Boots, Fashion People Are Wearing *This* Winter Shoe Trend With Tights and Minidresses",
+      "url": "https://www.whowhatwear.com/fashion/celebrity-style/olivia-rodrigo-lace-up-heeled-boots",
+      "excerpt": "Did I mention her $150 necklace is still in stock?",
+      "publishedAt": "2026-12-08T01:35:57Z",
+      "sourceId": "whowhatwear",
+      "source": "Who What Wear",
+      "sourceSite": "https://www.whowhatwear.com",
+      "via": null,
+      "language": "en",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-08T08:47:58.041502Z"
+      }
+    },
+    {
+      "id": "1714161090142646",
+      "title": "The Leggings, Loungewear, and Après Attire It Girls on the Slopes Will Wear This Winter",
+      "url": "https://www.whowhatwear.com/fashion/shopping/alo-winter-atelier-collection-2026",
+      "excerpt": "Prepare yourself: These pieces will sell out before your next ski trip.",
+      "publishedAt": "2026-12-07T16:52:08Z",
+      "sourceId": "whowhatwear",
+      "source": "Who What Wear",
+      "sourceSite": "https://www.whowhatwear.com",
+      "via": null,
+      "language": "en",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-07T19:49:29.818627Z"
+      }
+    },
+    {
+      "id": "4379851916296d94",
+      "title": "Китайские производственные кластеры Чжуцзи и Хайнин: где делают миллиарды пар носков и как устроена эта индустрия",
+      "url": "https://bracatus.com/kitajskie-proizvodstvennye-klastery-gde-delayut-milliardy-par-noskov-i-kak-ustroena-eta-industriya",
+      "excerpt": "Разбор чулочно-носочной индустрии Китая: как работают кластеры Чжуцзи (Датанг) и Хайнин, в чём их отличия и как закупщику проверить китайскую фабрику. Сообщение Китайские производственные кластеры Чжуцзи и Хайнин: где делают миллиарды пар носков и как устроена эта индустрия…",
+      "publishedAt": "2026-12-07T16:17:34Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-07T19:49:29.818627Z"
+      }
+    },
+    {
+      "id": "1540cc556aa74614",
+      "title": "Oniverse unveils gift ideas from Tezenis, Calzedonia, Intimissimi, Iuman and Falconeri",
+      "url": "https://fashionunited.com/press/fashion/oniverse-unveils-gift-ideas-from-tezenis-calzedonia-intimissimi-iuman-and-falconeri/2026120776180",
+      "excerpt": "Credits: Oniverse Just before Christmas, the Italian group Oniverse is bringing together the festive ranges of its five brands: Tezenis, Calzedonia, Intimissimi, Iuman and Falconeri. The selection spans pyjamas and loungewear, hosiery and lingerie, through to cashmere and…",
+      "publishedAt": "2026-12-07T10:25:43Z",
+      "sourceId": "fashionunited",
+      "source": "FashionUnited",
+      "sourceSite": "https://fashionunited.com",
+      "via": null,
+      "language": "en",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-07T19:49:29.818627Z"
+      }
+    },
+    {
+      "id": "027bc7d05d0d9fa0",
+      "title": "Как в России регламентируется устойчивость колготок и носков к истиранию: разбор ГОСТ 11595-83 и советы покупателям",
+      "url": "https://bracatus.com/kak-v-rossii-reglamentiruetsya-ustojchivost-kolgotok-noskov-k-istiraniyu-razbor-gost-11595-83-sovety-pokupatelyam",
+      "excerpt": "Покупатели часто оценивают долговечность носков и колготок по плотности в DEN или на ощупь, однако в российской текстильной промышленности износостойкость измеряется точным лабораторным показателем — устойчивостью к истиранию. Этот параметр регламентирует действующий…",
+      "publishedAt": "2026-12-06T21:07:36Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-06T21:32:23.074214Z"
+      }
+    },
+    {
+      "id": "8b823598cd59c15b",
+      "title": "Как закроют мысок. Что проверить при закупке оборудования для вязания носков",
+      "url": "https://bracatus.com/kak-zakroyut-mysok-chto-proverit-pri-zakupke-oborudovaniya-dlya-vyazaniya-noskov",
+      "excerpt": "В спецификации чулочно-носочного автомата фраза «с закрытием мыска» может означать разные комплектации. В одном случае узел кеттлёвки входит в автомат и из него выходит носок с закрытым мыском. В другом вязальная машина выдаёт заготовку, которую передают к отдельной швейной…",
+      "publishedAt": "2026-12-06T15:38:30Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-06T18:21:26.905361Z"
+      }
+    },
+    {
+      "id": "dad58e160969b2da",
+      "title": "Black sheer socks men wear: the 1 denier and 10 denier packs",
+      "url": "https://nylo.us/blogs/journal/black-sheer-socks-men-1-denier-10-denier-packs",
+      "excerpt": "NYLO makes two black sheer dress socks for men: the 1D Sheer Dress Socks 3-Pack, a 1 denier knit on 512 needles, three pairs to the box, and the 10D Sheer Dress Sock 2-Pack, a 10 denier knit on 1012 needles with Lycra spandex, two pairs. The 10D sock resists runs. More",
       "publishedAt": "2026-12-06T15:23:59Z",
+      "sourceId": "nylo",
+      "source": "NYLO Journal",
+      "sourceSite": "https://nylo.us",
+      "via": null,
+      "language": "en",
+      "publisherUrl": "https://nylo.us/blogs/journal/black-sheer-socks-men-1-denier-10-denier-packs",
+      "publication": {
+        "status": "ready"
+      },
       "displayTitle": "Черные прозрачные носки от NYLO: выбор между 1 и 10 DEN",
       "summary": "Журнал NYLO предлагает мужские черные прозрачные носки двух видов: из 1 и 10 ден. Оба варианта подходят для делового стиля и достигают ниже колена. Автор рекомендует учитывать плотность ткани и назначение при выборе.",
       "sections": [
@@ -104,7 +766,6 @@
           ]
         }
       ],
-      "publisherUrl": "https://nylo.us/blogs/journal/black-sheer-socks-men-1-denier-10-denier-packs",
       "localSummary": {
         "model": "qwen3.5-9b",
         "generatedAt": "2026-12-06T18:20:56.057752Z",
@@ -122,21 +783,105 @@
         "caption": "Фактура чёрных носков NYLO 10D. Фото из карточки этой модели.",
         "source": "https://nylo.us/products/mens-10d-sheer-dress-sock-2-pack",
         "imageSource": "https://nylo.us/cdn/shop/files/FINAL_10D_DRESS_SOCK4.png"
+      }
+    },
+    {
+      "id": "698851a98b1a77c7",
+      "title": "Переработанный полиамид в люксе, новые правила «Честного знака» и рост рынка до $39,4 млрд: главные события индустрии ЧНИ за неделю с 30 ноября по 6 декабря 2026 года",
+      "url": "https://bracatus.com/pererabotannyj-poliamid-v-lyukse-novye-pravila-chestnogo-znaka-i-rost-rynka-do-39-4-mlrd-glavnye-sobytiya-industrii-chni-za-nedelyu-s-30-noyabrya-po-6-dekabrya-2026-goda",
+      "excerpt": "С 30 ноября по 6 декабря 2026 года индустрия чулочно-носочных изделий отметилась сразу несколькими знаковыми событиями: от перехода европейских брендов на нити из вторсырья и презентации нового вязального оборудования в Индии до вступления в силу жестких ограничений на оборот…",
+      "publishedAt": "2026-12-06T14:56:00Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-06T15:46:44.122583Z"
+      }
+    },
+    {
+      "id": "972c77b82cfc706b",
+      "title": "Instead of Chelsea Boots, Fashion People In Their 50s Know Leggings Look Chicest With This Ankle Boot Trend",
+      "url": "https://www.whowhatwear.com/fashion/celebrity-style/leggings-sock-ankle-boots-trend-cameron-diaz-2026",
+      "excerpt": "This combo always works.",
+      "publishedAt": "2026-12-06T11:33:56Z",
+      "sourceId": "whowhatwear",
+      "source": "Who What Wear",
+      "sourceSite": "https://www.whowhatwear.com",
+      "via": null,
+      "language": "en",
+      "illustration": {
+        "src": "https://cdn.mos.cms.futurecdn.net/WxSdi7zssc7FA9u3L2pghW-1920-80.jpg",
+        "alt": "Иллюстрация к публикации Who What Wear",
+        "caption": "Изображение, приложенное изданием к этой публикации в RSS.",
+        "source": "https://www.whowhatwear.com/fashion/celebrity-style/leggings-sock-ankle-boots-trend-cameron-diaz-2026"
       },
       "publication": {
-        "status": "ready"
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-06T11:46:16.535933Z"
+      }
+    },
+    {
+      "id": "942bcc8f79e60e4a",
+      "title": "Альпака и меринос в зимних носках и колготках",
+      "url": "https://bracatus.com/alpaka-i-merinos-v-zimnih-noskah-i-kolgotkah",
+      "excerpt": "Волокна альпака и мериносовой шерсти решают разные конструктивные задачи в зимнем трикотаже, поэтому в чулочно-носочных изделиях их редко используют в чистом виде и часто комбинируют с полиамидом и эластаном. При одинаковой плотности вязки эти два волокна дают заметно разный…",
+      "publishedAt": "2026-12-06T08:37:54Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-06T09:42:15.932624Z"
+      }
+    },
+    {
+      "id": "4e31a471feb09daf",
+      "title": "Какие бывают поверхности колготок: от матовых и шелковистых до бархатистых и фактурных",
+      "url": "https://bracatus.com/kakie-byvayut-poverhnosti-kolgotok-ot-matovyh-shelkovistyh-barhatistyh-fakturnyh",
+      "excerpt": "Колготки могут быть совершенно одинаковыми по плотности, составу и цвету, но выглядеть на ногах по-разному. Одни почти не отражают свет и напоминают тонкую вуаль, другие заметно блестят, третьи кажутся бархатистыми или даже немного пушистыми. А есть модели с выраженным рельефом,…",
+      "publishedAt": "2026-12-05T21:05:37Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-05T21:52:26.667300Z"
       }
     },
     {
       "id": "5121325f063018d6",
       "title": "Discreet pantyhose shipping: plain box, neutral billing",
       "url": "https://nylo.us/blogs/journal/discreet-pantyhose-shipping-plain-box-neutral-billing",
-      "source": "NYLO Journal",
+      "excerpt": "Every NYLO order ships in plain packaging with nothing on the outside that names the product or the category, and the charge on your card reads NYLO. Inside is the pair, sealed, with disposable gloves. More",
+      "publishedAt": "2026-12-05T15:35:41Z",
       "sourceId": "nylo",
+      "source": "NYLO Journal",
       "sourceSite": "https://nylo.us",
       "via": null,
       "language": "en",
-      "publishedAt": "2026-12-05T15:35:41Z",
+      "publisherUrl": "https://nylo.us/blogs/journal/discreet-pantyhose-shipping-plain-box-neutral-billing",
+      "publication": {
+        "status": "ready"
+      },
       "displayTitle": "Дискретная доставка и выбор мужских колготок от NYLO",
       "summary": "Журнал NYLO описывает подход к анонимной доставке мужских колготок, акцентируя внимание на нейтральной упаковке и данных на выписках. Обзор детально разбирает характеристики моделей, правила надевания и условия ухода.",
       "sections": [
@@ -153,7 +898,6 @@
           ]
         }
       ],
-      "publisherUrl": "https://nylo.us/blogs/journal/discreet-pantyhose-shipping-plain-box-neutral-billing",
       "localSummary": {
         "model": "qwen3.5-9b",
         "generatedAt": "2026-12-05T19:38:49.250914Z",
@@ -162,21 +906,160 @@
         "sourceLanguage": "en",
         "sourceExcerpt": false,
         "reviewPass": true
+      }
+    },
+    {
+      "id": "fabdc7c36d56bcd3",
+      "title": "Обзор: тёплые колготки с ворсом MiNiMi Artica 480",
+      "url": "https://bracatus.com/obzor-tyoplye-kolgotki-s-vorsom-minimi-artica-480",
+      "excerpt": "В этих колготках нет ничего особенного: абсолютно простенькие с виду, ничем особенным не выдающиеся, не выделяющиеся в образе. Но, появись они хотя бы лет 20 назад, все разговоры были бы только о них. Но никто не стал бы их покупать, потому что думали бы, что они будут полнить…",
+      "publishedAt": "2026-12-05T12:01:57Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-05T13:55:50.721358Z"
+      }
+    },
+    {
+      "id": "b67afbd10c89858b",
+      "title": "Колготки с ворсом MiNiMi Artica 480",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5MdkR5X09hTVdmTnFVNDVHVkRoeGdjZC02bG0wTzMzRlpCa0ZoQWZuelB1V3NMbFkxMEdBWUNPNHFGa0VwbEFhUmdRX3BxY0o3SUlLR0Zhb1ViemNQOU16alZobnhFZU9USGEzTUNna281UQ?oc=5",
+      "excerpt": "",
+      "publishedAt": "2026-12-05T11:39:58Z",
+      "sourceId": "google",
+      "source": "bracatuS",
+      "sourceSite": "https://bracatus.com",
+      "via": "Google News",
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-05T13:55:50.721358Z"
+      }
+    },
+    {
+      "id": "c0bc18f37de1745a",
+      "title": "Not Every Dress Works With Tights and Boots—Apple Martin's $178 One Does",
+      "url": "https://www.whowhatwear.com/fashion/celebrity-style/apple-martin-red-dress",
+      "excerpt": "It's bound to sell out.",
+      "publishedAt": "2026-12-05T09:45:00Z",
+      "sourceId": "whowhatwear",
+      "source": "Who What Wear",
+      "sourceSite": "https://www.whowhatwear.com",
+      "via": null,
+      "language": "en",
+      "illustration": {
+        "src": "https://cdn.mos.cms.futurecdn.net/Zt2uKy9apzFjVAwSSQyfAL-1920-80.jpg",
+        "alt": "Иллюстрация к публикации Who What Wear",
+        "caption": "Изображение, приложенное изданием к этой публикации в RSS.",
+        "source": "https://www.whowhatwear.com/fashion/celebrity-style/apple-martin-red-dress"
       },
       "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-05T11:22:50.973780Z"
+      }
+    },
+    {
+      "id": "0afbe41fc8c93d7e",
+      "title": "Wait, Sabrina Carpenter's V-Neck Sweater Styling Trick Is Actually Genius",
+      "url": "https://www.whowhatwear.com/fashion/celebrity-style/sabrina-carpenter-dior-show-sweater-and-fishnets-outfit",
+      "excerpt": "She just attended the Dior show in Dublin wearing fishnet tights and no pants.",
+      "publishedAt": "2026-12-05T00:33:13Z",
+      "sourceId": "whowhatwear",
+      "source": "Who What Wear",
+      "sourceSite": "https://www.whowhatwear.com",
+      "via": null,
+      "language": "en",
+      "illustration": {
+        "src": "https://cdn.mos.cms.futurecdn.net/7nxkcoQg7HwxpqKJgxy4RZ-1920-80.jpg",
+        "alt": "Иллюстрация к публикации Who What Wear",
+        "caption": "Изображение, приложенное изданием к этой публикации в RSS.",
+        "source": "https://www.whowhatwear.com/fashion/celebrity-style/sabrina-carpenter-dior-show-sweater-and-fishnets-outfit"
+      },
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-05T02:50:34.514969Z"
+      }
+    },
+    {
+      "id": "1c5154778f0004c2",
+      "title": "Какие колготки надеть под трикотажные шерстяные брюки без подкладки",
+      "url": "https://bracatus.com/kakie-kolgotki-nadet-pod-trikotazhnye-sherstyanye-bryuki-bez-podkladki",
+      "excerpt": "Шерстяные трикотажные брюки хороши многим: тёплые (очень тёплые, но если в составе действительно шерсть), красиво сидят и подчёркивают красивые ноги, стоят относительно недорого. Но у них есть и целый букет недостатков: у дешёвых нет подкладки, поэтому в них можно только ходить…",
+      "publishedAt": "2026-12-04T21:05:43Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
         "status": "ready"
+      },
+      "displayTitle": "Как выбрать колготки под шерстяные брюки без подкладки",
+      "summary": "Трикотажные брюки без подкладки требуют гладкого нижнего слоя, чтобы избежать зацепов и деформации ткани. Автор рекомендует синтетические модели с эффектом скольжения, исключая ворсистые и хлопковые варианты.",
+      "sections": [
+        {
+          "heading": "Материалы и плотность для скольжения",
+          "paragraphs": [
+            "Чтобы брюки не цеплялись и не вытягивались на коленях, под них нужны гладкие колготки, работающие как скользящая подкладка. Подойдут тонкие шелковистые модели с высоким содержанием полиамида плотностью от 40 до 70 DEN. Оптимальным решением является классическая комбинация полиамида и эластана с легким блеском плотностью 40–50 DEN, которая обеспечивает надежную защиту от трения. Также подходит гладкая микрофибра с атласным финишем, в отличие от ворсистой или велюровой, которая может тормозить трикотаж и тянуть его вверх."
+          ]
+        },
+        {
+          "heading": "Особенности посадки и исключения",
+          "paragraphs": [
+            "Категорически не подходят хлопковые колготки или модели в рубчик, так как они создают высокое трение и могут проступать сквозь гладкий трикотаж. Шерстяные колготки также не рекомендуются для зауженных или прямых брюк из-за риска образования некрасивых заломов и перекосов слоев. Модели с утягивающими шортами могут сгладить линию фигуры, но следует выбирать мягкую утяжку без жестких краев, чтобы граница не проявлялась под штанинами. Тонкий кашемир или меринос допустимы только под широкие палаццо или объемные трубы, где между слоями остается воздух."
+          ]
+        }
+      ],
+      "publisherUrl": "https://bracatus.com/kakie-kolgotki-nadet-pod-trikotazhnye-sherstyanye-bryuki-bez-podkladki",
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2026-12-07T23:26:21.116753Z",
+        "sourceWords": 668,
+        "sourceHash": "2eddd74793bd0169a2d3079cf9da279ba75f999857050b894b3f39426175a8a0",
+        "sourceLanguage": "ru",
+        "sourceExcerpt": false,
+        "reviewPass": true
+      },
+      "illustration": {
+        "src": "assets/updates/auto-e71b4b6271bd0ad2.webp",
+        "width": 960,
+        "height": 640,
+        "alt": "Тематическая иллюстрация Gabriella к советам по обращению с колготками. Отдельная съёмка.",
+        "caption": "Тематическая иллюстрация Gabriella к советам по обращению с колготками. Отдельная съёмка.",
+        "source": "https://www.gabriella.pl/blogs/gabriella/jak-prawidlowo-zakladac-rajstopy"
       }
     },
     {
       "id": "450d4300552df5d0",
       "title": "Can you return pantyhose? Our 14-day rule, explained",
       "url": "https://nylo.us/blogs/journal/can-you-return-pantyhose-14-day-rule",
-      "source": "NYLO Journal",
+      "excerpt": "Yes, while the pack is still sealed. We take back unopened items in their original sealed packaging within 14 days of delivery. An opened, tried-on or worn pair is final sale for hygiene. More",
+      "publishedAt": "2026-12-04T15:12:18Z",
       "sourceId": "nylo",
+      "source": "NYLO Journal",
       "sourceSite": "https://nylo.us",
       "via": null,
       "language": "en",
-      "publishedAt": "2026-12-04T15:12:18Z",
+      "publisherUrl": "https://nylo.us/blogs/journal/can-you-return-pantyhose-14-day-rule",
+      "publication": {
+        "status": "ready"
+      },
       "displayTitle": "Правило 14 дней: возврат колготок от NYLO",
       "summary": "Бренд NYLO разрешает возврат колготок только в запечатанной упаковке в течение двух недель после получения. Разорванный пакет делает товар безвозвратным из соображений гигиены. Перед покупкой критически важно проверить соответствие размера.",
       "sections": [
@@ -193,7 +1076,6 @@
           ]
         }
       ],
-      "publisherUrl": "https://nylo.us/blogs/journal/can-you-return-pantyhose-14-day-rule",
       "localSummary": {
         "model": "qwen3.5-9b",
         "generatedAt": "2026-12-04T20:00:25.583003Z",
@@ -202,9 +1084,69 @@
         "sourceLanguage": "en",
         "sourceExcerpt": false,
         "reviewPass": true
+      }
+    },
+    {
+      "id": "09eedd762c1c61d3",
+      "title": "Какие колготки лучше покупать: пять популярных моделей с точки зрения цены, качества и конструкции",
+      "url": "https://bracatus.com/kakie-kolgotki-luchshe-pokupat-pyat-populyarnyh-modelej-s-tochki-zreniya-tseny-kachestva-i-konstruktsii",
+      "excerpt": "Conte, Omsa, Innamore и MiNiMi: разбираемся, за что покупатели любят эти колготки, чем они отличаются друг от друга и действительно ли цена отражает качество. Сообщение Какие колготки лучше покупать: пять популярных моделей с точки зрения цены, качества и конструкции появились…",
+      "publishedAt": "2026-12-04T09:06:22Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-04T11:25:26.940953Z"
+      }
+    },
+    {
+      "id": "46ea46b0ac11e2f4",
+      "title": "Точка сборки: как носки, гольфы и гетры выравнивают пропорции в зимнем образе с легинсами и объёмными кроссовками",
+      "url": "https://bracatus.com/tochka-sborki-kak-noski-golfy-getry-vyravnivayut-proportsii-v-zimnem-obraze-s-leginsami-obyomnymi-krossovkami",
+      "excerpt": "Облегающие легинсы и массивная обувь образуют пару с предельно высоким контрастом объёмов. По всей длине ноги силуэт остаётся узким, анатомическим, а внизу внезапно возникает тяжёлый визуальный якорь: тракторная или утолщённая подошва, широкий мыс, объёмный верх зимних кроссовок…",
+      "publishedAt": "2026-12-04T08:17:54Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-04T11:25:26.940953Z"
+      }
+    },
+    {
+      "id": "b97db38c92b86785",
+      "title": "Track Pants Are Everywhere Again—These Trendy Sneakers Look the Best With Them",
+      "url": "https://www.whowhatwear.com/fashion/celebrity-style/track-pants-salomon-sneakers-outfit-dakota-fanning-2026",
+      "excerpt": "They pair well with leggings and jeans, too.",
+      "publishedAt": "2026-12-03T23:43:42Z",
+      "sourceId": "whowhatwear",
+      "source": "Who What Wear",
+      "sourceSite": "https://www.whowhatwear.com",
+      "via": null,
+      "language": "en",
+      "illustration": {
+        "src": "https://cdn.mos.cms.futurecdn.net/7P8QYr5sJ6s8taJB5mJj37-1920-80.jpg",
+        "alt": "Иллюстрация к публикации Who What Wear",
+        "caption": "Изображение, приложенное изданием к этой публикации в RSS.",
+        "source": "https://www.whowhatwear.com/fashion/celebrity-style/track-pants-salomon-sneakers-outfit-dakota-fanning-2026"
       },
       "publication": {
-        "status": "ready"
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-04T07:29:06.529649Z"
       }
     },
     {
@@ -262,6 +1204,7 @@
       "sourceSite": "https://nylo.us",
       "via": null,
       "language": "en",
+      "publisherUrl": "https://nylo.us/blogs/journal/how-to-organize-pantyhose-store-rotate",
       "publication": {
         "status": "ready"
       },
@@ -281,7 +1224,6 @@
           ]
         }
       ],
-      "publisherUrl": "https://nylo.us/blogs/journal/how-to-organize-pantyhose-store-rotate",
       "localSummary": {
         "model": "qwen3.5-9b",
         "generatedAt": "2026-12-04T11:24:43.905737Z",
@@ -351,11 +1293,43 @@
       "via": null,
       "language": "ru",
       "publication": {
-        "status": "pending",
-        "reason": "awaiting_source",
-        "attempts": 0,
-        "fetchAttempts": 0,
-        "queuedAt": "2026-12-03T07:40:09.710306Z"
+        "status": "ready"
+      },
+      "displayTitle": "Тёплые шерстяные брюки: мягкость против сомнительного состава",
+      "summary": "Автор журнала ТОНКО проверяет альтернативу зимним джинсам на флисе. Трикотаж из верблюжьей шерсти и кашемира оказался мягким и тёплым, но этикетка не совпала с описанием товара.",
+      "sections": [
+        {
+          "heading": "Тактильные ощущения и внешний вид",
+          "paragraphs": [
+            "Полотно плотное и толстое, создавая ощущение объёма, однако при носке вещь кажется невесомой. Лицевая сторона имеет матовую поверхность без синтетического блеска, а изнанка представляет собой обычную рыхлую трикотажную структуру без дополнительного начёса или флиса.",
+            "Материал характеризуется исключительной мягкостью и шелковистостью, полностью лишён характерной колкости шерсти. Благодаря высокой эластичности ткань легко растягивается, не сковывает движений и красиво ложится по бёдрам, не образуя лишних складок."
+          ]
+        },
+        {
+          "heading": "Эргономика и результаты теста",
+          "paragraphs": [
+            "Пояс выполнен из двойной полосы с кулиской и эластичной тесьмой, обеспечивая плотное прилегание к талии. Однако автор отмечает, что такая конструкция может оказаться туговатой при объёме талии более 80 см, а отсутствие боковых швов и карманов является заметным недостатком для повседневной носки.",
+            "В ходе прогулки при температуре минус пять градусов ноги не мерзли, но в районе голеней ощущался прохладный воздух из-за свободного кроя широких штанин. Эксперт рекомендует сочетать брюки с гладкими корректирующими колготками, которые служат подкладкой, предотвращая задиры и помогая формировать ровный силуэт."
+          ]
+        }
+      ],
+      "publisherUrl": "https://bracatus.com/test-drajv-tyoplye-trikotazhnye-bryuki-iz-verblyuzhej-shersti-kashemira",
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2026-12-09T22:00:58.381823Z",
+        "sourceWords": 1084,
+        "sourceHash": "2443da7b13a3f63c99d933ca7966a255eca5528dba2638f43b7baf86d0c29913",
+        "sourceLanguage": "ru",
+        "sourceExcerpt": false,
+        "reviewPass": true
+      },
+      "illustration": {
+        "src": "assets/editorial/swedish-rib.jpg",
+        "width": 2880,
+        "height": 1620,
+        "alt": "Diana · шерсть в рубчик",
+        "caption": "Diana · шерсть в рубчик. Тематическая фотография из отдельной съёмки. Автор указан в источнике.",
+        "source": "https://swedishstockings.com/pages/about-us"
       }
     },
     {
@@ -559,6 +1533,7 @@
       "sourceSite": "https://nylo.us",
       "via": null,
       "language": "en",
+      "publisherUrl": "https://nylo.us/blogs/journal/pantyhose-with-shorts-men-how-to-wear",
       "publication": {
         "status": "ready"
       },
@@ -572,7 +1547,6 @@
           ]
         }
       ],
-      "publisherUrl": "https://nylo.us/blogs/journal/pantyhose-with-shorts-men-how-to-wear",
       "localSummary": {
         "model": "qwen3.5-9b",
         "generatedAt": "2026-12-05T11:22:14.792624Z",
@@ -623,11 +1597,41 @@
       "via": null,
       "language": "ru",
       "publication": {
-        "status": "pending",
-        "reason": "awaiting_source",
-        "attempts": 0,
-        "fetchAttempts": 0,
-        "queuedAt": "2026-11-30T22:28:25.924080Z"
+        "status": "ready"
+      },
+      "displayTitle": "Конструкция и посадка поясов колготок: от цельновязаных до регулируемых",
+      "summary": "Пояс колготок — это сложная конструктивная зона, стабилизирующая верхний край и обеспечивающая прилегание. Производители варьируют технологию создания, количество слоев, ширину и посадку, чтобы избежать скручивания и обеспечить комфорт. Важным фактом является то, что пояс не заменяет правильный размер изделия, а лишь фиксирует его верхнюю границу.",
+      "sections": [
+        {
+          "heading": "Технологии создания и стабилизация края",
+          "paragraphs": [
+            "Существует три основных способа формирования пояса: цельновязаный, пришивной и с отдельной эластичной лентой. Цельновязаный пояс создается одновременно с изделием на вязальной машине, где эластичность достигается за счет эластомерных нитей в структуре полотна. Отдельно связанный пояс изготавливается как самостоятельная деталь и пришивается к верхнему краю, что позволяет задать ему независимую плотность, однако критически важно качество соединительного шва. Третий вариант использует тканую или трикотажную тесьму для упругости, которую прячут внутрь подогнутого полотна в кулиску для защиты чувствительной кожи от прямого контакта с резинкой."
+          ]
+        },
+        {
+          "heading": "Параметры посадки и функциональные особенности",
+          "paragraphs": [
+            "Посадка колготок определяется высотой пояса на теле: низкая (low-rise) располагается на бёдрах, средняя (mid-rise) проходит по естественной линии талии, а высокая (high-rise) поднимается выше пупка. Функциональность зависит от назначения: базовые модели обеспечивают аккуратную фиксацию, моделирующие пояса содержат зоны повышенной упругости для коррекции фигуры, а для беременных предусмотрены анатомические вставки с увеличенным запасом объема. Автор отмечает, что широкий пояс не гарантирует комфорта, так как давление зависит от жесткости эластана и плотности вязки, а не только от ширины резинки."
+          ]
+        }
+      ],
+      "publisherUrl": "https://bracatus.com/kakie-byvayut-poyasa-kolgotok-konstruktsiya-shirina-posadka-skrytye-detali",
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2026-12-07T00:49:37.350309Z",
+        "sourceWords": 1361,
+        "sourceHash": "f7473d7f28b209862f9c1b1b6e64c7c8aa7c819d484739469cd7ec58f024f5a6",
+        "sourceLanguage": "ru",
+        "sourceExcerpt": true,
+        "reviewPass": true
+      },
+      "illustration": {
+        "src": "assets/editorial/wolford-4.jpg",
+        "width": 1440,
+        "height": 1920,
+        "alt": "Полный вид изделия Wolford Individual 10 без модели.",
+        "caption": "Individual 10 · конструкция. Тематическая фотография из отдельной съёмки. Автор указан в источнике.",
+        "source": "https://us.wolford.com/en-us/individual-10-tights-18382.7005.L.html"
       }
     },
     {
@@ -641,12 +1645,40 @@
       "sourceSite": "https://nylo.us",
       "via": null,
       "language": "en",
+      "publisherUrl": "https://nylo.us/blogs/journal/tights-vs-pantyhose-vs-leggings-mens-version",
       "publication": {
-        "status": "pending",
-        "reason": "awaiting_source",
-        "attempts": 0,
-        "fetchAttempts": 0,
-        "queuedAt": "2026-11-30T19:26:32.649106Z"
+        "status": "ready"
+      },
+      "displayTitle": "Тонкости терминологии: колготки, гольфы и леггинсы для мужчин",
+      "summary": "Статья NYLO Journal разъясняет различия между четырьмя видами мужского трикотажа, объясняя, что именно определяет принадлежность изделия к той или иной категории.",
+      "sections": [
+        {
+          "heading": "Определение категорий по конструкции",
+          "paragraphs": [
+            "Главный критерий различия — наличие стопы и количество деталей. Колготки и гольфы представляют собой единое изделие, идущее от пояса до мыска, тогда как леггинсы не закрывают стопу и служат заменой брюк. Гольфы же состоят из двух отдельных частей, заканчивающихся на уровне бедра."
+          ]
+        },
+        {
+          "heading": "Плотность ткани и особенности ношения",
+          "paragraphs": [
+            "Термин «колготки» охватывает изделия любой плотности, от прозрачных до плотных матовых, в то время как «гольфы» обычно подразумевают прозрачный трикотаж. Плотность измеряется в денях: от 1 DEN для самых тонких моделей до 120 DEN для непрозрачных вариантов. Важно помнить, что даже плотные модели не гарантируют абсолютной защиты от зацепок, а их непрозрачность зависит от плотности плетения."
+          ]
+        }
+      ],
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2026-12-07T09:06:56.800139Z",
+        "sourceWords": 1058,
+        "sourceHash": "a23ccee786a6b8e2c990a8f38f0f2a2ceac84a3806918e359e91edf517dc1d3e",
+        "sourceLanguage": "en",
+        "sourceExcerpt": false,
+        "reviewPass": true
+      },
+      "illustration": {
+        "src": "https://nylo.us/cdn/shop/articles/nylo-journal-cover-standing-01_13778189-5738-43ca-b8c0-854ef56e5958.jpg?v=1796052165&width=1200",
+        "alt": "Иллюстрация к материалу: Tights vs pantyhose vs leggings: what each word means for men",
+        "caption": "Обложка этой публикации у издателя.",
+        "source": "https://nylo.us/blogs/journal/tights-vs-pantyhose-vs-leggings-mens-version"
       }
     },
     {
@@ -5569,8 +6601,8 @@
     "model": "gpt-6-luna"
   },
   "queue": {
-    "ready": 80,
-    "pending": 85,
+    "ready": 88,
+    "pending": 116,
     "failed": 0
   }
 }
