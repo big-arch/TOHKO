@@ -1892,6 +1892,52 @@
         "sourceExcerpt": false,
         "reviewPass": true
       }
+    },
+    {
+      "id": "a9f84bef7ec3d7b6",
+      "title": "Falke и Wolford усиливают зимние линейки гольфов и носков смесями мериноса, кашемира и шёлка с плоским кеттельным швом",
+      "url": "https://bracatus.com/falke-wolford-usilivayut-zimnie-linejki-golfov-noskov-smesyami-merinosa-kashemira-shyolka-s-ploskim-kettelnym-shvom",
+      "source": "Bracatus",
+      "sourceId": "bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publishedAt": "2026-12-16T08:07:53Z",
+      "displayTitle": "Falke и Wolford усиливают зимние гольфы и носки мериносом, кашемиром и шёлком",
+      "summary": "Европейские бренды Falke и Wolford расширяют зимние коллекции гольфов и носков, используя смеси экстратонкого мериноса с кашемиром или шёлком. Основная цель обновлений — обеспечить терморегуляцию и комфорт при ношении в закрытой зимней обуви, сохраняя аккуратный силуэт.",
+      "sections": [
+        {
+          "heading": "Материалы и тактильные ощущения",
+          "paragraphs": [
+            "Производители делают ставку на мягкость пряжи и отсутствие покалывания при контакте с кожей. Экстратонкий меринос в сочетании с кашемиром или шёлком удерживает тепло без излишней толщины паголенка. Шёлк придаёт полотну гладкость и лёгкое скольжение внутри обуви, а кашемир дополнительно повышает теплоизоляцию и мягкость."
+          ]
+        },
+        {
+          "heading": "Конструкция и зоны усиления",
+          "paragraphs": [
+            "Для продления срока службы изделия участки, испытывающие основное давление и трение при ходьбе, вывязываются более плотным переплетением. Это стабилизирует положение стопы в ботинке или сапоге.",
+            "Фиксация манжеты выполнена с помощью эластичной конструкции верхнего края. Она обеспечивает плотную и ровную посадку по ноге, благодаря чему гольфы и носки не сползают и не образуют складок в течение дня."
+          ]
+        }
+      ],
+      "publisherUrl": "https://bracatus.com/falke-wolford-usilivayut-zimnie-linejki-golfov-noskov-smesyami-merinosa-kashemira-shyolka-s-ploskim-kettelnym-shvom",
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2026-12-19T08:58:54.136339Z",
+        "sourceWords": 242,
+        "sourceHash": "9fdfd827561d44683a613814267155ad5de952dced8a7f688a0353fe0ee7cdc8",
+        "sourceLanguage": "ru",
+        "sourceExcerpt": false,
+        "reviewPass": true
+      },
+      "illustration": {
+        "src": "assets/editorial/wolford-4.jpg",
+        "width": 1440,
+        "height": 1920,
+        "alt": "Полный вид изделия Wolford Individual 10 без модели.",
+        "caption": "Individual 10 · конструкция. Тематическая фотография из отдельной съёмки. Автор указан в источнике.",
+        "source": "https://us.wolford.com/en-us/individual-10-tights-18382.7005.L.html"
+      }
     }
   ],
   "attempts": {
@@ -2207,12 +2253,6 @@
       "checkedAt": "2026-12-19T02:42:25.130424Z",
       "retryAt": "2026-12-19T14:42:25.130424Z"
     },
-    "a9f84bef7ec3d7b6": {
-      "reason": "SourceError",
-      "executor": "cloud",
-      "checkedAt": "2026-12-18T19:17:48.800190Z",
-      "retryAt": "2026-12-19T07:17:48.800190Z"
-    },
     "2e0adfd7f4729db4": {
       "reason": "SourceError",
       "executor": "cloud",
@@ -2234,8 +2274,8 @@
     "3a8c7adfd933dc1c": {
       "reason": "ValueError",
       "executor": "cloud",
-      "checkedAt": "2026-12-18T19:17:48.800190Z",
-      "retryAt": "2026-12-19T07:17:48.800190Z"
+      "checkedAt": "2026-12-19T08:41:09.839212Z",
+      "retryAt": "2026-12-19T20:41:09.839212Z"
     },
     "3fb94f7da0bd5c63": {
       "reason": "SourceError",
@@ -2244,5 +2284,5 @@
       "retryAt": "2026-12-19T14:42:25.130424Z"
     }
   },
-  "checkedAt": "2026-12-19T02:42:25.130424Z"
+  "checkedAt": "2026-12-19T08:41:09.839212Z"
 }
