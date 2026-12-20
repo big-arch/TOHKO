@@ -2,9 +2,9 @@
   "version": 1,
   "base": "USD",
   "quote": "RUB",
-  "rubPerUsd": 82.7937,
-  "date": "2026-12-12",
-  "checkedAt": "2026-12-13T21:51:26.527090+00:00",
+  "rubPerUsd": 83.4458,
+  "date": "2026-12-19",
+  "checkedAt": "2026-12-20T22:57:25.585199+00:00",
   "source": "https://www.cbr.ru/scripts/XML_daily.asp",
   "sourceName": "Банк России"
 }

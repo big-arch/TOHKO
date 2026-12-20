@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-13T21:52:10.587940Z",
-  "lastSuccessfulAt": "2026-12-13T21:52:10.587940Z",
+  "checkedAt": "2026-12-20T22:57:38.357691Z",
+  "lastSuccessfulAt": "2026-12-20T22:57:38.357691Z",
   "intervalMinutes": 15,
   "sources": [
     {
@@ -9,25 +9,25 @@
       "name": "Google News · выбранные издания",
       "site": "https://news.google.com",
       "language": "mixed",
-      "lastSuccessfulAt": "2026-12-13T21:52:10.587940Z",
+      "lastSuccessfulAt": "2026-12-20T22:57:38.357691Z",
       "status": "ok",
-      "matched": 25
+      "matched": 29
     },
     {
       "id": "whowhatwear",
       "name": "Who What Wear",
       "site": "https://www.whowhatwear.com",
       "language": "en",
-      "lastSuccessfulAt": "2026-12-13T21:52:10.587940Z",
+      "lastSuccessfulAt": "2026-12-20T22:57:38.357691Z",
       "status": "ok",
-      "matched": 2
+      "matched": 3
     },
     {
       "id": "fashionunited",
       "name": "FashionUnited",
       "site": "https://fashionunited.com",
       "language": "en",
-      "lastSuccessfulAt": "2026-12-13T21:52:10.587940Z",
+      "lastSuccessfulAt": "2026-12-20T22:57:38.357691Z",
       "status": "ok",
       "matched": 0
     },
@@ -36,16 +36,16 @@
       "name": "Swedish Stockings",
       "site": "https://swedishstockings.com",
       "language": "en",
-      "lastSuccessfulAt": "2026-12-13T21:52:10.587940Z",
+      "lastSuccessfulAt": "2026-12-20T22:57:38.357691Z",
       "status": "ok",
-      "matched": 17
+      "matched": 18
     },
     {
       "id": "snag",
       "name": "Snag",
       "site": "https://snagtights.com",
       "language": "en",
-      "lastSuccessfulAt": "2026-12-13T21:52:10.587940Z",
+      "lastSuccessfulAt": "2026-12-20T22:57:38.357691Z",
       "status": "ok",
       "matched": 1
     },
@@ -54,7 +54,7 @@
       "name": "Bracatus",
       "site": "https://bracatus.com",
       "language": "ru",
-      "lastSuccessfulAt": "2026-12-13T21:52:10.587940Z",
+      "lastSuccessfulAt": "2026-12-20T22:57:38.357691Z",
       "status": "ok",
       "matched": 3
     },
@@ -63,7 +63,7 @@
       "name": "Better Tights",
       "site": "https://www.bettertights.com",
       "language": "en",
-      "lastSuccessfulAt": "2026-12-13T21:52:10.587940Z",
+      "lastSuccessfulAt": "2026-12-20T22:57:38.357691Z",
       "status": "ok",
       "matched": 21
     },
@@ -72,12 +72,808 @@
       "name": "NYLO Journal",
       "site": "https://nylo.us",
       "language": "en",
-      "lastSuccessfulAt": "2026-12-13T21:52:10.587940Z",
+      "lastSuccessfulAt": "2026-12-20T22:57:38.357691Z",
       "status": "ok",
-      "matched": 21
+      "matched": 22
     }
   ],
   "items": [
+    {
+      "id": "eb14c22723c52e45",
+      "title": "Итоги 2026 года в мире ЧНИ: главные технологические новинки, громкие коллаборации и смена трендов",
+      "url": "https://bracatus.com/itogi-2026-goda-v-mire-chni-glavnye-tehnologicheskie-novinki-gromkie-kollaboratsii-smena-trendov",
+      "excerpt": "Если попытаться описать 2026 год для индустрии чулочно-носочных изделий одной формулой, это был год взрослой инженерии и смелого визуала. Покупатели больше не готовы выбирать между «вечным базовым капроном» и «одноразовым подиумным трюком»: рынок всё жёстче проверяет изделия на…",
+      "publishedAt": "2026-12-20T21:05:11Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-20T22:57:41.689607Z"
+      }
+    },
+    {
+      "id": "57def816ab2dca0f",
+      "title": "Business casual socks men can wear with chinos and loafers",
+      "url": "https://nylo.us/blogs/journal/business-casual-socks-men-chinos-loafers",
+      "excerpt": "Business casual still calls for a dark dress sock below the knee, and a sheer black pair reads correct with chinos, wool trousers and leather shoes. Reach for the socks, or run a pair of sheer tights under the chinos. More",
+      "publishedAt": "2026-12-20T15:47:11Z",
+      "sourceId": "nylo",
+      "source": "NYLO Journal",
+      "sourceSite": "https://nylo.us",
+      "via": null,
+      "language": "en",
+      "publisherUrl": "https://nylo.us/blogs/journal/business-casual-socks-men-chinos-loafers",
+      "publication": {
+        "status": "ready"
+      },
+      "displayTitle": "Деловые носки и колготки для чиносов и лоферов",
+      "summary": "В стиле бизнес-кэжуал, когда пиджак снят, но сохраняются брюки, ключевым элементом становится носок. Правильный выбор — темный, однотонный, длиной ниже колена, чтобы скрыть зазор при ходьбе. Обзор разбирает различия между тонкими носками и колготками, объясняет, как избежать зацепок, и дает инструкции по уходу.",
+      "sections": [
+        {
+          "heading": "Стандарт длины и визуальный эффект",
+          "paragraphs": [
+            "В контексте делового кэжуала, когда пиджак снят, но сохраняются брюки из хлопка или шерсти, ключевым элементом становится носок. Правильный выбор — это темный, однотонный вариант, длина которого достигает ниже колена. Такая деталь позволяет скрыть пространство между штаниной и обувью при ходьбе, когда ткань поднимается выше лодыжки. Короткие носки оставляют неприглядный зазор, тогда как удлиненные модели создают непрерывный визуальный ряд, имитируя строгость костюма."
+          ]
+        },
+        {
+          "heading": "Технические характеристики: 1D против 10D",
+          "paragraphs": [
+            "Производители предлагают два основных варианта плотности плетения, измеряемых в денъере (DEN). Модель 1D выполнена из сверхтонкой пряжи (1 DEN) на 512 иглах, что делает её максимально легкой и прозрачной. В упаковке содержится три пары. В свою очередь, модель 10D использует более плотную пряжу (10 DEN) с добавлением эластана LYCRA и плетение на 1012 иглах. Это обеспечивает повышенную устойчивость к разрывам и зацепкам, а также усиленный мысок. В упаковке таких носков две пары. Для ежедневной работы в чиносах рекомендуется начинать с модели 10D, а для более легких случаев — выбирать 1D."
+          ]
+        },
+        {
+          "heading": "Сочетание с обувью и брюками",
+          "paragraphs": [
+            "Выбор обуви диктует видимость аксессуара. Лоферы с низким голенищем позволяют увидеть носок в течение всего дня, поэтому он должен быть безупречным. Дерби и мокасины закрывают верх стопы, оставляя видным лишь участок между обувью и низом брюк. Темно-коричневая кожа гармонирует с хаки, оливковым и темно-синим цветом брюк, а черная кожа подходит к серым и синим шерстяным тканям. Брюки должны быть без подворота (break), чтобы не скрывать носок полностью, но и не слишком длинными, чтобы не создавать лишнюю складку."
+          ]
+        },
+        {
+          "heading": "Альтернатива: колготки и правила ухода",
+          "paragraphs": [
+            "Альтернативой носкам служат полупрозрачные колготки (tights) плотностью 10 DEN с добавлением эластана. Они имеют высокий подъем выше пупка и доступны в черном и бежевом цветах. Для надевания необходимо предварительно подстричь ногти и снять кольца, используя защитные перчатки из комплекта, чтобы избежать зацепок. Стирка производится вручную в холодной воде без отбеливателя, сушка — только на воздухе, исключая использование сушилки. Возврат возможен в течение 14 дней при условии, что упаковка не была вскрыта."
+          ]
+        }
+      ],
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2026-12-20T19:01:20.552194Z",
+        "sourceWords": 829,
+        "sourceHash": "6672b0c355eb913f0b3ef141d64dedf01d67dc4253832d480384cf68aa2dab2f",
+        "sourceLanguage": "en",
+        "sourceExcerpt": false,
+        "reviewPass": true
+      },
+      "illustration": {
+        "src": "https://nylo.us/cdn/shop/articles/nylo-journal-cover-wedding-01_2392f003-0b9b-4950-a4ee-0e3ddff7ea4b.jpg?v=1797781630&width=1200",
+        "alt": "Иллюстрация к материалу: Business casual socks men can wear with chinos and loafers",
+        "caption": "Обложка этой публикации у издателя.",
+        "source": "https://nylo.us/blogs/journal/business-casual-socks-men-chinos-loafers"
+      }
+    },
+    {
+      "id": "d2fa5471e5da5dde",
+      "title": "Instead of Pointed or Peep-Toe, Elegant Petite Women Are Wearing Tights With This Surprising Heels Trend",
+      "url": "https://www.whowhatwear.com/fashion/celebrity-style/round-toe-heels-trend-sabrina-carpenter-2026",
+      "excerpt": "A classy combo.",
+      "publishedAt": "2026-12-20T09:00:00Z",
+      "sourceId": "whowhatwear",
+      "source": "Who What Wear",
+      "sourceSite": "https://www.whowhatwear.com",
+      "via": null,
+      "language": "en",
+      "illustration": {
+        "src": "assets/editorial/wolford-4.jpg",
+        "width": 1440,
+        "height": 1920,
+        "alt": "Полный вид изделия Wolford Individual 10 без модели.",
+        "caption": "Individual 10 · конструкция. Тематическая фотография из отдельной съёмки. Автор указан в источнике.",
+        "source": "https://us.wolford.com/en-us/individual-10-tights-18382.7005.L.html"
+      },
+      "publisherUrl": "https://www.whowhatwear.com/fashion/celebrity-style/round-toe-heels-trend-sabrina-carpenter-2026",
+      "publication": {
+        "status": "ready"
+      },
+      "displayTitle": "Сабрина Карпентер: прозрачные колготки и круглый носок вместо острых каблуков",
+      "summary": "Певец Сабрина Карпентер демонстрирует новый подход к созданию элегантного силуэта для миниатюрных девушек. Вместо привычных острых каблуков, которые традиционно используются для визуального удлинения ног, она сочетает прозрачные колготки с ретро-обувью на круглом носке. Этот образ, вдохновленный ностальгическими элементами стиля, выглядит игриво и стильно, побуждая пересмотреть выбор обуви на праздничный сезон.",
+      "sections": [
+        {
+          "heading": "Новый взгляд на сочетание колготок и обуви",
+          "paragraphs": [
+            "Вместо ожидаемых острых туфель, которые часто выбирают миниатюрные женщины для эффекта удлинения ног, Сабрина Карпентер надела прозрачные колготки в паре с ретро-моделью на круглом носке. Автор материала отмечает, что этот выбор не является следованием текущим модным трендам, а скорее отражает любовь певицы к ностальгическим вещам, таким как капри и точки в горошек. Образ получился игривым, отполированным и элегантным, что вдохновило автора на поиск аналогичной обуви для своего гардероба."
+          ]
+        },
+        {
+          "heading": "Рекомендуемые модели круглоносых туфель",
+          "paragraphs": [
+            "В качестве примеров такой обуви приводятся модели от разных брендов: балетки от H&M и Massimo Dutti, обеспечивающие комфортную ходьбу, а также лаковые балетки от COS и кожаные туфли от Reformation. Автор также упоминает модели от COS, Rejina Pyo, Marks & Spencer и Arket, подчеркивая их доступность или стиль. Важно отметить, что это лишь личный выбор автора и его вдохновение от образа Сабрины, а не универсальное правило или доказанный тренд."
+          ]
+        }
+      ],
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2026-12-20T13:54:36.977575Z",
+        "sourceWords": 346,
+        "sourceHash": "f6c173f17cd44f764a07cb31411b96df74a46116c0ad6d5b7cbd6b9cb9cb7e13",
+        "sourceLanguage": "en",
+        "sourceExcerpt": false,
+        "reviewPass": true
+      }
+    },
+    {
+      "id": "f4a25cb9439f4910",
+      "title": "If You Want to Look Chic in Leggings and Ankle Boots, This Is the Way to Do It",
+      "url": "https://www.whowhatwear.com/fashion/celebrity-style/leggings-lace-up-ankle-boots-trend-kelly-rutherford-2026",
+      "excerpt": "Keep this in mind.",
+      "publishedAt": "2026-12-20T08:00:00Z",
+      "sourceId": "whowhatwear",
+      "source": "Who What Wear",
+      "sourceSite": "https://www.whowhatwear.com",
+      "via": null,
+      "language": "en",
+      "illustration": {
+        "src": "https://cdn.mos.cms.futurecdn.net/CZYjFgpjVvzYP69SnwyPpU-1920-80.jpg",
+        "alt": "Иллюстрация к публикации Who What Wear",
+        "caption": "Изображение, приложенное изданием к этой публикации в RSS.",
+        "source": "https://www.whowhatwear.com/fashion/celebrity-style/leggings-lace-up-ankle-boots-trend-kelly-rutherford-2026"
+      },
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-20T12:02:11.378744Z"
+      }
+    },
+    {
+      "id": "a4a8fad4bae8d9db",
+      "title": "Упаковка со второй жизнью: как меняются тренды в оформлении подарочных носков и колготок",
+      "url": "https://bracatus.com/upakovka-vtoroj-zhiznyu-kak-menyayutsya-trendy-v-oformlenii-podarochnyh-noskov-kolgotok",
+      "excerpt": "Носки и колготки давно перестали быть дежурным подарком «на скорую руку» и прочно закрепились в категории продуманных сезонных презентов. Вместе с ростом спроса на подарочные линейки меняются и требования к их оформлению. Одноразовые картонные коробки и шуршащие пакеты…",
+      "publishedAt": "2026-12-20T07:02:33Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-20T07:08:00.687059Z"
+      }
+    },
+    {
+      "id": "2a2912d1a34d2c51",
+      "title": "Немецкий институт DITF развивает центр CYCLOTEXUM: как механический и сольвентный рециклинг решает проблему смесовых чулочно-носочных изделий",
+      "url": "https://bracatus.com/nemetskij-institut-ditf-razvivaet-tsentr-cyclotexum-kak-mehanicheskij-i-solventnyj-retsikling-reshaet-problemu-smesovyh-chulochno-nosochnyh-izdelij",
+      "excerpt": "Немецкий институт текстильных и волоконных исследований в Денкендорфе (DITF) продолжает развёртывание исследовательского центра CYCLOTEXUM, объединяющего сразу два технологических направления — механический и сольвентный (растворительный) рециклинг. Для чулочно-носочной отрасли,…",
+      "publishedAt": "2026-12-20T06:10:03Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-20T07:08:00.687059Z"
+      }
+    },
+    {
+      "id": "ceabe4ba44631821",
+      "title": "От рождественского чулка у камина до дизайнерских адвентов: как носок стал главным символом зимних праздников",
+      "url": "https://bracatus.com/ot-rozhdestvenskogo-chulka-u-kamina-dizajnerskih-adventov-kak-nosok-stal-glavnym-simvolom-zimnih-prazdnikov",
+      "excerpt": "В декабре мы легко узнаём его с первого взгляда: красный трикотаж, белая опушка, вышитая снежинка или ряд из двадцати четырёх миниатюрных мешочков на каминной полке. Но если присмотреться к этому предмету не как к декоративному клише, а как к объекту материальной культуры,…",
+      "publishedAt": "2026-12-19T21:05:51Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-19T22:04:48.315800Z"
+      }
+    },
+    {
+      "id": "03d37e1f3419df20",
+      "title": "Зимний стандарт чулочно-носочных изделий: производители закрепляют градацию плотностей под сценарии носки",
+      "url": "https://bracatus.com/zimnij-standart-chulochno-nosochnyh-izdelij-proizvoditeli-zakreplyayut-gradatsiyu-plotnostej-pod-stsenarii-noski",
+      "excerpt": "В зимнем ассортименте конца 2026 года производители отказываются от универсального подхода к утеплению и выстраивают чёткую матрицу плотностей (DEN) в связке с составом пряжи. Выбор конкретного волокна теперь напрямую привязан к условиям эксплуатации — от длительного пребывания…",
+      "publishedAt": "2026-12-19T08:18:47Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-19T08:59:42.608245Z"
+      }
+    },
+    {
+      "id": "031818db37ac5e8e",
+      "title": "Автоматизация бесшовной вязки выводит медицинские технологии в массовый ритейл чулочно-носочных изделий",
+      "url": "https://bracatus.com/avtomatizatsiya-besshovnoj-vyazki-vyvodit-meditsinskie-tehnologii-v-massovyj-ritejl-chulochno-nosochnyh-izdelij",
+      "excerpt": "Развитие компьютеризированных бесшовных кругловязальных машин меняет экономику функционального трикотажа. За счёт резкого сокращения доли ручного труда в себестоимости каждой пары производители получают возможность переносить технологические решения, которые раньше оставались в…",
+      "publishedAt": "2026-12-19T08:10:33Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-19T08:59:42.608245Z"
+      }
+    },
+    {
+      "id": "3704826ba41c31ec",
+      "title": "Not Knee-Highs—Fashion People in Their 50s Know Sheer Tights Look Just as Chic With This Ankle-Boot Trend",
+      "url": "https://www.whowhatwear.com/fashion/celebrity-style/heeled-ankle-boots-tights-outfit-kate-moss-2026",
+      "excerpt": "It's true.",
+      "publishedAt": "2026-12-19T07:00:00Z",
+      "sourceId": "whowhatwear",
+      "source": "Who What Wear",
+      "sourceSite": "https://www.whowhatwear.com",
+      "via": null,
+      "language": "en",
+      "illustration": {
+        "src": "https://cdn.mos.cms.futurecdn.net/7BkZGTfcH9oZsDuFFNjhnc-1920-80.jpg",
+        "alt": "Иллюстрация к публикации Who What Wear",
+        "caption": "Изображение, приложенное изданием к этой публикации в RSS.",
+        "source": "https://www.whowhatwear.com/fashion/celebrity-style/heeled-ankle-boots-tights-outfit-kate-moss-2026"
+      },
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-19T08:59:42.608245Z"
+      }
+    },
+    {
+      "id": "2938bb5e118bae69",
+      "title": "End of Year - Letter from the CEO",
+      "url": "https://swedishstockings.com/blogs/journal/end-of-year-letter-from-the-ceo",
+      "excerpt": "As another year comes to a close, I want to take a moment to look back, and to look ahead. When I started Swedish Stockings, the goal was simple - to challenge an industry that treats tights as something you wear once and throw away. That is still why we exist. What has changed…",
+      "publishedAt": "2026-12-18T16:51:52Z",
+      "sourceId": "swedish",
+      "source": "Swedish Stockings",
+      "sourceSite": "https://swedishstockings.com",
+      "via": null,
+      "language": "en",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-18T19:27:10.709494Z"
+      }
+    },
+    {
+      "id": "971d870e924e95ad",
+      "title": "Who What Wear назвал главные чулочно-носочные марки декабря в Европе: от переработанного полиамида Swedish Stockings до базовой микрофибры M&S и подиумного трикотажа Miu Miu",
+      "url": "https://bracatus.com/who-what-wear-nazval-glavnye-chulochno-nosochnye-marki-dekabrya-v-evrope-ot-pererabotannogo-poliamida-swedish-stockings-do-bazovoj-mikrofibry-m-s-i-podiumnogo-trikotazha-miu-miu",
+      "excerpt": "В декабрьском рейтинге британского издания Who What Wear ведущими чулочно-носочными марками месяца названы Swedish Stockings, Calzedonia, Wolford, M&S и Miu Miu (также в расширенную семёрку вошли H&M и Falke). Подборка наглядно фиксирует текущее разделение европейского рынка на…",
+      "publishedAt": "2026-12-18T07:06:13Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-18T07:26:29.977838Z"
+      }
+    },
+    {
+      "id": "8f7b95f1e09aae88",
+      "title": "Каждый третий британец отказывается от рождественских чулок в пользу Secret Santa: что это значит для рынка носков",
+      "url": "https://bracatus.com/kazhdyj-tretij-britanets-otkazyvaetsya-ot-rozhdestvenskih-chulok-v-polzu-secret-santa-chto-eto-znachit-dlya-rynka-noskov",
+      "excerpt": "В предпраздничных привычках британских покупателей наметился заметный сдвиг, напрямую затрагивающий сезонный ассортимент чулочно-носочной розницы. Как следует из сводки PR Newswire / FinanzNachrichten, каждый третий житель Великобритании рассматривает переход от наполнения…",
+      "publishedAt": "2026-12-18T06:46:25Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-18T07:26:29.977838Z"
+      }
+    },
+    {
+      "id": "f2879b31f0b09ba7",
+      "title": "Some Boots Look Better With Tights Than Others—In My Experience, These 4 Always Work",
+      "url": "https://www.whowhatwear.com/fashion/winter/boots-that-look-best-with-tights",
+      "excerpt": "You can't go wrong with these.",
+      "publishedAt": "2026-12-18T06:25:00Z",
+      "sourceId": "whowhatwear",
+      "source": "Who What Wear",
+      "sourceSite": "https://www.whowhatwear.com",
+      "via": null,
+      "language": "en",
+      "illustration": {
+        "src": "https://cdn.mos.cms.futurecdn.net/PU8hMA2erYZ4fUiUfxRrSM-1920-80.jpg",
+        "alt": "Иллюстрация к публикации Who What Wear",
+        "caption": "Изображение, приложенное изданием к этой публикации в RSS.",
+        "source": "https://www.whowhatwear.com/fashion/winter/boots-that-look-best-with-tights"
+      },
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-18T07:26:29.977838Z"
+      }
+    },
+    {
+      "id": "16b914e9641c52a8",
+      "title": "Обзор подарочной упаковки FALKE: прозрачный ёлочный шар для носков",
+      "url": "https://bracatus.com/novogodnyaya-igrushka-s-harakterom-sobstvennoe-ukrashenie-yolki-s-falke",
+      "excerpt": "Подарочная упаковка в сегменте чулочно-носочных изделий редко выходит за рамки стандартных картонных коробок или бумажных пакетов. В зимнем сезоне немецкий бренд FALKE предложил альтернативное решение — прозрачную пластиковую сферу с петлёй, задуманную одновременно как контейнер…",
+      "publishedAt": "2026-12-18T06:16:46Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-18T07:26:29.977838Z"
+      }
+    },
+    {
+      "id": "3fb94f7da0bd5c63",
+      "title": "Новогодняя игрушка с характером: собственное украшение ёлки с FALKE",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPa0pfdE5fUUhIc0hUMmREbGZTMlA3N2pPWGxTSG9SOFBtQkVwNDFvVGhuYW1ydl9mYlR2QTVKYi15ZkJqZkZXS0dqWXJlTzFCa0hwdzFrODAwVHBMQVJHcktPdzhsZy1WX3VBZURpVmUtYUZUTDl0S2JJWU9LUkRNNzdhMXJlZVo1WDgyYlJYNHp6d21Ick1j?oc=5",
+      "excerpt": "",
+      "publishedAt": "2026-12-18T06:16:46Z",
+      "sourceId": "google",
+      "source": "bracatuS",
+      "sourceSite": "https://bracatus.com",
+      "via": "Google News",
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-18T12:56:23.697801Z"
+      }
+    },
+    {
+      "id": "82b6c3c1c9548c36",
+      "title": "Зимняя сказка: праздничные образы с цветными колготками",
+      "url": "https://bracatus.com/zimnyaya-skazka-prazdnichnye-obrazy-s-tsvetnymi-kolgotkami",
+      "excerpt": "Декабрь — время, когда даже привычный гардероб хочется немного преобразить. Достаём нарядные платья, выбираем обувь на каблуке, примеряем блестящие украшения. Но есть деталь, которая способна изменить весь образ гораздо быстрее, чем новая юбка или жакет. Это колготки. Сообщение…",
+      "publishedAt": "2026-12-17T21:05:38Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-17T21:51:30.637239Z"
+      }
+    },
+    {
+      "id": "3a8c7adfd933dc1c",
+      "title": "Pantyhose brands in USA: which ones list pairs for men",
+      "url": "https://nylo.us/blogs/journal/pantyhose-brands-in-usa-pairs-for-men",
+      "excerpt": "Some pantyhose brands sold in the US list pairs for men on their own pages. Here is what Activskin, L'eggs, No nonsense and Threads say about men's pairs and shipping, next to NYLO's men's sheer tights. More",
+      "publishedAt": "2026-12-17T15:21:10Z",
+      "sourceId": "nylo",
+      "source": "NYLO Journal",
+      "sourceSite": "https://nylo.us",
+      "via": null,
+      "language": "en",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-17T17:08:23.319218Z"
+      }
+    },
+    {
+      "id": "b99b86ba7ed8d56b",
+      "title": "Мировой рынок чулочно-носочных изделий вырастет до 92,87 млрд долларов к 2031 году по прогнозу Mordor Intelligence: ставка на усиленную стопу, бесшовный мысок и лазерную обработку края",
+      "url": "https://bracatus.com/mirovoj-rynok-chulochno-nosochnyh-izdelij-vyrastet-92-87-mlrd-dollarov-k-2031-godu-po-prognozu-mordor-intelligence-stavka-na-usilennuyu-stopu-besshovnyj-mysok-lazernuyu-obrabotku-kraya",
+      "excerpt": "Согласно актуальному анализу Mordor Intelligence, мировой рынок чулочно-носочных изделий в 2026 году оценивается в 71,21 млрд долларов США и к 2031 году достигнет 92,87 млрд долларов при среднегодовом темпе роста (CAGR) 5,45%. На фоне зрелого европейского рынка (39,88% выручки в…",
+      "publishedAt": "2026-12-17T06:45:36Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-17T07:39:03.078544Z"
+      }
+    },
+    {
+      "id": "fea82feb3b884c5a",
+      "title": "T-Mobile раздаёт праздничные плюшевые носки в рамках программы лояльности",
+      "url": "https://bracatus.com/t-mobile-razdayot-prazdnichnye-plyushevye-noski-v-ramkah-programmy-loyalnosti",
+      "excerpt": "Американский оператор T-Mobile в рамках еженедельной программы лояльности T-Mobile Tuesdays запустил раздачу праздничных махровых носков (fuzzy socks) в двух дизайнах — со снеговиком и в пурпурной клетке. Для чулочно-носочной отрасли такие промо-партии — показательный срез того,…",
+      "publishedAt": "2026-12-17T06:20:28Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-17T07:39:03.078544Z"
+      }
+    },
+    {
+      "id": "be57955411f6cc54",
+      "title": "CreateMe Technologies вывела на рынок первое изделие с цифровой бесшовной склейкой без ниток",
+      "url": "https://bracatus.com/createme-technologies-vyvela-na-rynok-pervoe-izdelie-s-tsifrovoj-besshovnoj-sklejkoj-bez-nitok",
+      "excerpt": "Американская компания CreateMe Technologies вывела на рынок первое серийное изделие, собранное на автоматизированном линейном конвейере методом цифровой клеевой склейки (zero-stitch digital bonding) без использования швейных ниток. Для сегмента тонкого трикотажа, белья и…",
+      "publishedAt": "2026-12-17T06:05:55Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-17T07:39:03.078544Z"
+      }
+    },
+    {
+      "id": "65d76d607b241f3d",
+      "title": "Паучий шёлк для носков и чулок: Kraig Labs развивает производство биотехнологической пряжи",
+      "url": "https://bracatus.com/pauchij-shyolk-dlya-noskov-i-chulok-kraig-labs-razvivaet-proizvodstvo-biotehnologicheskoj-pryazhi",
+      "excerpt": "Американская компания Kraig Biocraft Laboratories расширяет разработку текстильной пряжи на основе рекомбинантного паучьего шёлка. После первой коммерческой поставки материала для спортивного бренда компания приступила к созданию новых конструкций нитей и смесовых составов.…",
+      "publishedAt": "2026-12-17T05:26:33Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-17T07:39:03.078544Z"
+      }
+    },
+    {
+      "id": "e644bba575b1a435",
+      "title": "Вечернее платье и мороз −15 °C: как добраться до корпоратива в тонких колготках и не замерзнуть",
+      "url": "https://bracatus.com/vechernee-plate-moroz-15-c-kak-dobratsya-korporativa-v-tonkih-kolgotkah-ne-zamerznut",
+      "excerpt": "Декабрьская классика жанра: вы стоите в прихожей в шёлковом или бархатном платье, на ногах — полупрозрачные колготки 20–40 DEN, а за дверью — честный зимний минус, колючий ветер и дорога от подъезда до машины или метро. Кажется, что выбор жёсткий: либо дрожать от холода,…",
+      "publishedAt": "2026-12-16T22:05:14Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-16T23:09:12.327769Z"
+      }
+    },
+    {
+      "id": "4e63372ce71434ab",
+      "title": "Kelly Rutherford Just Put Me Onto the Most Expensive-Looking Tights-and-Shoe Combination",
+      "url": "https://www.whowhatwear.com/fashion/celebrity-style/white-tights-white-ballet-flats-outfit-kelly-rutherford-2026",
+      "excerpt": "Easy and elegant.",
+      "publishedAt": "2026-12-16T11:01:19Z",
+      "sourceId": "whowhatwear",
+      "source": "Who What Wear",
+      "sourceSite": "https://www.whowhatwear.com",
+      "via": null,
+      "language": "en",
+      "illustration": {
+        "src": "https://cdn.mos.cms.futurecdn.net/MkZXPtcrLAsWgedbCLfGfH-1920-80.jpg",
+        "alt": "Иллюстрация к публикации Who What Wear",
+        "caption": "Изображение, приложенное изданием к этой публикации в RSS.",
+        "source": "https://www.whowhatwear.com/fashion/celebrity-style/white-tights-white-ballet-flats-outfit-kelly-rutherford-2026"
+      },
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-16T15:00:24.658855Z"
+      }
+    },
+    {
+      "id": "3689a7e1b27e9e63",
+      "title": "Цвет 2027 года на ногах: как вписать бордовые, медные и винные колготки в новогодний образ",
+      "url": "https://bracatus.com/tsvet-2027-goda-na-nogah-kak-vpisat-bordovye-mednye-vinnye-kolgotki-v-novogodnij-obraz",
+      "excerpt": "Символ наступающего 2027 года по восточному календарю — Красная Огненная Коза — задает понятный колористический вектор для праздничного гардероба: сложные теплые оттенки пламени, выдержанного вина, терракоты и полированной меди. Однако на практике попытка надеть яркие красные…",
+      "publishedAt": "2026-12-16T09:00:26Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-16T10:18:08.603175Z"
+      }
+    },
+    {
+      "id": "a9f84bef7ec3d7b6",
+      "title": "Falke и Wolford усиливают зимние линейки гольфов и носков смесями мериноса, кашемира и шёлка с плоским кеттельным швом",
+      "url": "https://bracatus.com/falke-wolford-usilivayut-zimnie-linejki-golfov-noskov-smesyami-merinosa-kashemira-shyolka-s-ploskim-kettelnym-shvom",
+      "excerpt": "В зимнем сезоне европейские производители чулочно-носочных изделий Falke (в частности, в линейке Softmerino) и Wolford делают ставку на терморегулирующие гольфы и носки из мериносовой шерсти экстратонкого прядения с добавлением шёлка или кашемира. В центре внимания — не только…",
+      "publishedAt": "2026-12-16T08:07:53Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "ready"
+      },
+      "displayTitle": "Falke и Wolford усиливают зимние гольфы и носки мериносом, кашемиром и шёлком",
+      "summary": "Европейские бренды Falke и Wolford расширяют зимние коллекции гольфов и носков, используя смеси экстратонкого мериноса с кашемиром или шёлком. Основная цель обновлений — обеспечить терморегуляцию и комфорт при ношении в закрытой зимней обуви, сохраняя аккуратный силуэт.",
+      "sections": [
+        {
+          "heading": "Материалы и тактильные ощущения",
+          "paragraphs": [
+            "Производители делают ставку на мягкость пряжи и отсутствие покалывания при контакте с кожей. Экстратонкий меринос в сочетании с кашемиром или шёлком удерживает тепло без излишней толщины паголенка. Шёлк придаёт полотну гладкость и лёгкое скольжение внутри обуви, а кашемир дополнительно повышает теплоизоляцию и мягкость."
+          ]
+        },
+        {
+          "heading": "Конструкция и зоны усиления",
+          "paragraphs": [
+            "Для продления срока службы изделия участки, испытывающие основное давление и трение при ходьбе, вывязываются более плотным переплетением. Это стабилизирует положение стопы в ботинке или сапоге.",
+            "Фиксация манжеты выполнена с помощью эластичной конструкции верхнего края. Она обеспечивает плотную и ровную посадку по ноге, благодаря чему гольфы и носки не сползают и не образуют складок в течение дня."
+          ]
+        }
+      ],
+      "publisherUrl": "https://bracatus.com/falke-wolford-usilivayut-zimnie-linejki-golfov-noskov-smesyami-merinosa-kashemira-shyolka-s-ploskim-kettelnym-shvom",
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2026-12-19T08:58:54.136339Z",
+        "sourceWords": 242,
+        "sourceHash": "9fdfd827561d44683a613814267155ad5de952dced8a7f688a0353fe0ee7cdc8",
+        "sourceLanguage": "ru",
+        "sourceExcerpt": false,
+        "reviewPass": true
+      },
+      "illustration": {
+        "src": "assets/editorial/wolford-4.jpg",
+        "width": 1440,
+        "height": 1920,
+        "alt": "Полный вид изделия Wolford Individual 10 без модели.",
+        "caption": "Individual 10 · конструкция. Тематическая фотография из отдельной съёмки. Автор указан в источнике.",
+        "source": "https://us.wolford.com/en-us/individual-10-tights-18382.7005.L.html"
+      }
+    },
+    {
+      "id": "a68c673e59fda15c",
+      "title": "Фактурные «косы», рубчик и тонкий ажур pointelle вышли на первый план в декабрьских чулочно-носочных дропах",
+      "url": "https://bracatus.com/fakturnye-kosy-rubchik-tonkij-azhur-pointelle-vyshli-na-pervyj-plan-v-dekabrskih-chulochno-nosochnyh-dropah",
+      "excerpt": "В предпраздничных коллекциях середины декабря ключевой акцент сместился на плотные колготки и высокие гольфы с выразительной рельефной вязкой. Вместо чисто декоративного узора производители используют архитектурную геометрию петли, которая одновременно формирует вертикальный…",
+      "publishedAt": "2026-12-16T08:05:19Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-16T10:18:08.603175Z"
+      }
+    },
+    {
+      "id": "2e0adfd7f4729db4",
+      "title": "Производители чулочно-носочных изделий сочетают био-нейлон с эластаном LYCRA® EcoMade для стабильной плотности без затяжек",
+      "url": "https://bracatus.com/proizvoditeli-chulochno-nosochnyh-izdelij-sochetayut-bio-nejlon-s-elastanom-lycra-ecomade-dlya-stabilnoj-plotnosti-bez-zatyazhek",
+      "excerpt": "В чулочно-носочном производстве закрепляется связка растительного полиамида с био-эластаном LYCRA® EcoMade, в составе которого до 70% сырья получено из возобновляемой промышленной кукурузы. Такая комбинация позволяет брендам снизить углеродный след готовой пары на 20–25%, не…",
+      "publishedAt": "2026-12-16T06:01:54Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-16T10:18:08.603175Z"
+      }
+    },
+    {
+      "id": "ea15edeab6ebce85",
+      "title": "Производители колготок тестируют биополиамид EVO by Fulgar в партиях 20–50 DEN и перестраивают подачу нити",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOcnVLY3dUTVk4TkRrWXAySjVobnptWXpvSkx3cHc3ZXdVUE4zcjlDV2ZGaFJjVzFZTGpHdXdTcDdJcmoyWVlGX3FhZWlnSEdWRF9uemxZWkpjc2xSd0hiLTZYRXpMdFdsQXVUVHJDWm51UmdOQXFVRmJaTGloXzV3cnVqTFQ1alYxWmo2bDVYSWlaYzd6VVF6aGFnLTlGXzJ3dk5MV1dpVlVRNWJJZlVhTHRUZXdNb2JYcXI0dGJkVUxLSUZManJxcVhuSQ?oc=5",
+      "excerpt": "",
+      "publishedAt": "2026-12-16T05:53:42Z",
+      "sourceId": "google",
+      "source": "bracatuS",
+      "sourceSite": "https://bracatus.com",
+      "via": "Google News",
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-16T10:18:08.603175Z"
+      }
+    },
+    {
+      "id": "2ed4fba6b9e44be9",
+      "title": "The Tights-and-Shoe-Color Combo That's Rarer and Cooler Than Black Tights With Black Shoes",
+      "url": "https://www.whowhatwear.com/fashion/celebrity-style/brown-shoes-with-gray-tights-elsa-hosk",
+      "excerpt": "As seen on color-trend expert Elsa Hosk.",
+      "publishedAt": "2026-12-15T23:35:38Z",
+      "sourceId": "whowhatwear",
+      "source": "Who What Wear",
+      "sourceSite": "https://www.whowhatwear.com",
+      "via": null,
+      "language": "en",
+      "illustration": {
+        "src": "https://cdn.mos.cms.futurecdn.net/LmF4VzMFXCMyw7DecripNZ-1920-80.jpg",
+        "alt": "Иллюстрация к публикации Who What Wear",
+        "caption": "Изображение, приложенное изданием к этой публикации в RSS.",
+        "source": "https://www.whowhatwear.com/fashion/celebrity-style/brown-shoes-with-gray-tights-elsa-hosk"
+      },
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-16T02:26:57.937984Z"
+      }
+    },
+    {
+      "id": "055f491b0d710908",
+      "title": "Колготы для всей семьи: как в 1960–1970-х производители пытались одеть в них отцов, матерей и детей",
+      "url": "https://bracatus.com/kolgoty-dlya-vsej-semi-kak-v-1960-1970-h-proizvoditeli-pytalis-odet-v-nih-ottsov-materej-i-detej",
+      "excerpt": "Представьте семейную фотографию начала 1970-х. За столом собрались родители и двое детей. Все четверо одеты в колготы. У отца — синие, у матери — коричневые, у дочери — розовые, у сына — серые. Колготы плотные, непрозрачные, с выраженной рубчатой фактурой. Никто не позирует с…",
+      "publishedAt": "2026-12-15T09:41:27Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-15T23:33:37.020432Z"
+      }
+    },
+    {
+      "id": "f9946b915de785bb",
+      "title": "Балетные гетры и беговые носки с оборками закрепились в спортивных коллекциях конца 2026 года",
+      "url": "https://bracatus.com/baletnye-getry-i-begovye-noski-s-oborkami-zakrepilis-v-sportivnyh-kollektsiyah-kontsa-2026-goda",
+      "excerpt": "В конце 2026 года элементы балетного и романтического гардероба перестали быть исключительно подиумной стилизацией и вошли в серийные спортивные линейки. Как отмечает The Guardian, чулочно-носочные аксессуары с декоративной отделкой — от высоких вязаных гетр до тренировочных…",
+      "publishedAt": "2026-12-15T07:14:02Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-15T07:21:25.857883Z"
+      }
+    },
+    {
+      "id": "56090fa94525a4f5",
+      "title": "Men's pantyhose fashion: how sheer tights fit a wardrobe",
+      "url": "https://nylo.us/blogs/journal/mens-pantyhose-fashion-sheer-tights-wardrobe",
+      "excerpt": "Sheer tights slip into a man's wardrobe like a dress sock: under jeans, chinos or a suit, out of sight until you sit. Here is how each NYLO piece, from the sheer pairs to the Sock Foot and the sheer T-shirt, is worn with ordinary menswear. More",
+      "publishedAt": "2026-12-14T15:22:45Z",
+      "sourceId": "nylo",
+      "source": "NYLO Journal",
+      "sourceSite": "https://nylo.us",
+      "via": null,
+      "language": "en",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-15T02:00:39.745685Z"
+      }
+    },
+    {
+      "id": "7202c00c4b8bd896",
+      "title": "Yes, You Can Wear Leggings in Winter—If Styled With This Timeless Flat Shoe",
+      "url": "https://www.whowhatwear.com/fashion/outfit-ideas/leggings-and-boots-outfit-ideas-2026",
+      "excerpt": "A fail-safe combo.",
+      "publishedAt": "2026-12-14T15:17:22Z",
+      "sourceId": "whowhatwear",
+      "source": "Who What Wear",
+      "sourceSite": "https://www.whowhatwear.com",
+      "via": null,
+      "language": "en",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-15T02:00:39.745685Z"
+      }
+    },
+    {
+      "id": "086482b8621c6673",
+      "title": "Мировой рынок чулочно-носочных изделий вырастет до 103,35 млрд долларов к 2035 году по прогнозу Market Research Future",
+      "url": "https://bracatus.com/mirovoj-rynok-chulochno-nosochnyh-izdelij-vyrastet-do-103-35-mlrd-dollarov-k-2035-godu-po-prognozu-market-research-future",
+      "excerpt": "Согласно отчёту Market Research Future, опубликованному 1 декабря 2026 года, глобальный рынок чулочно-носочных изделий вырастет с базовых 63,02 млрд долларов США в 2025 году до 103,35 млрд долларов к 2035 году при среднегодовом темпе роста (CAGR) 5,07%. В ближайшие десять лет…",
+      "publishedAt": "2026-12-14T06:38:17Z",
+      "sourceId": "bracatus",
+      "source": "Bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publication": {
+        "status": "pending",
+        "reason": "awaiting_source",
+        "attempts": 0,
+        "fetchAttempts": 0,
+        "queuedAt": "2026-12-14T06:53:08.216692Z"
+      }
+    },
     {
       "id": "74c4ca5ff1a29fd8",
       "title": "Как нас обманывают продавцы тёплых колготок: 7 маркетинговых уловок 2026 года",
@@ -108,6 +904,7 @@
       "sourceSite": "https://nylo.us",
       "via": null,
       "language": "en",
+      "publisherUrl": "https://nylo.us/blogs/journal/what-to-wear-with-brown-trousers-men",
       "publication": {
         "status": "ready"
       },
@@ -139,7 +936,6 @@
           ]
         }
       ],
-      "publisherUrl": "https://nylo.us/blogs/journal/what-to-wear-with-brown-trousers-men",
       "localSummary": {
         "model": "qwen3.5-9b",
         "generatedAt": "2026-12-13T20:33:56.238506Z",
@@ -148,6 +944,12 @@
         "sourceLanguage": "en",
         "sourceExcerpt": false,
         "reviewPass": true
+      },
+      "illustration": {
+        "src": "https://nylo.us/cdn/shop/articles/nylo-journal-cover-comfort-fit-01_2777f5c3-dc0c-4bb4-845b-16fde2b75918.jpg?v=1797175371&width=1200",
+        "alt": "Иллюстрация к материалу: What to wear with brown trousers men: shoes and socks",
+        "caption": "Обложка этой публикации у издателя.",
+        "source": "https://nylo.us/blogs/journal/what-to-wear-with-brown-trousers-men"
       }
     },
     {
@@ -171,7 +973,7 @@
     },
     {
       "id": "2ccd46e01fc6f6f0",
-      "title": "L.A. It Girls Know How to Make Leggings Look Chic—This is the Style They Keep Wearing With Trainers",
+      "title": "L.A. It Girls Know How to Make Leggings Look Chic—This Is the Style They Keep Wearing With Trainers",
       "url": "https://www.whowhatwear.com/fashion/celebrity-style/flared-leggings-trainer-trend-hailey-bieber-2026",
       "excerpt": "Take note.",
       "publishedAt": "2026-12-13T08:00:00Z",
@@ -6601,8 +7403,8 @@
     "model": "gpt-6-luna"
   },
   "queue": {
-    "ready": 88,
-    "pending": 116,
+    "ready": 91,
+    "pending": 148,
     "failed": 0
   }
 }
