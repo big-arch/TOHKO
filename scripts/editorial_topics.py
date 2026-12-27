@@ -44,7 +44,7 @@ def publisher(row):
     return urlsplit(row.get('publisherUrl') or row.get('url') or '').hostname or row.get('sourceId')
 
 
-def submission_order(candidates, completed, attempted):
+def submission_order(candidates, completed, attempted, illustrated=()):
     """Offer one slot to an underserved beat, then recent material from other publishers.
 
     Keep the limit on model calls and the existing eligibility, retry and verification gates.
@@ -56,9 +56,11 @@ def submission_order(candidates, completed, attempted):
     if not recent or not topics(recent[0]):
         ordered = sorted(TOPICS, key=lambda t: sum(t in topics(x) for x in recent))
         for topic in ordered:
-            pick = next((p for p in fresh if topic in topics(p)), None)
-            if pick:
-                featured.append(pick)
+            # Prefer an original source photo or a known subject among recent
+            # candidates. Older matches cannot indefinitely displace new material.
+            group = [p for p in fresh if topic in topics(p)][:5]
+            if group:
+                featured.append(next((p for p in group if p['id'] in illustrated), group[0]))
                 break
     last = publisher(recent[0]) if recent else None
     diverse = []

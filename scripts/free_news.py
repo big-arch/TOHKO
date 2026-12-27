@@ -13,7 +13,7 @@ import time
 import xml.etree.ElementTree as ET
 from auto_content import plain, canonical, write_json
 from news_editorial import apply_illustrations
-from news_ai import SCHEMA, validate_result, text_fields, words, fetch_publisher_url, extract_article
+from news_ai import SCHEMA, word_limit, validate_result, text_fields, words, fetch_publisher_url, extract_article
 from news_feed import safe_url, iso, date, EXCLUDE
 from news_sources import resolve_publisher, publisher_source
 from news_publication import is_ready, sync_publication
@@ -67,14 +67,59 @@ REVIEW_INSTRUCTIONS='''Ты выпускающий редактор журнал
 Без Markdown, ссылок, цитат. /no_think'''
 
 
-def review_scope(source_text):
-    """Give the draft and editorial pass the same target without imposing a longer minimum."""
-    target=max(80,min(320,len(words(source_text))//2))
+def review_scope(source_text, goal=None):
+    """Describe the same all-fields budget enforced by validate_result."""
+    size=len(words(source_text))
+    target=goal or max(80,min(320,size//2))
+    cap=word_limit(size, MAX_REVIEW_WORDS)
     sections='1–2 раздела' if target<120 else '2–3 раздела' if target<240 else '3–4 раздела'
     brief=(f'Ориентир для всего обзора с заголовками — около {target} слов, {sections}. '
            'Если деталей мало, можно короче и с меньшим числом разделов. '
            'Не добавляй общие советы, домыслы и повторы ради объёма.\n')
+    if size>=140:
+        blocks=1 if target<108 else 2 if target<207 else 3 if target<300 else 4
+        lead=14 if target<145 else 22
+        per=max(28, (target-lead-8-3*blocks)//blocks)
+        brief+=(f'Обязательный диапазон для ВСЕГО ответа от 70 до {cap} слов вместе со всеми заголовками. '
+                'Во вступлении и абзацах суммарно не меньше 65 слов. '
+                f'Составь короткий заголовок, вступление примерно на {lead} слов и разделы в количестве {blocks}. '
+                f'В каждом разделе короткий подзаголовок и один абзац примерно на {per} слов. '
+                'Количество слов не упоминай в тексте.\n')
     return brief, 1450 if target>=240 else 1000
+
+
+def editor_feedback(draft, source_text):
+    """The local writer cannot see the validator. Show measured length, never loosen the gate."""
+    if not draft:
+        return '',None
+    try:
+        count=len(words(text_fields(draft)))
+    except (ValueError, TypeError):
+        return '',None
+    target=None
+    size=len(words(source_text))
+    upper=word_limit(size,MAX_REVIEW_WORDS)
+    if count>upper:
+        target=max(78,int(upper*.73))
+        action=(f'Это больше допустимых {upper}. Сделай короче. Цель — {target} слов всего. '
+                f'Нужно убрать около {count-target} слов. Сожми каждый абзац, убери второстепенные примеры. '
+                'Сохрани условия, ограничения, единицы и атрибуцию. При необходимости объедини разделы.')
+    elif count<70 or not is_ready(draft):
+        action=(f'Текст слишком короткий. Добавь по SOURCE недостающие факты и условия. '
+                f'Требуется от 70 до {upper} слов всего. При нехватке данных поставь usable=false.')
+    else:
+        action=f'Уже укладывается в лимит {upper}. Не расширяй текст при проверке.'
+    return f'\nРедакторский замер DRAFT — {count} слов. {action}\n',target
+
+
+def local_schema(size):
+    # Bound the shape of free reviews, without changing the shared/paid schema
+    # or imposing a character cutoff in the middle of a sentence.
+    schema=copy.deepcopy(SCHEMA)
+    sections=schema['properties']['sections']
+    sections['maxItems']=1 if size<216 else 2 if size<414 else 3 if size<600 else 4
+    sections['items']['properties']['paragraphs']['maxItems']=1
+    return schema
 
 
 def sources():
@@ -155,17 +200,19 @@ def ask_local(item, source_text, model, endpoint, engine='ollama', *, draft=None
     instructions=INSTRUCTIONS
     if draft is not None:
         instructions=REVIEW_INSTRUCTIONS;context['DRAFT']=draft
-    brief,token_limit=review_scope(source_text)
-    instructions=brief+editorial_brief(item)+instructions
+    feedback,goal=editor_feedback(draft, source_text)
+    brief,token_limit=review_scope(source_text,goal)
+    instructions=brief+editorial_brief(item)+instructions+feedback
+    schema=local_schema(len(words(source_text)))
     payload={'model':model,'system':instructions,'prompt':json.dumps(context,ensure_ascii=False),'stream':False,
-             'think':False,'format':SCHEMA,'options':{'temperature':.15,'num_ctx':6144,'num_predict':token_limit},
+             'think':False,'format':schema,'options':{'temperature':.15,'num_ctx':6144,'num_predict':token_limit},
              'keep_alive':'2m'}
     path='/api/generate'
     if engine=='llama':
         payload={'model':model,'messages':[{'role':'system','content':instructions},
                    {'role':'user','content':payload['prompt']}],'stream':False,'temperature':.15,'max_tokens':token_limit,
                  'chat_template_kwargs':{'enable_thinking':False},
-                 'response_format':{'type':'json_schema','json_schema':{'name':'tonko_article','strict':True,'schema':SCHEMA}}}
+                 'response_format':{'type':'json_schema','json_schema':{'name':'tonko_article','strict':True,'schema':schema}}}
         path='/v1/chat/completions'
     req=Request(endpoint.rstrip('/')+path,data=json.dumps(payload).encode(),headers={'Content-Type':'application/json'})
     with urlopen(req,timeout=max(1,min(600,timeout))) as response:raw=response.read(1000001)
@@ -177,6 +224,49 @@ def ask_local(item, source_text, model, endpoint, engine='ollama', *, draft=None
         return json.loads(choice['message']['content'])
     if result.get('done') is not True or result.get('done_reason')=='length':raise ValueError('Incomplete model response')
     return json.loads(result['response'])
+
+
+def checked_review(item, source_text, draft, args, deadline):
+    """A bad length gets at most one targeted re-edit, within the current time budget."""
+    started=time.monotonic()
+    remaining=deadline-started
+    if remaining<90:
+        raise TimeoutError('No review budget')
+    answer=ask_local(item,source_text,args.model,args.endpoint,args.engine,draft=draft,timeout=min(600,remaining))
+    try:
+        return validate(answer,source_text)
+    except ValueError as exc:
+        if str(exc) not in ('Inappropriate summary length','Incomplete readable article'):
+            raise
+        count=len(words(text_fields(answer)))
+        cap=word_limit(len(words(source_text)), MAX_REVIEW_WORDS)
+        elapsed=time.monotonic()-started
+        remaining=deadline-time.monotonic()
+        print(f'Article length: {count} words, allowed 70..{cap}.',flush=True)
+        if remaining<max(180,elapsed*1.2):
+            raise
+    # Never crop paragraphs or publish a draft. Check the entire revised
+    # response against exactly the same source text and all normal constraints.
+    revised=ask_local(item,source_text,args.model,args.endpoint,args.engine,draft=answer,timeout=min(600,remaining))
+    return validate(revised,source_text)
+
+
+def named_photo(item):
+    """Recognisable subject in the publisher title, independent of a generated translation."""
+    title=item['title']
+    for pattern,ident in (
+        (r'\b(?:omsa|омса)\s+(?:attiva|аттива)\s+40\b','pack-omsa-attiva'),
+        (r'\bgabriella\s+mat\s+effect\b','pack-gabriella-mat'),
+        (r'\b(?:sara\s+blakely|сар(?:[аыуе]|ой)\s+блейкли)\b','sara-blakely'),
+        (r'\b(?:brie\s+read|бри\s+рид)\b','snag-portrait')):
+        if re.search(pattern,title,re.I):
+            return ident
+    if 'business' in topics({'title':title}):
+        if re.search(r'\bswedish stockings\b',title,re.I):
+            return 'ss-pack' if PACKAGING.search(title) else 'swedish-factory'
+        if re.search(r'\boniverse\b',title,re.I):
+            return 'oniverse'
+    return None
 
 
 def illustration(item,media):
@@ -215,6 +305,7 @@ def illustration(item,media):
         elif 'business' in labels:
             selected=('ss-pack' if PACKAGING.search(title) else
                       'pack-omsa-attiva' if RETAIL.search(title) else 'golden-factory')
+    selected=named_photo(item) or selected
     m=next((m for m in media if m['id']==selected),None)
     if not m:return None
     caption=m['title']+'. Тематическая фотография из отдельной съёмки. Автор указан в источнике.'
@@ -269,6 +360,9 @@ def run(args):
     started=time.monotonic();now=datetime.now(timezone.utc);made=0;processed=0
     executor='cloud' if os.environ.get('GITHUB_ACTIONS')=='true' else 'local'
     waiting=[]
+    subjects=set()
+    available={m['id'] for m in media}
+    referenced={canonical(m['source']) for m in media if m.get('source')}
     for item in candidates:
         if args.source_id and item.get('sourceId')!=args.source_id:continue
         url=canonical(item.get('publisherUrl') or item['url'])
@@ -276,9 +370,11 @@ def run(args):
         previous=attempts.get(item['id'],{})
         if previous.get('executor',executor)==executor and date(previous.get('retryAt')) and date(previous['retryAt'])>now:continue
         if item.get('sourceId') not in ('google','nylo') and not illustration(item,media):continue
+        if url in referenced or named_photo(item) in available:
+            subjects.add(item['id'])
         waiting.append(item)
     tried=set()
-    for item in submission_order(waiting, store['items'], attempts):
+    for item in submission_order(waiting, store['items'], attempts, subjects):
         if made>=args.limit or processed>=args.limit*4 or time.monotonic()-started>args.seconds:break
         if item['id'] in tried or outages.get(item.get('sourceId'),0)>=2:continue
         tried.add(item['id'])
@@ -307,13 +403,14 @@ def run(args):
             if excerpt:
                 source_text=source_text[:10000].rsplit(' ',1)[0]
             remaining=args.seconds-(time.monotonic()-started)
-            if remaining<240:break
+            # On a CPU worker, do not start another draft that cannot also be reviewed.
+            budget=300 if len(words(source_text))<360 else 440
+            if remaining<max(240,min(budget,args.seconds/2)):break
             draft=ask_local(item,source_text,args.model,args.endpoint,args.engine,timeout=min(600,remaining))
             if not isinstance(draft,dict) or draft.get('usable') is not True:raise ValueError('Draft not usable')
             remaining=args.seconds-(time.monotonic()-started)
             if remaining<90:break
-            value=ask_local(item,source_text,args.model,args.endpoint,args.engine,draft=draft,timeout=min(600,remaining))
-            fields=validate(value,source_text)
+            fields=checked_review(item,source_text,draft,args,started+args.seconds)
             record={k:copy.deepcopy(item[k]) for k in ('id','title','url','source','sourceId','sourceSite','via','language','publishedAt') if k in item}
             record.update(fields,publisherUrl=url,localSummary={'model':args.model,'generatedAt':iso(datetime.now(timezone.utc)),
                           'sourceWords':len(words(source_text)),'sourceHash':sha256(source_text.encode()).hexdigest(),

@@ -57,6 +57,47 @@ class FreeNews(unittest.TestCase):
                             self.assertIn(f'{sections} раздела',prompt)
                             self.assertEqual(tokens,budget)
 
+    def test_word_budget_applies_to_the_whole_story_and_schema_stays_local(self):
+        for count,ceiling,parts in [(140,91,1),(230,149,2),(450,292,3),(950,380,4)]:
+            brief,_=free.review_scope('source '*count)
+            self.assertIn(f'от 70 до {ceiling}',brief)
+            schema=free.local_schema(count)['properties']['sections']
+            self.assertEqual(schema['maxItems'],parts)
+            self.assertEqual(schema['items']['properties']['paragraphs']['maxItems'],1)
+        self.assertEqual(free.SCHEMA['properties']['sections']['items']['properties']['paragraphs']['maxItems'],3)
+
+    def test_revise_oversize_review_once_preserving_all_checks(self):
+        from types import SimpleNamespace
+        source=' '.join(f'Observation {i} captures jacket and tights in different light.' for i in range(20))
+        args=SimpleNamespace(model='model',endpoint='http://127.0.0.1:11435',engine='llama')
+        def answer(n):
+            return {'usable':True,'displayTitle':'Съёмка колготок при разном освещении',
+                    'summary':'Для серии образов с жакетом фотограф менял направление света.',
+                    'sections':[{'heading':'Свет на ткани','paragraphs':[' '.join(
+                        f'На снимке {i} видны блики на складках жакета и рисунок колготок.'
+                        for i in range(n))]}]}
+        large,short=answer(12),answer(6)
+        hint,goal=free.editor_feedback(large,source)
+        self.assertIn('Сделай короче', hint)
+        self.assertIn(str(len(free.words(free.text_fields(large)))),hint)
+        self.assertLess(goal, free.word_limit(len(free.words(source)),380))
+        with patch.object(free,'ask_local',side_effect=[large,short]) as inference:
+            result=free.checked_review({},source,{'usable':True},args,free.time.monotonic()+500)
+            self.assertEqual(result['sections'],short['sections'])
+            self.assertEqual(inference.call_args.kwargs['draft'],large)
+            self.assertEqual(inference.call_count,2)
+        unsupported=dict(short,summary=short['summary']+' Всего 999 снимков.')
+        with patch.object(free,'ask_local',side_effect=[large,unsupported]) as inference:
+            with self.assertRaisesRegex(ValueError,'numerical'):
+                free.checked_review({},source,{},args,free.time.monotonic()+500)
+            self.assertEqual(inference.call_count,2)
+        for reply,remaining,error in [(large,130,'summary length'),(unsupported,500,'numerical'),
+                                      ({'usable':False},500,'Insufficient facts')]:
+            with patch.object(free,'ask_local',return_value=reply) as inference:
+                with self.assertRaisesRegex(ValueError,error):
+                    free.checked_review({},source,{},args,free.time.monotonic()+remaining)
+                self.assertEqual(inference.call_count,1)
+
     def test_chafing_is_not_translated_as_scratching(self):
         fields={'displayTitle':'Советы по уходу за одеждой','summary':'Бренд делится рекомендациями по обращению с антицарапающими шортами.',
                 'sections':[{'heading':'Бережное обращение','paragraphs':['Русское описание изделия с конкретными советами из публикации производителя.']}]}
@@ -194,6 +235,29 @@ class FreeNews(unittest.TestCase):
         photo=free.illustration({'url':'https://example.org/b','title':'Understanding 50 denier tights'},media)
         self.assertNotIn('wolford-3',photo['src'])
         self.assertIn('Тематическая',photo['caption'])
+
+    def test_verified_subject_wins_over_generic_history_or_business_illustration(self):
+        media=json.loads((free.DATA/'editorial-media.json').read_text(encoding='utf-8'))
+        source={'sourceId':'bracatus','url':'https://bracatus.com/testing'}
+        for title,photo in [('Колготки OMSA Attiva 40 в 1990-х','pack-omsa-attiva'),
+                            ('Производство Swedish Stockings','swedish-factory'),
+                            ('Новая упаковка Swedish Stockings','ss-pack'),
+                            ('История бренда Сары Блейкли','sara-blakely')]:
+            with self.subTest(title=title):
+                result=free.illustration({**source,'title':title},media)
+                asset=next(m for m in media if m['id']==photo)
+                self.assertEqual(result['src'],asset['image'])
+                self.assertEqual(result['source'],asset['source'])
+                self.assertIn('Тематическая',result['caption'])
+        self.assertIsNone(free.named_photo({'title':'OMSA Attiva 20', 'displayTitle':'OMSA Attiva 40'}))
+        self.assertIsNone(free.named_photo({'title':'OMSA Attiva 400'}))
+
+    def test_subject_priority_is_limited_to_recent_fresh_candidates(self):
+        rows=[{'id':str(n),'title':'История колготок','publishedAt':str(n)} for n in range(9,1,-1)]
+        ranked=free.submission_order(rows,[],{'8':{}},{'8','7','2'})
+        self.assertEqual(ranked[0]['id'],'7')
+        self.assertCountEqual(ranked,rows)
+        self.assertEqual(free.submission_order(rows,[],{}, {'2'})[0]['id'],'9')
 
     def test_collection_cannot_borrow_an_unrelated_brand_picture(self):
         media=json.loads((free.DATA/'editorial-media.json').read_text(encoding='utf-8'))
