@@ -230,6 +230,10 @@
       ['Источники и авторы','Проверка истории брендов, фотографии и логотипы','sources.html','Раздел'],
       ['Бренды и модели','Каталог компаний, плотностей и источников','brands.html','Раздел'],
       ['Легинсы, тайтсы и колготки','Отличия, GSM, спорт и мужской крой','leggings.html','Гид'],
+      ['Женские образы с колготками','Юбки, платья, узоры, кеды и обувь. Разборы сочетаний с переходом в примерочную','style.html?group=women','Гид'],
+      ['Мужские образы с колготками','Шорты, пиджак, лоферы и бермуды. Примерка и выбор модели','style.html?group=men','Гид'],
+      ['Как снимают колготки','Дарья Иванова, балет, стилист, кадр, коллекция и упаковка Swedish Stockings','style.html#studio','Журнал'],
+      ['Парные образы','Вдвоём. Как сочетать рисунок и однотонную пару','style.html?group=duo','Гид'],
       ['Люди и экономика индустрии','Бизнес-кейсы, выручка и бизнес-модели','business.html','Бизнес'],
       ['Колготки со стороны шва','Как устроено производство у Calzificio Carol и Schinelli. Вязание, шов, ластовица, отделка и упаковка','business.html#factory-floor','Бизнес'],
       ['Чьё имя на упаковке?','Private label, фабрика FAP и производство для торговых марок','business.html#private-label','Бизнес'],
@@ -238,26 +242,97 @@
       ['Как выбрать: мастерская','Подбор пары, сравнение DEN, викторина, конструкция и уход','guide.html','Гид'],
       ['История колготок','Нейлон, эластан, мода и технологии','history.html','История'],
       ['Фотогалерея','Каталожные фотографии, мужские образы, фактура и происхождение изображений','lookbook.html','Фото'],
+      ['Архив статей ТОНКО','Переводы и русские материалы, поиск по публикациям и первоисточнику','news.html','Журнал'],
+      ['Каталог колготок и чулок','Артикул, плотность в DEN, марка и цены','catalog.html','Раздел'],
       ['Видеотека','Обзоры, примерки и образы, производство и ASMR','videos.html','Видео']
     ];
+    const index = document.getElementById('reading-index');
+    const more = document.getElementById('search-more');
+    if (!index || !more) return;
+    const preview = p => p?.thumbnail || p?.responsive?.[0]?.src || p?.image || '';
     const entries = [
-      ...(window.TONKO_VIDEOS || []).map(v=>({title:v.title,text:v.description+' '+v.author+' '+v.originalTitle,url:'videos.html?video='+v.id,kind:'Видео'})),
-      ...(window.TONKO_JOURNAL || []).map(s=>({title:s.title,text:s.description,keywords:[s.short,s.theme,s.keywords].join(' '),url:s.url,kind:'Журнал'})),
       ...pages.map(([title,text,url,kind]) => ({title,text,url,kind})),
-      ...brands.map((item) => ({title:item.name,text:`${item.summary} ${item.models.map((model) => model.name).join(' ')}`,url:`brand.html?brand=${item.slug}`,kind:'Бренд'})),
-      ...business.map((item) => ({title:`${item.name} · ${item.company}`,text:`${item.story} ${item.figure}`,url:`business.html#profile-${item.id}`,kind:'Бизнес'})),
-      ...photos.map((item) => ({title:item.title,text:`${item.caption} ${item.author}`,url:`lookbook.html#photo-${item.id}`,kind:'Фото'}))
+      ...(window.TONKO_JOURNAL || []).map(s=>({title:s.title,text:s.description,keywords:[s.short,s.theme,s.keywords].join(' '),url:s.url,kind:'Журнал',image:s.thumbnail||preview(photos.find(p=>p.id===s.image))})),
+      ...JSON.parse(index.textContent).map(([title,text,url,kind,keywords,image])=>({title,text,url,kind,keywords,image})),
+      ...brands.map(b=>({title:b.name,text:b.summary,keywords:b.models.map(m=>m.name).join(' '),url:'brand.html?brand='+b.slug,kind:'Бренд'})),
+      ...business.map(b=>({title:b.name+' · '+b.company,text:b.story+' '+b.figure,url:'business.html#profile-'+b.id,kind:'Бизнес'})),
+      ...photos.map(p=>({title:p.title,text:p.caption+' '+p.author,url:'lookbook.html#photo-'+p.id,kind:'Фото',image:preview(p)})),
+      ...(window.TONKO_VIDEOS||[]).map(v=>({title:v.title,text:v.description+' '+v.author,keywords:v.originalTitle,url:'videos.html?video='+v.id,kind:'Видео',image:v.thumbnail}))
     ];
-    const render = () => {
-      const query = input.value.trim().toLowerCase();
-      const list = entries.filter((entry) => (type.value === 'all' || entry.kind === type.value) && (!query || `${entry.title} ${entry.text} ${entry.keywords || ""}`.toLowerCase().includes(query))).slice(0,40);
-      count.textContent = query ? `Показано материалов · ${list.length}` : `Популярные материалы и страницы`;
-      results.innerHTML = list.map((entry) => `<a class="search-result" href="${entry.url}"><span class="portal-chip">${entry.kind}</span><h2>${entry.title}</h2><p>${entry.text.length > 240 ? `${entry.text.slice(0,240)}…` : entry.text}</p><span class="tool-link">Открыть материал <i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>`).join('');
+    const norm = value => String(value||'').toLowerCase().replace(/ё/g,'е')
+      .replace(/(\d+)\s*(ден|den)(?!\p{L})/gu,' $1den ').replace(/[^\p{N}\p{L}]+/gu,' ').trim();
+    const records = entries.filter(e=>/^[\w-]+\.html(?:[?#][^<>\s\\]*)?$/.test(e.url)).map(e=>({
+      ...e, name:norm(e.title), haystack:' '+norm([e.title,e.kind,e.text,e.keywords].join(' '))+' '
+    }));
+    let limit=12;
+    const make=(tag,cls,text)=>{
+      const el=document.createElement(tag);el.className=cls;el.textContent=text;return el;
     };
-    input.addEventListener('input',render);
-    type.addEventListener('change',render);
-    const query = new URLSearchParams(location.search).get('q');
-    if (query) input.value = query;
+    const initial=new URLSearchParams(location.search).get('q')||'';
+    const stored=history.state?.readingSearch;
+    input.value=String(stored?.query??initial).slice(0,120);
+    if([...type.options].some(o=>o.value===stored?.type))type.value=stored.type;
+    if(Number.isInteger(stored?.limit))limit=Math.max(limit,Math.min(stored.limit,records.length));
+    const render = () => {
+      const query=norm(input.value);
+      const words=query.split(' ').filter(Boolean);
+      const matches=[];
+      for(const entry of records){
+        if(type.value!=='all'&&entry.kind!==type.value)continue;
+        if(!words.every(w=>entry.haystack.includes(/^\d+(den)?$/.test(w)?' '+w+' ':w)))continue;
+        let score=0;
+        if(query){
+          if(entry.name===query)score+=80;
+          else if(entry.name.includes(query))score+=40;
+          if(entry.haystack.includes(' '+query+' '))score+=12;
+          for(const word of words)if(entry.name.includes(word))score+=6;
+          if(entry.kind==='Каталог'&&/^\d+den$/.test(query))score+=70;
+          if(entry.kind==='Образы'&&query.includes('образ'))score+=15;
+          if(entry.url.startsWith('inspire-')&&query.includes('истори'))score+=16;
+        }
+        matches.push({entry,score});
+      }
+      if(query)matches.sort((a,b)=>b.score-a.score);
+      results.replaceChildren();
+      const shown=matches.slice(0,limit);
+      const images=new Set();
+      for(const {entry} of shown){
+        const link=document.createElement('a');
+        link.className='search-result';link.href=entry.url;
+        if(/^assets\/[\w./-]+\.(?:jpe?g|png|webp|avif)$/i.test(entry.image)&&!entry.image.includes('..')&&!images.has(entry.image)){
+          const img=document.createElement('img');
+          img.src=entry.image;img.loading='lazy';img.decoding='async';img.alt='';
+          img.width=112;img.height=115;
+          if(entry.kind==='Каталог'){
+            img.classList.add('search-pack');
+            if(/\/loretta-(?:20274|284153|118952|284144|59191)(?:-|[.])/.test(entry.image))img.classList.add('search-detail');
+          }
+          img.addEventListener('error',()=>img.remove(),{once:true});
+          images.add(entry.image);link.append(img);
+        }
+        const summary=entry.text.length>185 ? entry.text.slice(0,185).replace(/\s+\S*$/,'')+'…' : entry.text;
+        link.append(make('span','portal-chip',entry.kind),make('h2','',entry.title),make('p','',summary));
+        const arrow=make('span','tool-link','↗');arrow.setAttribute('aria-hidden','true');link.append(arrow);
+        results.append(link);
+      }
+      if(!shown.length){
+        count.textContent='Ничего не найдено. Попробуйте убрать фильтр или ввести одно слово.';
+        const reset=make('button','issue-cta','Сбросить поиск');
+        reset.type='button';reset.addEventListener('click',()=>setQuery(''));results.append(reset);
+      }else count.textContent='Показано '+shown.length+' из '+matches.length;
+      more.hidden=matches.length<=limit;
+      // Browser Back restores results without exposing the search text in outgoing URLs.
+      try{history.replaceState({...history.state,readingSearch:{query:input.value,type:type.value,limit}},'');}catch{}
+    };
+    const resetPage=()=>{limit=12;render();};
+    const setQuery=query=>{input.value=query;type.value='all';resetPage();input.focus({preventScroll:true});};
+    document.querySelectorAll('.reading-suggestions button').forEach(b=>b.addEventListener('click',()=>setQuery(b.textContent)));
+    input.addEventListener('input',resetPage);
+    type.addEventListener('change',resetPage);
+    more.addEventListener('click',()=>{
+      const next=limit;limit+=24;render();
+      results.children[next]?.focus({preventScroll:true});
+    });
     render();
   }
 

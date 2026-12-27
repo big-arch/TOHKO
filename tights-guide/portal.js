@@ -36,7 +36,7 @@ function initPortalNavigation() {
   if (menu) {
     const preview = menu.querySelector('.issue-pick');
     const photos = {
-      journal:'omsa-studio', catalog:'golden-lady-studio', brands:'ss-argyle', lookbook:'ss-clara',
+      style:'swedish-rib', history:'falke-first', journal:'omsa-studio', catalog:'golden-lady-studio', brands:'ss-argyle', lookbook:'ss-clara',
       packaging:'ss-pack', videos:'swedish-rib', men:'style-better-sneakers', leggings:'wolford-leggings',
       business:'swedish-factory', guide:'ss-lace', search:'gabriella-arctic'
     };
@@ -434,3 +434,53 @@ function initGuideLab() {
   }
 }
 initGuideLab();
+
+// Keep the complete Russian text in the document. The hash links also work offline.
+function initReadingIndex() {
+  const archive = document.querySelector('.news-archive');
+  const tools = archive?.querySelector('.reading-tools');
+  if (!tools || !window.CSS?.supports('selector(:has(*))')) return;
+  const field = tools.querySelector('#reading-query');
+  const source = tools.querySelector('#reading-source');
+  const reset = tools.querySelector('#reading-clear');
+  const count = tools.querySelector('#reading-total');
+  const back = archive.querySelector('.reading-return a');
+  const archiveTitle = document.title;
+  const normalize = value => value.toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+  const rows = Array.from(archive.querySelectorAll('.news-fallback'), node => ({
+    node, source: node.querySelector('.entry-source').textContent,
+    text: normalize(node.querySelector('.reader-article').textContent)
+  }));
+  const sources = Array.from(new Set(rows.map(item => item.source))).sort((a, b) => a.localeCompare(b, 'ru'));
+  for (const name of sources) source.add(new Option(name, name));
+  const filter = () => {
+    const terms = normalize(field.value).split(' ').filter(Boolean);
+    let found = 0;
+    for (const item of rows) {
+      const match = (!source.value || source.value === item.source) && terms.every(term => item.text.includes(term));
+      item.node.classList.toggle('reading-omit', !match);
+      if (match) found++;
+    }
+    count.textContent = found ? 'Показано ' + found + ' из ' + rows.length : 'Совпадений нет';
+    reset.disabled = !source.value && !field.value;
+    back.textContent = found < rows.length ? '← К результатам' : '← Все статьи';
+  };
+  const read = () => {
+    const active = archive.querySelector('.news-fallback:target');
+    document.title = active ? active.querySelector('.reader-head h2').textContent + ' — ТОНКО' : archiveTitle;
+    back.hash = active ? active.querySelector('.reading-entry').id : 'content';
+  };
+  field.addEventListener('input', filter);
+  source.addEventListener('change', filter);
+  reset.addEventListener('click', () => {
+    source.value = field.value = '';
+    filter();
+    field.focus();
+  });
+  window.addEventListener('hashchange', read);
+  window.addEventListener('pageshow', filter);
+  tools.hidden = false;
+  filter();
+  read();
+}
+initReadingIndex();

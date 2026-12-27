@@ -80,7 +80,13 @@ history_intro='<!-- experience-history-title -->'+subnav+'<section class="editor
 t=re.sub(r'(<main[^>]*>)',lambda m:m[1]+history_intro+archive,t,count=1);path.write_text(t,encoding='utf-8')
 
 home='<!-- experience-home -->'+subnav+'<section class="portal-container home-editorial" data-reveal><div><p class="portal-eyebrow">Новый журнал ТОНКО</p><h2>Внимательнее<br>к каждой детали.</h2><p>Шесть историй о свете, узорах, устройстве вещи и людях за брендами. Начните с того, что вам любопытно.</p><a class="experience-text-link" href="journal.html">Выбрать, что почитать ↗</a><div class="home-editorial-links"><a href="textures.html">Рассмотреть под лупой →</a><a href="history.html#brand-archive">Путешествовать по истории →</a></div></div><a class="home-detail-photo" href="textures.html" aria-label="Рассмотреть кружево NOQ под лупой">'+image('noq-lace')+'<span>Кружево. Подойдите ближе ↗</span></a></section><!-- /experience-home -->'
-p=S/'index.html';t=strip(p.read_text(encoding='utf-8'),'experience-home'); pos=t.index('<section class="portal-section">'); t=t[:pos]+home+t[pos:];p.write_text(t,encoding='utf-8')
+p=S/'index.html'
+t=p.read_text(encoding='utf-8')
+# The new cover and its section directory are owned by stylebook, including the marker.
+if '<section class="issue-cover"' not in t:
+ t=strip(t,'experience-home')
+ pos=t.index('<section class="portal-section">')
+ p.write_text(t[:pos]+home+t[pos:],encoding='utf-8')
 
 # Add useful routes to existing long-form sections without replacing their content.
 bridges={'men.html':('Одежда в деталях','Посмотрите, как устроены пояс и стопа, или соберите свою подборку образов.','read-construction.html','Стопа, пояс, шортики','lookbook.html?filter=men','Мужские образы'), 'leggings.html':('Продолжить исследование','От посадки и движений — к внимательному чтению характеристик.','read-product-card.html','Читаем карточку изделия','textures.html','Рассмотреть полотно'), 'business.html':('У каждой марки — своя история','Свяжите экономику с людьми, производством и событиями.','read-making.html','От фабрики до витрины','history.html#brand-archive','Архив брендов'), 'guide.html':('Закрепить выбор','Разберите карточку товара и посмотрите на реальные фактуры.','read-product-card.html','Пять вопросов к одной паре','textures.html','Под лупой'), 'nylon.html':('От волокна к впечатлению','Посмотрите, как материал читается на настоящей фотографии.','read-light.html','Свет и блеск','textures.html','Исследовать детали'), 'lookbook.html':('Посмотреть внимательнее','Увеличение, сравнение и истории, которые объясняют фотографию.','textures.html','Открыть под лупой','journal.html','Читать журнал')}
@@ -107,7 +113,7 @@ for p in S.glob('*.html'):
  t=t.replace('</body>','<script src="experience.js?v=20261117-17"></script></body>')
  # Search consumes the journal index synchronously; place it before its consumer.
  t=re.sub(r'<script src="data/journal\.js[^\"]*"[^>]*></script>','',t)
- if '<script src="tools.js"></script>' in t:t=t.replace('<script src="tools.js"></script>','<script src="data/journal.js?v=20261117-17"></script><script src="tools.js"></script>',1)
+ if '<script src="tools.js' in t:t=t.replace('<script src="tools.js','<script src="data/journal.js?v=20261117-17"></script><script src="tools.js',1)
  else:t=t.replace('<script src="experience.js?v=20261117-17"></script>','<script src="data/journal.js?v=20261117-17"></script><script src="experience.js?v=20261117-17"></script>',1)
  p.write_text(t,encoding='utf-8')
 print(f'Built journal, {len(STORIES)} articles, texture studio and {len(CHRONICLE)} archive events; linked all pages.')

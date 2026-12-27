@@ -1,1 +1,1 @@
-window.TONKO_EXCHANGE_RATE = {"version":1,"base":"USD","quote":"RUB","rubPerUsd":82.838,"date":"2026-12-04","checkedAt":"2026-12-03T22:11:32.245876+00:00","source":"https://www.cbr.ru/scripts/XML_daily.asp","sourceName":"Банк России"};
+window.TONKO_EXCHANGE_RATE = {"version":1,"base":"USD","quote":"RUB","rubPerUsd":83.4458,"date":"2026-12-19","checkedAt":"2026-12-20T22:57:25.585199+00:00","source":"https://www.cbr.ru/scripts/XML_daily.asp","sourceName":"Банк России"};

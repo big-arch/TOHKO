@@ -1,0 +1,66 @@
+<section class="issue-cover" aria-label="Обложки ТОНКО" aria-roledescription="Карусель" data-page="0">
+  <div class="issue-spread issue-red">
+    <figure class="issue-photo">
+      {{red}}
+      <figcaption><a href="lookbook.html#photo-swedish-rib">Swedish Stockings ↗</a></figcaption>
+    </figure>
+    <div class="issue-story">
+      <p class="issue-kicker">Журнал о колготках</p>
+      <h1>С чем носить<br><em>колготки</em></h1>
+      <p>{{look_count}} женских и мужских образов. Разбираем цвет, фактуру и сочетания с обувью.</p>
+      <a class="issue-cta" href="style.html">Смотреть образы</a>
+    </div>
+  </div>
+  <div class="issue-spread issue-suit" hidden>
+    <figure class="issue-photo">{{suit}}{{jacket}}<figcaption><a href="lookbook.html#photo-style-better-tailoring">Better Tights ↗</a></figcaption></figure>
+    <div class="issue-story">
+      <p class="issue-kicker">Мужской гардероб</p>
+      <h2>Шорты и<br><em>колготки</em></h2>
+      <p>Как выбрать длину шорт и обувь к пиджаку или кожаной куртке.</p>
+      <a class="issue-cta" href="men.html">Открыть раздел</a>
+    </div>
+  </div>
+  <div class="issue-spread issue-ink" hidden>
+    <figure class="issue-photo">
+      <div id="fit-crop">{{patterns}}</div>
+      <div class="fit-crops" role="group" aria-label="Увеличить детали обложки" hidden>
+        <button type="button" data-crop="dot" aria-pressed="false" aria-label="Горошек"><span>Горошек</span></button>
+        <button type="button" data-crop="net" aria-pressed="false" aria-label="Сетка"><span>Сетка</span></button>
+        <button type="button" data-crop="star" aria-pressed="false" aria-label="Звёзды"><span>Звёзды</span></button>
+        <button type="button" data-crop="all" aria-pressed="true">Весь кадр</button>
+      </div>
+      <figcaption><a href="sources.html#photography">О фотографии ↗</a></figcaption>
+    </figure>
+    <div class="issue-story">
+      <p class="issue-kicker">Интерактивная примерочная</p>
+      <h2>Всё дело<br><em>в деталях</em></h2>
+      <p>Нажмите на метку, чтобы увеличить узор. Примерьте его с разной одеждой и обувью.</p>
+      <a class="issue-cta" id="fit-start" href="fitting.html">Открыть примерочную</a>
+    </div>
+  </div>
+  <div class="issue-turn" hidden>
+    <button type="button" data-dir="-1" aria-label="Предыдущая обложка">{{arrow}}</button>
+    <div class="issue-count" aria-hidden="true"><span>01</span><i></i>03</div>
+    <button type="button" data-dir="1" aria-label="Следующая обложка">{{arrow}}</button>
+    <span class="issue-status" role="status"></span>
+  </div>
+</section>
+<section class="issue-shelf portal-container" aria-labelledby="issue-title">
+  <div class="issue-shelf-head"><h2 id="issue-title">Выбор редакции</h2>
+    <div class="issue-switch" role="group" aria-label="Выбрать подборку" hidden>{{tabs}}</div>
+    <a class="issue-all" href="journal.html">Весь журнал {{arrow}}</a>
+  </div>
+  {{shelves}}
+</section>
+<section class="issue-find" aria-labelledby="find-title">
+  <div class="portal-container">
+    <div class="issue-find-text">
+      <p class="issue-kicker">Гид по плотности</p>
+      <h2 id="find-title">Найти свою <em>пару</em></h2>
+      <div class="issue-den" role="group" aria-label="Плотность в DEN" hidden>{{dens}}</div>
+      <div class="issue-den-copy" aria-live="polite">{{results}}</div>
+      <div class="issue-assist"><a href="guide.html#picker">Подобрать по стилю {{arrow}}</a><span id="tonko-help-slot"></span></div>
+    </div>
+    <div class="issue-samples">{{samples}}</div>
+  </div>
+</section>

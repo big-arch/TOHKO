@@ -97,4 +97,30 @@ class LiveSections(unittest.TestCase):
         self.assertNotIn('secrets.',workflow)
 
 
+    def test_front_selection_avoids_repeating_a_photo_or_a_source(self):
+        def row(key, source, picture, men=False):
+            return dict(id=key, source=source, men=men, image={'src':picture} if picture else None)
+        rows = [row("reserved","Mag","main.jpg"), row("a","NYLO","a.jpg",True),
+                row("dup","Else","a.jpg",True), row("b","bracatuS","b.jpg"),
+                row("same","Bracatus","extra.jpg"), row("c","Gabriella","c.jpg"),
+                row("text","Text",None,True)]
+        self.assertEqual(live.highlights(rows, "home", ["main.jpg"]), ["a","b","c"])
+        self.assertEqual(live.highlights(rows, "men"), ["a","dup","text"])
+        self.assertEqual(len(rows), 7)
+
+    def test_preview_keeps_filters_and_only_embeds_selected_stories(self):
+        items = [dict(id=str(n), men=n%2 == 0, article={"summary":"full"}, title="From feed")
+                 for n in range(10)]
+        data = dict(version=1, revision="current", items=items, photos=[{"id":"pic"}],
+                    highlights={"men":["2","4"],"home":["1","2","3"]})
+        front = live.reader_seed(data,"home")
+        self.assertEqual([i["id"] for i in front["items"] if "article" in i], ["1","2","3"])
+        self.assertEqual(len(front["items"]), 10)
+        males = live.reader_seed(data,"men")
+        self.assertEqual([i["id"] for i in males["items"]], ["0","2","4","6","8"])
+        self.assertEqual(live.reader_seed(data,"gallery")["items"], [])
+        self.assertTrue(all("article" in i for i in data["items"]))
+        self.assertEqual(front["revision"], data["revision"])
+
+
 if __name__=='__main__':unittest.main()

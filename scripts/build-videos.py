@@ -143,10 +143,10 @@ def main(argv=None):
   t=re.sub(r'(<nav\b[^>]*class="portal-nav"[^>]*>).*?</nav>',lambda m:m[1]+n+'</nav>',t,count=1,flags=re.S)
   if 'href="videos.css"' not in t:t=t.replace('</head>','<link rel="stylesheet" href="videos.css"></head>')
   if path.name=='search.html':
-   t=t.replace('<script src="data/videos.js"></script>','').replace('<script src="tools.js"></script>','<script src="data/videos.js"></script><script src="tools.js"></script>')
+   t=t.replace('<script src="data/videos.js"></script>','').replace('<script src="tools.js','<script src="data/videos.js"></script><script src="tools.js')
    if '<option value="Видео">' not in t:t=t.replace('<option>Фото</option>','<option value="Видео">Видео</option><option>Фото</option>')
   if path.name=='index.html':
-   t=strip(t,'video-home');teaser=f'''<section class="portal-container home-video" data-reveal><a href="videos.html" class="home-video-preview">{image(first)}<span>Открыть видеотеку ↗</span></a><div><p class="portal-eyebrow">Теперь в движении</p><h2>Смотреть.<br>Сравнивать. Замечать.</h2><p>Видео Snag, фильмы Vimeo, обзоры и примерки YouTube. Новые публикации появляются автоматически. Выберите тему и сохраните ролики на потом.</p><a class="experience-text-link" href="videos.html">Все видео →</a></div></section>'''
+   t=strip(t,'video-home');teaser=f'''<section class="portal-container home-video" data-reveal><a href="videos.html?provider=native" class="home-video-preview">{image(first)}<span>Смотреть без YouTube ↗</span></a><div><p class="portal-eyebrow">Видеотека</p><h2>Колготки<br><em>в движении</em></h2><p>Посмотрите, как тянется полотно и как меняется цвет на сгибе колена. Начните с коротких видео Snag во встроенном плеере или выберите обзор, примерку и съёмку на фабрике.</p><a class="experience-text-link" href="videos.html">Все видео →</a></div></section>'''
    t=t.replace('</main>','<!-- video-home -->'+teaser+'<!-- /video-home --></main>')
   if path.name=='wardrobe.html':
    t=strip(t,'video-shelf');t=t.replace('</main>','<!-- video-shelf --><section class="portal-container experience-related"><h2>Ваша видеоподборка</h2><p>Ролики, к которым хочется вернуться, собраны в видеотеке.</p><a href="videos.html?saved=1">Смотреть позже →</a></section><!-- /video-shelf --></main>')

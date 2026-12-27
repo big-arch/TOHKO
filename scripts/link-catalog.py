@@ -23,7 +23,6 @@ def main():
     catalogue = json.loads((SITE / 'data/catalog.json').read_text('utf-8'))
     items = catalogue['items']
     count, brands = len(items), len({item['brand'] for item in items})
-    entry = f'''<!-- tonko-catalog --><section class="portal-container home-looks home-catalog"><div class="looks-heading"><div><p class="portal-eyebrow">Модели. Бренды. Цены.</p><h2>Найти свою пару.</h2></div><p>Моделей в каталоге «Лоретты» — {count}, брендов — {brands}. Сравните плотность и рисунок, задайте диапазон цен и сохраните понравившиеся пары.</p></div><a class="experience-text-link" href="catalog.html">Каталог колготок и чулок →</a></section><!-- /tonko-catalog -->'''
     for path in SITE.glob('*.html'):
         old = path.read_text('utf-8')
         text = old
@@ -37,13 +36,6 @@ def main():
         text = re.sub(r'<nav\b[^>]*class="portal-nav"[^>]*>.*?</nav>', navigation, text, count=1, flags=re.S)
         if path.name in ('fitting.html', 'wardrobe.html'):
             text = insert_figure(text)
-        if path.name == 'index.html':
-            text = re.sub(r'<!-- tonko-catalog -->.*?<!-- /tonko-catalog -->', '', text, flags=re.S)
-            marker = '<!-- tonko-packaging -->'
-            if marker in text:
-                text = text.replace(marker, entry+marker, 1)
-            else:
-                text = text.replace('</main>', entry+'</main>', 1)
         if path.name == 'sources.html':
             text = re.sub(r'<!-- catalog-sources -->.*?<!-- /catalog-sources -->', '', text, flags=re.S)
             text = text.replace('</main>', f'''<!-- catalog-sources --><section class="portal-container experience-related"><h2>Каталог и цены</h2><p>Источник моделей, фотографий и рублёвых цен — <a href="https://xn--80ajrmkna.xn--p1ai/" target="_blank" rel="noopener noreferrer">интернет-магазин «Лоретта»</a>. Собраны разделы колготок и чулок с объединением повторяющихся моделей. Проверено моделей: {count}; брендов: {brands}. Дата проверки указана в карточках. Описания ТОНКО кратко передают характеристики, а изображения сохраняют подпись источника.</p><p>Доллары — приблизительный пересчёт по официальному курсу <a href="https://www.cbr.ru/currency_base/daily/" target="_blank" rel="noopener noreferrer">Банка России</a>; дата курса показана в каталоге. Сумма заказа, наличие размеров и доставка проверяются у продавца.</p><a href="catalog.html">Открыть каталог →</a></section><!-- /catalog-sources --></main>''', 1)
@@ -57,6 +49,8 @@ def main():
 
 if __name__ == '__main__':
     import edition
+    import stylebook
 
     main()
+    stylebook.mount(edition.SITE)
     edition.mount()

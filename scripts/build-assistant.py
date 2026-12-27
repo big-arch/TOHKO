@@ -197,6 +197,14 @@ def news_documents(snapshot):
 
 def build_knowledge():
     documents = [dict(g) for g in GUIDES]
+    # Journal fragments stay in the existing list of permitted on-site assistant URLs.
+    series = ROOT / "scripts/series"
+    profiles = json.loads((series / "inspiration.json").read_text("utf-8"))
+    for slug, entry in profiles.items():
+        story = json.loads((series / f"inspire-{slug}.json").read_text("utf-8"))
+        summary = " ".join([story["teaser"], story["lead"], *(parts[0] for _, parts in story["chapters"])])
+        documents.append(guide("portrait-" + slug, story["title"], "journal.html#inspire-" + slug,
+                               summary, [], [story["name"], entry["topic"], entry["tags"]]))
     brands = load_brands()
     for b in brands:
         slug, name = b["slug"], b["name"]

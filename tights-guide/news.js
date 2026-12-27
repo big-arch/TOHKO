@@ -7,7 +7,19 @@
   const publication=window.TonkoPublication;
   const checkedFormat=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
   let current=null,pending=null,language='all',limit=6,busy=false;
-  try{current=validate(JSON.parse(document.getElementById('news-seed').textContent));}catch{}
+  const index=list.closest('details.news-index');
+  const feed=document.getElementById('live-seed');
+  try{
+    const snapshot=JSON.parse(document.getElementById('news-seed').textContent);
+    if(snapshot.fromLive && feed){
+      // The main feed has already validated and prepared the published records.
+      const items=JSON.parse(feed.textContent).items.map(i=>i.article||{
+        id:i.id,title:i.title,displayTitle:i.title,source:i.source,via:i.via,
+        publishedAt:i.publishedAt,language:i.language
+      });
+      current={...snapshot,items};
+    }else current=validate(snapshot);
+  }catch{}
   const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;return el;};
   const signature=data=>JSON.stringify(data.items.map(i=>[i.id,i.title,i.displayTitle,i.excerpt,i.summary,i.sections,i.illustration,i.references,i.ai,i.publishedAt]));
   function ready(i){
@@ -34,7 +46,7 @@
     const queue=document.getElementById('news-queue');
     if(queue){
       const backlog=data.backlog||[];
-      queue.replaceChildren(node('p',`Полных статей: ${data.items.length}. Ожидают подготовки: ${backlog.length}. Новые обзоры готовятся бесплатно; все опубликованные статьи можно читать здесь.`));
+      queue.replaceChildren(node('p',`Полных статей: ${data.items.length}. Ожидают подготовки: ${data.waiting??backlog.length}. Все опубликованные статьи можно читать на ТОНКО.`));
     }
     const sources=document.getElementById('news-sources');sources.replaceChildren();
     data.sources.forEach(s=>{
@@ -61,21 +73,21 @@
     more.textContent=`Ещё публикации (${Math.max(0,items.length-limit)}) ↓`;
   }
   async function check(manual=false){
-    if(busy||(!manual&&document.hidden))return;
+    if(busy||(!manual&&(document.hidden||(index&&!index.open))))return;
     busy=true;refresh.disabled=true;
     const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
     try{
       const response=await fetch(`data/news.json?t=${Math.floor(Date.now()/60000)}`,{cache:'no-store',signal:controller.signal});
       if(!response.ok)throw Error('Network');
       const data=validate(await response.json());updateStatus(data);
-      if(!current){current=data;render();}
+      if(!current||(current.fromLive&&current.items.map(i=>i.id).join(',')===data.items.map(i=>i.id).join(','))){current=data;render();}
       else if(signature(current)!==signature(data)){
         pending=data;fresh.hidden=false;
         const known=new Set(current.items.map(i=>i.id));const count=data.items.filter(i=>!known.has(i.id)).length;
         fresh.textContent=count?`Новых публикаций: ${count}. Показать ↑`:'Лента обновилась. Показать изменения ↑';
       }else{current=data;pending=null;fresh.hidden=true;}
     }catch{
-      status.dataset.state='stale';status.textContent='Не удалось проверить обновления. Показан сохранённый выпуск; попробуйте позже.';
+      status.dataset.state='stale';status.textContent='Не удалось проверить обновления. Показан сохранённый выпуск.';
     }finally{clearTimeout(timeout);busy=false;refresh.disabled=false;}
   }
   filters.forEach(button=>button.addEventListener('click',()=>{
@@ -88,7 +100,9 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
   list.addEventListener('click',event=>{
     const link=event.target.closest('[data-news-id]');if(!link||!window.TonkoReader||event.ctrlKey||event.metaKey||event.shiftKey)return;
-    const item=current?.items.find(i=>i.id===link.dataset.newsId);if(item){event.preventDefault();window.TonkoReader.open(item);}
+    const item=current?.items.find(i=>i.id===link.dataset.newsId);
+    if(item?.sections){event.preventDefault();window.TonkoReader.open(item);}
+    else if(item && window.TonkoFeed?.open(item.id))event.preventDefault();
   });
   render();if(current)updateStatus(current);
   function syncReader(){
@@ -96,6 +110,7 @@
     const item=current?.items.find(i=>i.id===requested);
     if(item)window.TonkoReader?.open(item,true);else window.TonkoReader?.close();
   }
-  addEventListener('popstate',syncReader);syncReader();
+  if(!feed){addEventListener('popstate',syncReader);syncReader();}
+  index?.addEventListener('toggle',()=>{if(index.open)check();});
   check();setInterval(check,60000);
 })();

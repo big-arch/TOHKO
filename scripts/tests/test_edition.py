@@ -41,7 +41,7 @@ class EditionTests(unittest.TestCase):
     def test_cover_images_and_actions(self):
         html = (edition.SITE / 'index.html').read_text('utf-8')
         section = html.split('<section class="issue-cover"', 1)[1].split('</section>', 1)[0]
-        self.assertEqual(section.count('class="issue-spread"'), 3)
+        self.assertEqual(len(re.findall(r'class="issue-spread\b', section)), 3)
         self.assertEqual(set(re.findall(r'data-crop="(\w+)"', section)), {'all', 'net', 'star', 'dot'})
         self.assertEqual(section.count('id="fit-start"'), 1)
         for image in re.findall(r'assets/responsive/[\w-]+\.webp', section):
@@ -52,6 +52,6 @@ class EditionTests(unittest.TestCase):
         images = re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', main)
         self.assertGreater(len(images), 12)
         self.assertEqual(len(images), len(set(images)), 'reused cover on the homepage')
-        for group in ['style', 'fabric', 'practice']:
+        for group in ['featured', 'wardrobe', 'archive', 'business', 'practice']:
             self.assertEqual(html.count(f'id="issue-{group}"'), 1)
             self.assertEqual(html.count(f'aria-controls="issue-{group}"'), 1)

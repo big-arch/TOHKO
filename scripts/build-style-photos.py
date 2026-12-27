@@ -25,6 +25,24 @@ def main():
             srcset=f"{p['thumb']} {p.get('thumbWidth',min(480,p['width'],int(p['width']*650/p['height'])))}w, {p['src']} {p['width']}w"))
     path=SITE/'data/editorial-media.json';old=json.loads(path.read_text(encoding='utf-8'))
     merged=new+[p for p in old if not p['id'].startswith('style-')]
+    series = Path(__file__).parent / "series"
+    translated = json.loads((series/"gallery-ru.json").read_text("utf-8"))
+    outfits = {i["image"]:i["slug"] for i in json.loads((series/"looks.json").read_text("utf-8"))}
+    for p in merged:
+        p.pop("outfitSlug", None)
+        if p["id"] in outfits:
+            p["outfitSlug"] = outfits[p["id"]]
+        if p.get("origin") != "feed":
+            continue
+        caption = translated.get(p["id"])
+        if caption and caption["hash"] == p.get("contentHash"):
+            p.update(title=caption["title"],caption=caption["caption"],alt=caption["caption"])
+        elif not re.search(r'[А-Яа-яЁё]',p.get('title','')):
+            p.update(title=f"Съёмка {p['author']}",alt=f"Фотография из коллекции {p['author']}",
+                     caption="Из журнала марки. Дата и оригинал указаны в источнике.")
+    # Start with outfit photographs. Catalogue-only views remain available by density.
+    order = dict.fromkeys(outfits, 0)
+    merged.sort(key=lambda p: order.get(p["id"], 2 if p.get("denVerified") else 1))
     path.write_text(json.dumps(merged,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     (SITE/'data/photos.js').write_text('window.PHOTO_DATA='+json.dumps([p for p in merged if p['category'] not in ('business','archive')],ensure_ascii=False)+';\n',encoding='utf-8')
 
@@ -32,9 +50,16 @@ def main():
         label=f"{p['den']} DEN · {p['brand']}" if p.get('denVerified') else p['sourceLabel']
         return f'''<figure><a href="lookbook.html#photo-{H(p['id'])}" aria-label="Открыть: {H(p['title'])}"><img src="{H(p['src'])}" srcset="{H(p['thumb'])} {p['thumbWidth']}w, {H(p['src'])} {p['width']}w" sizes="(max-width: 620px) 90vw, 32vw" alt="{H(p['alt'])}" width="{p['width']}" height="{p['height']}" loading="lazy"></a><figcaption><strong>{H(p['title'])}</strong><span>{H(label)}</span></figcaption></figure>'''
     byid={p['id']:p for p in photos}
-    outfit_ids=['style-better-shorts','style-better-sneakers','style-better-tailoring','style-nylo-white-shirt']
-    couple_ids=[p['id'] for p in photos if p['category']=='couple']
-    section='''<!-- tonko-style-photos --><section class="portal-container style-collection" id="men-photo-collection"><p class="portal-eyebrow">Гардероб без шаблонов</p><h2>Прозрачность.<br>Свой способ носить.</h2><p class="style-intro">Шорты, пиджак, привычная обувь — колготки становятся частью комплекта. Смотрите фотографии целиком и сохраняйте понравившиеся сочетания.</p><div class="style-photo-grid">'''+''.join(card(byid[i]) for i in outfit_ids)+'''</div><a class="experience-text-link" href="lookbook.html?filter=men">Все мужские фотографии →</a><div class="style-density"><div><p class="portal-eyebrow">Плотность указана брендом</p><h3>10, 20 и 40 DEN</h3><p>Отдельная подборка каталожных снимков NYLO и Glamory. Для уличных кадров без маркировки плотность не определяем на глаз.</p><a class="experience-text-link" href="lookbook.html?filter=men-sheer">Рассмотреть модели до 40 DEN →</a></div><div class="style-density-images">'''+''.join(card(byid[i]) for i in ['style-nylo10-black','style-glamory-classic20-black','style-glamory-support40-black'])+'''</div></div><h3>Вдвоём</h3><p class="style-intro">Городская прогулка и архивная съёмка бренда. Близкие оттенки или общий рисунок связывают два образа.</p><div class="style-photo-grid style-couple-grid">'''+''.join(card(byid[i]) for i in couple_ids)+'''</div><a class="experience-text-link" href="lookbook.html?filter=couple">Парные образы в галерее →</a></section><!-- /tonko-style-photos -->'''
+    outfit_ids=['style-better-sneakers','style-nylo-knit','outfit-men-white','style-nylo-white-shirt']
+    for p in merged:
+        if p['id'] in outfit_ids and p['id'] not in byid:
+            byid[p['id']] = dict(p,src=p['image'],thumb=p['image'],thumbWidth=p['width'],sourceLabel=p['author'])
+    couple_ids=['style-couple-city']
+    byid["adrian-weekend"]=dict(next(p for p in merged if p["id"]=="adrian-weekend"))
+    duo=byid["adrian-weekend"]
+    duo.update(src=duo["image"],thumb=duo["image"],thumbWidth=duo["width"],sourceLabel=duo["author"])
+    couple_ids.append("adrian-weekend")
+    section='''<!-- tonko-style-photos --><section class="portal-container style-collection" id="men-photo-collection"><p class="portal-eyebrow">Мужские образы</p><h2>Шорты, трикотаж и рубашки</h2><p class="style-intro">Шорты, пиджак, привычная обувь — колготки становятся частью комплекта. Смотрите фотографии целиком и сохраняйте понравившиеся сочетания.</p><div class="style-photo-grid">'''+''.join(card(byid[i]) for i in outfit_ids)+'''</div><a class="experience-text-link" href="lookbook.html?filter=men">Все мужские фотографии →</a><div class="style-density"><div><p class="portal-eyebrow">Плотность указана брендом</p><h3>10, 20 и 40 DEN</h3><p>Три примера из каталогов NYLO и Glamory. Сравните прозрачность на голени и линию мыска. Полный кадр и источник открываются по нажатию.</p><a class="experience-text-link" href="lookbook.html?filter=men-sheer">Рассмотреть модели до 40 DEN →</a></div><div class="style-density-images">'''+''.join(card(byid[i]) for i in ['style-nylo10-black','style-glamory-classic20-black','style-glamory-support40-black'])+'''</div></div><h3>Вдвоём</h3><p class="style-intro">Городская прогулка и архивная съёмка бренда. Близкие оттенки или общий рисунок связывают два образа.</p><div class="style-photo-grid style-couple-grid">'''+''.join(card(byid[i]) for i in couple_ids)+'''</div><a class="experience-text-link" href="lookbook.html?filter=couple">Парные образы в галерее →</a></section><!-- /tonko-style-photos -->'''
     path=SITE/'men.html';text=path.read_text(encoding='utf-8')
     text=re.sub(r'<!-- tonko-style-photos -->.*?<!-- /tonko-style-photos -->','',text,flags=re.S)
     anchor='<!-- experience-related -->'
@@ -48,7 +73,7 @@ def main():
             text=re.sub(r'(<button[^>]*data-gallery-filter="men"[^>]*>.*?</button>)',lambda m:m[1]+f'<button data-gallery-filter="{value}" aria-pressed="false">{label}</button>',text,count=1)
     path.write_text(text,encoding='utf-8')
     for path in SITE.glob('*.html'):
-        text=path.read_text(encoding='utf-8');text=re.sub(r'editorial\.js(?:\?v=[^"\s]+)?','editorial.js?v=20261116-14',text)
+        text=path.read_text(encoding='utf-8');text=re.sub(r'editorial\.js(?:\?v=[^"\s]+)?','editorial.js?v=20261227-01',text)
         path.write_text(text,encoding='utf-8')
     print(f'Style gallery: {len(photos)} new photographs; total {len(merged)} media records')
 

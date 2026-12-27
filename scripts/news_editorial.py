@@ -11,6 +11,7 @@ def apply_editorial(news, path=None):
     for item in news.get('items',[]):
         if item['id'] in digests:
             item.pop('ai',None)
+            item.pop('localSummary',None)
             digest=digests[item['id']]
             for key in FIELDS:
                 item.pop(key,None)

@@ -180,7 +180,7 @@
   font:italic 1.03em/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.046em;color:var(--accent);
 }
 .inspire-heading h1 em {display:block}
-.inspire-pick {display:flex;gap:clamp(16px,2.5vw,40px);border-bottom:1px solid var(--line)}
+.inspire-pick {display:flex;flex-wrap:wrap;gap:clamp(16px,2.5vw,40px);border-bottom:1px solid var(--line)}
 .inspire-pick button {
   position:relative;cursor:pointer;padding:11px 0;min-height:46px;color:#5c5551;letter-spacing:-.015em;
   font:inherit;font-size:clamp(14px,1.2vw,18px);border:0;background:none;
@@ -212,11 +212,18 @@
 .inspire-shelf {padding-block:clamp(32px,4vw,74px);border-bottom:1px solid var(--line)}
 .inspire-shelf h2 {font-size:clamp(34px,4vw,60px);margin:0 0 30px;word-spacing:.11em}
 .inspire-visual>a .inspire-diptych {display:none}
-.inspire-list {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.inspire-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 24px}
+.inspire-list a[href="inspire-donmez.html"] img {object-position:78% 50%}
+.inspire-visual[data-image="donmez"] img {object-position:83% center}
+@media(max-width:500px){
+  #inspiration .inspire-pick {justify-content:flex-start;column-gap:15px;row-gap:0}
+  #inspiration .inspire-pick button {min-height:44px}
+}
 .inspire-list>a {display:flex;flex-direction:column}
 .inspire-list div {aspect-ratio:4/4.85;overflow:hidden;background:#e6e2dc}
 .inspire-list a[href="inspire-gant.html"] img {object-position:center top;object-fit:contain;padding:12px}
 .inspire-list a[href="inspire-quant.html"] img {object-position:center top}
+.inspire-list a[href="inspire-falke.html"] img {object-position:center center}
 .inspire-list a[href="inspire-spanx.html"] img {object-position:57% center}
 .inspire-list p {margin:16px 0 9px}
 .inspire-list h3 {margin:0 0 14px;letter-spacing:-.04em;font-size:clamp(21px,1.75vw,30px);font-weight:450;line-height:1.2}
@@ -264,7 +271,9 @@
   .inspire-heading {grid-row:1}
   .inspire-heading h1 {font-size:clamp(43px,11.75vw,68px);margin:9px 0 8px}
   .inspire-heading .portal-eyebrow {margin:0}
-  .inspire-pick {gap:22px}
+  .inspire-pick {gap:14px;justify-content:space-between}
+  .inspire-list>a:last-child:nth-child(odd) {grid-column:1/-1}
+  .inspire-list>a:last-child:nth-child(odd) div {aspect-ratio:1.7}
   .inspire-pick button {font-size:clamp(13px,3.65vw,16px)}
   .inspire-visual {grid-column:1;grid-row:2;min-height:0;display:contents}
   .inspire-visual>a {position:relative;inset:auto;grid-column:1;grid-row:2;height:clamp(225px,70vw,380px);margin-top:14px}

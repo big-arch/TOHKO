@@ -75,24 +75,60 @@ def render_item(item, show_image=True):
             + f'<a class="live-link" href="{H(item["url"])}"{external}>{"Читать на ТОНКО →" if item["ready"] else "Открыть через Google News ↗" if item.get("via") else "Полный текст у источника ↗"}</a></article>')
 
 
+def highlights(items, audience, reserved=()):
+    """Prefer distinct subjects and pictures within recent editions. Never delete an article."""
+    count = 3 if audience == "home" else 4
+    candidates = [p for p in items if audience != "men" or p["men"]][:24]
+    picks, covers, sources = [], set(reserved), set()
+    for diverse, require_picture in ((True, True), (False, True), (False, False)):
+        for item in candidates:
+            if item["id"] in picks or (diverse and item["source"].casefold() in sources):
+                continue
+            src = (item.get("image") or {}).get("src")
+            if require_picture and (not src or src in covers):
+                continue
+            picks.append(item["id"])
+            covers.add(src)
+            sources.add(item["source"].casefold())
+            if len(picks) == count:
+                return picks
+    return picks
+
+
 def block(data, audience, title, reserved=()):
     items = [p for p in data['items'] if audience != 'men' or p['men']]
     covers = set(reserved)
     cards = []
-    for item in items[:6]:
+    selected = data.get('highlights', {}).get(audience) or highlights(items, audience, reserved)
+    by_id = {p['id']: p for p in items}
+    for key in selected:
+        item = by_id[key]
         image = item['image']
         show_image = bool(image and image['src'] not in covers)
         if show_image:
             covers.add(image['src'])
         cards.append(render_item(item, show_image))
     return (f'<section class="portal-container live-section" data-live-feed="{audience}" id="live-{audience}">'
-            f'<p class="portal-eyebrow">Обновляется из источников</p><h2>{H(title)}</h2>'
-            '<p class="live-intro">Статьи и обзоры на русском. Открывайте и читайте здесь — источник указан под текстом.</p>'
+            f'<p class="portal-eyebrow">Из журналов и блогов марок</p><h2>{H(title)}</h2>'
+            '<p class="live-intro">Статьи на русском с фотографиями, разбором деталей и ссылками на источники.</p>'
             '<p class="live-status" role="status"></p><button type="button" class="live-refresh" hidden>Появились обновления. Показать</button>'
-            '<div class="live-filters" role="group" aria-label="Источники материалов" hidden><button type="button" data-live-filter="all" aria-pressed="true">Все материалы</button>'
-            '<button type="button" data-live-filter="ru" aria-pressed="false">Российские источники</button><button type="button" data-live-filter="translated" aria-pressed="false">Зарубежные — по-русски</button></div>'
+            '<div class="live-filters" role="group" aria-label="Подборка публикаций" hidden><button type="button" data-live-filter="picks" aria-pressed="true">Подборка</button><button type="button" data-live-filter="all" aria-pressed="false">По дате</button>'
+            '<button type="button" data-live-filter="ru" aria-pressed="false">На русском</button><button type="button" data-live-filter="translated" aria-pressed="false">Переводы</button></div>'
             '<div class="live-list">' + ''.join(cards) + '</div><button type="button" class="live-more" hidden>Ещё публикации</button>'
             '<noscript><p><a href="news.html">Полные статьи ТОНКО →</a>. Перезагрузите страницу для обновления подборки.</p></noscript></section>')
+
+
+def reader_seed(data, audience):
+    """Keep filters, local URLs and cover stories usable before any network request."""
+    feature_ids = set(data["highlights"].get(audience, ()))
+    items = []
+    if audience != "gallery":
+        for row in data["items"]:
+            if audience == "men" and not row["men"]:
+                continue
+            items.append(row if row["id"] in feature_ids else
+                         {key: value for key, value in row.items() if key != "article"})
+    return dict(data, items=items, photos=[], preview=True)
 
 
 def build():
@@ -100,7 +136,19 @@ def build():
     publisher = json.loads((SITE / 'data/publisher-feed.json').read_text(encoding='utf-8'))
     media = json.loads((SITE / 'data/editorial-media.json').read_text(encoding='utf-8'))
     data = prepare(news, publisher, media)
-    (SITE / 'data/live-feed.json').write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    data["highlights"] = {}
+    for filename, audience in [("index.html","home"), ("men.html","men"), ("journal.html","journal")]:
+        source = (SITE / filename).read_text(encoding="utf-8")
+        source = re.sub(r'<!-- live-sections -->.*?<!-- /live-sections -->', '', source, flags=re.S)
+        main = source.split('<main', 1)[1].split('</main>', 1)[0]
+        reserved = re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', main)
+        data["highlights"][audience] = highlights(data['items'], audience, reserved)
+    # Refresh dates separately, not hundreds of kilobytes of unchanged editorial text.
+    content = json.dumps([data[k] for k in ("items", "photos", "highlights")], ensure_ascii=False)
+    data["revision"] = sha256(content.encode()).hexdigest()[:16]
+    stamp = {k: data[k] for k in ("revision", "checkedAt", "photoCheckedAt", "sourcesFailed")}
+    for name, payload in [("live-feed.json", data), ("feed-status.json", stamp)]:
+        (SITE / "data" / name).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     gallery = ('<section class="portal-container live-section" id="live-gallery"><p class="portal-eyebrow">Поступления из публикаций брендов</p><h2>Новые фотографии</h2>'
                '<p class="live-intro">Галерея пополняется из выбранных официальных журналов. Дата относится к публикации бренда; источник каждого кадра доступен в просмотрщике.</p>'
                '<p class="live-photo-status"></p><div class="live-photos">' + ''.join(
@@ -109,8 +157,9 @@ def build():
     sections = {'index.html': None,
                 'journal.html': block(data, 'journal', 'Новые публикации'),
                 'men.html': block(data, 'men', 'Новое о мужском гардеробе'), 'lookbook.html': gallery}
-    seed = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
     for filename, content in sections.items():
+        audience = {"index.html": "home", "journal.html": "journal", "men.html": "men"}.get(filename, "gallery")
+        seed = json.dumps(reader_seed(data, audience), ensure_ascii=False, separators=(",", ":")).replace('<', '\\u003c')
         path = SITE / filename
         text = path.read_text(encoding='utf-8')
         text = re.sub(r'<!-- live-sections -->.*?<!-- /live-sections -->', '', text, flags=re.S)
@@ -118,7 +167,13 @@ def build():
         text = re.sub(r'<script id="live-seed".*?</script>', '', text, flags=re.S)
         text = re.sub(r'<script src="live-sections\.js[^"]*"[^>]*></script>|<link rel="stylesheet" href="live-sections\.css[^"]*">', '', text)
         if filename == 'index.html':
-            anchor = '<div class="news-toolbar">'
+            anchor = '<details class="news-index">' if '<details class="news-index">' in text else '<div class="news-toolbar">'
+            # The chronological view uses the same entries as the illustrated selection.
+            slim = {k: news.get(k) for k in ("version", "sources", "lastSuccessfulAt")}
+            slim.update(fromLive=True, waiting=max(0, len(news["items"]) - len(data["items"])))
+            summary = json.dumps(slim, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+            text = re.sub(r'(<script id="news-seed"[^>]*>).*?(</script>)',
+                          lambda m: m[1] + summary + m[2], text, flags=re.S)
             # Reserve the homepage's own photography before placing the news feed.
             main = text.split('<main', 1)[1].split('</main>', 1)[0]
             reserved = re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', main)
@@ -126,7 +181,6 @@ def build():
             content = content.replace('class="portal-container live-section"', 'class="live-section live-home"')
             if anchor not in text:
                 raise ValueError('Fashion feed insertion point missing')
-            content += '<h3 class="live-ready-title">Готовые разборы ТОНКО</h3>'
             text = text.replace(anchor, '<!-- live-sections -->' + content + '<!-- /live-sections -->' + anchor, 1)
         else:
             point = text.index('</section>', text.index('<main')) + len('</section>')

@@ -8,7 +8,7 @@
   'use strict';
   const PAGE_SIZE = 48;
   const STALE_MS = 48 * 60 * 60 * 1000;
-  const DEFAULTS = Object.freeze({q: '', den: 'all', brand: 'all', kind: 'all', gender: 'all', price: 'all', sort: 'brand'});
+  const DEFAULTS = Object.freeze({q: '', den: 'all', brand: 'all', kind: 'all', gender: 'all', price: 'all', photo: 'all', stock: 'all', sort: 'brand'});
   const BANDS = Object.freeze({under500: [0, 500], '500-999': [500, 1000], '1000-1999': [1000, 2000], '2000-4999': [2000, 5000], '5000plus': [5000, Infinity]});
   const GENDERS = Object.freeze({women: 'Женские', men: 'Мужские', unisex: 'Унисекс', kids: 'Детские', unknown: 'Не уточнено'});
   const collator = new Intl.Collator('ru', {sensitivity: 'base', numeric: true});
@@ -73,21 +73,23 @@
     return brandCollator.compare(a.brand || '', b.brand || '') || collator.compare(a.model || a.title || '', b.model || b.title || '') || collator.compare(a.id || '', b.id || '');
   }
   function selectItems(rows, state) {
-    const tokens = normal(state.q).split(/\s+/).filter(Boolean);
+    const tokens = normal(state.q).replace(/(\d+)\s*(ден|den)(?!\p{L})/gu, ' $1den ').split(/\s+/).filter(Boolean);
     return rows.filter(item => {
       if (state.den && state.den !== 'all' && String(item.den) !== state.den) return false;
       if (state.brand !== 'all' && item.brand !== state.brand) return false;
       if (state.kind !== 'all' && item.productKind !== state.kind) return false;
       if (state.gender !== 'all' && (item.gender || 'unknown') !== state.gender) return false;
+      if (state.photo === 'yes' && (!imagePath(item.image) || item.imageNeedsReview)) return false;
+      if (state.stock === 'yes' && item.availability !== 'in_stock') return false;
       if (!priceBand(item, state.price)) return false;
-      const haystack = normal([item.brand, item.model, item.title, item.productKind, item.den == null ? '' : item.den + ' DEN', ...(item.categories || []).map(c => c.name || '')].join(' '));
-      return tokens.every(token => haystack.includes(token));
+      const haystack = normal([item.brand, item.model, item.title, item.sku, item.productKind, item.den == null ? '' : item.den + ' DEN', ...(item.categories || []).map(c => c.name || '')].join(' '));
+      return tokens.every(token => /^\d+den$/.test(token) ? String(item.den) === token.slice(0,-3) : haystack.includes(token));
     }).sort((a, b) => compareItems(a, b, state.sort));
   }
   function readState(search, rows) {
     const params = new URLSearchParams(search);
     const state = {...DEFAULTS, q: (params.get('q') || '').trim().slice(0, 200)};
-    const choices = {den: new Set(rows.filter(r => r.den != null).map(r => String(r.den))), brand: new Set(rows.map(r => r.brand)), kind: new Set(rows.map(r => r.productKind)), gender: new Set(rows.map(r => r.gender || 'unknown')), price: new Set([...Object.keys(BANDS), 'unknown']), sort: new Set(['brand', 'price-asc', 'price-desc'])};
+    const choices = {photo: new Set(['yes']), stock: new Set(['yes']), den: new Set(rows.filter(r => r.den != null).map(r => String(r.den))), brand: new Set(rows.map(r => r.brand)), kind: new Set(rows.map(r => r.productKind)), gender: new Set(rows.map(r => r.gender || 'unknown')), price: new Set([...Object.keys(BANDS), 'unknown']), sort: new Set(['brand', 'price-asc', 'price-desc'])};
     for (const [key, allowed] of Object.entries(choices)) if (allowed.has(params.get(key))) state[key] = params.get(key);
     return state;
   }
@@ -111,13 +113,15 @@
     if (state === 'unknown') return 'Дата проверки не указана';
     return (validPrice(item.priceRub) ? 'Цена проверена ' : 'Проверено ') + dateText(item.checkedAt) + (state === 'stale' ? ' · требует обновления' : '');
   }
+  // Use the lower half of these five specific supplier photos, including in the detail view.
+  const detailPhoto = src => /\/loretta-(?:20274|284153|118952|284144|59191)(?:-|\.)/.test(src);
   function cardMarkup(item, rate, state, now = Date.now()) {
     const image = imagePath(item.thumbnail) || imagePath(item.image);
     const price = priceText(item, rate, now);
     const source = httpsUrl(item.source);
-    const picture = image ? `<img src="${esc(image)}" alt="${esc(item.title)} — каталожное изображение" width="${Number(item.width) || 480}" height="${Number(item.height) || 640}" loading="lazy" decoding="async">` : '<span class="catalog-no-image">Фото пока недоступно</span>';
+    const picture = image ? `<img src="${esc(image)}" alt="${esc(item.title)} — ${detailPhoto(image) ? 'фрагмент фотографии' : 'каталожное изображение'}" width="${Number(item.width) || 480}" height="${Number(item.height) || 640}" loading="lazy" decoding="async">` : '<span class="catalog-no-image">Фото пока недоступно</span>';
     const facts = [item.productKind, item.den == null ? '' : item.den + ' DEN'].filter(Boolean).join(' · ');
-    return `<article class="catalog-card" data-id="${esc(item.id)}"><a class="catalog-open" data-product="${esc(item.id)}" href="${esc(stateQuery(state, item.id))}" aria-label="Подробнее: ${esc(item.title)}"><span class="catalog-image">${picture}<span class="catalog-image-open" aria-hidden="true">↗</span></span><span class="catalog-brand">${esc(item.brand)}</span><h3>${esc(item.model || item.title)}</h3></a><p class="catalog-card-facts">${esc(facts)}</p><p class="catalog-price${validPrice(item.priceRub) ? '' : ' is-unknown'}"><strong>${esc(price.rub)}</strong>${price.usd ? `<span>${esc(price.usd)}</span>` : ''}</p><p class="catalog-checked${freshness(item.checkedAt, now) === 'stale' ? ' is-stale' : ''}">${esc(checkedText(item, now))}</p>${item.availability === 'out_of_stock' ? '<p class="catalog-availability">Нет в наличии</p>' : ''}${source ? `<a class="catalog-seller" href="${esc(source)}" target="_blank" rel="noopener noreferrer">У продавца <span aria-hidden="true">↗</span><span class="catalog-sr-only"> — ${esc(item.title)}</span></a>` : ''}</article>`;
+    return `<article class="catalog-card" data-id="${esc(item.id)}"><a class="catalog-open" data-product="${esc(item.id)}" href="${esc(stateQuery(state, item.id))}" aria-label="Подробнее: ${esc(item.title)}"><span class="catalog-image${detailPhoto(image) ? ' catalog-detail-photo' : ''}">${picture}<span class="catalog-image-open" aria-hidden="true">↗</span></span><span class="catalog-brand">${esc(item.brand)}</span><h3>${esc(item.model || item.title)}</h3></a><p class="catalog-card-facts">${esc(facts)}</p><p class="catalog-price${validPrice(item.priceRub) ? '' : ' is-unknown'}"><strong>${esc(price.rub)}</strong>${price.usd ? `<span>${esc(price.usd)}</span>` : ''}</p><p class="catalog-checked${freshness(item.checkedAt, now) === 'stale' ? ' is-stale' : ''}">${esc(checkedText(item, now))}</p>${item.availability === 'out_of_stock' ? '<p class="catalog-availability">Нет в наличии</p>' : ''}${source ? `<a class="catalog-seller" href="${esc(source)}" target="_blank" rel="noopener noreferrer">У продавца <span aria-hidden="true">↗</span><span class="catalog-sr-only"> — ${esc(item.title)}</span></a>` : ''}</article>`;
   }
   function rateMarkup(rate, now = Date.now()) {
     const usable = validRate(rate, now);
@@ -143,7 +147,59 @@
     $('catalog-tools').hidden = false;
     $('catalog-actions').hidden = false;
     $('catalog-rate').innerHTML = rateMarkup(rate);
-    $('catalog-directory').open = win.matchMedia('(min-width: 901px)').matches;
+    const wide = win.matchMedia('(min-width: 901px)');
+    const panel = $('catalog-options'), toggle = $('catalog-toggle');
+    const selected = doc.querySelector('.catalog-selected');
+    const shortcuts = doc.querySelector('.catalog-fast');
+    let expanded = false;
+    function adjustTools() {
+      $('catalog-directory').open = wide.matches;
+      panel.hidden = !wide.matches && !expanded;
+      toggle.setAttribute('aria-expanded', String(!panel.hidden));
+    }
+    wide.addEventListener?.('change', adjustTools);
+    toggle.addEventListener('click', () => {
+      expanded = !expanded;
+      adjustTools();
+    });
+    adjustTools();
+    for (const [key, value, caption] of [['den','10','10 DEN'], ['den','20','20 DEN'], ['den','40','40 DEN'], ['den','80','80 DEN'], ['gender','men','Мужские'], ['photo','yes','С фото'], ['stock','yes','В наличии']]) {
+      if (controls[key] && ![...controls[key].options].some(option => option.value === value)) continue;
+      const button = doc.createElement('button');
+      button.type = 'button';
+      button.textContent = caption;
+      button.dataset.filter = key;
+      button.value = value;
+      button.addEventListener('click', () => {
+        const next = state[key] === value ? DEFAULTS[key] : value;
+        if (controls[key]) controls[key].value = next;
+        else state[key] = next;
+        change();
+      });
+      shortcuts.append(button);
+    }
+    function activeFilters() {
+      for (const button of shortcuts.children) {
+        button.setAttribute('aria-pressed', String(button.value === state[button.dataset.filter]));
+      }
+      selected.replaceChildren();
+      for (const [key, control] of Object.entries(controls)) {
+        if (key === 'q' || state[key] === DEFAULTS[key]) continue;
+        if ([...shortcuts.children].some(b => b.dataset.filter === key && b.value === state[key])) continue;
+        const choice = control.selectedOptions[0]?.textContent || state[key];
+        const button = doc.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-label', 'Снять фильтр «' + choice + '»');
+        button.textContent = choice + ' ×';
+        button.addEventListener('click', () => {
+          const index = [...selected.children].indexOf(button);
+          control.value = DEFAULTS[key];
+          change();
+          (selected.children[index] || selected.lastElementChild || (wide.matches ? control : toggle)).focus({preventScroll:true});
+        });
+        selected.append(button);
+      }
+    }
     function syncControls() {
       for (const [key, control] of Object.entries(controls)) {
         control.value = state[key];
@@ -155,6 +211,7 @@
       if (next !== win.location.pathname + win.location.search + win.location.hash) win.history[push ? 'pushState' : 'replaceState'](null, '', next);
     }
     function render() {
+      activeFilters();
       shown = selectItems(rows, state);
       const slice = shown.slice(0, limit);
       $('catalog-grid').innerHTML = slice.map(item => cardMarkup(item, rate, state)).join('');
@@ -170,11 +227,12 @@
       }
     }
     function change(push = false) {
-      const params = new URLSearchParams();
+      win.clearTimeout(searchTimer);
+      const params = new URLSearchParams({photo: state.photo, stock: state.stock});
       for (const [key, control] of Object.entries(controls)) params.set(key, control.value);
       state = readState(params, rows); limit = PAGE_SIZE; syncControls(); syncUrl('', push); render();
     }
-    function reset() { state = {...DEFAULTS}; limit = PAGE_SIZE; syncControls(); syncUrl(''); render(); controls.q.focus(); }
+    function reset() { win.clearTimeout(searchTimer); state = {...DEFAULTS}; limit = PAGE_SIZE; syncControls(); syncUrl(''); render(); controls.q.focus(); }
     function photoList(item) {
       const main = imagePath(item.image);
       const photos = main ? [{src: main, thumb: imagePath(item.thumbnail) || main, alt: item.title}] : [];
@@ -185,7 +243,11 @@
       return photos;
     }
     function displayPhoto(photo) {
-      const image = $('catalog-full'); image.src = photo.src; image.alt = photo.alt + ' — каталожное изображение';
+      const image = $('catalog-full');
+      const cropped = detailPhoto(photo.src);
+      image.parentElement.classList.toggle('catalog-detail-photo', cropped);
+      image.alt = photo.alt + (cropped ? ' — фрагмент фотографии' : ' — каталожное изображение');
+      image.src = photo.src;
       for (const button of $('catalog-photos').querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.image === photo.src));
     }
     function openProduct(id, trigger = null, updateUrl = true) {
@@ -237,8 +299,8 @@
     $('catalog-reset').addEventListener('click', reset); $('catalog-empty-reset').addEventListener('click', reset);
     $('catalog-brand-links').addEventListener('click', event => {
       const link = event.target.closest('[data-catalog-brand]'); if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault(); state.brand = link.dataset.catalogBrand; limit = PAGE_SIZE; syncControls(); syncUrl(''); render();
-      if (win.matchMedia('(max-width: 900px)').matches) { $('catalog-directory').open = false; $('catalog-collection').scrollIntoView({block: 'start'}); }
+      event.preventDefault(); controls.brand.value = link.dataset.catalogBrand; change();
+      if (!wide.matches) { $('catalog-directory').open = false; toggle.focus({preventScroll:true}); $('catalog-collection').scrollIntoView({block: 'start'}); }
     });
     $('catalog-grid').addEventListener('click', event => {
       const link = event.target.closest('[data-product]'); if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

@@ -1,0 +1,24 @@
+<article class="look-panel" id="look-{{slug}}" data-group="{{group}}" {{hidden}}>
+  <figure class="look-picture">
+    <a href="lookbook.html#photo-{{key}}" aria-label="Рассмотреть в галерее. {{title}}">{{photo}}<span>Крупнее ↗</span></a>
+    <figcaption><a href="{{source}}" target="_blank" rel="noopener">{{credit}} ↗</a></figcaption>
+  </figure>
+  <div class="look-copy">
+    <div class="look-meta">
+      <span class="look-swatches" aria-hidden="true">{{swatches}}</span>
+      <button data-save-look-photo="{{key}}" type="button" aria-pressed="false" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.9 13C-2.5 6.4 6.5-1 12 5.6 17.5-1 26.5 6.4 20.1 13Z"/></svg><span>Сохранить фото</span>
+      </button>
+    </div>
+    <h2>{{title}}</h2>
+    <p>{{lead}}</p>
+    <div class="look-lesson">
+      <h3>Во время примерки</h3>
+      <p>{{try}}</p>
+      <details><summary>Что можно изменить</summary><p>{{change}}</p></details>
+    </div>
+    <div class="look-fit"><a class="issue-cta" href="{{try_link}}">{{try_label}}</a>{{second}}</div>
+    <p class="look-note">Для эскиза мы выбрали {{den}} DEN. Это ориентир для примерки. На фото плотность и оттенок могут отличаться.</p>
+    <div class="look-products"><h3>Пример из каталога по плотности</h3>{{products}}</div>
+  </div>
+</article>

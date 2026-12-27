@@ -1,31 +1,39 @@
 (() => {
   'use strict';
   const seed=document.getElementById('live-seed');if(!seed)return;
-  let current,pending;
+  let current,pending,download,checking=false,request=0;
   const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
   const safeUrl=value=>{try{const u=new URL(value,location.href);return u.protocol==='https:'||(u.origin===location.origin&&u.protocol==='http:');}catch{return false;}};
-  const validate=data=>{if(data?.version!==1||!Array.isArray(data.items)||!Array.isArray(data.photos))throw Error('invalid data');data.items=data.items.filter(i=>typeof i.title==='string'&&typeof i.id==='string'&&safeUrl(i.url)&&i.url.startsWith('news.html#story-')&&i.ready&&i.article?.summary&&Array.isArray(i.article.sections)&&i.article.sections.length);return data;};
-  try{current=validate(JSON.parse(seed.textContent));}catch{return;}
+  const validate=(data,embedded=false)=>{if(data?.version!==1||!Array.isArray(data.items)||!Array.isArray(data.photos))throw Error('invalid data');data.items=data.items.filter(i=>typeof i.title==='string'&&typeof i.id==='string'&&safeUrl(i.url)&&i.url.startsWith('news.html#story-')&&i.ready&&((embedded&&data.preview&&!i.article)||(i.article?.summary&&Array.isArray(i.article.sections)&&i.article.sections.length)));return data;};
+  try{current=validate(JSON.parse(seed.textContent),true);}catch{return;}
   const dateFormat=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'});
   const checkFormat=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Moscow'});
-  const signature=data=>JSON.stringify([data.items,data.photos.map(p=>[p.id,p.contentHash])]);
-  const views=[...document.querySelectorAll('[data-live-feed]')].map(section=>({section,filter:'all',limit:6}));
+  const signature=data=>data.revision||JSON.stringify([data.items,data.highlights,data.photos.map(p=>[p.id,p.contentHash])]);
+  const initialLimit=view=>view.filter==='picks'?(view.section.dataset.liveFeed==='home'?3:4):6;
+  const views=[...document.querySelectorAll('[data-live-feed]')].map(section=>({section,filter:'picks',limit:section.dataset.liveFeed==='home'?3:4}));
   function status(){
     for(const view of views){
       const e=view.section.querySelector('.live-status'),stamp=Date.parse(current.checkedAt),stale=!Number.isFinite(stamp)||Date.now()-stamp>60*60*1000;
       e.toggleAttribute('data-stale',stale);
-      e.textContent=(stale?'Показан сохранённый выпуск. ':'')+(Number.isFinite(stamp)?`Источники проверены ${checkFormat.format(stamp)} МСК. `:'')+'Проверка по расписанию каждые 15 минут; возможны задержки.';
+      e.textContent=(stale?'Показан сохранённый выпуск. ':'')+(Number.isFinite(stamp)?`Источники проверены ${checkFormat.format(stamp)} МСК. `:'')+'Время публикации указано у каждой статьи.';
     }
     const e=document.querySelector('.live-photo-status'),stamp=Date.parse(current.photoCheckedAt);
     if(e)e.textContent=(Number.isFinite(stamp)?`Проверено ${checkFormat.format(stamp)} МСК. `:'')+'Новые фотографии проверяются ежедневно.'+(Number.isFinite(stamp)&&Date.now()-stamp>72*60*60*1000?' Обновление задержалось.':'');
   }
   function render(view){
     const {section}=view,list=section.querySelector('.live-list');
-    const selected=current.items.filter(i=>(section.dataset.liveFeed!=='men'||i.men)&&(view.filter==='all'||(view.filter==='ru'?i.language==='ru':i.language!=='ru')));
+    const selected=current.items.filter(i=>(section.dataset.liveFeed!=='men'||i.men)&&(view.filter==='picks'||view.filter==='all'||(view.filter==='ru'?i.language==='ru':i.language!=='ru')));
+    if(view.filter==='picks'){
+      const order=current.highlights?.[section.dataset.liveFeed];
+      if(Array.isArray(order)){
+        const rank=new Map(order.map((id,i)=>[id,i]));
+        selected.sort((a,b)=>(rank.get(a.id)??Infinity)-(rank.get(b.id)??Infinity));
+      }
+    }
     const fragment=document.createDocumentFragment();
     // Also reserve the home edition's photos when filtering or refreshing in place.
     const covers = new Set();
-    if (section.dataset.liveFeed === 'home') {
+    if (section.dataset.liveFeed === 'home' || view.filter === 'picks') {
       for (const image of document.querySelectorAll('main img[src]')) {
         if (!section.contains(image)) covers.add(image.getAttribute('src'));
       }
@@ -42,7 +50,7 @@
       else if(Number.isFinite(stamp)){const t=node('time','Опубликовано '+dateFormat.format(stamp));t.dateTime=item.publishedAt;meta.append(t);}else meta.append(node('span','Дата публикации не указана'));
       const heading=node('h3'),title=node('a',item.title),link=node('a',item.ready?'Читать на ТОНКО →':item.via?'Открыть через Google News ↗':'Полный текст у источника ↗','live-link');
       for(const a of [title,link]){a.href=item.url;if(!item.ready){a.target='_blank';a.rel='noopener noreferrer';}}
-      for(const a of [title,link])a.addEventListener('click',event=>{if(window.TonkoReader&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey){event.preventDefault();window.TonkoReader.open(item.article);}});
+      for(const a of [title,link])a.addEventListener('click',event=>{if(window.TonkoReader&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey){event.preventDefault();openItem(item);}});
       heading.append(title);article.append(meta,heading);
       if(item.excerpt){const p=node('p',item.excerpt);p.lang=item.ready?'ru':item.language||'en';article.append(p);}
       article.append(link);fragment.append(article);
@@ -53,22 +61,81 @@
   }
   for(const view of views){
     view.section.querySelector('.live-filters').hidden=false;
-    view.section.querySelectorAll('[data-live-filter]').forEach(b=>b.addEventListener('click',()=>{view.filter=b.dataset.liveFilter;view.limit=6;render(view);}));
+    view.section.querySelectorAll('[data-live-filter]').forEach(b=>b.addEventListener('click',()=>{view.filter=b.dataset.liveFilter;view.limit=initialLimit(view);render(view);}));
     view.section.querySelector('.live-more').addEventListener('click',()=>{const previous=view.limit;view.limit+=6;render(view);if(view.section.querySelector('.live-more').hidden)view.section.querySelectorAll('.live-item h3 a')[previous]?.focus({preventScroll:true});});
-    view.section.querySelector('.live-refresh').addEventListener('click',()=>{if(!pending)return;current=pending;pending=null;views.forEach(v=>{v.limit=6;render(v);v.section.querySelector('.live-refresh').hidden=true;});status();view.section.querySelector('[data-live-filter]').focus({preventScroll:true});});
+    view.section.querySelector('.live-refresh').addEventListener('click',()=>{if(!pending)return;current=pending;pending=null;views.forEach(v=>{v.limit=initialLimit(v);render(v);v.section.querySelector('.live-refresh').hidden=true;});status();view.section.querySelector('[data-live-filter]').focus({preventScroll:true});});
     render(view);
   }
   status();
-  const openFromUrl=()=>{const id=new URLSearchParams(location.search).get('news');const item=current.items.find(i=>i.id===id);if(item&&window.TonkoReader)window.TonkoReader.open(item.article,true);else if(!id)window.TonkoReader?.close();};
-  openFromUrl();addEventListener('popstate',openFromUrl);
-  async function check(){
-    if(document.hidden)return;
-    try{
-      const response=await fetch('data/live-feed.json?t='+Math.floor(Date.now()/60000),{cache:'no-store',signal:AbortSignal.timeout(15000)});
-      if(!response.ok)throw Error('network');const next=validate(await response.json());
-      if(signature(next)!==signature(current)){pending=next;current.checkedAt=next.checkedAt;current.photoCheckedAt=next.photoCheckedAt;status();views.forEach(v=>v.section.querySelector('.live-refresh').hidden=false);}
-      else {current=next;status();}
-    }catch{ /* Keep the last readable edition; its date exposes a delayed refresh. */ }
+  // Cover stories are embedded. Fetch the shared issue only for a deeper read.
+  // A static article fragment remains usable if this edition is offline or superseded.
+  async function openItem(item, fromHistory=false){
+    const ticket=++request;
+    if(!window.TonkoReader)return;
+    if(item.article){window.TonkoReader.open(item.article,fromHistory);return;}
+    try {
+      if(!download){
+        download=fetch('data/live-feed.json?v='+encodeURIComponent(current.revision),{signal:AbortSignal.timeout(8500)})
+          .then(r=>{if(!r.ok)throw Error('issue');return r.json();})
+          .then(data=>validate(data))
+          .finally(()=>{download=null;});
+      }
+      const edition=await download;
+      if(ticket!==request)return;
+      if(edition.revision===current.revision)current=edition;
+      const match=edition.items.find(row=>row.id===item.id);
+      if(!match)throw Error('article');
+      window.TonkoReader.open(match.article,fromHistory);
+    }catch{
+      if(ticket===request){
+        if(fromHistory)location.replace(item.url);
+        else location.assign(item.url);
+      }
+    }
   }
-  check();setInterval(check,60000);addEventListener('visibilitychange',()=>{if(!document.hidden){status();check();}});
+  window.TonkoFeed={open(id){
+    const item=current.items.find(i=>i.id===id);
+    if(!item||!window.TonkoReader)return false;
+    openItem(item);
+    return true;
+  }};
+  const openFromUrl=()=>{
+    ++request;
+    const id=new URLSearchParams(location.search).get('news');
+    const item=current.items.find(i=>i.id===id);
+    if(item)openItem(item,true);
+    else if(!id)window.TonkoReader?.close();
+    else if(views.length&&/^[\w-]+$/.test(id))location.replace('news.html#story-'+id);
+  };
+  if(views.length){openFromUrl();addEventListener('popstate',openFromUrl);}
+  async function check(){
+    if(document.hidden||checking||location.protocol==='file:')return;
+    checking=true;
+    try{
+      const settings={cache:'no-store',signal:AbortSignal.timeout(15000)};
+      const response=await fetch('data/feed-status.json?t='+Math.floor(Date.now()/60000),settings);
+      if(!response.ok)throw Error('network');
+      const stamp=await response.json();
+      if(!/^[a-f0-9]{16}$/.test(stamp.revision))throw Error('revision');
+      current.checkedAt=stamp.checkedAt;
+      current.photoCheckedAt=stamp.photoCheckedAt;
+      status();
+      if(!views.length||stamp.revision===pending?.revision)return;
+      if(stamp.revision===current.revision){
+        pending=null;
+        views.forEach(v=>v.section.querySelector('.live-refresh').hidden=true);
+        return;
+      }
+      const updated=await fetch('data/live-feed.json?v='+stamp.revision,settings);
+      if(!updated.ok)throw Error('network');
+      const next=validate(await updated.json());
+      if(next.revision!==stamp.revision)return;
+      if(signature(next)!==signature(current)){
+        pending=next;
+        views.forEach(v=>v.section.querySelector('.live-refresh').hidden=false);
+      }
+    }catch{ /* The last readable edition stays visible while offline. */ }
+    finally{checking=false;}
+  }
+  check();setInterval(check,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){status();check();}});
 })();

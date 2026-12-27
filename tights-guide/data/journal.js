@@ -52,7 +52,7 @@ window.TONKO_JOURNAL = [
     "url": "read-product-card.html",
     "publishedAt": "2026-11-15",
     "publicationDateSource": "Дата выпуска и статьи в a84eb33:scripts/build-experience.py",
-    "updatedAt": "2026-12-12",
+    "updatedAt": "2026-12-17",
     "updateCount": 3
   },
   {

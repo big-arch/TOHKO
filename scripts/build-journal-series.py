@@ -169,7 +169,7 @@ def story_photo(key, caption, eager):
 def inspiration_shelf():
     links = []
     for story in STORIES.values():
-        links.append(f'''<a href="{story['url']}"><div>{photo(story["portrait"])}</div>
+        links.append(f'''<a id="{story['url'].removesuffix('.html')}" href="{story['url']}"><div>{photo(story["portrait"])}</div>
           <p>{escape(story["era"])}</p><h3>{escape(story["title"])}</h3>
           <span>{escape(story["name"])} · {story["minutes"]} мин →</span></a>''')
     return f'''<section class="portal-container inspire-shelf" id="inspiration" aria-labelledby="inspire-title">
@@ -235,7 +235,9 @@ def inspiration_article(journal, key, following):
                       for title, url in story["sources"])
     values = {k: escape(story[k]) for k in ("title", "minutes", "lead", "era", "question", "reveal")}
     parent = "history" if story["topic"] == "История" else "business"
-    values.update(key=key, contents="".join(contents), chapters="".join(chapters), sources=sources,
+    values.update(published=story.get("published", "2026-12-12"),
+                  date_label=escape(story.get("dateLabel", "12 декабря 2026")),
+                  key=key, contents="".join(contents), chapters="".join(chapters), sources=sources,
                   cover=story_photo(story["image"], story["caption"], True),
                   back=parent+".html#feature-"+key, back_label=story["topic"]+" · Истории вдохновения",
                   try_label=escape(story["link"][0]), try_link=escape(story["link"][1]),
@@ -249,7 +251,8 @@ def inspiration_article(journal, key, following):
 
 def inspiration_index():
     entries = [{"id": "inspire-"+key, "title": s["title"], "short": s["name"], "theme": s["topic"],
-                "description": s["teaser"], "keywords": "Истории вдохновения "+s["tags"], "url": s["url"]} for key, s in STORIES.items()]
+                "description": s["teaser"], "keywords": "Истории вдохновения "+s["tags"], "url": s["url"],
+                "thumbnail": MEDIA[s["portrait"]]["responsive"][0]["src"]} for key, s in STORIES.items()]
     # Keep the six rolling editorials and the permanent features in separate source collections.
     save(SITE / "data/inspiration.js", "window.TONKO_JOURNAL = (window.TONKO_JOURNAL || []).concat(" +
          json.dumps(entries, ensure_ascii=False, indent=2) + ");\n")
@@ -286,7 +289,7 @@ def build():
         search = search.replace("<option>Бренд</option>", "<option>Журнал</option><option>Бренд</option>", 1)
     save(search_path, search)
     history_path = SITE / "history.html"
-    history = cover_page(history_path.read_text("utf-8"), ("quant", "gant"), "История колготок",
+    history = cover_page(history_path.read_text("utf-8"), ("quant", "gant", "donmez"), "История колготок",
                          "brand-archive", "Хронология марок")
     # Align the section navigation on both landing pages below the story.
     history = re.sub(r'<div class="portal-topline">Историческая хроника[^<]*</div>', '', history, count=1)
@@ -310,7 +313,7 @@ def build():
     business = before(business, '<a href="#business-cases">', block("industry-contents", links))
     dossier = template("industry", {"factory_photo": photo("swedish-factory"), "factory_credit": MEDIA["swedish-factory"]["source"]})
     business = before(business, '<section class="portal-container business-cases"', block("industry-dossier", dossier))
-    business = cover_page(business, ("snag", "spanx"), "Индустрия и бизнес",
+    business = cover_page(business, ("falke", "snag", "spanx"), "Индустрия и бизнес",
                           "business-chain", "Как устроен бизнес")
     save(path, assets(business, True))
     print("Journal series and industry dossier built.")

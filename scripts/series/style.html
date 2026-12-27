@@ -1,0 +1,21 @@
+<section class="looks-book portal-container" aria-labelledby="looks-heading">
+  <header class="looks-head">
+    <h1 id="looks-heading">Образы</h1>
+    <div class="issue-switch" role="group" aria-label="Подборка образов" hidden>{{filters}}</div>
+    <a class="issue-all" href="lookbook.html">Фотогалерея {{arrow}}</a>
+  </header>
+  <div class="looks-stage" id="outfits">
+    {{panels}}
+    <div class="look-turn" hidden>
+      <button type="button" data-look-step="-1" aria-label="Предыдущий образ">{{arrow}}</button>
+      <span class="look-number">01 / {{total}}</span>
+      <button type="button" data-look-step="1" aria-label="Следующий образ">{{arrow}}</button>
+    </div>
+    <span class="issue-status" role="status"></span>
+  </div>
+  <section class="look-others" aria-labelledby="more-outfits">
+    <h2 id="more-outfits">Ещё образы</h2><div class="look-film">{{thumbs}}</div>
+  </section>
+  <p class="look-end"><a href="lookbook.html">Фотогалерея {{arrow}}</a><a href="lookbook.html?filter=saved">Сохранённые фотографии {{arrow}}</a><a href="wardrobe.html#looks">Мои образы {{arrow}}</a></p>
+  <noscript><style>.looks-stage [hidden].look-panel{display:grid}.look-others{display:none}</style></noscript>
+</section>

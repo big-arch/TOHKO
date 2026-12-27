@@ -197,3 +197,19 @@ test('diaries, photos, unrelated data and the original single-pair diary stay se
   assert.equal(data.get('tonko-five-wears.v1.before'),'original photo');
   assert.equal(data.get('other'),'untouched');
 });
+
+test('С фото и В наличии независимы, сохраняются в адресе и не скрывают каталог по умолчанию', () => {
+  const source = {image:'assets/catalog/pair.webp', den:20, sku:'123456', availability:'in_stock'};
+  const items = [row('a','B',290,source), row('b','B',300,{...source,availability:'out_of_stock'}),
+    row('c','B',310,{...source,imageNeedsReview:true}), row('d','B',200,{...source,den:120,image:null})];
+  const filtered = ui.readState('?photo=yes&stock=yes&den=20', items);
+  assert.deepEqual(ui.readState(ui.stateQuery(filtered),items),filtered);
+  assert.deepEqual(ui.selectItems(items,filtered).map(i=>i.id),['a']);
+  assert.equal(ui.selectItems(items,ui.DEFAULTS).length,4);
+  assert.equal(ui.selectItems(items,ui.readState('?stock=yes',items)).length,3);
+  assert.equal(ui.selectItems(items,ui.readState('?photo=yes',items)).length,2);
+  assert.equal(ui.selectItems(items,{...ui.DEFAULTS,q:'20 ден'}).length,3);
+  assert.equal(ui.selectItems(items,{...ui.DEFAULTS,q:'20DEN'}).length,3);
+  assert.equal(ui.selectItems(items,{...ui.DEFAULTS,q:'123456'}).length,4);
+  assert.deepEqual(ui.readState('?photo=bogus&stock=maybe',items),ui.DEFAULTS);
+});

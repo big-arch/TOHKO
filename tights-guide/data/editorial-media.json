@@ -23,29 +23,8 @@
     "denVerified": false,
     "brand": "Better Tights",
     "model": "",
-    "srcset": "assets/responsive/style-better-shorts-320.webp 320w, assets/responsive/style-better-shorts-640.webp 640w, assets/responsive/style-better-shorts-960.webp 960w, assets/responsive/style-better-shorts-1080.webp 1080w",
-    "responsive": [
-      {
-        "src": "assets/responsive/style-better-shorts-320.webp",
-        "width": 320,
-        "bytes": 15450
-      },
-      {
-        "src": "assets/responsive/style-better-shorts-640.webp",
-        "width": 640,
-        "bytes": 35676
-      },
-      {
-        "src": "assets/responsive/style-better-shorts-960.webp",
-        "width": 960,
-        "bytes": 57480
-      },
-      {
-        "src": "assets/responsive/style-better-shorts-1080.webp",
-        "width": 1080,
-        "bytes": 63178
-      }
-    ]
+    "srcset": "assets/style/style-better-shorts-thumb.webp 480w, assets/style/style-better-shorts.webp 1080w",
+    "outfitSlug": "loafers"
   },
   {
     "id": "style-better-sneakers",
@@ -71,29 +50,8 @@
     "denVerified": false,
     "brand": "Better Tights",
     "model": "",
-    "srcset": "assets/responsive/style-better-sneakers-320.webp 320w, assets/responsive/style-better-sneakers-640.webp 640w, assets/responsive/style-better-sneakers-960.webp 960w, assets/responsive/style-better-sneakers-1080.webp 1080w",
-    "responsive": [
-      {
-        "src": "assets/responsive/style-better-sneakers-320.webp",
-        "width": 320,
-        "bytes": 30336
-      },
-      {
-        "src": "assets/responsive/style-better-sneakers-640.webp",
-        "width": 640,
-        "bytes": 70016
-      },
-      {
-        "src": "assets/responsive/style-better-sneakers-960.webp",
-        "width": 960,
-        "bytes": 111668
-      },
-      {
-        "src": "assets/responsive/style-better-sneakers-1080.webp",
-        "width": 1080,
-        "bytes": 116736
-      }
-    ]
+    "srcset": "assets/style/style-better-sneakers-thumb.webp 480w, assets/style/style-better-sneakers.webp 1080w",
+    "outfitSlug": "sneakers"
   },
   {
     "id": "style-better-tailoring",
@@ -119,474 +77,8 @@
     "denVerified": false,
     "brand": "Better Tights",
     "model": "",
-    "srcset": "assets/responsive/style-better-tailoring-320.webp 320w, assets/responsive/style-better-tailoring-640.webp 640w, assets/responsive/style-better-tailoring-960.webp 960w, assets/responsive/style-better-tailoring-1080.webp 1080w",
-    "responsive": [
-      {
-        "src": "assets/responsive/style-better-tailoring-320.webp",
-        "width": 320,
-        "bytes": 10708
-      },
-      {
-        "src": "assets/responsive/style-better-tailoring-640.webp",
-        "width": 640,
-        "bytes": 24178
-      },
-      {
-        "src": "assets/responsive/style-better-tailoring-960.webp",
-        "width": 960,
-        "bytes": 40502
-      },
-      {
-        "src": "assets/responsive/style-better-tailoring-1080.webp",
-        "width": 1080,
-        "bytes": 46256
-      }
-    ]
-  },
-  {
-    "id": "style-nylo-jacket",
-    "image": "assets/style/style-nylo-jacket.webp",
-    "thumbnail": "assets/style/style-nylo-jacket-thumb.webp",
-    "title": "Чёрный жакет и прозрачный слой",
-    "category": "men",
-    "tags": [
-      "men",
-      "sheer",
-      "outfit"
-    ],
-    "author": "NYLO",
-    "source": "https://nylo.us/",
-    "origin": "publisher",
-    "license": "Фотография из указанной публикации; права принадлежат её автору.",
-    "licenseUrl": "https://nylo.us/",
-    "width": 1600,
-    "height": 1066,
-    "alt": "Студийная съёмка NYLO: чёрный жакет и прозрачные колготки.",
-    "caption": "Студийная съёмка NYLO: чёрный жакет и прозрачные колготки. Плотность и точная модель для этого кадра в источнике не указаны.",
-    "den": null,
-    "denVerified": false,
-    "brand": "NYLO",
-    "model": "",
-    "srcset": "assets/responsive/style-nylo-jacket-320.webp 320w, assets/responsive/style-nylo-jacket-640.webp 640w, assets/responsive/style-nylo-jacket-960.webp 960w, assets/responsive/style-nylo-jacket-1440.webp 1440w",
-    "responsive": [
-      {
-        "src": "assets/responsive/style-nylo-jacket-320.webp",
-        "width": 320,
-        "bytes": 7064
-      },
-      {
-        "src": "assets/responsive/style-nylo-jacket-640.webp",
-        "width": 640,
-        "bytes": 18406
-      },
-      {
-        "src": "assets/responsive/style-nylo-jacket-960.webp",
-        "width": 960,
-        "bytes": 38396
-      },
-      {
-        "src": "assets/responsive/style-nylo-jacket-1440.webp",
-        "width": 1440,
-        "bytes": 87874
-      }
-    ]
-  },
-  {
-    "id": "style-nylo-knit",
-    "image": "assets/style/style-nylo-knit.webp",
-    "thumbnail": "assets/style/style-nylo-knit-thumb.webp",
-    "title": "Чёрный трикотаж в студии",
-    "category": "men",
-    "tags": [
-      "men",
-      "sheer",
-      "outfit"
-    ],
-    "author": "NYLO",
-    "source": "https://nylo.us/",
-    "origin": "publisher",
-    "license": "Фотография из указанной публикации; права принадлежат её автору.",
-    "licenseUrl": "https://nylo.us/",
-    "width": 1600,
-    "height": 1066,
-    "alt": "Мужской студийный образ с чёрным трикотажем и прозрачными колготками.",
-    "caption": "Мужской студийный образ с чёрным трикотажем и прозрачными колготками. Плотность и точная модель для этого кадра в источнике не указаны.",
-    "den": null,
-    "denVerified": false,
-    "brand": "NYLO",
-    "model": "",
-    "srcset": "assets/responsive/style-nylo-knit-320.webp 320w, assets/responsive/style-nylo-knit-640.webp 640w, assets/responsive/style-nylo-knit-960.webp 960w, assets/responsive/style-nylo-knit-1440.webp 1440w",
-    "responsive": [
-      {
-        "src": "assets/responsive/style-nylo-knit-320.webp",
-        "width": 320,
-        "bytes": 5084
-      },
-      {
-        "src": "assets/responsive/style-nylo-knit-640.webp",
-        "width": 640,
-        "bytes": 12030
-      },
-      {
-        "src": "assets/responsive/style-nylo-knit-960.webp",
-        "width": 960,
-        "bytes": 20510
-      },
-      {
-        "src": "assets/responsive/style-nylo-knit-1440.webp",
-        "width": 1440,
-        "bytes": 36324
-      }
-    ]
-  },
-  {
-    "id": "style-nylo-white-shirt",
-    "image": "assets/style/style-nylo-white-shirt.webp",
-    "thumbnail": "assets/style/style-nylo-white-shirt-thumb.webp",
-    "title": "Белая рубашка и тёплый оттенок",
-    "category": "men",
-    "tags": [
-      "men",
-      "sheer",
-      "outfit"
-    ],
-    "author": "NYLO",
-    "source": "https://nylo.us/",
-    "origin": "publisher",
-    "license": "Фотография из указанной публикации; права принадлежат её автору.",
-    "licenseUrl": "https://nylo.us/",
-    "width": 1600,
-    "height": 1066,
-    "alt": "Студийная съёмка NYLO: белая рубашка и прозрачные колготки тёплого оттенка.",
-    "caption": "Студийная съёмка NYLO: белая рубашка и прозрачные колготки тёплого оттенка. Плотность и точная модель для этого кадра в источнике не указаны.",
-    "den": null,
-    "denVerified": false,
-    "brand": "NYLO",
-    "model": "",
-    "srcset": "assets/responsive/style-nylo-white-shirt-320.webp 320w, assets/responsive/style-nylo-white-shirt-640.webp 640w, assets/responsive/style-nylo-white-shirt-960.webp 960w, assets/responsive/style-nylo-white-shirt-1440.webp 1440w",
-    "responsive": [
-      {
-        "src": "assets/responsive/style-nylo-white-shirt-320.webp",
-        "width": 320,
-        "bytes": 7284
-      },
-      {
-        "src": "assets/responsive/style-nylo-white-shirt-640.webp",
-        "width": 640,
-        "bytes": 18094
-      },
-      {
-        "src": "assets/responsive/style-nylo-white-shirt-960.webp",
-        "width": 960,
-        "bytes": 35702
-      },
-      {
-        "src": "assets/responsive/style-nylo-white-shirt-1440.webp",
-        "width": 1440,
-        "bytes": 73782
-      }
-    ]
-  },
-  {
-    "id": "style-glamory-classic20-black",
-    "image": "assets/style/style-glamory-classic20-black.webp",
-    "thumbnail": "assets/style/style-glamory-classic20-black-thumb.webp",
-    "title": "Glamory Classic20 · чёрные",
-    "category": "men",
-    "tags": [
-      "men",
-      "sheer",
-      "catalog",
-      "den-20"
-    ],
-    "author": "Glamory",
-    "source": "https://glamoryhosiery.com/mens-tights/classic20-sheer/",
-    "origin": "publisher",
-    "license": "Фотография из указанной публикации; права принадлежат её автору.",
-    "licenseUrl": "https://glamoryhosiery.com/mens-tights/classic20-sheer/",
-    "width": 881,
-    "height": 1800,
-    "alt": "Каталожный вид мужских чёрных колготок Glamory Classic20.",
-    "caption": "Каталожный вид мужских чёрных колготок Glamory Classic20. 20 DEN указано производителем для этой модели.",
-    "den": 20,
-    "denVerified": true,
-    "brand": "Glamory",
-    "model": "Classic20",
-    "srcset": "assets/responsive/style-glamory-classic20-black-320.webp 320w, assets/responsive/style-glamory-classic20-black-640.webp 640w, assets/responsive/style-glamory-classic20-black-881.webp 881w",
-    "responsive": [
-      {
-        "src": "assets/responsive/style-glamory-classic20-black-320.webp",
-        "width": 320,
-        "bytes": 11828
-      },
-      {
-        "src": "assets/responsive/style-glamory-classic20-black-640.webp",
-        "width": 640,
-        "bytes": 30394
-      },
-      {
-        "src": "assets/responsive/style-glamory-classic20-black-881.webp",
-        "width": 881,
-        "bytes": 51738
-      }
-    ]
-  },
-  {
-    "id": "style-glamory-classic20-teint",
-    "image": "assets/style/style-glamory-classic20-teint.webp",
-    "thumbnail": "assets/style/style-glamory-classic20-teint-thumb.webp",
-    "title": "Glamory Classic20 · Teint",
-    "category": "men",
-    "tags": [
-      "men",
-      "sheer",
-      "catalog",
-      "den-20"
-    ],
-    "author": "Glamory",
-    "source": "https://glamoryhosiery.com/mens-tights/classic20-sheer/",
-    "origin": "publisher",
-    "license": "Фотография из указанной публикации; права принадлежат её автору.",
-    "licenseUrl": "https://glamoryhosiery.com/mens-tights/classic20-sheer/",
-    "width": 881,
-    "height": 1800,
-    "alt": "Каталожный вид мужских колготок Glamory Classic20 в оттенке Teint.",
-    "caption": "Каталожный вид мужских колготок Glamory Classic20 в оттенке Teint. 20 DEN указано производителем для этой модели.",
-    "den": 20,
-    "denVerified": true,
-    "brand": "Glamory",
-    "model": "Classic20",
-    "srcset": "assets/responsive/style-glamory-classic20-teint-320.webp 320w, assets/responsive/style-glamory-classic20-teint-640.webp 640w, assets/responsive/style-glamory-classic20-teint-881.webp 881w",
-    "responsive": [
-      {
-        "src": "assets/responsive/style-glamory-classic20-teint-320.webp",
-        "width": 320,
-        "bytes": 10892
-      },
-      {
-        "src": "assets/responsive/style-glamory-classic20-teint-640.webp",
-        "width": 640,
-        "bytes": 27212
-      },
-      {
-        "src": "assets/responsive/style-glamory-classic20-teint-881.webp",
-        "width": 881,
-        "bytes": 43812
-      }
-    ]
-  },
-  {
-    "id": "style-glamory-support40-black",
-    "image": "assets/style/style-glamory-support40-black.webp",
-    "thumbnail": "assets/style/style-glamory-support40-black-thumb.webp",
-    "title": "Glamory Support40 · чёрные",
-    "category": "men",
-    "tags": [
-      "men",
-      "sheer",
-      "catalog",
-      "den-40"
-    ],
-    "author": "Glamory",
-    "source": "https://glamoryhosiery.com/mens-tights/support40-light-support/",
-    "origin": "publisher",
-    "license": "Фотография из указанной публикации; права принадлежат её автору.",
-    "licenseUrl": "https://glamoryhosiery.com/mens-tights/support40-light-support/",
-    "width": 881,
-    "height": 1800,
-    "alt": "Каталожный вид мужских чёрных колготок Glamory Support40.",
-    "caption": "Каталожный вид мужских чёрных колготок Glamory Support40. 40 DEN указано производителем для этой модели.",
-    "den": 40,
-    "denVerified": true,
-    "brand": "Glamory",
-    "model": "Support40",
-    "srcset": "assets/responsive/style-glamory-support40-black-320.webp 320w, assets/responsive/style-glamory-support40-black-640.webp 640w, assets/responsive/style-glamory-support40-black-881.webp 881w",
-    "responsive": [
-      {
-        "src": "assets/responsive/style-glamory-support40-black-320.webp",
-        "width": 320,
-        "bytes": 10848
-      },
-      {
-        "src": "assets/responsive/style-glamory-support40-black-640.webp",
-        "width": 640,
-        "bytes": 26056
-      },
-      {
-        "src": "assets/responsive/style-glamory-support40-black-881.webp",
-        "width": 881,
-        "bytes": 42592
-      }
-    ]
-  },
-  {
-    "id": "style-glamory-support40-teint",
-    "image": "assets/style/style-glamory-support40-teint.webp",
-    "thumbnail": "assets/style/style-glamory-support40-teint-thumb.webp",
-    "title": "Glamory Support40 · Teint",
-    "category": "men",
-    "tags": [
-      "men",
-      "sheer",
-      "catalog",
-      "den-40"
-    ],
-    "author": "Glamory",
-    "source": "https://glamoryhosiery.com/mens-tights/support40-light-support/",
-    "origin": "publisher",
-    "license": "Фотография из указанной публикации; права принадлежат её автору.",
-    "licenseUrl": "https://glamoryhosiery.com/mens-tights/support40-light-support/",
-    "width": 881,
-    "height": 1800,
-    "alt": "Каталожный вид мужских колготок Glamory Support40 в оттенке Teint.",
-    "caption": "Каталожный вид мужских колготок Glamory Support40 в оттенке Teint. 40 DEN указано производителем для этой модели.",
-    "den": 40,
-    "denVerified": true,
-    "brand": "Glamory",
-    "model": "Support40",
-    "srcset": "assets/responsive/style-glamory-support40-teint-320.webp 320w, assets/responsive/style-glamory-support40-teint-640.webp 640w, assets/responsive/style-glamory-support40-teint-881.webp 881w",
-    "responsive": [
-      {
-        "src": "assets/responsive/style-glamory-support40-teint-320.webp",
-        "width": 320,
-        "bytes": 11466
-      },
-      {
-        "src": "assets/responsive/style-glamory-support40-teint-640.webp",
-        "width": 640,
-        "bytes": 30734
-      },
-      {
-        "src": "assets/responsive/style-glamory-support40-teint-881.webp",
-        "width": 881,
-        "bytes": 50514
-      }
-    ]
-  },
-  {
-    "id": "style-nylo10-black",
-    "image": "assets/style/style-nylo10-black.webp",
-    "thumbnail": "assets/style/style-nylo10-black-thumb.webp",
-    "title": "NYLO 10D · чёрные",
-    "category": "men",
-    "tags": [
-      "men",
-      "sheer",
-      "catalog",
-      "den-10"
-    ],
-    "author": "NYLO",
-    "source": "https://nylo.us/products/10d-sheer-tights",
-    "origin": "publisher",
-    "license": "Фотография из указанной публикации; права принадлежат её автору.",
-    "licenseUrl": "https://nylo.us/products/10d-sheer-tights",
-    "width": 1200,
-    "height": 1800,
-    "alt": "Каталожная съёмка мужских прозрачных колготок NYLO 10D.",
-    "caption": "Каталожная съёмка мужских прозрачных колготок NYLO 10D. 10 DEN указано производителем для этой модели.",
-    "den": 10,
-    "denVerified": true,
-    "brand": "NYLO",
-    "model": "10D Sheer Tights",
-    "srcset": "assets/responsive/style-nylo10-black-320.webp 320w, assets/responsive/style-nylo10-black-640.webp 640w, assets/responsive/style-nylo10-black-960.webp 960w, assets/responsive/style-nylo10-black-1200.webp 1200w",
-    "responsive": [
-      {
-        "src": "assets/responsive/style-nylo10-black-320.webp",
-        "width": 320,
-        "bytes": 9806
-      },
-      {
-        "src": "assets/responsive/style-nylo10-black-640.webp",
-        "width": 640,
-        "bytes": 25830
-      },
-      {
-        "src": "assets/responsive/style-nylo10-black-960.webp",
-        "width": 960,
-        "bytes": 44756
-      },
-      {
-        "src": "assets/responsive/style-nylo10-black-1200.webp",
-        "width": 1200,
-        "bytes": 72862
-      }
-    ]
-  },
-  {
-    "id": "style-couple-city",
-    "image": "assets/style/style-couple-city.webp",
-    "thumbnail": "assets/style/style-couple-city-thumb.webp",
-    "title": "Вдвоём на городской прогулке",
-    "category": "couple",
-    "tags": [
-      "couple",
-      "outfit",
-      "together"
-    ],
-    "author": "Публичная подборка Pinterest",
-    "source": "https://www.pinterest.com/pin/nylon-couple--937382109924537953/",
-    "origin": "publisher",
-    "license": "Фотография из указанной публикации; права принадлежат её автору.",
-    "licenseUrl": "https://www.pinterest.com/pin/nylon-couple--937382109924537953/",
-    "width": 723,
-    "height": 1151,
-    "alt": "Парный образ: мужчина в куртке, шортах и прозрачных колготках рядом с женщиной в пальто.",
-    "caption": "Парный образ: мужчина в куртке, шортах и прозрачных колготках рядом с женщиной в пальто. Плотность и точная модель для этого кадра в источнике не указаны. Автор исходного кадра не установлен.",
-    "den": null,
-    "denVerified": false,
-    "brand": "",
-    "model": "",
-    "srcset": "assets/responsive/style-couple-city-320.webp 320w, assets/responsive/style-couple-city-640.webp 640w, assets/responsive/style-couple-city-723.webp 723w",
-    "responsive": [
-      {
-        "src": "assets/responsive/style-couple-city-320.webp",
-        "width": 320,
-        "bytes": 44254
-      },
-      {
-        "src": "assets/responsive/style-couple-city-640.webp",
-        "width": 640,
-        "bytes": 105708
-      },
-      {
-        "src": "assets/responsive/style-couple-city-723.webp",
-        "width": 723,
-        "bytes": 121006
-      }
-    ]
-  },
-  {
-    "id": "style-couple-cavallini",
-    "image": "assets/style/style-couple-cavallini.webp",
-    "thumbnail": "assets/style/style-couple-cavallini-thumb.webp",
-    "title": "Emilio Cavallini · рисунок для двоих",
-    "category": "couple",
-    "tags": [
-      "couple",
-      "outfit",
-      "together"
-    ],
-    "author": "Emilio Cavallini / Glamour",
-    "source": "https://www.glamour.com/story/apparently-mantyhose-are-total",
-    "origin": "publisher",
-    "license": "Фотография из указанной публикации; права принадлежат её автору.",
-    "licenseUrl": "https://www.glamour.com/story/apparently-mantyhose-are-total",
-    "width": 317,
-    "height": 515,
-    "alt": "Архивная съёмка Emilio Cavallini: мужчина и женщина в колготках с рисунком звёзд.",
-    "caption": "Архивная съёмка Emilio Cavallini: мужчина и женщина в колготках с рисунком звёзд. Плотность и точная модель для этого кадра в источнике не указаны.",
-    "den": null,
-    "denVerified": false,
-    "brand": "Emilio Cavallini",
-    "model": "",
-    "srcset": "assets/responsive/style-couple-cavallini-317.webp 317w",
-    "responsive": [
-      {
-        "src": "assets/responsive/style-couple-cavallini-317.webp",
-        "width": 317,
-        "bytes": 18986
-      }
-    ]
+    "srcset": "assets/style/style-better-tailoring-thumb.webp 480w, assets/style/style-better-tailoring.webp 1080w",
+    "outfitSlug": "blazer"
   },
   {
     "id": "outfit-street-leather",
@@ -622,7 +114,421 @@
         "bytes": 337814
       }
     ],
-    "srcset": "assets/responsive/outfit-street-leather-320.webp 320w, assets/responsive/outfit-street-leather-640.webp 640w, assets/responsive/outfit-street-leather-736.webp 736w"
+    "srcset": "assets/responsive/outfit-street-leather-320.webp 320w, assets/responsive/outfit-street-leather-640.webp 640w, assets/responsive/outfit-street-leather-736.webp 736w",
+    "outfitSlug": "city"
+  },
+  {
+    "id": "outfit-soft-knit",
+    "image": "assets/editorial/outfit-soft-knit.webp",
+    "title": "Светлый трикотаж и чёрный низ",
+    "category": "sheer",
+    "tags": [
+      "outfit"
+    ],
+    "author": "Подборка владельца ТОНКО",
+    "source": "sources.html#photography",
+    "license": "Изображение предоставлено владельцем проекта; автор и исходная публикация не установлены",
+    "licenseUrl": "sources.html#photography",
+    "width": 474,
+    "height": 842,
+    "origin": "user",
+    "alt": "Светлый джемпер, чёрная юбка, тонкие колготки и ботильоны в повседневном сочетании.",
+    "caption": "Светлый джемпер, чёрная юбка, тонкие колготки и ботильоны в повседневном сочетании. Бренд и параметры изделия по фотографии не определяются; автор и происхождение кадра пока не установлены.",
+    "responsive": [
+      {
+        "src": "assets/responsive/outfit-soft-knit-320.webp",
+        "width": 320,
+        "bytes": 15718
+      },
+      {
+        "src": "assets/responsive/outfit-soft-knit-474.webp",
+        "width": 474,
+        "bytes": 25010
+      }
+    ],
+    "srcset": "assets/responsive/outfit-soft-knit-320.webp 320w, assets/responsive/outfit-soft-knit-474.webp 474w",
+    "outfitSlug": "boots"
+  },
+  {
+    "id": "outfit-men-white",
+    "image": "assets/editorial/outfit-men-white.jpg",
+    "title": "Белый акцент с шортами",
+    "category": "men",
+    "tags": [
+      "outfit"
+    ],
+    "author": "Подборка владельца ТОНКО",
+    "source": "sources.html#photography",
+    "license": "Изображение предоставлено владельцем проекта; автор и исходная публикация не установлены",
+    "licenseUrl": "sources.html#photography",
+    "width": 441,
+    "height": 500,
+    "origin": "user",
+    "alt": "Мужской образ: рубашка в полоску, тёмные шорты, белые колготки и высокие кеды.",
+    "caption": "Мужской образ: рубашка в полоску, тёмные шорты, белые колготки и высокие кеды. Бренд и параметры изделия по фотографии не определяются; автор и происхождение кадра пока не установлены.",
+    "responsive": [
+      {
+        "src": "assets/responsive/outfit-men-white-320.webp",
+        "width": 320,
+        "bytes": 30616
+      },
+      {
+        "src": "assets/responsive/outfit-men-white-441.webp",
+        "width": 441,
+        "bytes": 62748
+      }
+    ],
+    "srcset": "assets/responsive/outfit-men-white-320.webp 320w, assets/responsive/outfit-men-white-441.webp 441w",
+    "outfitSlug": "white"
+  },
+  {
+    "id": "noq-lace",
+    "image": "assets/editorial/noq-lace.webp",
+    "title": "Чёрное кружево Secret",
+    "alt": "Кружевной рисунок на чёрных колготках NOQ Secret",
+    "caption": "Чёрное кружево Secret · официальная публикация NOQ by Knittex.",
+    "width": 1068,
+    "height": 1602,
+    "category": "pattern",
+    "author": "NOQ by Knittex",
+    "source": "https://noq.com.pl/produkt/rajstopy-damskie-secret-z-delikatnym-wzorem-kwiatow/",
+    "url": "https://noq.com.pl/app/uploads/2026/09/secren-nero-1-kopia-lbox-1068x1602-F7EEED.webp",
+    "license": "Авторские права правообладателя; свободная лицензия не заявлена",
+    "licenseUrl": "https://noq.com.pl/produkt/rajstopy-damskie-secret-z-delikatnym-wzorem-kwiatow/",
+    "responsive": [
+      {
+        "src": "assets/responsive/noq-lace-320.webp",
+        "width": 320,
+        "bytes": 20916
+      },
+      {
+        "src": "assets/responsive/noq-lace-640.webp",
+        "width": 640,
+        "bytes": 56032
+      },
+      {
+        "src": "assets/responsive/noq-lace-960.webp",
+        "width": 960,
+        "bytes": 95160
+      },
+      {
+        "src": "assets/responsive/noq-lace-1068.webp",
+        "width": 1068,
+        "bytes": 105728
+      }
+    ],
+    "srcset": "assets/responsive/noq-lace-320.webp 320w, assets/responsive/noq-lace-640.webp 640w, assets/responsive/noq-lace-960.webp 960w, assets/responsive/noq-lace-1068.webp 1068w",
+    "outfitSlug": "lace"
+  },
+  {
+    "id": "calzedonia-glitter",
+    "image": "assets/editorial/calzedonia-glitter.jpg",
+    "title": "Блеск как рисунок",
+    "alt": "Колготки Calzedonia Rainy Glitter из каталога марки",
+    "caption": "Блеск как рисунок · официальная публикация Calzedonia.",
+    "width": 1200,
+    "height": 1680,
+    "category": "pattern",
+    "author": "Calzedonia",
+    "source": "https://www.calzedonia.com/us/product/rainy_glitter_tights-MODC2258.html?dwvar_MODC2258_Z_COL_COLL=182F",
+    "url": "https://www.calzedonia.com/dw/image/v2/BJHW_PRD/on/demandware.static/-/Sites-CAL_EC_COM/default/dwb07c8880/images/MODC2258182F-M.jpg?sfrm=jpeg&sw=1200",
+    "license": "Авторские права правообладателя; свободная лицензия не заявлена",
+    "licenseUrl": "https://www.calzedonia.com/us/product/rainy_glitter_tights-MODC2258.html?dwvar_MODC2258_Z_COL_COLL=182F",
+    "responsive": [
+      {
+        "src": "assets/responsive/calzedonia-glitter-320.webp",
+        "width": 320,
+        "bytes": 12336
+      },
+      {
+        "src": "assets/responsive/calzedonia-glitter-640.webp",
+        "width": 640,
+        "bytes": 40548
+      },
+      {
+        "src": "assets/responsive/calzedonia-glitter-960.webp",
+        "width": 960,
+        "bytes": 85020
+      },
+      {
+        "src": "assets/responsive/calzedonia-glitter-1200.webp",
+        "width": 1200,
+        "bytes": 132440
+      }
+    ],
+    "srcset": "assets/responsive/calzedonia-glitter-320.webp 320w, assets/responsive/calzedonia-glitter-640.webp 640w, assets/responsive/calzedonia-glitter-960.webp 960w, assets/responsive/calzedonia-glitter-1200.webp 1200w",
+    "outfitSlug": "shine"
+  },
+  {
+    "id": "swedish-rib",
+    "url": "https://swedishstockings.com/cdn/shop/files/hero-desktop-diana-ribbed-wool-tights-grey-melange-swedish-stockings-1.jpg?v=1793364154",
+    "source": "https://swedishstockings.com/pages/about-us",
+    "author": "Swedish Stockings",
+    "title": "Diana · шерсть в рубчик",
+    "category": "pattern",
+    "image": "assets/editorial/swedish-rib.jpg",
+    "width": 2880,
+    "height": 1620,
+    "license": "Материал правообладателя",
+    "licenseUrl": "https://swedishstockings.com/pages/about-us",
+    "alt": "Diana · шерсть в рубчик",
+    "caption": "Diana · шерсть в рубчик. Фотография из указанной публикации Swedish Stockings.",
+    "responsive": [
+      {
+        "src": "assets/responsive/swedish-rib-320.webp",
+        "width": 320,
+        "bytes": 6904
+      },
+      {
+        "src": "assets/responsive/swedish-rib-640.webp",
+        "width": 640,
+        "bytes": 29550
+      },
+      {
+        "src": "assets/responsive/swedish-rib-960.webp",
+        "width": 960,
+        "bytes": 84010
+      },
+      {
+        "src": "assets/responsive/swedish-rib-1440.webp",
+        "width": 1440,
+        "bytes": 215434
+      }
+    ],
+    "srcset": "assets/responsive/swedish-rib-320.webp 320w, assets/responsive/swedish-rib-640.webp 640w, assets/responsive/swedish-rib-960.webp 960w, assets/responsive/swedish-rib-1440.webp 1440w",
+    "outfitSlug": "red"
+  },
+  {
+    "id": "noq-cocoa",
+    "image": "assets/editorial/noq-cocoa.webp",
+    "title": "Кружево в шоколадном оттенке",
+    "alt": "Коричневые колготки NOQ Secret с цветочным узором",
+    "caption": "Кружево в шоколадном оттенке · официальная публикация NOQ by Knittex.",
+    "width": 1068,
+    "height": 1602,
+    "category": "pattern",
+    "author": "NOQ by Knittex",
+    "source": "https://noq.com.pl/produkt/rajstopy-damskie-secret-z-delikatnym-wzorem-kwiatow/",
+    "url": "https://noq.com.pl/app/uploads/2026/09/rajstopy-noq-by-knittex-secret-wzorzyste-bronzo-brown-30-den-koronkowy-wzor-motyw-kwiatowy-lbox-1068x1602-F7EEED.webp",
+    "license": "Авторские права правообладателя; свободная лицензия не заявлена",
+    "licenseUrl": "https://noq.com.pl/produkt/rajstopy-damskie-secret-z-delikatnym-wzorem-kwiatow/",
+    "responsive": [
+      {
+        "src": "assets/responsive/noq-cocoa-320.webp",
+        "width": 320,
+        "bytes": 24442
+      },
+      {
+        "src": "assets/responsive/noq-cocoa-640.webp",
+        "width": 640,
+        "bytes": 73814
+      },
+      {
+        "src": "assets/responsive/noq-cocoa-960.webp",
+        "width": 960,
+        "bytes": 126194
+      },
+      {
+        "src": "assets/responsive/noq-cocoa-1068.webp",
+        "width": 1068,
+        "bytes": 143438
+      }
+    ],
+    "srcset": "assets/responsive/noq-cocoa-320.webp 320w, assets/responsive/noq-cocoa-640.webp 640w, assets/responsive/noq-cocoa-960.webp 960w, assets/responsive/noq-cocoa-1068.webp 1068w",
+    "outfitSlug": "cocoa"
+  },
+  {
+    "id": "adrian-city",
+    "image": "assets/editorial/adrian-city.png",
+    "title": "Пиджак, рубашка и геометрический рисунок",
+    "category": "men",
+    "author": "Adrian / Activskin",
+    "source": "https://www.activskin.com/adrian-grating-opaque-fashion-tights-for-men/",
+    "url": "https://cdn2.bigcommerce.com/server1700/a2d18/products/163/images/636/Adrian-Grating-tights-for-men-mantyhose-f1__69333.1481034595.1280.1280.png?c=2",
+    "license": "Материал правообладателя; свободная лицензия не заявлена",
+    "licenseUrl": "https://www.activskin.com/adrian-grating-opaque-fashion-tights-for-men/",
+    "width": 853,
+    "height": 1280,
+    "alt": "Пиджак, рубашка и геометрический рисунок",
+    "caption": "Пиджак, рубашка и геометрический рисунок. Каталожная фотография Adrian из публикации Activskin.",
+    "responsive": [
+      {
+        "src": "assets/responsive/adrian-city-320.webp",
+        "width": 320,
+        "bytes": 10246
+      },
+      {
+        "src": "assets/responsive/adrian-city-640.webp",
+        "width": 640,
+        "bytes": 24502
+      },
+      {
+        "src": "assets/responsive/adrian-city-853.webp",
+        "width": 853,
+        "bytes": 36692
+      }
+    ],
+    "srcset": "assets/responsive/adrian-city-320.webp 320w, assets/responsive/adrian-city-640.webp 640w, assets/responsive/adrian-city-853.webp 853w",
+    "outfitSlug": "argyle"
+  },
+  {
+    "id": "adrian-weekend",
+    "image": "assets/editorial/adrian-weekend.png",
+    "title": "Трикотаж, пиджак и джинсовые шорты",
+    "category": "men",
+    "author": "Adrian / Activskin",
+    "source": "https://www.activskin.com/adrian-grating-opaque-fashion-tights-for-men/",
+    "url": "https://cdn1.bigcommerce.com/server1700/a2d18/product_images/uploaded_images/buy-adrian-grating-patterned-tigths-for-men-at-activskin.com-f2.png",
+    "license": "Материал правообладателя; свободная лицензия не заявлена",
+    "licenseUrl": "https://www.activskin.com/adrian-grating-opaque-fashion-tights-for-men/",
+    "width": 600,
+    "height": 1147,
+    "alt": "Трикотаж, пиджак и джинсовые шорты",
+    "caption": "Трикотаж, пиджак и джинсовые шорты. Каталожная фотография Adrian из публикации Activskin.",
+    "responsive": [
+      {
+        "src": "assets/responsive/adrian-weekend-320.webp",
+        "width": 320,
+        "bytes": 24098
+      },
+      {
+        "src": "assets/responsive/adrian-weekend-600.webp",
+        "width": 600,
+        "bytes": 70860
+      }
+    ],
+    "srcset": "assets/responsive/adrian-weekend-320.webp 320w, assets/responsive/adrian-weekend-600.webp 600w",
+    "outfitSlug": "duet"
+  },
+  {
+    "id": "style-nylo-jacket",
+    "image": "assets/style/style-nylo-jacket.webp",
+    "thumbnail": "assets/style/style-nylo-jacket-thumb.webp",
+    "title": "Чёрный жакет и прозрачный слой",
+    "category": "men",
+    "tags": [
+      "men",
+      "sheer",
+      "outfit"
+    ],
+    "author": "NYLO",
+    "source": "https://nylo.us/",
+    "origin": "publisher",
+    "license": "Фотография из указанной публикации; права принадлежат её автору.",
+    "licenseUrl": "https://nylo.us/",
+    "width": 1600,
+    "height": 1066,
+    "alt": "Студийная съёмка NYLO: чёрный жакет и прозрачные колготки.",
+    "caption": "Студийная съёмка NYLO: чёрный жакет и прозрачные колготки. Плотность и точная модель для этого кадра в источнике не указаны.",
+    "den": null,
+    "denVerified": false,
+    "brand": "NYLO",
+    "model": "",
+    "srcset": "assets/style/style-nylo-jacket-thumb.webp 480w, assets/style/style-nylo-jacket.webp 1600w"
+  },
+  {
+    "id": "style-nylo-knit",
+    "image": "assets/style/style-nylo-knit.webp",
+    "thumbnail": "assets/style/style-nylo-knit-thumb.webp",
+    "title": "Чёрный трикотаж в студии",
+    "category": "men",
+    "tags": [
+      "men",
+      "sheer",
+      "outfit"
+    ],
+    "author": "NYLO",
+    "source": "https://nylo.us/",
+    "origin": "publisher",
+    "license": "Фотография из указанной публикации; права принадлежат её автору.",
+    "licenseUrl": "https://nylo.us/",
+    "width": 1600,
+    "height": 1066,
+    "alt": "Мужской студийный образ с чёрным трикотажем и прозрачными колготками.",
+    "caption": "Мужской студийный образ с чёрным трикотажем и прозрачными колготками. Плотность и точная модель для этого кадра в источнике не указаны.",
+    "den": null,
+    "denVerified": false,
+    "brand": "NYLO",
+    "model": "",
+    "srcset": "assets/style/style-nylo-knit-thumb.webp 480w, assets/style/style-nylo-knit.webp 1600w"
+  },
+  {
+    "id": "style-nylo-white-shirt",
+    "image": "assets/style/style-nylo-white-shirt.webp",
+    "thumbnail": "assets/style/style-nylo-white-shirt-thumb.webp",
+    "title": "Белая рубашка и тёплый оттенок",
+    "category": "men",
+    "tags": [
+      "men",
+      "sheer",
+      "outfit"
+    ],
+    "author": "NYLO",
+    "source": "https://nylo.us/",
+    "origin": "publisher",
+    "license": "Фотография из указанной публикации; права принадлежат её автору.",
+    "licenseUrl": "https://nylo.us/",
+    "width": 1600,
+    "height": 1066,
+    "alt": "Студийная съёмка NYLO: белая рубашка и прозрачные колготки тёплого оттенка.",
+    "caption": "Студийная съёмка NYLO: белая рубашка и прозрачные колготки тёплого оттенка. Плотность и точная модель для этого кадра в источнике не указаны.",
+    "den": null,
+    "denVerified": false,
+    "brand": "NYLO",
+    "model": "",
+    "srcset": "assets/style/style-nylo-white-shirt-thumb.webp 480w, assets/style/style-nylo-white-shirt.webp 1600w"
+  },
+  {
+    "id": "style-couple-city",
+    "image": "assets/style/style-couple-city.webp",
+    "thumbnail": "assets/style/style-couple-city-thumb.webp",
+    "title": "Вдвоём на городской прогулке",
+    "category": "couple",
+    "tags": [
+      "couple",
+      "outfit",
+      "together"
+    ],
+    "author": "Публичная подборка Pinterest",
+    "source": "https://www.pinterest.com/pin/nylon-couple--937382109924537953/",
+    "origin": "publisher",
+    "license": "Фотография из указанной публикации; права принадлежат её автору.",
+    "licenseUrl": "https://www.pinterest.com/pin/nylon-couple--937382109924537953/",
+    "width": 723,
+    "height": 1151,
+    "alt": "Парный образ: мужчина в куртке, шортах и прозрачных колготках рядом с женщиной в пальто.",
+    "caption": "Парный образ: мужчина в куртке, шортах и прозрачных колготках рядом с женщиной в пальто. Плотность и точная модель для этого кадра в источнике не указаны. Автор исходного кадра не установлен.",
+    "den": null,
+    "denVerified": false,
+    "brand": "",
+    "model": "",
+    "srcset": "assets/style/style-couple-city-thumb.webp 408w, assets/style/style-couple-city.webp 723w"
+  },
+  {
+    "id": "style-couple-cavallini",
+    "image": "assets/style/style-couple-cavallini.webp",
+    "thumbnail": "assets/style/style-couple-cavallini-thumb.webp",
+    "title": "Emilio Cavallini · рисунок для двоих",
+    "category": "couple",
+    "tags": [
+      "couple",
+      "outfit",
+      "together"
+    ],
+    "author": "Emilio Cavallini / Glamour",
+    "source": "https://www.glamour.com/story/apparently-mantyhose-are-total",
+    "origin": "publisher",
+    "license": "Фотография из указанной публикации; права принадлежат её автору.",
+    "licenseUrl": "https://www.glamour.com/story/apparently-mantyhose-are-total",
+    "width": 317,
+    "height": 515,
+    "alt": "Архивная съёмка Emilio Cavallini: мужчина и женщина в колготках с рисунком звёзд.",
+    "caption": "Архивная съёмка Emilio Cavallini: мужчина и женщина в колготках с рисунком звёзд. Плотность и точная модель для этого кадра в источнике не указаны.",
+    "den": null,
+    "denVerified": false,
+    "brand": "Emilio Cavallini",
+    "model": "",
+    "srcset": "assets/style/style-couple-cavallini-thumb.webp 317w, assets/style/style-couple-cavallini.webp 317w"
   },
   {
     "id": "outfit-city-heels",
@@ -731,68 +637,6 @@
       }
     ],
     "srcset": "assets/responsive/outfit-pattern-walk-320.webp 320w, assets/responsive/outfit-pattern-walk-474.webp 474w"
-  },
-  {
-    "id": "outfit-soft-knit",
-    "image": "assets/editorial/outfit-soft-knit.webp",
-    "title": "Светлый трикотаж и чёрный низ",
-    "category": "sheer",
-    "tags": [
-      "outfit"
-    ],
-    "author": "Подборка владельца ТОНКО",
-    "source": "sources.html#photography",
-    "license": "Изображение предоставлено владельцем проекта; автор и исходная публикация не установлены",
-    "licenseUrl": "sources.html#photography",
-    "width": 474,
-    "height": 842,
-    "origin": "user",
-    "alt": "Светлый джемпер, чёрная юбка, тонкие колготки и ботильоны в повседневном сочетании.",
-    "caption": "Светлый джемпер, чёрная юбка, тонкие колготки и ботильоны в повседневном сочетании. Бренд и параметры изделия по фотографии не определяются; автор и происхождение кадра пока не установлены.",
-    "responsive": [
-      {
-        "src": "assets/responsive/outfit-soft-knit-320.webp",
-        "width": 320,
-        "bytes": 15718
-      },
-      {
-        "src": "assets/responsive/outfit-soft-knit-474.webp",
-        "width": 474,
-        "bytes": 25010
-      }
-    ],
-    "srcset": "assets/responsive/outfit-soft-knit-320.webp 320w, assets/responsive/outfit-soft-knit-474.webp 474w"
-  },
-  {
-    "id": "outfit-men-white",
-    "image": "assets/editorial/outfit-men-white.jpg",
-    "title": "Белый акцент с шортами",
-    "category": "men",
-    "tags": [
-      "outfit"
-    ],
-    "author": "Подборка владельца ТОНКО",
-    "source": "sources.html#photography",
-    "license": "Изображение предоставлено владельцем проекта; автор и исходная публикация не установлены",
-    "licenseUrl": "sources.html#photography",
-    "width": 441,
-    "height": 500,
-    "origin": "user",
-    "alt": "Мужской образ: рубашка в полоску, тёмные шорты, белые колготки и высокие кеды.",
-    "caption": "Мужской образ: рубашка в полоску, тёмные шорты, белые колготки и высокие кеды. Бренд и параметры изделия по фотографии не определяются; автор и происхождение кадра пока не установлены.",
-    "responsive": [
-      {
-        "src": "assets/responsive/outfit-men-white-320.webp",
-        "width": 320,
-        "bytes": 30616
-      },
-      {
-        "src": "assets/responsive/outfit-men-white-441.webp",
-        "width": 441,
-        "bytes": 62748
-      }
-    ],
-    "srcset": "assets/responsive/outfit-men-white-320.webp 320w, assets/responsive/outfit-men-white-441.webp 441w"
   },
   {
     "id": "outfit-men-plaid",
@@ -1153,82 +997,6 @@
     "srcset": "assets/responsive/tezenis-320.webp 320w, assets/responsive/tezenis-640.webp 640w, assets/responsive/tezenis-960.webp 960w, assets/responsive/tezenis-1440.webp 1440w"
   },
   {
-    "id": "noq-lace",
-    "image": "assets/editorial/noq-lace.webp",
-    "title": "Чёрное кружево Secret",
-    "alt": "Кружевной рисунок на чёрных колготках NOQ Secret",
-    "caption": "Чёрное кружево Secret · официальная публикация NOQ by Knittex.",
-    "width": 1068,
-    "height": 1602,
-    "category": "pattern",
-    "author": "NOQ by Knittex",
-    "source": "https://noq.com.pl/produkt/rajstopy-damskie-secret-z-delikatnym-wzorem-kwiatow/",
-    "url": "https://noq.com.pl/app/uploads/2026/09/secren-nero-1-kopia-lbox-1068x1602-F7EEED.webp",
-    "license": "Авторские права правообладателя; свободная лицензия не заявлена",
-    "licenseUrl": "https://noq.com.pl/produkt/rajstopy-damskie-secret-z-delikatnym-wzorem-kwiatow/",
-    "responsive": [
-      {
-        "src": "assets/responsive/noq-lace-320.webp",
-        "width": 320,
-        "bytes": 20916
-      },
-      {
-        "src": "assets/responsive/noq-lace-640.webp",
-        "width": 640,
-        "bytes": 56032
-      },
-      {
-        "src": "assets/responsive/noq-lace-960.webp",
-        "width": 960,
-        "bytes": 95160
-      },
-      {
-        "src": "assets/responsive/noq-lace-1068.webp",
-        "width": 1068,
-        "bytes": 105728
-      }
-    ],
-    "srcset": "assets/responsive/noq-lace-320.webp 320w, assets/responsive/noq-lace-640.webp 640w, assets/responsive/noq-lace-960.webp 960w, assets/responsive/noq-lace-1068.webp 1068w"
-  },
-  {
-    "id": "calzedonia-glitter",
-    "image": "assets/editorial/calzedonia-glitter.jpg",
-    "title": "Блеск как рисунок",
-    "alt": "Колготки Calzedonia Rainy Glitter из каталога марки",
-    "caption": "Блеск как рисунок · официальная публикация Calzedonia.",
-    "width": 1200,
-    "height": 1680,
-    "category": "pattern",
-    "author": "Calzedonia",
-    "source": "https://www.calzedonia.com/us/product/rainy_glitter_tights-MODC2258.html?dwvar_MODC2258_Z_COL_COLL=182F",
-    "url": "https://www.calzedonia.com/dw/image/v2/BJHW_PRD/on/demandware.static/-/Sites-CAL_EC_COM/default/dwb07c8880/images/MODC2258182F-M.jpg?sfrm=jpeg&sw=1200",
-    "license": "Авторские права правообладателя; свободная лицензия не заявлена",
-    "licenseUrl": "https://www.calzedonia.com/us/product/rainy_glitter_tights-MODC2258.html?dwvar_MODC2258_Z_COL_COLL=182F",
-    "responsive": [
-      {
-        "src": "assets/responsive/calzedonia-glitter-320.webp",
-        "width": 320,
-        "bytes": 12336
-      },
-      {
-        "src": "assets/responsive/calzedonia-glitter-640.webp",
-        "width": 640,
-        "bytes": 40548
-      },
-      {
-        "src": "assets/responsive/calzedonia-glitter-960.webp",
-        "width": 960,
-        "bytes": 85020
-      },
-      {
-        "src": "assets/responsive/calzedonia-glitter-1200.webp",
-        "width": 1200,
-        "bytes": 132440
-      }
-    ],
-    "srcset": "assets/responsive/calzedonia-glitter-320.webp 320w, assets/responsive/calzedonia-glitter-640.webp 640w, assets/responsive/calzedonia-glitter-960.webp 960w, assets/responsive/calzedonia-glitter-1200.webp 1200w"
-  },
-  {
     "id": "cdr-gloss",
     "image": "assets/editorial/cdr-gloss.jpg",
     "title": "Свет на тонком полотне",
@@ -1425,44 +1193,6 @@
       }
     ],
     "srcset": "assets/responsive/tummy-320.webp 320w, assets/responsive/tummy-640.webp 640w, assets/responsive/tummy-960.webp 960w, assets/responsive/tummy-1038.webp 1038w"
-  },
-  {
-    "id": "swedish-rib",
-    "url": "https://swedishstockings.com/cdn/shop/files/hero-desktop-diana-ribbed-wool-tights-grey-melange-swedish-stockings-1.jpg?v=1793364154",
-    "source": "https://swedishstockings.com/pages/about-us",
-    "author": "Swedish Stockings",
-    "title": "Diana · шерсть в рубчик",
-    "category": "pattern",
-    "image": "assets/editorial/swedish-rib.jpg",
-    "width": 2880,
-    "height": 1620,
-    "license": "Материал правообладателя",
-    "licenseUrl": "https://swedishstockings.com/pages/about-us",
-    "alt": "Diana · шерсть в рубчик",
-    "caption": "Diana · шерсть в рубчик. Фотография из указанной публикации Swedish Stockings.",
-    "responsive": [
-      {
-        "src": "assets/responsive/swedish-rib-320.webp",
-        "width": 320,
-        "bytes": 6904
-      },
-      {
-        "src": "assets/responsive/swedish-rib-640.webp",
-        "width": 640,
-        "bytes": 29550
-      },
-      {
-        "src": "assets/responsive/swedish-rib-960.webp",
-        "width": 960,
-        "bytes": 84010
-      },
-      {
-        "src": "assets/responsive/swedish-rib-1440.webp",
-        "width": 1440,
-        "bytes": 215434
-      }
-    ],
-    "srcset": "assets/responsive/swedish-rib-320.webp 320w, assets/responsive/swedish-rib-640.webp 640w, assets/responsive/swedish-rib-960.webp 960w, assets/responsive/swedish-rib-1440.webp 1440w"
   },
   {
     "id": "wolford-5",
@@ -2414,44 +2144,6 @@
     "srcset": "assets/responsive/golden-lady-studio-320.webp 320w, assets/responsive/golden-lady-studio-640.webp 640w, assets/responsive/golden-lady-studio-960.webp 960w, assets/responsive/golden-lady-studio-1400.webp 1400w"
   },
   {
-    "id": "noq-cocoa",
-    "image": "assets/editorial/noq-cocoa.webp",
-    "title": "Кружево в шоколадном оттенке",
-    "alt": "Коричневые колготки NOQ Secret с цветочным узором",
-    "caption": "Кружево в шоколадном оттенке · официальная публикация NOQ by Knittex.",
-    "width": 1068,
-    "height": 1602,
-    "category": "pattern",
-    "author": "NOQ by Knittex",
-    "source": "https://noq.com.pl/produkt/rajstopy-damskie-secret-z-delikatnym-wzorem-kwiatow/",
-    "url": "https://noq.com.pl/app/uploads/2026/09/rajstopy-noq-by-knittex-secret-wzorzyste-bronzo-brown-30-den-koronkowy-wzor-motyw-kwiatowy-lbox-1068x1602-F7EEED.webp",
-    "license": "Авторские права правообладателя; свободная лицензия не заявлена",
-    "licenseUrl": "https://noq.com.pl/produkt/rajstopy-damskie-secret-z-delikatnym-wzorem-kwiatow/",
-    "responsive": [
-      {
-        "src": "assets/responsive/noq-cocoa-320.webp",
-        "width": 320,
-        "bytes": 24442
-      },
-      {
-        "src": "assets/responsive/noq-cocoa-640.webp",
-        "width": 640,
-        "bytes": 73814
-      },
-      {
-        "src": "assets/responsive/noq-cocoa-960.webp",
-        "width": 960,
-        "bytes": 126194
-      },
-      {
-        "src": "assets/responsive/noq-cocoa-1068.webp",
-        "width": 1068,
-        "bytes": 143438
-      }
-    ],
-    "srcset": "assets/responsive/noq-cocoa-320.webp 320w, assets/responsive/noq-cocoa-640.webp 640w, assets/responsive/noq-cocoa-960.webp 960w, assets/responsive/noq-cocoa-1068.webp 1068w"
-  },
-  {
     "id": "omsa-studio",
     "image": "assets/editorial/omsa-studio.jpg",
     "title": "OMSA. Каталожный образ",
@@ -2632,39 +2324,6 @@
     "srcset": "assets/responsive/cdr-gemini-320.webp 320w, assets/responsive/cdr-gemini-640.webp 640w, assets/responsive/cdr-gemini-880.webp 880w"
   },
   {
-    "id": "adrian-city",
-    "image": "assets/editorial/adrian-city.png",
-    "title": "Пиджак, рубашка и геометрический рисунок",
-    "category": "men",
-    "author": "Adrian / Activskin",
-    "source": "https://www.activskin.com/adrian-grating-opaque-fashion-tights-for-men/",
-    "url": "https://cdn2.bigcommerce.com/server1700/a2d18/products/163/images/636/Adrian-Grating-tights-for-men-mantyhose-f1__69333.1481034595.1280.1280.png?c=2",
-    "license": "Материал правообладателя; свободная лицензия не заявлена",
-    "licenseUrl": "https://www.activskin.com/adrian-grating-opaque-fashion-tights-for-men/",
-    "width": 853,
-    "height": 1280,
-    "alt": "Пиджак, рубашка и геометрический рисунок",
-    "caption": "Пиджак, рубашка и геометрический рисунок. Каталожная фотография Adrian из публикации Activskin.",
-    "responsive": [
-      {
-        "src": "assets/responsive/adrian-city-320.webp",
-        "width": 320,
-        "bytes": 10246
-      },
-      {
-        "src": "assets/responsive/adrian-city-640.webp",
-        "width": 640,
-        "bytes": 24502
-      },
-      {
-        "src": "assets/responsive/adrian-city-853.webp",
-        "width": 853,
-        "bytes": 36692
-      }
-    ],
-    "srcset": "assets/responsive/adrian-city-320.webp 320w, assets/responsive/adrian-city-640.webp 640w, assets/responsive/adrian-city-853.webp 853w"
-  },
-  {
     "id": "adrian-pattern",
     "image": "assets/editorial/adrian-pattern.png",
     "title": "Шорты, лоферы и рисунок Grating",
@@ -2698,37 +2357,9 @@
     "srcset": "assets/responsive/adrian-pattern-320.webp 320w, assets/responsive/adrian-pattern-640.webp 640w, assets/responsive/adrian-pattern-853.webp 853w"
   },
   {
-    "id": "adrian-weekend",
-    "image": "assets/editorial/adrian-weekend.png",
-    "title": "Трикотаж, пиджак и джинсовые шорты",
-    "category": "men",
-    "author": "Adrian / Activskin",
-    "source": "https://www.activskin.com/adrian-grating-opaque-fashion-tights-for-men/",
-    "url": "https://cdn1.bigcommerce.com/server1700/a2d18/product_images/uploaded_images/buy-adrian-grating-patterned-tigths-for-men-at-activskin.com-f2.png",
-    "license": "Материал правообладателя; свободная лицензия не заявлена",
-    "licenseUrl": "https://www.activskin.com/adrian-grating-opaque-fashion-tights-for-men/",
-    "width": 600,
-    "height": 1147,
-    "alt": "Трикотаж, пиджак и джинсовые шорты",
-    "caption": "Трикотаж, пиджак и джинсовые шорты. Каталожная фотография Adrian из публикации Activskin.",
-    "responsive": [
-      {
-        "src": "assets/responsive/adrian-weekend-320.webp",
-        "width": 320,
-        "bytes": 24098
-      },
-      {
-        "src": "assets/responsive/adrian-weekend-600.webp",
-        "width": 600,
-        "bytes": 70860
-      }
-    ],
-    "srcset": "assets/responsive/adrian-weekend-320.webp 320w, assets/responsive/adrian-weekend-600.webp 600w"
-  },
-  {
     "id": "auto-cd5e7f6fb43d88fe",
     "image": "assets/updates/auto-cd5e7f6fb43d88fe.webp",
-    "title": "Dialogues with Sümeyya Donmez",
+    "title": "Диалог с Сюмейей Дёнмез",
     "category": "collection",
     "author": "Swedish Stockings",
     "source": "https://swedishstockings.com/blogs/journal/dialogues-with-sumeyya-donmez",
@@ -2737,8 +2368,8 @@
     "width": 1600,
     "height": 900,
     "origin": "feed",
-    "alt": "Иллюстрация Swedish Stockings: Dialogues with Sümeyya Donmez",
-    "caption": "Из публикации Swedish Stockings. Dialogues with Sümeyya Donmez",
+    "alt": "Детали прозрачного сценического костюма с кристаллами. Слева видна фигура в движении, справа можно рассмотреть отделку вблизи.",
+    "caption": "Детали прозрачного сценического костюма с кристаллами. Слева видна фигура в движении, справа можно рассмотреть отделку вблизи.",
     "addedAt": "2026-11-25T21:04:51Z",
     "publishedAt": "2026-11-19T13:03:51Z",
     "contentHash": "d08a3fb62e0acb53d1bf9f1bc7beecb7f88e3bfa031a794d1205da5f6098040e",
@@ -2770,7 +2401,7 @@
   {
     "id": "auto-088e14598963e8f4",
     "image": "assets/updates/auto-088e14598963e8f4.webp",
-    "title": "Podkolanówki na pierwszym planie",
+    "title": "Гольфы в центре внимания",
     "category": "collection",
     "author": "Gabriella",
     "source": "https://www.gabriella.pl/blogs/gabriella/podkolanowki-na-pierwszym-planie",
@@ -2779,8 +2410,8 @@
     "width": 960,
     "height": 640,
     "origin": "feed",
-    "alt": "Иллюстрация Gabriella: Podkolanówki na pierwszym planie",
-    "caption": "Из публикации Gabriella. Podkolanówki na pierwszym planie",
+    "alt": "Леопардовый принт и тёмные гольфы в интерьере с деревянными панелями. Чёрная обувь продолжает линию гольфа.",
+    "caption": "Леопардовый принт и тёмные гольфы в интерьере с деревянными панелями. Чёрная обувь продолжает линию гольфа.",
     "addedAt": "2026-11-25T21:04:51Z",
     "publishedAt": "2026-10-12T11:32:21Z",
     "contentHash": "8deda83c5d01600a2c819007feb418a115842741dfbd7ac56b94b57f4727b701",
@@ -2807,7 +2438,7 @@
   {
     "id": "auto-2b477982eaf46a2c",
     "image": "assets/updates/auto-2b477982eaf46a2c.webp",
-    "title": "Kolorowe rajstopy na jesień i zimę 2026/27",
+    "title": "Цветные колготки осенью и зимой",
     "category": "collection",
     "author": "Gabriella",
     "source": "https://www.gabriella.pl/blogs/gabriella/kolorowe-rajstopy-na-jesien-i-zime-2026-27",
@@ -2816,8 +2447,8 @@
     "width": 960,
     "height": 640,
     "origin": "feed",
-    "alt": "Иллюстрация Gabriella: Kolorowe rajstopy na jesień i zimę 2026/27",
-    "caption": "Из публикации Gabriella. Kolorowe rajstopy na jesień i zimę 2026/27",
+    "alt": "Розовый с головы до ног. На фоне стен и ковра особенно заметен контраст с тёмной полосой колготок.",
+    "caption": "Розовый с головы до ног. На фоне стен и ковра особенно заметен контраст с тёмной полосой колготок.",
     "addedAt": "2026-11-25T21:04:51Z",
     "publishedAt": "2026-10-12T11:00:59Z",
     "contentHash": "fa8d50685efa3dfbac2333653aabaf7e0f8d3b6ee6f5007ceb6e63185a78ed66",
@@ -2844,7 +2475,7 @@
   {
     "id": "auto-191d11411e207d23",
     "image": "assets/updates/auto-191d11411e207d23.webp",
-    "title": "Dressing Loud. Gabriella wchodzi w sezon FW 2026/27 głośno",
+    "title": "Dressing Loud. Осень и зима 2026",
     "category": "collection",
     "author": "Gabriella",
     "source": "https://www.gabriella.pl/blogs/gabriella/dressing-loud-gabriella-wchodzi-w-sezon-fw-2026-27-glosno",
@@ -2853,8 +2484,8 @@
     "width": 960,
     "height": 640,
     "origin": "feed",
-    "alt": "Иллюстрация Gabriella: Dressing Loud. Gabriella wchodzi w sezon FW 2026/27 głośno",
-    "caption": "Из публикации Gabriella. Dressing Loud. Gabriella wchodzi w sezon FW 2026/27 głośno",
+    "alt": "Светлый верх, тёмная юбка и тонкие колготки в интерьере с креслом. Видно, как меняется прозрачность на согнутой ноге.",
+    "caption": "Светлый верх, тёмная юбка и тонкие колготки в интерьере с креслом. Видно, как меняется прозрачность на согнутой ноге.",
     "addedAt": "2026-11-25T21:04:51Z",
     "publishedAt": "2026-10-12T02:04:00Z",
     "contentHash": "92b309aec201c8c7f5d16b83b00431d1f4232caa8721ceb59380333897f455dd",
@@ -2881,7 +2512,7 @@
   {
     "id": "auto-656fd5b35ce49c63",
     "image": "assets/updates/auto-656fd5b35ce49c63.webp",
-    "title": "Moda na bordowe rajstopy",
+    "title": "С чем сочетать бордовый",
     "category": "collection",
     "author": "Gabriella",
     "source": "https://www.gabriella.pl/blogs/gabriella/moda-na-bordowe-rajstopy",
@@ -2890,8 +2521,8 @@
     "width": 960,
     "height": 640,
     "origin": "feed",
-    "alt": "Иллюстрация Gabriella: Moda na bordowe rajstopy",
-    "caption": "Из публикации Gabriella. Moda na bordowe rajstopy",
+    "alt": "Серый жакет и винный оттенок колготок на фоне красного автомобиля. Два близких тона подчёркивают разницу фактур.",
+    "caption": "Серый жакет и винный оттенок колготок на фоне красного автомобиля. Два близких тона подчёркивают разницу фактур.",
     "addedAt": "2026-11-25T21:04:51Z",
     "publishedAt": "2026-09-22T12:19:12Z",
     "contentHash": "2108c07d9fcf26a9351633ca56b1a61404edec64dab9f81b511768aa753b4200",
@@ -2918,7 +2549,7 @@
   {
     "id": "auto-d4e8e16255104b16",
     "image": "assets/updates/auto-d4e8e16255104b16.webp",
-    "title": "Introducing a New Era – Explore the new collection and packaging",
+    "title": "Новый взгляд на коллекцию",
     "category": "collection",
     "author": "Swedish Stockings",
     "source": "https://swedishstockings.com/blogs/journal/introducing-a-new-era",
@@ -2927,8 +2558,8 @@
     "width": 1600,
     "height": 900,
     "origin": "feed",
-    "alt": "Иллюстрация Swedish Stockings: Introducing a New Era – Explore the new collection and packaging",
-    "caption": "Из публикации Swedish Stockings. Introducing a New Era – Explore the new collection and packaging",
+    "alt": "Голубые ромбы на сером фоне рядом с тонкой чёрной парой. В обоих комплектах объёмный трикотаж оставляет ноги открытыми.",
+    "caption": "Голубые ромбы на сером фоне рядом с тонкой чёрной парой. В обоих комплектах объёмный трикотаж оставляет ноги открытыми.",
     "addedAt": "2026-11-25T21:04:51Z",
     "publishedAt": "2026-08-13T14:44:00Z",
     "contentHash": "affa3192496a51f682c4c76dea5022b863c1b92390bdfeabb7fd0642b25b4867",
@@ -2960,7 +2591,7 @@
   {
     "id": "auto-cafab334c6b39ce1",
     "image": "assets/updates/auto-cafab334c6b39ce1.webp",
-    "title": "Every Detail SS2026 – Kolekcja, w której detal tworzy całą stylizację",
+    "title": "Every Detail. Весна и лето 2026",
     "category": "collection",
     "author": "Gabriella",
     "source": "https://www.gabriella.pl/blogs/gabriella/every-detail-ss2026-kolekcja-w-ktorej-detal-tworzy-cala-stylizacje",
@@ -2969,8 +2600,8 @@
     "width": 960,
     "height": 640,
     "origin": "feed",
-    "alt": "Иллюстрация Gabriella: Every Detail SS2026 – Kolekcja, w której detal tworzy całą stylizację",
-    "caption": "Из публикации Gabriella. Every Detail SS2026 – Kolekcja, w której detal tworzy całą stylizację",
+    "alt": "Два образа в розовой студии. Обратите внимание на светлые носки, линию обуви и открытые щиколотки.",
+    "caption": "Два образа в розовой студии. Обратите внимание на светлые носки, линию обуви и открытые щиколотки.",
     "addedAt": "2026-11-25T21:04:51Z",
     "publishedAt": "2026-07-31T08:14:00Z",
     "contentHash": "b9f261a6cc5ec82daf2f5e65709d189f266e21a9ae0e51fc84b3c164942e9c5f",
@@ -2997,7 +2628,7 @@
   {
     "id": "auto-086972bc05b4c428",
     "image": "assets/updates/auto-086972bc05b4c428.webp",
-    "title": "Najmodniejsze skarpetki rajstopowe i podkolanówki na wiosnę",
+    "title": "Носки и гольфы на весну",
     "category": "collection",
     "author": "Gabriella",
     "source": "https://www.gabriella.pl/blogs/gabriella/najmodniejsze-skarpetki-rajstopowe-i-podkolanowki-na-wiosne",
@@ -3006,8 +2637,8 @@
     "width": 960,
     "height": 640,
     "origin": "feed",
-    "alt": "Иллюстрация Gabriella: Najmodniejsze skarpetki rajstopowe i podkolanówki na wiosnę",
-    "caption": "Из публикации Gabriella. Najmodniejsze skarpetki rajstopowe i podkolanówki na wiosnę",
+    "alt": "Несколько вариантов коротких носков в сочетании с цветной обувью. Сравните высоту манжеты и рисунок на подъёме стопы.",
+    "caption": "Несколько вариантов коротких носков в сочетании с цветной обувью. Сравните высоту манжеты и рисунок на подъёме стопы.",
     "addedAt": "2026-11-25T21:04:51Z",
     "publishedAt": "2026-07-31T08:14:00Z",
     "contentHash": "b894d979463b0cb1bd608882ee12b7aa2fd35ce4ee148c8e899501d7c0e0a629",
@@ -3034,7 +2665,7 @@
   {
     "id": "auto-8f58410719a9ec7c",
     "image": "assets/updates/auto-8f58410719a9ec7c.webp",
-    "title": "Matowe rajstopy Gabriella – przegląd bestsellerów",
+    "title": "Матовые колготки Gabriella",
     "category": "collection",
     "author": "Gabriella",
     "source": "https://www.gabriella.pl/blogs/gabriella/matowe-rajstopy-gabriella-przeglad-bestsellerow",
@@ -3043,8 +2674,8 @@
     "width": 960,
     "height": 640,
     "origin": "feed",
-    "alt": "Иллюстрация Gabriella: Matowe rajstopy Gabriella – przegląd bestsellerów",
-    "caption": "Из публикации Gabriella. Matowe rajstopy Gabriella – przegląd bestsellerów",
+    "alt": "Тонкая чёрная пара с тёмными лодочками на светлом фоне. Сравните плотность тона на голени и у щиколотки.",
+    "caption": "Тонкая чёрная пара с тёмными лодочками на светлом фоне. Сравните плотность тона на голени и у щиколотки.",
     "addedAt": "2026-12-23T13:57:32Z",
     "publishedAt": "2026-07-26T09:37:00Z",
     "contentHash": "689b42b150d75e6e6707bb68849fd8b04cddb86282663fa9450a516e17815fa1",
@@ -3071,7 +2702,7 @@
   {
     "id": "auto-e71b4b6271bd0ad2",
     "image": "assets/updates/auto-e71b4b6271bd0ad2.webp",
-    "title": "Jak prawidłowo zakładać rajstopy?",
+    "title": "Как надевать тонкие колготки",
     "category": "collection",
     "author": "Gabriella",
     "source": "https://www.gabriella.pl/blogs/gabriella/jak-prawidlowo-zakladac-rajstopy",
@@ -3080,8 +2711,8 @@
     "width": 960,
     "height": 640,
     "origin": "feed",
-    "alt": "Иллюстрация Gabriella: Jak prawidłowo zakładać rajstopy?",
-    "caption": "Из публикации Gabriella. Jak prawidłowo zakładać rajstopy?",
+    "alt": "Модель в чёрных колготках на светлом фоне. У сгиба колена видна разница между натянутым полотном и участком в тени.",
+    "caption": "Модель в чёрных колготках на светлом фоне. У сгиба колена видна разница между натянутым полотном и участком в тени.",
     "addedAt": "2026-11-25T21:08:49Z",
     "publishedAt": "2026-07-25T08:07:00Z",
     "contentHash": "a1254a77298c0e04f07b3c2c2ac4db6bd4d8310af1b20267e84e6a0f816434b3",
@@ -3108,7 +2739,7 @@
   {
     "id": "auto-ecfefa91acbb25c6",
     "image": "assets/updates/auto-ecfefa91acbb25c6.webp",
-    "title": "Stir-Up Leggings – Style Guide",
+    "title": "Легинсы со штрипками в городе",
     "category": "collection",
     "author": "Swedish Stockings",
     "source": "https://swedishstockings.com/blogs/journal/stir-up-leggings-style-guide",
@@ -3117,8 +2748,8 @@
     "width": 1600,
     "height": 997,
     "origin": "feed",
-    "alt": "Иллюстрация Swedish Stockings: Stir-Up Leggings – Style Guide",
-    "caption": "Из публикации Swedish Stockings. Stir-Up Leggings – Style Guide",
+    "alt": "Два сочетания с жакетом и большой сумкой. Штрипки удерживают край легинсов у обуви и оставляют подъём стопы открытым.",
+    "caption": "Два сочетания с жакетом и большой сумкой. Штрипки удерживают край легинсов у обуви и оставляют подъём стопы открытым.",
     "addedAt": "2026-11-25T21:08:49Z",
     "publishedAt": "2026-04-22T11:00:29Z",
     "contentHash": "6aab9d67bcbcabdaf5498a6274a23edfe6185ce70352c7be652881cb570da14a",
@@ -3146,5 +2777,140 @@
     ],
     "srcset": "assets/responsive/auto-ecfefa91acbb25c6-320.webp 320w, assets/responsive/auto-ecfefa91acbb25c6-640.webp 640w, assets/responsive/auto-ecfefa91acbb25c6-960.webp 960w, assets/responsive/auto-ecfefa91acbb25c6-1440.webp 1440w",
     "sourceImageUrl": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/Lia-Stir-Up-Leggings-Style-Guide-Swedish-Stockings-22.jpg?v=1776848984"
+  },
+  {
+    "id": "style-glamory-classic20-black",
+    "image": "assets/style/style-glamory-classic20-black.webp",
+    "thumbnail": "assets/style/style-glamory-classic20-black-thumb.webp",
+    "title": "Glamory Classic20 · чёрные",
+    "category": "men",
+    "tags": [
+      "men",
+      "sheer",
+      "catalog",
+      "den-20"
+    ],
+    "author": "Glamory",
+    "source": "https://glamoryhosiery.com/mens-tights/classic20-sheer/",
+    "origin": "publisher",
+    "license": "Фотография из указанной публикации; права принадлежат её автору.",
+    "licenseUrl": "https://glamoryhosiery.com/mens-tights/classic20-sheer/",
+    "width": 881,
+    "height": 1800,
+    "alt": "Каталожный вид мужских чёрных колготок Glamory Classic20.",
+    "caption": "Каталожный вид мужских чёрных колготок Glamory Classic20. 20 DEN указано производителем для этой модели.",
+    "den": 20,
+    "denVerified": true,
+    "brand": "Glamory",
+    "model": "Classic20",
+    "srcset": "assets/style/style-glamory-classic20-black-thumb.webp 318w, assets/style/style-glamory-classic20-black.webp 881w"
+  },
+  {
+    "id": "style-glamory-classic20-teint",
+    "image": "assets/style/style-glamory-classic20-teint.webp",
+    "thumbnail": "assets/style/style-glamory-classic20-teint-thumb.webp",
+    "title": "Glamory Classic20 · Teint",
+    "category": "men",
+    "tags": [
+      "men",
+      "sheer",
+      "catalog",
+      "den-20"
+    ],
+    "author": "Glamory",
+    "source": "https://glamoryhosiery.com/mens-tights/classic20-sheer/",
+    "origin": "publisher",
+    "license": "Фотография из указанной публикации; права принадлежат её автору.",
+    "licenseUrl": "https://glamoryhosiery.com/mens-tights/classic20-sheer/",
+    "width": 881,
+    "height": 1800,
+    "alt": "Каталожный вид мужских колготок Glamory Classic20 в оттенке Teint.",
+    "caption": "Каталожный вид мужских колготок Glamory Classic20 в оттенке Teint. 20 DEN указано производителем для этой модели.",
+    "den": 20,
+    "denVerified": true,
+    "brand": "Glamory",
+    "model": "Classic20",
+    "srcset": "assets/style/style-glamory-classic20-teint-thumb.webp 318w, assets/style/style-glamory-classic20-teint.webp 881w"
+  },
+  {
+    "id": "style-glamory-support40-black",
+    "image": "assets/style/style-glamory-support40-black.webp",
+    "thumbnail": "assets/style/style-glamory-support40-black-thumb.webp",
+    "title": "Glamory Support40 · чёрные",
+    "category": "men",
+    "tags": [
+      "men",
+      "sheer",
+      "catalog",
+      "den-40"
+    ],
+    "author": "Glamory",
+    "source": "https://glamoryhosiery.com/mens-tights/support40-light-support/",
+    "origin": "publisher",
+    "license": "Фотография из указанной публикации; права принадлежат её автору.",
+    "licenseUrl": "https://glamoryhosiery.com/mens-tights/support40-light-support/",
+    "width": 881,
+    "height": 1800,
+    "alt": "Каталожный вид мужских чёрных колготок Glamory Support40.",
+    "caption": "Каталожный вид мужских чёрных колготок Glamory Support40. 40 DEN указано производителем для этой модели.",
+    "den": 40,
+    "denVerified": true,
+    "brand": "Glamory",
+    "model": "Support40",
+    "srcset": "assets/style/style-glamory-support40-black-thumb.webp 318w, assets/style/style-glamory-support40-black.webp 881w"
+  },
+  {
+    "id": "style-glamory-support40-teint",
+    "image": "assets/style/style-glamory-support40-teint.webp",
+    "thumbnail": "assets/style/style-glamory-support40-teint-thumb.webp",
+    "title": "Glamory Support40 · Teint",
+    "category": "men",
+    "tags": [
+      "men",
+      "sheer",
+      "catalog",
+      "den-40"
+    ],
+    "author": "Glamory",
+    "source": "https://glamoryhosiery.com/mens-tights/support40-light-support/",
+    "origin": "publisher",
+    "license": "Фотография из указанной публикации; права принадлежат её автору.",
+    "licenseUrl": "https://glamoryhosiery.com/mens-tights/support40-light-support/",
+    "width": 881,
+    "height": 1800,
+    "alt": "Каталожный вид мужских колготок Glamory Support40 в оттенке Teint.",
+    "caption": "Каталожный вид мужских колготок Glamory Support40 в оттенке Teint. 40 DEN указано производителем для этой модели.",
+    "den": 40,
+    "denVerified": true,
+    "brand": "Glamory",
+    "model": "Support40",
+    "srcset": "assets/style/style-glamory-support40-teint-thumb.webp 318w, assets/style/style-glamory-support40-teint.webp 881w"
+  },
+  {
+    "id": "style-nylo10-black",
+    "image": "assets/style/style-nylo10-black.webp",
+    "thumbnail": "assets/style/style-nylo10-black-thumb.webp",
+    "title": "NYLO 10D · чёрные",
+    "category": "men",
+    "tags": [
+      "men",
+      "sheer",
+      "catalog",
+      "den-10"
+    ],
+    "author": "NYLO",
+    "source": "https://nylo.us/products/10d-sheer-tights",
+    "origin": "publisher",
+    "license": "Фотография из указанной публикации; права принадлежат её автору.",
+    "licenseUrl": "https://nylo.us/products/10d-sheer-tights",
+    "width": 1200,
+    "height": 1800,
+    "alt": "Каталожная съёмка мужских прозрачных колготок NYLO 10D.",
+    "caption": "Каталожная съёмка мужских прозрачных колготок NYLO 10D. 10 DEN указано производителем для этой модели.",
+    "den": 10,
+    "denVerified": true,
+    "brand": "NYLO",
+    "model": "10D Sheer Tights",
+    "srcset": "assets/style/style-nylo10-black-thumb.webp 433w, assets/style/style-nylo10-black.webp 1200w"
   }
 ]

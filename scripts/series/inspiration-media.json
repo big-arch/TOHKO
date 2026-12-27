@@ -52,5 +52,19 @@
     "height": 1800,
     "source": "https://snagtights.com/blogs/news/clothing-as-a-safe-space",
     "author": "Snag · Clothing as a Safe Space"
+  },
+  "donmez": {
+    "image": "assets/inspiration/donmez.webp",
+    "alt": "Слева шаг по подиуму, справа светлые колготки с рельефной отделкой кристаллами на тёмной плитке.",
+    "width": 1600,
+    "height": 900,
+    "sizes": [
+      320,
+      640,
+      960,
+      1440
+    ],
+    "source": "https://swedishstockings.com/blogs/journal/dialogues-with-sumeyya-donmez",
+    "author": "Swedish Stockings · Диалог с Сюмейей Дёнмез"
   }
 }
