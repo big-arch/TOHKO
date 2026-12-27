@@ -88,6 +88,24 @@ def review_scope(source_text, goal=None):
     return brief, 1450 if target>=240 else 1000
 
 
+# Distinctive production notes must never become advice for the reader.
+EDITOR_TEXT=re.compile(
+    r'\b(?:SOURCE|DRAFT|usable\s*=|displayTitle|editorialReviewAt)\b|'
+    r'абсолютн\w* обещан\w* (?:непрозрачност|прочност)|'
+    r'(?:не (?:добавляй|придумывай)|сохрани|убери) (?:новых советов|даты, числа|повторы и машинные фразы)|'
+    r'количество слов не упоминай|редакторский замер|верни (?:исправленный|usable|JSON)',re.I)
+TAILORING_ERROR=re.compile(
+    r'(?:стрел\w*|разрыв\w* ткани) при сидении|(?:голенищ\w*|подол\w* брюк) при сидении',re.I)
+
+
+def review_note(text, source):
+    if EDITOR_TEXT.search(text):
+        return 'Editorial instructions in article'
+    if TAILORING_ERROR.search(text) and re.search(r'\b(?:trousers?|socks?|hem|calf)\b',source,re.I):
+        return 'Trouser fit mistranslated'
+    return None
+
+
 def editor_feedback(draft, source_text):
     """The local writer cannot see the validator. Show measured length, never loosen the gate."""
     if not draft:
@@ -109,6 +127,11 @@ def editor_feedback(draft, source_text):
                 f'Требуется от 70 до {upper} слов всего. При нехватке данных поставь usable=false.')
     else:
         action=f'Уже укладывается в лимит {upper}. Не расширяй текст при проверке.'
+    problem=review_note(text_fields(draft),source_text)
+    if problem=='Editorial instructions in article':
+        action+=' Удали из ответа все указания редактору, комментарии к проверке и названия полей.'
+    if problem=='Trouser fit mistranslated':
+        action+=' Исправь описание брюк. Объясни, что видно над обувью, когда человек садится. Перепроверь заголовки.'
     return f'\nРедакторский замер DRAFT — {count} слов. {action}\n',target
 
 
@@ -164,6 +187,8 @@ def validate(value, source_text):
             section['heading']=correct(section['heading'])
             section['paragraphs']=[correct(p) for p in section['paragraphs']]
     text=text_fields(fields)
+    issue=review_note(text,source_text)
+    if issue:raise ValueError(issue)
     if len(re.findall('[а-яё]',text,re.I)) < .6*len(re.findall(r'[^\W\d_]',text)):
         raise ValueError('Not Russian')
     if re.search(r'[а-яё][a-z]|[a-z][а-яё]',text,re.I):
@@ -202,6 +227,10 @@ def ask_local(item, source_text, model, endpoint, engine='ollama', *, draft=None
         instructions=REVIEW_INSTRUCTIONS;context['DRAFT']=draft
     feedback,goal=editor_feedback(draft, source_text)
     brief,token_limit=review_scope(source_text,goal)
+    if re.search(r'\btrousers?\b',source_text,re.I):
+        brief+=('В описании брюк break означает складку над обувью, cuff — отворот, hem — край брючины. '
+                'Calf — икра, gap between sock and trouser — открытый участок ноги. '
+                'Не смешивай посадку брюк с повреждениями трикотажа.\n')
     instructions=brief+editorial_brief(item)+instructions+feedback
     schema=local_schema(len(words(source_text)))
     payload={'model':model,'system':instructions,'prompt':json.dumps(context,ensure_ascii=False),'stream':False,
@@ -227,7 +256,7 @@ def ask_local(item, source_text, model, endpoint, engine='ollama', *, draft=None
 
 
 def checked_review(item, source_text, draft, args, deadline):
-    """A bad length gets at most one targeted re-edit, within the current time budget."""
+    """Retry a correctable editing problem once within the same time budget."""
     started=time.monotonic()
     remaining=deadline-started
     if remaining<90:
@@ -236,13 +265,16 @@ def checked_review(item, source_text, draft, args, deadline):
     try:
         return validate(answer,source_text)
     except ValueError as exc:
-        if str(exc) not in ('Inappropriate summary length','Incomplete readable article'):
+        if str(exc) in ('Inappropriate summary length','Incomplete readable article'):
+            count=len(words(text_fields(answer)))
+            cap=word_limit(len(words(source_text)), MAX_REVIEW_WORDS)
+            print(f'Article length: {count} words, allowed 70..{cap}.',flush=True)
+        elif str(exc) in ('Editorial instructions in article','Trouser fit mistranslated'):
+            print('Article needs correction:',str(exc),flush=True)
+        else:
             raise
-        count=len(words(text_fields(answer)))
-        cap=word_limit(len(words(source_text)), MAX_REVIEW_WORDS)
         elapsed=time.monotonic()-started
         remaining=deadline-time.monotonic()
-        print(f'Article length: {count} words, allowed 70..{cap}.',flush=True)
         if remaining<max(180,elapsed*1.2):
             raise
     # Never crop paragraphs or publish a draft. Check the entire revised
@@ -262,7 +294,7 @@ def named_photo(item):
         if re.search(pattern,title,re.I):
             return ident
     if 'business' in topics({'title':title}):
-        if re.search(r'\bswedish stockings\b',title,re.I):
+        if item.get('sourceId') in ('swedish','swedish-stockings') or re.search(r'\bswedish stockings\b',title,re.I):
             return 'ss-pack' if PACKAGING.search(title) else 'swedish-factory'
         if re.search(r'\boniverse\b',title,re.I):
             return 'oniverse'

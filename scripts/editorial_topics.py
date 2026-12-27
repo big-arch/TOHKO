@@ -21,6 +21,26 @@ def topics(item):
     return [topic for topic, rule in zip(TOPICS, (HISTORY, BUSINESS)) if rule.search(title)]
 
 
+PROFILE = re.compile(
+    r'\b(?:интервью|портрет (?:основател\w*|дизайнер\w*|худож\w*)|беседа с|разговор с|'
+    r'основательниц\w*|основател(?:ь|я|и|ям|ем)|балерин[аыуе]|хореограф\w*|'
+    r'(?:её|его|их) (?:фабрик\w*|ателье|мастерск\w*|бренд\w*)|'
+    r'путь предпринимател\w*|история (?:худож\w*|шве[ия]|модельера)|'
+    r'dialogues|interview with|in conversation with|meet the (?:makers?|changemakers?|designers?|founders?)|'
+    r'founder[s]?|rozmowa z|wywiad z)\b', re.I)
+
+
+def profile_story(item):
+    """Look for portraits and first-hand accounts, never the publication or brand name alone."""
+    title = ' '.join(str(item.get(k) or '') for k in ('title', 'displayTitle'))
+    if PROFILE.search(title):
+        return True
+    intro = str(item.get('summary') or '')[:340]
+    # Require a named person when only a role in the introduction signals a profile.
+    return bool(re.search(r'\b(?:[Дд]изайнер|[Оо]снователь(?:ница)?|[Бб]алерина|[Хх]удожни(?:к|ца)|[Сс]тилист) '
+                          r'[А-ЯЁA-Z][а-яёa-zÀ-ž-]+ [А-ЯЁA-Z][а-яёa-zÀ-ž-]+\b', intro))
+
+
 def eligible(row, audience):
     if audience in TOPICS:
         return audience in row.get('topics', [])
@@ -36,7 +56,11 @@ def editorial_brief(item):
     if 'business' in labels:
         extra += ('Для отраслевого материала укажи, какое решение приняла компания и что о результате известно. '
                   'Сохраняй период, валюту, территорию и границы выборки. Различай продажи в штуках и выручку, '
-                  'планы и уже сделанное. Опускай всё, чего нет в источнике. ')
+                  'планы и уже сделанное. Опускай всё, чего нет в источнике. '
+                  'Сведения из отчёта или фильма марки сопровождай указанием, кто это утверждает. '
+                  'Не пиши, что реклама что-либо доказывает. Сопоставляй показатель с его базой сравнения. '
+                  'Sustainable в контексте производства относится к экологии, а не к прочности изделия. '
+                  'Over a decade означает больше десяти лет. Сохраняй написание имён латиницей, если не уверен. ')
     return extra
 
 
@@ -53,9 +77,12 @@ def submission_order(candidates, completed, attempted, illustrated=()):
     by_date = sorted(candidates, key=lambda i: i.get('publishedAt') or '', reverse=True)
     fresh = [p for p in by_date if p.get('id') not in attempted]
     featured = []
-    if not recent or not topics(recent[0]):
-        ordered = sorted(TOPICS, key=lambda t: sum(t in topics(x) for x in recent))
-        for topic in ordered:
+    counts = {topic: sum(topic in topics(p) for p in recent) for topic in TOPICS}
+    # A run of industry stories must not starve the history desk, or vice versa.
+    if not recent or not topics(recent[0]) or 0 in counts.values():
+        for topic in sorted(TOPICS, key=counts.get):
+            if counts[topic] and recent and topics(recent[0]):
+                break
             # Prefer an original source photo or a known subject among recent
             # candidates. Older matches cannot indefinitely displace new material.
             group = [p for p in fresh if topic in topics(p)][:5]

@@ -98,6 +98,31 @@ class FreeNews(unittest.TestCase):
                     free.checked_review({},source,{},args,free.time.monotonic()+remaining)
                 self.assertEqual(inference.call_count,1)
 
+    def test_model_instructions_and_confused_trouser_break_do_not_reach_readers(self):
+        from types import SimpleNamespace
+        source=' '.join(f'Image {i} shows the hem of trousers, cuff, dress socks and ankle when sitting.' for i in range(24))
+        args=SimpleNamespace(model='model',endpoint='http://127.0.0.1:11435',engine='llama')
+        good={'usable':True,'displayTitle':'Как сидят классические брюки',
+              'summary':'Видимая часть носка зависит от длины брючины и высоты обуви.',
+              'sections':[{'heading':'Складка над обувью','paragraphs':[' '.join(
+                  f'На фотографии {i} хорошо виден край брючины при сидении и можно сравнить длину носков.'
+                  for i in range(6))]}]}
+        for phrase,issue in [('Не стоит делать абсолютных обещаний непрозрачности.','Editorial instructions'),
+                             ('Защита от стрелок при сидении','Trouser fit'),
+                             ('Сверьте DRAFT с материалом SOURCE.','Editorial instructions')]:
+            bad=copy.deepcopy(good)
+            bad['sections'][0]['heading']=phrase
+            with self.subTest(phrase=phrase):
+                with self.assertRaisesRegex(ValueError,issue):
+                    free.validate(bad,source)
+                with patch.object(free,'ask_local',side_effect=[bad,good]) as inference:
+                    self.assertEqual(free.checked_review({},source,{},args,free.time.monotonic()+500)['summary'],good['summary'])
+                    self.assertEqual(inference.call_count,2)
+                with patch.object(free,'ask_local',side_effect=[bad,bad]) as inference:
+                    with self.assertRaisesRegex(ValueError,issue):
+                        free.checked_review({},source,{},args,free.time.monotonic()+500)
+                    self.assertEqual(inference.call_count,2)
+
     def test_chafing_is_not_translated_as_scratching(self):
         fields={'displayTitle':'Советы по уходу за одеждой','summary':'Бренд делится рекомендациями по обращению с антицарапающими шортами.',
                 'sections':[{'heading':'Бережное обращение','paragraphs':['Русское описание изделия с конкретными советами из публикации производителя.']}]}
@@ -251,6 +276,9 @@ class FreeNews(unittest.TestCase):
                 self.assertIn('Тематическая',result['caption'])
         self.assertIsNone(free.named_photo({'title':'OMSA Attiva 20', 'displayTitle':'OMSA Attiva 40'}))
         self.assertIsNone(free.named_photo({'title':'OMSA Attiva 400'}))
+        for source_id in ('swedish','swedish-stockings'):
+            self.assertEqual(free.named_photo({'title':'Hosiery Production in Italy','sourceId':source_id}),'swedish-factory')
+            self.assertIsNone(free.named_photo({'title':'A festive outfit','sourceId':source_id}))
 
     def test_subject_priority_is_limited_to_recent_fresh_candidates(self):
         rows=[{'id':str(n),'title':'История колготок','publishedAt':str(n)} for n in range(9,1,-1)]

@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 from datetime import datetime
 from hashlib import sha256
-from news_editorial import apply_editorial
+from news_editorial import apply_editorial, connect_films
 from news_render import reader_template,story,newest_publications,publication_markup,refresh_publication_badges
 from news_publication import is_ready,sync_publication
 
@@ -14,6 +14,8 @@ esc=lambda value:html.escape(str(value),quote=True)
 news_path=ROOT/'data/news.json'
 news=json.loads(news_path.read_text(encoding='utf-8')) if news_path.exists() else {'items':[],'sources':[]}
 apply_editorial(news)
+videos_path=ROOT/'data/videos.json'
+connect_films(news, json.loads(videos_path.read_text(encoding='utf-8')) if videos_path.is_file() else [])
 sync_publication(news)
 news_path.write_text(json.dumps(news,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 published=newest_publications(i for i in news.get('items',[]) if is_ready(i))

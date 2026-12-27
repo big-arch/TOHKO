@@ -1,7 +1,7 @@
 {
   "version": 1,
   "checkedAt": "2026-12-20T22:57:38.357691Z",
-  "photoCheckedAt": "2026-12-27T13:29:37Z",
+  "photoCheckedAt": "2026-12-27T22:55:31Z",
   "sourcesFailed": 0,
   "items": [
     {
@@ -63,6 +63,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-12-23T23:38:34.618892Z",
       "men": true,
       "image": null
     },
@@ -135,6 +136,7 @@
         "publisherUrl": "https://nylo.us/blogs/journal/business-casual-socks-men-chinos-loafers"
       },
       "topics": [],
+      "reviewedAt": null,
       "men": true,
       "image": {
         "src": "assets/news/nylo-black-tie.webp",
@@ -205,6 +207,7 @@
         "publisherUrl": "https://www.whowhatwear.com/fashion/celebrity-style/round-toe-heels-trend-sabrina-carpenter-2026"
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/editorial/golden-lady-studio.jpg",
@@ -299,6 +302,7 @@
         "publisherUrl": "https://nylo.us/blogs/journal/pantyhose-brands-in-usa-pairs-for-men"
       },
       "topics": [],
+      "reviewedAt": null,
       "men": true,
       "image": {
         "src": "assets/news/nylo-tights-detail.webp",
@@ -380,6 +384,7 @@
         "publisherUrl": "https://bracatus.com/falke-wolford-usilivayut-zimnie-linejki-golfov-noskov-smesyami-merinosa-kashemira-shyolka-s-ploskim-kettelnym-shvom"
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/wool-rib-texture-example.webp",
@@ -470,6 +475,7 @@
         "publisherUrl": "https://nylo.us/blogs/journal/mens-pantyhose-fashion-sheer-tights-wardrobe"
       },
       "topics": [],
+      "reviewedAt": null,
       "men": true,
       "image": {
         "src": "assets/news/nylo-shorts-styling.webp",
@@ -482,7 +488,7 @@
     {
       "id": "7fc7a22b49e2e573",
       "title": "Как сочетать коричневые брюки: обувь и носки",
-      "excerpt": "Коричневые брюки занимают промежуточное положение между костюмом и чиносами, поэтому их можно носить как с пиджаком, так и с джемпером. Ключ к гармоничному образу лежит в деталях: выборе обуви и носков, которые должны правильно взаимодействовать…",
+      "excerpt": "Коричневые брюки можно носить и с пиджаком, и с джемпером. У NYLO есть простой способ проверить сочетание обуви и носков. Посмотрите, как меняется цвет от ткани брюк к коже ботинок, а затем присядьте и оцените,…",
       "source": "NYLO Journal",
       "via": null,
       "publishedAt": "2026-12-13T15:22:52Z",
@@ -505,30 +511,31 @@
           "status": "ready"
         },
         "displayTitle": "Как сочетать коричневые брюки: обувь и носки",
-        "summary": "Коричневые брюки занимают промежуточное положение между костюмом и чиносами, поэтому их можно носить как с пиджаком, так и с джемпером. Ключ к гармоничному образу лежит в деталях: выборе обуви и носков, которые должны правильно взаимодействовать с подолом брюк.",
+        "summary": "Коричневые брюки можно носить и с пиджаком, и с джемпером. У NYLO есть простой способ проверить сочетание обуви и носков. Посмотрите, как меняется цвет от ткани брюк к коже ботинок, а затем присядьте и оцените, какая часть носка видна.",
         "sections": [
           {
             "heading": "Основы сочетания обуви и брюк",
             "paragraphs": [
-              "Коричневые брюки чаще всего требуют коричневой кожаной обуви. К классическим вариантам относятся оксфорды, дерби и ременные мокасины для деловых образов, а лоферы и челси подходят для повседневной носки. Важно выбирать оттенок обуви на один или два тона отличающийся от брюк: близкое сочетание выглядит богаче, чем полное совпадение. Темно-шоколадная обувь хорошо сочетается со светло-коричневыми брюками, а более светлая обувь — с темно-коричневыми. Черная обувь допустима только с самыми темными и холодными оттенками коричневого, но это рискованный выбор."
+              "Для делового комплекта NYLO предлагает коричневые оксфорды, дерби или монки с пряжками. Для более свободного образа подойдут лоферы и челси. Выберите кожу на один или два тона темнее либо светлее брюк. Например, с песочным оттенком ткани хорошо смотрится тёмно-шоколадная кожа. Чёрные туфли марка рекомендует к самым тёмным и холодным оттенкам коричневого."
             ]
           },
           {
             "heading": "Правила выбора носков",
             "paragraphs": [
-              "Классическое правило гласит: носки должны подходить к брюкам, а не к обуви. С коричневыми брюками это означает выбор темных носков, близких по тону к ткани брюк или темных нейтральных оттенков. Количество видимой ткани зависит от того, как подол брюк лежит на обуви: при малом или нулевом подвороте видна лишь полоска, а при складках ткань скрывает носок. Темные носки с темно-коричневыми брюками — самый надежный вариант."
+              "В этом сочетании отправной точкой для цвета носков служат брюки. Попробуйте близкий к ткани тёмный тон. Если низ брюк едва касается обуви, полоска носка может быть видна при каждом шаге. Глубокая складка над ботинком почти полностью скроет её, пока вы стоите."
             ]
           },
           {
             "heading": "Прозрачные носки и колготки",
             "paragraphs": [
-              "Прозрачные черные носки из нейлона подходят к темным холодным коричневым брюкам и черной обуви. Они создают эффект классических черных носков, но при сидении подол может подниматься, обнажая ногу. Для создания эффекта «голой ноги» под брюками используются специальные колготки. Модель 10D подходит большинству мужчин по росту и весу, а 3D Comfort Fit рассчитана на более широкие комплекции. Тончайшие 1D создают иллюзию голых ног. Выбор модели зависит от параметров фигуры, а не от размера пояса."
+              "К холодному тёмно-коричневому оттенку и чёрным туфлям марка предлагает тонкие чёрные носки. Издалека они выглядят как обычные костюмные. Когда вы садитесь, брючина поднимается и становится заметна прозрачность вязки. Похожий эффект у щиколотки дадут тонкие чёрные колготки."
             ]
           },
           {
             "heading": "Светлые оттенки и уход",
             "paragraphs": [
-              "С бежевыми и светло-коричневыми брюками лучше сочетать коричневую замшу или более светлую кожу, сохраняя темные носки для контраста. Прозрачные черные носки в таком образе работают как акцентный элемент. Уход за изделиями требует ручной стирки в холодной воде без отбеливателя, сушки на воздухе и избегания нагревательных приборов. Заказ поступает в нейтральной упаковке, а на чеке отображается только название бренда."
+              "К бежевым брюкам можно подобрать коричневую замшу или светлую гладкую кожу. На таком фоне чёрный полупрозрачный носок уже заметный акцент.",
+              "Для своих тонких моделей NYLO рекомендует ручную стирку в холодной воде без отбеливателя и сушку на воздухе вдали от нагревательных приборов."
             ]
           }
         ],
@@ -549,6 +556,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-12-13T20:33:56.238506Z",
       "men": true,
       "image": null
     },
@@ -647,6 +655,7 @@
         "publisherUrl": "https://nylo.us/blogs/journal/nylo-pantyhose-for-men-every-pair"
       },
       "topics": [],
+      "reviewedAt": null,
       "men": true,
       "image": {
         "src": "assets/news/nylo-fit-stretch.webp",
@@ -714,6 +723,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-12-11T04:53:17.488565Z",
       "men": true,
       "image": null
     },
@@ -788,6 +798,7 @@
         "publisherUrl": "https://nylo.us/blogs/journal/white-socks-with-shorts-sock-foot-look-for-men"
       },
       "topics": [],
+      "reviewedAt": null,
       "men": true,
       "image": {
         "src": "assets/style/style-better-sneakers.webp",
@@ -855,6 +866,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-12-08T20:59:53.309959Z",
       "men": true,
       "image": null
     },
@@ -919,6 +931,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-12-06T18:20:56.057752Z",
       "men": true,
       "image": {
         "src": "assets/news/nylo-black-socks-10d.webp",
@@ -980,6 +993,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-12-05T19:38:49.250914Z",
       "men": true,
       "image": null
     },
@@ -1043,6 +1057,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-12-07T23:26:21.116753Z",
       "men": false,
       "image": {
         "src": "assets/updates/auto-e71b4b6271bd0ad2.webp",
@@ -1115,6 +1130,7 @@
         "publisherUrl": "https://nylo.us/blogs/journal/can-you-return-pantyhose-14-day-rule"
       },
       "topics": [],
+      "reviewedAt": null,
       "men": true,
       "image": null
     },
@@ -1179,6 +1195,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-12-04T11:24:43.905737Z",
       "men": true,
       "image": {
         "src": "assets/news/nylo-tights-detail.webp",
@@ -1250,6 +1267,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-12-09T22:00:58.381823Z",
       "men": false,
       "image": {
         "src": "assets/editorial/swedish-rib.jpg",
@@ -1321,6 +1339,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-12-06T09:41:37.642805Z",
       "men": false,
       "image": {
         "src": "assets/editorial/wolford-3.jpg",
@@ -1332,8 +1351,8 @@
     },
     {
       "id": "33fb75cb03381778",
-      "title": "Черные носки для смокинга: тонкости выбора",
-      "excerpt": "В статье рассматриваются правила ношения носков с вечерним костюмом. Автор выделяет три ключевых требования к изделию: черный цвет, тонкая вязка и длина ниже колена. Описываются два типа носков NYLO с разной плотностью нити, а также…",
+      "title": "Какие носки надеть со смокингом",
+      "excerpt": "Пока вы стоите, между брюками и ботинком видна узкая полоска носка. Стоит сесть, и в поле зрения оказывается заметная часть голени. В руководстве по вечернему костюму NYLO предлагает оценить длину, цвет и фактуру трикотажа…",
       "source": "NYLO Journal",
       "via": null,
       "publishedAt": "2026-12-02T15:17:08Z",
@@ -1355,19 +1374,21 @@
         "publication": {
           "status": "ready"
         },
-        "displayTitle": "Черные носки для смокинга: тонкости выбора",
-        "summary": "В статье рассматриваются правила ношения носков с вечерним костюмом. Автор выделяет три ключевых требования к изделию: черный цвет, тонкая вязка и длина ниже колена. Описываются два типа носков NYLO с разной плотностью нити, а также альтернатива в виде мужских колготок. Дается инструкция по уходу и надеванию деликатного трикотажа.",
+        "displayTitle": "Какие носки надеть со смокингом",
+        "summary": "Пока вы стоите, между брюками и ботинком видна узкая полоска носка. Стоит сесть, и в поле зрения оказывается заметная часть голени. В руководстве по вечернему костюму NYLO предлагает оценить длину, цвет и фактуру трикотажа.",
         "sections": [
           {
             "heading": "Требования к носкам и выбор модели",
             "paragraphs": [
-              "Согласно автору, носки для смокинга должны быть исключительно черными, чтобы сохранить визуальную линию от брюк до обуви, а также иметь длину ниже колена, чтобы избежать появления голенища при сидении. Тонкая вязка предпочтительнее плотной рибки, которая может выглядеть слишком массивно с обувью на низком каблуке. В качестве примеров приводятся модели NYLO: легкие носки из 1 денье на 512 спицах и более прочные варианты из 10 денье на 1012 спицах, устойчивые к образованию стрелок и имеющие усиленный мысок."
+              "К чёрным брюкам и туфлям марка предлагает тонкие чёрные носки длиной до колена. Так цвет продолжается от брюк к обуви, а между верхним краем носка и брючиной не будет видна голая нога.",
+              "На примерку возьмите ту обувь, в которой пойдёте на вечер. Закрытые оксфорды со шнуровкой почти полностью скрывают подъём стопы. В открытых вечерних туфлях с бантом носок заметен уже при первом шаге. Толстая резинка и крупный рубчик здесь особенно бросаются в глаза."
             ]
           },
           {
             "heading": "Альтернативы и правила ухода",
             "paragraphs": [
-              "В качестве альтернативы традиционным носкам автор предлагает мужские колготки, которые полностью закрывают ногу и исключают появление разрывов ткани при сидении. Для надевания деликатного трикотажа рекомендуется использовать перчатки, предварительно обрезав ногти и сняв украшения. После мероприятия изделия следует стирать вручную в холодной воде без отбеливателя и сушить на воздухе, избегая воздействия тепла."
+              "Если высокий носок сползает, NYLO предлагает рассмотреть тонкие мужские колготки. Тогда край трикотажа останется на талии, как бы высоко ни поднялась брючина.",
+              "Перед надеванием снимите украшения и проверьте, не цепляется ли нить за край ногтя. Для своих деликатных моделей NYLO рекомендует ручную стирку в холодной воде без отбеливателя и сушку вдали от нагревательных приборов."
             ]
           }
         ],
@@ -1391,6 +1412,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-12-02T22:16:54.546870Z",
       "men": true,
       "image": {
         "src": "assets/news/nylo-black-tie.webp",
@@ -1462,6 +1484,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-12-02T00:38:49.110761Z",
       "men": false,
       "image": {
         "src": "assets/editorial/wolford-3.jpg",
@@ -1526,6 +1549,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-12-05T11:22:14.792624Z",
       "men": true,
       "image": {
         "src": "assets/news/nylo-shorts-styling.webp",
@@ -1595,6 +1619,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-12-07T00:49:37.350309Z",
       "men": false,
       "image": {
         "src": "assets/editorial/wolford-4.jpg",
@@ -1662,6 +1687,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-12-07T09:06:56.800139Z",
       "men": true,
       "image": null
     },
@@ -1726,6 +1752,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-11-28T21:59:00.343161Z",
       "men": true,
       "image": {
         "src": "assets/news/nylo-fit-stretch.webp",
@@ -1812,6 +1839,7 @@
         "publisherUrl": "https://nylo.us/blogs/journal/where-to-buy-pantyhose-for-men"
       },
       "topics": [],
+      "reviewedAt": null,
       "men": true,
       "image": {
         "src": "assets/news/nylo-tights-style.webp",
@@ -1882,6 +1910,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-11-26T22:45:38.309106Z",
       "men": true,
       "image": {
         "src": "assets/news/nylo-tights-style.webp",
@@ -1952,6 +1981,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-11-26T13:29:43.591901+00:00",
       "men": true,
       "image": {
         "src": "assets/updates/auto-e71b4b6271bd0ad2.webp",
@@ -2025,6 +2055,7 @@
       "topics": [
         "history"
       ],
+      "reviewedAt": "2026-11-27T04:46:26.957916Z",
       "men": false,
       "image": {
         "src": "assets/editorial/wolford-3.jpg",
@@ -2095,6 +2126,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-11-26T13:29:43.593351+00:00",
       "men": true,
       "image": {
         "src": "assets/style/style-nylo-white-shirt.webp",
@@ -2165,6 +2197,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-11-26T13:29:43.594826+00:00",
       "men": true,
       "image": {
         "src": "assets/editorial/wolford-4.jpg",
@@ -2235,6 +2268,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-11-26T13:29:43.595852+00:00",
       "men": false,
       "image": {
         "src": "assets/updates/auto-cd5e7f6fb43d88fe.webp",
@@ -2242,7 +2276,8 @@
         "width": 1600,
         "height": 900,
         "srcset": ""
-      }
+      },
+      "profile": true
     },
     {
       "id": "40a29ed336e3d01c",
@@ -2298,6 +2333,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-11-26T14:03:39.186153+00:00",
       "men": true,
       "image": null
     },
@@ -2364,6 +2400,7 @@
         "checked": "2026-11-16"
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/boots-who-what-wear.webp",
@@ -2442,6 +2479,7 @@
         "checked": "2026-11-16"
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/oroblu-cheryl-cashmere.webp",
@@ -2513,6 +2551,7 @@
         "checked": "2026-11-16"
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/conte-tulle-stop-runs.webp",
@@ -2585,6 +2624,7 @@
         "checked": "2026-11-16"
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/calzedonia-rainy-glitter.webp",
@@ -2663,6 +2703,7 @@
         "checked": "2026-11-16"
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/oroblu-thermo-nude-hearts.webp",
@@ -2735,6 +2776,7 @@
         "checked": "2026-11-16"
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/calzedonia-party-diamante.webp",
@@ -2810,6 +2852,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/csb-editorial-review.webp",
@@ -2879,6 +2922,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/grey-argyle-example.webp",
@@ -2952,6 +2996,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/winter-leggings-coat-boots.webp",
@@ -3035,6 +3080,7 @@
       "topics": [
         "history"
       ],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/hosiery-calendar-illustration.webp",
@@ -3104,6 +3150,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/omsa-cotton-fleece-waist.webp",
@@ -3169,6 +3216,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": true,
       "image": null
     },
@@ -3232,6 +3280,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/philippe-matignon-chevron.webp",
@@ -3301,6 +3350,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/minimi-cotton-wool-detail.webp",
@@ -3372,6 +3422,7 @@
       "topics": [
         "business"
       ],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/hosiery-retail-packaging.webp",
@@ -3441,6 +3492,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/warm-tights-construction.webp",
@@ -3506,6 +3558,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": true,
       "image": null
     },
@@ -3569,6 +3622,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/omsa-groenland-white.webp",
@@ -3634,6 +3688,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": true,
       "image": null
     },
@@ -3691,6 +3746,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": true,
       "image": null
     },
@@ -3750,6 +3806,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": true,
       "image": null
     },
@@ -3813,6 +3870,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/julie-kegels-ss27.webp",
@@ -3882,6 +3940,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/dvorak-c57-review.webp",
@@ -3951,6 +4010,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/wool-rib-texture-example.webp",
@@ -4016,6 +4076,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": true,
       "image": null
     },
@@ -4079,6 +4140,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/red-wine-tights-example.webp",
@@ -4142,6 +4204,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-11-26T14:03:39.187027+00:00",
       "men": true,
       "image": null
     },
@@ -4207,6 +4270,7 @@
       "topics": [
         "history"
       ],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/hosiery-history-street-style.webp",
@@ -4277,6 +4341,7 @@
       "topics": [
         "business"
       ],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/roxana-tiger-red.webp",
@@ -4339,6 +4404,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-11-26T13:29:43.596964+00:00",
       "men": true,
       "image": null
     },
@@ -4395,6 +4461,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-11-26T13:29:43.598124+00:00",
       "men": true,
       "image": null
     },
@@ -4451,6 +4518,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-11-26T13:29:43.599307+00:00",
       "men": true,
       "image": null
     },
@@ -4515,6 +4583,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-11-26T13:29:43.600387+00:00",
       "men": true,
       "image": {
         "src": "assets/updates/auto-e71b4b6271bd0ad2.webp",
@@ -4585,6 +4654,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-11-26T13:29:43.601748+00:00",
       "men": true,
       "image": {
         "src": "assets/editorial/activskin.png",
@@ -4646,6 +4716,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-11-28T14:40:37.486344Z",
       "men": true,
       "image": null
     },
@@ -4701,6 +4772,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-11-29T12:45:57.011589Z",
       "men": true,
       "image": null
     },
@@ -4766,6 +4838,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-11-26T14:03:39.187986+00:00",
       "men": true,
       "image": {
         "src": "assets/style/style-nylo-white-shirt.webp",
@@ -4833,6 +4906,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-11-26T13:33:01.409417+00:00",
       "men": false,
       "image": {
         "src": "assets/updates/auto-088e14598963e8f4.webp",
@@ -4900,6 +4974,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-11-26T13:33:01.410574+00:00",
       "men": false,
       "image": {
         "src": "assets/updates/auto-191d11411e207d23.webp",
@@ -4969,6 +5044,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-11-26T14:20:33.484836+00:00",
       "men": false,
       "image": {
         "src": "assets/updates/auto-656fd5b35ce49c63.webp",
@@ -5046,6 +5122,7 @@
       "topics": [
         "business"
       ],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/swedish-xv-production.webp",
@@ -5053,7 +5130,8 @@
         "width": 1440,
         "height": 1800,
         "srcset": ""
-      }
+      },
+      "profile": true
     },
     {
       "id": "ec69a51c86814bde",
@@ -5114,6 +5192,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/swedish-nicole-walker.webp",
@@ -5121,7 +5200,8 @@
         "width": 1440,
         "height": 1800,
         "srcset": ""
-      }
+      },
+      "profile": true
     },
     {
       "id": "fb9e23837e95c12e",
@@ -5176,6 +5256,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/swedish-tosto-evening.webp",
@@ -5259,6 +5340,7 @@
         "checked": "2026-12-27"
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/swedish-aw26-backstage.webp",
@@ -5266,7 +5348,8 @@
         "width": 1800,
         "height": 1013,
         "srcset": ""
-      }
+      },
+      "profile": true
     },
     {
       "id": "d4e8e16255104b16",
@@ -5338,79 +5421,13 @@
       "topics": [
         "business"
       ],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/swedish-new-packaging.webp",
         "alt": "Три варианта новой упаковки колготок Swedish Stockings с фотографиями моделей",
         "width": 1800,
         "height": 1013,
-        "srcset": ""
-      }
-    },
-    {
-      "id": "cafab334c6b39ce1",
-      "title": "Every Detail: пастель и рисунок в коллекции Gabriella SS2026",
-      "excerpt": "В весенне-летней коллекции Every Detail Gabriella делает колготки заметным элементом образа. Её характер определяют пастельные оттенки, цветочные мотивы и узнаваемые животные принты…",
-      "source": "Gabriella",
-      "via": null,
-      "publishedAt": "2026-07-31T08:14:00Z",
-      "language": "pl",
-      "ready": true,
-      "url": "news.html#story-cafab334c6b39ce1",
-      "article": {
-        "id": "cafab334c6b39ce1",
-        "title": "Every Detail SS2026 – Kolekcja, w której detal tworzy całą stylizację",
-        "url": "https://www.gabriella.pl/blogs/gabriella/every-detail-ss2026-kolekcja-w-ktorej-detal-tworzy-cala-stylizacje",
-        "source": "Gabriella",
-        "sourceId": "gabriella",
-        "language": "pl",
-        "publishedAt": "2026-07-31T08:14:00Z",
-        "displayTitle": "Every Detail: пастель и рисунок в коллекции Gabriella SS2026",
-        "summary": "В весенне-летней коллекции Every Detail Gabriella делает колготки заметным элементом образа. Её характер определяют пастельные оттенки, цветочные мотивы и узнаваемые животные принты.",
-        "sections": [
-          {
-            "heading": "От спокойного цвета к сложному рисунку",
-            "paragraphs": [
-              "Чёрный, бежевый и телесные оттенки соседствуют с пудровым розовым, белым и светло-голубым. Это палитра конкретной коллекции SS2026, а не утверждение о самых популярных цветах текущего сезона.",
-              "Цветочный рисунок Doris создаёт впечатление кружевного полотна. Модель Lumia использует имитацию чулок с заметной декоративной границей. Оба решения привлекают внимание к ногам, но делают это разными средствами."
-            ]
-          },
-          {
-            "heading": "Животные мотивы в мягкой гамме",
-            "paragraphs": [
-              "Leonia обращается к пятнистому рисунку, а Savana — к полосам зебры. Бренд смягчает эти мотивы пастельными цветами и предлагает сочетать их как с лаконичными платьями, так и с более выразительной одеждой.",
-              "Вместо перечисления обязательных трендов коллекцию удобно рассматривать как набор приёмов: выбрать акцентный цвет, повторяющийся мотив или декоративную фактуру. Фотография взята из публикации Every Detail; исходная дата сохранена, поэтому архивный сезон не обозначен как новая осенняя коллекция."
-            ]
-          }
-        ],
-        "publisherUrl": "https://www.gabriella.pl/blogs/gabriella/every-detail-ss2026-kolekcja-w-ktorej-detal-tworzy-cala-stylizacje",
-        "localSummary": {
-          "model": "osnova-qwen3:latest",
-          "generatedAt": "2026-11-26T13:29:50.952542Z",
-          "sourceWords": 543,
-          "sourceHash": "36485d73c5e6f67d6f44b5a150a28a008b8a1e23e0ac0cc3e893690981e7484a",
-          "sourceLanguage": "pl",
-          "editorialReviewAt": "2026-11-26T13:33:01.411713+00:00"
-        },
-        "illustration": {
-          "src": "assets/updates/auto-cafab334c6b39ce1.webp",
-          "width": 960,
-          "height": 640,
-          "alt": "Every Detail: пастель и рисунок в коллекции Gabriella SS2026",
-          "caption": "Фотография из этой публикации: Gabriella",
-          "source": "https://www.gabriella.pl/blogs/gabriella/every-detail-ss2026-kolekcja-w-ktorej-detal-tworzy-cala-stylizacje"
-        },
-        "publication": {
-          "status": "ready"
-        }
-      },
-      "topics": [],
-      "men": false,
-      "image": {
-        "src": "assets/updates/auto-cafab334c6b39ce1.webp",
-        "alt": "Every Detail: пастель и рисунок в коллекции Gabriella SS2026",
-        "width": 960,
-        "height": 640,
         "srcset": ""
       }
     },
@@ -5472,10 +5489,79 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-11-26T13:33:01.412888+00:00",
       "men": false,
       "image": {
         "src": "assets/updates/auto-086972bc05b4c428.webp",
         "alt": "Носки и гольфы Gabriella: маленький акцент в большом образе",
+        "width": 960,
+        "height": 640,
+        "srcset": ""
+      }
+    },
+    {
+      "id": "cafab334c6b39ce1",
+      "title": "Every Detail: пастель и рисунок в коллекции Gabriella SS2026",
+      "excerpt": "В весенне-летней коллекции Every Detail Gabriella делает колготки заметным элементом образа. Её характер определяют пастельные оттенки, цветочные мотивы и узнаваемые животные принты…",
+      "source": "Gabriella",
+      "via": null,
+      "publishedAt": "2026-07-31T08:14:00Z",
+      "language": "pl",
+      "ready": true,
+      "url": "news.html#story-cafab334c6b39ce1",
+      "article": {
+        "id": "cafab334c6b39ce1",
+        "title": "Every Detail SS2026 – Kolekcja, w której detal tworzy całą stylizację",
+        "url": "https://www.gabriella.pl/blogs/gabriella/every-detail-ss2026-kolekcja-w-ktorej-detal-tworzy-cala-stylizacje",
+        "source": "Gabriella",
+        "sourceId": "gabriella",
+        "language": "pl",
+        "publishedAt": "2026-07-31T08:14:00Z",
+        "displayTitle": "Every Detail: пастель и рисунок в коллекции Gabriella SS2026",
+        "summary": "В весенне-летней коллекции Every Detail Gabriella делает колготки заметным элементом образа. Её характер определяют пастельные оттенки, цветочные мотивы и узнаваемые животные принты.",
+        "sections": [
+          {
+            "heading": "От спокойного цвета к сложному рисунку",
+            "paragraphs": [
+              "Чёрный, бежевый и телесные оттенки соседствуют с пудровым розовым, белым и светло-голубым. Это палитра конкретной коллекции SS2026, а не утверждение о самых популярных цветах текущего сезона.",
+              "Цветочный рисунок Doris создаёт впечатление кружевного полотна. Модель Lumia использует имитацию чулок с заметной декоративной границей. Оба решения привлекают внимание к ногам, но делают это разными средствами."
+            ]
+          },
+          {
+            "heading": "Животные мотивы в мягкой гамме",
+            "paragraphs": [
+              "Leonia обращается к пятнистому рисунку, а Savana — к полосам зебры. Бренд смягчает эти мотивы пастельными цветами и предлагает сочетать их как с лаконичными платьями, так и с более выразительной одеждой.",
+              "Вместо перечисления обязательных трендов коллекцию удобно рассматривать как набор приёмов: выбрать акцентный цвет, повторяющийся мотив или декоративную фактуру. Фотография взята из публикации Every Detail; исходная дата сохранена, поэтому архивный сезон не обозначен как новая осенняя коллекция."
+            ]
+          }
+        ],
+        "publisherUrl": "https://www.gabriella.pl/blogs/gabriella/every-detail-ss2026-kolekcja-w-ktorej-detal-tworzy-cala-stylizacje",
+        "localSummary": {
+          "model": "osnova-qwen3:latest",
+          "generatedAt": "2026-11-26T13:29:50.952542Z",
+          "sourceWords": 543,
+          "sourceHash": "36485d73c5e6f67d6f44b5a150a28a008b8a1e23e0ac0cc3e893690981e7484a",
+          "sourceLanguage": "pl",
+          "editorialReviewAt": "2026-11-26T13:33:01.411713+00:00"
+        },
+        "illustration": {
+          "src": "assets/updates/auto-cafab334c6b39ce1.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Every Detail: пастель и рисунок в коллекции Gabriella SS2026",
+          "caption": "Фотография из этой публикации: Gabriella",
+          "source": "https://www.gabriella.pl/blogs/gabriella/every-detail-ss2026-kolekcja-w-ktorej-detal-tworzy-cala-stylizacje"
+        },
+        "publication": {
+          "status": "ready"
+        }
+      },
+      "topics": [],
+      "reviewedAt": "2026-11-26T13:33:01.411713+00:00",
+      "men": false,
+      "image": {
+        "src": "assets/updates/auto-cafab334c6b39ce1.webp",
+        "alt": "Every Detail: пастель и рисунок в коллекции Gabriella SS2026",
         "width": 960,
         "height": 640,
         "srcset": ""
@@ -5541,6 +5627,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-11-26T14:20:33.485750+00:00",
       "men": false,
       "image": {
         "src": "assets/updates/auto-e71b4b6271bd0ad2.webp",
@@ -5616,6 +5703,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/swedish-sylvi-sundkler.webp",
@@ -5623,7 +5711,8 @@
         "width": 1600,
         "height": 900,
         "srcset": ""
-      }
+      },
+      "profile": true
     },
     {
       "id": "f27186a9a0504e41",
@@ -5689,6 +5778,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/snag-clothing-comfort.webp",
@@ -5759,6 +5849,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-11-26T14:28:55.900327+00:00",
       "men": false,
       "image": {
         "src": "assets/editorial/wolford-3.jpg",
@@ -5821,6 +5912,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/swedish-lia-stirrups.webp",
@@ -5889,6 +5981,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/swedish-lisbon-summer.webp",
@@ -5957,6 +6050,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/swedish-rave-review.webp",
@@ -5964,7 +6058,8 @@
         "width": 1800,
         "height": 1152,
         "srcset": ""
-      }
+      },
+      "profile": true
     },
     {
       "id": "b8f663fe189f9015",
@@ -6025,6 +6120,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/swedish-spring-lace.webp",
@@ -6092,6 +6188,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": "2026-11-26T14:38:48.792410Z",
       "men": true,
       "image": null
     },
@@ -6154,6 +6251,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/swedish-august-barron.webp",
@@ -6222,6 +6320,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/swedish-london-aw26.webp",
@@ -6290,12 +6389,93 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/swedish-new-york-aw26.webp",
         "alt": "Подиумные образы Zankov с полупрозрачными колготками",
         "width": 1800,
         "height": 1313,
+        "srcset": ""
+      }
+    },
+    {
+      "id": "f2535b185054d0fd",
+      "title": "Носки или колготки под мужские брюки?",
+      "excerpt": "Примерять костюм стоит и стоя, и сидя. Когда вы садитесь, край брюк поднимается. В этот момент проще всего понять, устраивает ли вас длина носка или удобнее будет в колготках. Разбираем рекомендации мужской марки NYLO…",
+      "source": "NYLO Journal",
+      "via": null,
+      "publishedAt": "2026-02-12T22:56:00Z",
+      "language": "en",
+      "ready": true,
+      "url": "news.html#story-f2535b185054d0fd",
+      "article": {
+        "id": "f2535b185054d0fd",
+        "title": "Why would a man wear pantyhose? The practical reasons",
+        "url": "https://nylo.us/blogs/journal/why-do-men-wear-pantyhose",
+        "excerpt": "A man wears pantyhose for how a fine knit sits under his trousers and how the leg looks when he sits and the hem lifts. Ours are sheer pantyhose made for men, sized by height and weight, not waist. More",
+        "publishedAt": "2026-02-12T22:56:00Z",
+        "sourceId": "nylo",
+        "source": "NYLO Journal",
+        "sourceSite": "https://nylo.us",
+        "via": null,
+        "language": "en",
+        "publication": {
+          "status": "ready"
+        },
+        "displayTitle": "Носки или колготки под мужские брюки?",
+        "summary": "Примерять костюм стоит и стоя, и сидя. Когда вы садитесь, край брюк поднимается. В этот момент проще всего понять, устраивает ли вас длина носка или удобнее будет в колготках. Разбираем рекомендации мужской марки NYLO.",
+        "sections": [
+          {
+            "heading": "Посмотрите на край брюк",
+            "paragraphs": [
+              "У брюк, которые едва касаются обуви, щиколотка может быть видна уже при ходьбе. Если над ботинком ложится глубокая складка, трикотаж заметнее всего, когда вы садитесь и кладёте ногу на ногу.",
+              "В первом случае важны цвет и блеск нити. Во втором обратите внимание ещё и на высоту носка. Верхний край короткой пары может показаться из-под брюк. Тонкие гольфы до колена оставят видимым только полотно. Колготки дают тот же зрительный эффект, а слой трикотажа продолжается до пояса."
+            ]
+          },
+          {
+            "heading": "Как меняется фактура",
+            "paragraphs": [
+              "В качестве первой пары под тёмный костюм NYLO советует примерить свою модель 10D с лёгким блеском и высокой посадкой. Этот совет относится к тем, кто попадает в размерную сетку модели. У самой тонкой пары 1D поверхность матовая. Марка предупреждает, что с таким полотном нужно обращаться особенно бережно.",
+              "У чёрной модели 120D другая задача. Она плотная, закрывает стопу и рассчитана на прохладную погоду. В качестве варианта для открытого силуэта марка предлагает сочетать её с шортами и свитером или пиджаком."
+            ]
+          },
+          {
+            "heading": "Как проверить посадку",
+            "paragraphs": [
+              "NYLO подбирает размер по росту и весу. Для 10D в статье указаны рост от 170 до 188 см и вес от 65 до 95 кг. Для 120D у марки своя таблица. У двух людей одинакового роста могут различаться длина ног и пропорции туловища. Поэтому сначала сверьтесь с данными конкретной модели, а на примерке проверьте, удобно ли сидеть и двигаться."
+            ]
+          }
+        ],
+        "publisherUrl": "https://nylo.us/blogs/journal/why-do-men-wear-pantyhose",
+        "localSummary": {
+          "model": "qwen3.5-9b",
+          "generatedAt": "2026-12-27T23:41:57.043706Z",
+          "sourceWords": 1068,
+          "sourceHash": "72892adfe49493f0117ee2d2808d567a63b01f0dc1e3b19fbbf94259d162bd7f",
+          "sourceLanguage": "en",
+          "sourceExcerpt": false,
+          "reviewPass": true,
+          "editorialReviewAt": "2026-12-27T23:47:12Z"
+        },
+        "illustration": {
+          "src": "assets/news/nylo-suit-socks.webp",
+          "alt": "Тёмно-синие брюки, чёрные полупрозрачные носки и оксфорды на сидящем мужчине.",
+          "width": 1200,
+          "height": 675,
+          "source": "https://nylo.us/blogs/journal/mens-sheer-dress-socks-how-to-wear",
+          "imageSource": "https://nylo.us/cdn/shop/articles/nylo-sheer-dress-socks-navy-suit-wide.jpg?v=1792121517&width=1200",
+          "caption": "Что видно из-под брючины, когда человек садится. На снимке тонкие носки. Фото из отдельного руководства NYLO о носках с костюмом."
+        }
+      },
+      "topics": [],
+      "reviewedAt": "2026-12-27T23:47:12Z",
+      "men": true,
+      "image": {
+        "src": "assets/news/nylo-suit-socks.webp",
+        "alt": "Тёмно-синие брюки, чёрные полупрозрачные носки и оксфорды на сидящем мужчине.",
+        "width": 1200,
+        "height": 675,
         "srcset": ""
       }
     },
@@ -6352,6 +6532,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/swedish-copenhagen-aw26.webp",
@@ -6414,6 +6595,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/swedish-ss26-backstage.webp",
@@ -6484,6 +6666,7 @@
       "topics": [
         "business"
       ],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/swedish-year-review.webp",
@@ -6491,7 +6674,8 @@
         "width": 1600,
         "height": 1000,
         "srcset": ""
-      }
+      },
+      "profile": true
     },
     {
       "id": "702f48398a3ac4d2",
@@ -6552,6 +6736,7 @@
         }
       },
       "topics": [],
+      "reviewedAt": null,
       "men": false,
       "image": {
         "src": "assets/news/swedish-ss26-runways.webp",
@@ -6560,13 +6745,127 @@
         "height": 865,
         "srcset": ""
       }
+    },
+    {
+      "id": "3c3e9204bbe88a56",
+      "title": "Илеана и её фабрика. Как в Италии делают колготки",
+      "excerpt": "Илеана пришла в чулочное производство в 18 лет. В 1982 году у неё появилась собственная фабрика. Спустя годы именно её голосом Swedish Stockings рассказывает, как нить превращается в колготки. В трёх коротких фильмах можно проследить…",
+      "source": "Swedish Stockings",
+      "via": null,
+      "publishedAt": "2025-07-10T12:34:52Z",
+      "language": "en",
+      "ready": true,
+      "url": "news.html#story-3c3e9204bbe88a56",
+      "article": {
+        "id": "3c3e9204bbe88a56",
+        "title": "Journey of a Thread – A Video Series on Sustainable Hosiery Production in Italy",
+        "url": "https://swedishstockings.com/blogs/journal/journey-of-a-thread",
+        "source": "Swedish Stockings",
+        "sourceId": "swedish",
+        "language": "en",
+        "publishedAt": "2025-07-10T12:34:52Z",
+        "displayTitle": "Илеана и её фабрика. Как в Италии делают колготки",
+        "summary": "Илеана пришла в чулочное производство в 18 лет. В 1982 году у неё появилась собственная фабрика. Спустя годы именно её голосом Swedish Stockings рассказывает, как нить превращается в колготки. В трёх коротких фильмах можно проследить весь путь до окрашивания.",
+        "sections": [
+          {
+            "heading": "Кто рассказывает эту историю",
+            "paragraphs": [
+              "В первом фильме мы знакомимся с Илеаной. Она давно поставляет продукцию шведской марке. По её словам, даже после многих лет работы она продолжает учиться и искать способы сделать колготки чуть удобнее и изящнее.",
+              "Серию сняли в Кастель-Гоффредо на севере Италии. Здесь рядом друг с другом работают семейные предприятия. По замыслу марки, такое соседство помогает сократить перевозки между этапами производства."
+            ]
+          },
+          {
+            "heading": "Что видно между прядением и окраской",
+            "paragraphs": [
+              "Во второй серии можно проследить за нитью от прядения до швейного цеха. Вязальная машина превращает её в полотно. Поставьте фильм на паузу при переходе от вязания к шитью. Какие части пары уже обрели форму и где ещё предстоит соединить детали?",
+              "Цвету посвящён отдельный, заключительный фильм. У колготок уже есть форма, но до привычного вида с витрины остаётся ещё один производственный этап. Две серии подряд хорошо показывают, как работа над одной парой переходит от одного специалиста к другому."
+            ]
+          },
+          {
+            "heading": "Что означают две цифры в описании серии",
+            "paragraphs": [
+              "В описании серии Swedish Stockings сообщает о снижении выбросов CO₂ на 52% относительно отраслевого ориентира. Рядом стоит другая цифра, 86%. Так бренд оценивает прозрачность своей цепочки поставок.",
+              "На странице с фильмами нет подробной методики расчёта этих показателей. По ним нельзя определить углеродный след конкретной пары или предсказать, сколько раз её получится надеть. Для покупателя здесь особенно ценна возможность самому рассмотреть работу фабрики."
+            ]
+          }
+        ],
+        "publisherUrl": "https://swedishstockings.com/blogs/journal/journey-of-a-thread",
+        "localSummary": {
+          "model": "qwen3.5-9b",
+          "generatedAt": "2026-12-27T23:26:59.470232Z",
+          "sourceWords": 573,
+          "sourceHash": "83a7b2fc4bb7a60f088d36d796824f109f6b6f12e2cae041a3c73ee045f5b7c5",
+          "sourceLanguage": "en",
+          "sourceExcerpt": false,
+          "reviewPass": true,
+          "editorialReviewAt": "2026-12-27T23:31:38Z"
+        },
+        "illustration": {
+          "src": "assets/news/swedish-ileana.webp",
+          "width": 1280,
+          "height": 1600,
+          "alt": "Илеана в очках и белых перчатках работает за столом, позади неё полки фабрики.",
+          "caption": "Илеана за работой и архив образцов вязки. Съёмка Jules Redlich для проекта Swedish Stockings «Journey of a Thread».",
+          "source": "https://swedishstockings.com/blogs/journal/journey-of-a-thread",
+          "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/split-banner-ileana-picture-1600x2000.jpg?v=1753264566",
+          "companion": {
+            "src": "assets/news/swedish-archive.webp",
+            "width": 1280,
+            "height": 1600,
+            "alt": "На коробках с рукописными подписями закреплены образцы цветного трикотажа в ромб, горох и сетку.",
+            "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/split-banner-joat-archive-1600x2000.jpg?v=1753264658"
+          }
+        },
+        "publication": {
+          "status": "ready"
+        },
+        "relatedFilms": [
+          {
+            "id": "vimeo-1100274499",
+            "title": "Люди, которые создают колготки",
+            "thumbnail": "assets/video/vimeo-1100274499.jpg",
+            "duration": "0:56"
+          },
+          {
+            "id": "vimeo-1102160026",
+            "title": "От нити к готовой форме",
+            "thumbnail": "assets/video/vimeo-1102160026.jpg",
+            "duration": "1:10"
+          },
+          {
+            "id": "vimeo-1104089394",
+            "title": "Как колготки получают цвет",
+            "thumbnail": "assets/video/vimeo-1104089394.jpg",
+            "duration": "1:09"
+          }
+        ]
+      },
+      "topics": [
+        "business"
+      ],
+      "reviewedAt": "2026-12-27T23:31:38Z",
+      "men": false,
+      "image": {
+        "src": "assets/news/swedish-ileana.webp",
+        "alt": "Илеана в очках и белых перчатках работает за столом, позади неё полки фабрики.",
+        "width": 1280,
+        "height": 1600,
+        "srcset": "",
+        "companion": {
+          "src": "assets/news/swedish-archive.webp",
+          "alt": "На коробках с рукописными подписями закреплены образцы цветного трикотажа в ромб, горох и сетку.",
+          "width": 1280,
+          "height": 1600
+        }
+      },
+      "profile": true
     }
   ],
   "photos": [
     {
       "id": "auto-cd5e7f6fb43d88fe",
       "image": "assets/updates/auto-cd5e7f6fb43d88fe.webp",
-      "title": "Диалог с Сюмейей Дёнмез",
+      "title": "Dialogues with Sümeyya Donmez",
       "category": "collection",
       "author": "Swedish Stockings",
       "source": "https://swedishstockings.com/blogs/journal/dialogues-with-sumeyya-donmez",
@@ -6608,7 +6907,7 @@
     {
       "id": "auto-088e14598963e8f4",
       "image": "assets/updates/auto-088e14598963e8f4.webp",
-      "title": "Гольфы в центре внимания",
+      "title": "Podkolanówki na pierwszym planie",
       "category": "collection",
       "author": "Gabriella",
       "source": "https://www.gabriella.pl/blogs/gabriella/podkolanowki-na-pierwszym-planie",
@@ -6645,7 +6944,7 @@
     {
       "id": "auto-2b477982eaf46a2c",
       "image": "assets/updates/auto-2b477982eaf46a2c.webp",
-      "title": "Цветные колготки осенью и зимой",
+      "title": "Kolorowe rajstopy na jesień i zimę 2026/27",
       "category": "collection",
       "author": "Gabriella",
       "source": "https://www.gabriella.pl/blogs/gabriella/kolorowe-rajstopy-na-jesien-i-zime-2026-27",
@@ -6682,7 +6981,7 @@
     {
       "id": "auto-191d11411e207d23",
       "image": "assets/updates/auto-191d11411e207d23.webp",
-      "title": "Dressing Loud. Осень и зима 2026",
+      "title": "Dressing Loud. Gabriella wchodzi w sezon FW 2026/27 głośno",
       "category": "collection",
       "author": "Gabriella",
       "source": "https://www.gabriella.pl/blogs/gabriella/dressing-loud-gabriella-wchodzi-w-sezon-fw-2026-27-glosno",
@@ -6719,7 +7018,7 @@
     {
       "id": "auto-656fd5b35ce49c63",
       "image": "assets/updates/auto-656fd5b35ce49c63.webp",
-      "title": "С чем сочетать бордовый",
+      "title": "Moda na bordowe rajstopy",
       "category": "collection",
       "author": "Gabriella",
       "source": "https://www.gabriella.pl/blogs/gabriella/moda-na-bordowe-rajstopy",
@@ -6756,7 +7055,7 @@
     {
       "id": "auto-d4e8e16255104b16",
       "image": "assets/updates/auto-d4e8e16255104b16.webp",
-      "title": "Новый взгляд на коллекцию",
+      "title": "Introducing a New Era – Explore the new collection and packaging",
       "category": "collection",
       "author": "Swedish Stockings",
       "source": "https://swedishstockings.com/blogs/journal/introducing-a-new-era",
@@ -6798,7 +7097,7 @@
     {
       "id": "auto-cafab334c6b39ce1",
       "image": "assets/updates/auto-cafab334c6b39ce1.webp",
-      "title": "Every Detail. Весна и лето 2026",
+      "title": "Every Detail SS2026 – Kolekcja, w której detal tworzy całą stylizację",
       "category": "collection",
       "author": "Gabriella",
       "source": "https://www.gabriella.pl/blogs/gabriella/every-detail-ss2026-kolekcja-w-ktorej-detal-tworzy-cala-stylizacje",
@@ -6835,7 +7134,7 @@
     {
       "id": "auto-086972bc05b4c428",
       "image": "assets/updates/auto-086972bc05b4c428.webp",
-      "title": "Носки и гольфы на весну",
+      "title": "Najmodniejsze skarpetki rajstopowe i podkolanówki na wiosnę",
       "category": "collection",
       "author": "Gabriella",
       "source": "https://www.gabriella.pl/blogs/gabriella/najmodniejsze-skarpetki-rajstopowe-i-podkolanowki-na-wiosne",
@@ -6872,7 +7171,7 @@
     {
       "id": "auto-8f58410719a9ec7c",
       "image": "assets/updates/auto-8f58410719a9ec7c.webp",
-      "title": "Матовые колготки Gabriella",
+      "title": "Matowe rajstopy Gabriella – przegląd bestsellerów",
       "category": "collection",
       "author": "Gabriella",
       "source": "https://www.gabriella.pl/blogs/gabriella/matowe-rajstopy-gabriella-przeglad-bestsellerow",
@@ -6909,7 +7208,7 @@
     {
       "id": "auto-e71b4b6271bd0ad2",
       "image": "assets/updates/auto-e71b4b6271bd0ad2.webp",
-      "title": "Как надевать тонкие колготки",
+      "title": "Jak prawidłowo zakładać rajstopy?",
       "category": "collection",
       "author": "Gabriella",
       "source": "https://www.gabriella.pl/blogs/gabriella/jak-prawidlowo-zakladac-rajstopy",
@@ -6946,7 +7245,7 @@
     {
       "id": "auto-ecfefa91acbb25c6",
       "image": "assets/updates/auto-ecfefa91acbb25c6.webp",
-      "title": "Легинсы со штрипками в городе",
+      "title": "Stir-Up Leggings – Style Guide",
       "category": "collection",
       "author": "Swedish Stockings",
       "source": "https://swedishstockings.com/blogs/journal/stir-up-leggings-style-guide",
@@ -6987,38 +7286,48 @@
     }
   ],
   "highlights": {
+    "profiles": [
+      "3c3e9204bbe88a56",
+      "cd5e7f6fb43d88fe",
+      "3a8926fce2caa891",
+      "ec69a51c86814bde",
+      "bfd2f03ae301d568",
+      "7e3000a4ae753772",
+      "027ada4e3cdc30c2",
+      "ffca86dd42910ddb"
+    ],
     "home": [
+      "f2535b185054d0fd",
+      "3c3e9204bbe88a56",
+      "d2fa5471e5da5dde"
+    ],
+    "men": [
+      "f2535b185054d0fd",
       "57def816ab2dca0f",
+      "3a8c7adfd933dc1c",
+      "56090fa94525a4f5"
+    ],
+    "journal": [
+      "f2535b185054d0fd",
+      "3c3e9204bbe88a56",
       "d2fa5471e5da5dde",
       "a9f84bef7ec3d7b6"
     ],
-    "men": [
-      "57def816ab2dca0f",
-      "3a8c7adfd933dc1c",
-      "56090fa94525a4f5",
-      "86341a552086bf68"
-    ],
-    "journal": [
-      "57def816ab2dca0f",
-      "d2fa5471e5da5dde",
-      "a9f84bef7ec3d7b6",
-      "3a8c7adfd933dc1c"
-    ],
     "history": [
+      "91cfd0326173c09a",
       "d97ca36124a1dd82",
-      "401469c4e6dfb62c",
-      "91cfd0326173c09a"
+      "401469c4e6dfb62c"
     ],
     "business": [
+      "3c3e9204bbe88a56",
       "2e20b7543f721dfc",
-      "3a8926fce2caa891",
       "6b27edbb1086a9a4",
-      "d4e8e16255104b16"
+      "3a8926fce2caa891"
     ]
   },
-  "revision": "ffa4e0d2597f7acc",
+  "revision": "d147ea27deed1159",
   "topicRevisions": {
-    "history": "c3475e93601197c4",
-    "business": "387a60166e2ef002"
+    "history": "d05fcba90c682806",
+    "business": "3013d7ae027b1810"
   }
 }

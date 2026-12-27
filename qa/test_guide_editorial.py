@@ -48,6 +48,14 @@ class EditorialSelection(unittest.TestCase):
         data.append(copy.deepcopy(data[-1]))
         self.assertEqual([i['id'] for i in updates.select('light', data)], ['15', '14', '13'])
 
+    def test_recent_review_of_older_story_is_visible_in_related_material(self):
+        older=item('archive',date='2025-07-10')
+        older['localSummary']={'generatedAt':'2026-12-27T23:26:59Z','reviewPass':True}
+        current=item('recent',date='2026-12-20')
+        current['checked']='2026-12-28'
+        self.assertEqual(updates.select('light',[current,older],limit=1),[older])
+        self.assertEqual(older['publishedAt'],'2025-07-10')
+
     def test_selection_never_edits_source_articles(self):
         data = [item()]; before = copy.deepcopy(data)
         updates.select('light', data)

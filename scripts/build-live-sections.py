@@ -6,8 +6,8 @@ from urllib.parse import urlsplit
 import json
 import re
 from news_publication import is_ready
-from editorial_topics import TOPICS, topics, eligible
-from news_render import reader_template, newest_publications, publication_markup, publication_time
+from editorial_topics import TOPICS, topics, eligible, profile_story
+from news_render import reader_template, newest_publications, publication_markup, on_tonko, reviewed_at, review_label, companion_photo, companion_markup
 
 SITE = Path(__file__).resolve().parents[1] / 'tights-guide'
 MEN = re.compile(r'мужск|мужчин|\bmen\b|\bmens\b|\bmale\b|męsk', re.I)
@@ -54,23 +54,30 @@ def prepare(news, publisher, media):
                       'via': 'Google News' if u.hostname == 'news.google.com' else None,
                       'publishedAt': p.get('publishedAt'), 'language': p.get('language', 'en'),
                       'ready': ready, 'url': 'news.html#story-' + p['id'] if ready else url,
-                      'article': p, 'topics': topics(p),
+                      'article': p, 'topics': topics(p), 'reviewedAt': reviewed_at(p),
                       'men': p.get('sourceId') == 'nylo' or bool(MEN.search(title + ' ' + (text or ''))),
                       'image': {'src': image['image'], 'alt': image['alt'], 'width': image['width'], 'height': image['height'], 'srcset': image.get('srcset', '')} if image else None})
+        if profile_story(p):
+            items[-1]['profile'] = True
+        second = companion_photo(p.get('illustration') or {})
+        if image and second:
+            items[-1]['image']['companion'] = second
     return {'version': 1, 'checkedAt': news.get('lastSuccessfulAt'), 'photoCheckedAt': publisher.get('checkedAt'),
             'sourcesFailed': sum(p.get('status') != 'ok' for p in news.get('sources', [])),
-            'items': newest_publications(items)[:180],
+            'items': newest_publications(on_tonko(items)[:180]),
             'photos': sorted(photos.values(), key=lambda p: p.get('publishedAt') or '', reverse=True)}
 
 
-def render_item(item, show_image=True):
+def render_item(item, show_image=True, show_second=True):
     external = '' if item['ready'] else ' target="_blank" rel="noopener noreferrer"'
     image = item.get('image')
     photo = ''
     if image and show_image:
         responsive = f' srcset="{H(image["srcset"])}" sizes="(max-width:700px) 90vw, 40vw"' if image.get('srcset') else ''
         photo = f'<img src="{H(image["src"])}" alt="{H(image["alt"])}" width="{image["width"]}" height="{image["height"]}" loading="lazy" decoding="async"{responsive}>'
-    return (f'<article class="live-item" data-live-item="{H(item["id"])}">{photo}<div class="live-meta"><span>{H(item["source"])}</span>{publication_markup(item["publishedAt"])}</div>'
+        if show_second and (second := companion_markup(image)):
+            photo = f'<div class="live-pair">{photo}{second}</div>'
+    return (f'<article class="live-item" data-live-item="{H(item["id"])}">{photo}<div class="live-meta">{review_label(item.get("reviewedAt"))}<span>{H(item["source"])}</span>{publication_markup(item["publishedAt"])}</div>'
             f'<h3><a href="{H(item["url"])}"{external}>{H(item["title"])}</a></h3>'
             + (f'<p lang="ru">{H(item["excerpt"])}</p>' if item['excerpt'] else '')
             + f'<a class="live-link" href="{H(item["url"])}"{external}>{"Читать на ТОНКО →" if item["ready"] else "Открыть через Google News ↗" if item.get("via") else "Полный текст у источника ↗"}</a></article>')
@@ -79,8 +86,15 @@ def render_item(item, show_image=True):
 def highlights(items, audience, reserved=()):
     """Prefer distinct subjects and pictures within recent editions. Never delete an article."""
     count = 3 if audience == "home" else 4
-    candidates = [p for p in items if eligible(p, audience)][:24]
+    candidates = on_tonko(p for p in items if eligible(p, audience))[:24]
     picks, covers, sources = [], set(reserved), set()
+    # Place a fresh review even if the homepage already uses its photograph.
+    # block() and the browser omit the duplicate image, never the full story.
+    if candidates and candidates[0].get('reviewedAt'):
+        lead = candidates[0]
+        picks.append(lead["id"])
+        covers.add((lead.get('image') or {}).get('src'))
+        sources.add(lead["source"].casefold())
     for diverse, require_picture in ((True, True), (False, True), (False, False)):
         for item in candidates:
             if item["id"] in picks or (diverse and item["source"].casefold() in sources):
@@ -108,7 +122,11 @@ def block(data, audience, title, reserved=()):
         show_image = bool(image and image['src'] not in covers)
         if show_image:
             covers.add(image['src'])
-        cards.append(render_item(item, show_image))
+        companion = (image or {}).get('companion', {}).get('src')
+        show_second = bool(show_image and companion and companion not in covers)
+        if show_second:
+            covers.add(companion)
+        cards.append(render_item(item, show_image, show_second))
     intros = {
         'history': 'Как менялись материалы, одежда и привычки. Публикации собраны по теме и доступны целиком на русском.',
         'business': 'Решения марок, производство, упаковка и торговля. Цифры и сроки в каждом материале относятся к его источнику.'
@@ -116,11 +134,13 @@ def block(data, audience, title, reserved=()):
     intro = intros.get(audience, 'Статьи на русском с фотографиями, разбором деталей и ссылками на источники.')
     subjects = ('<button type="button" data-live-filter="history" aria-pressed="false">История</button>'
                 '<button type="button" data-live-filter="business" aria-pressed="false">Бизнес</button>') if audience in ('home','journal') else ''
+    if audience == 'journal':
+        subjects += '<button type="button" data-live-filter="profiles" aria-pressed="false">Герои</button>'
     return (f'<section class="portal-container live-section" data-live-feed="{audience}" id="live-{audience}">'
             f'<p class="portal-eyebrow">Из журналов и блогов марок</p><h2>{H(title)}</h2>'
             f'<p class="live-intro">{intro}</p>'
             '<p class="live-status" role="status"></p><button type="button" class="live-refresh" hidden>Появились обновления. Показать</button>'
-            '<div class="live-filters" role="group" aria-label="Подборка публикаций" hidden><button type="button" data-live-filter="picks" aria-pressed="true">Подборка</button><button type="button" data-live-filter="all" aria-pressed="false">По дате</button>'
+            '<div class="live-filters" role="group" aria-label="Подборка публикаций" hidden><button type="button" data-live-filter="picks" aria-pressed="true">Подборка</button><button type="button" data-live-filter="all" aria-pressed="false">По дате источника</button>'
             f'{subjects}<button type="button" data-live-filter="ru" aria-pressed="false">Русские источники</button><button type="button" data-live-filter="translated" aria-pressed="false">Переводы</button></div>'
             '<div class="live-list">' + ''.join(cards) + '</div><button type="button" class="live-more" hidden>Ещё публикации</button>'
             '<noscript><p><a href="news.html">Полные статьи ТОНКО →</a>. Перезагрузите страницу для обновления подборки.</p></noscript></section>')
@@ -144,7 +164,7 @@ def build():
     publisher = json.loads((SITE / 'data/publisher-feed.json').read_text(encoding='utf-8'))
     media = json.loads((SITE / 'data/editorial-media.json').read_text(encoding='utf-8'))
     data = prepare(news, publisher, media)
-    data["highlights"] = {}
+    data["highlights"] = {"profiles": [i["id"] for i in on_tonko(data["items"]) if i.get("profile")]}
     audiences = {"index.html":"home", "men.html":"men", "journal.html":"journal",
                  "history.html":"history", "business.html":"business"}
     for filename, audience in audiences.items():

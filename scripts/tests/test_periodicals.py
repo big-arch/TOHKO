@@ -9,7 +9,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import collection_objects as museum
-from editorial_topics import eligible, submission_order, topics, editorial_brief
+from editorial_topics import eligible, submission_order, topics, editorial_brief, profile_story
 import market_history as prices
 import periodicals
 
@@ -27,6 +27,13 @@ class TopicTests(unittest.TestCase):
         self.assertIn('хронологию', editorial_brief(dict(title='История чулок')))
         self.assertIn('валюту', editorial_brief(dict(title='Как менялась выручка')))
 
+    def test_profiles_are_about_people_and_creative_teams(self):
+        for title in ('Илеана и её фабрика','Как балерина показывает колготки','Meet The Makers','A Letter from Our Founder'):
+            self.assertTrue(profile_story({'title':title}),title)
+        self.assertTrue(profile_story({'title':'Колготки с узором','summary':'Дизайнер Анна Орлова показывает новую форму.'}))
+        for title in ('Оборудование для фабрики','Знакомьтесь, новые колготки','Как выбрать балетки','Новая упаковка'):
+            self.assertFalse(profile_story({'title':title,'source':'Founder Magazine'}),title)
+
     def test_prefer_missing_beat_then_different_sources(self):
         def item(i, publisher, title):
             return dict(id=str(i), publishedAt=f'2026-12-{i:02}', url=f'https://{publisher}.example/{i}', title=title)
@@ -39,6 +46,14 @@ class TopicTests(unittest.TestCase):
         self.assertEqual(result[1], rows[3])
         self.assertEqual(result[2], rows[4])
         self.assertCountEqual(rows, result)
+
+
+    def test_recent_business_item_cannot_starve_missing_history(self):
+        business={'id':'recent','title':'Переработка на фабрике','publishedAt':'2026-12-20','sourceId':'maker'}
+        history={'id':'archived','title':'История чулок','publishedAt':'2025-07-10','sourceId':'archive'}
+        daily={'id':'daily','title':'Фабрики Италии','publishedAt':'2026-12-21','sourceId':'fashion'}
+        self.assertEqual(submission_order([daily,history],[business],{})[0],history)
+        self.assertEqual(submission_order([daily,history],[business],{'archived':{}})[0],daily)
 
 
 class MarketTests(unittest.TestCase):

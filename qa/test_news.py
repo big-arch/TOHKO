@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from news_feed import parse_feed, merge_items, collect, safe_url
-from news_editorial import apply_editorial
+from news_editorial import apply_editorial, connect_films
 from news_render import READING_TIPS, reader_template, reading_tip, story
 spec=importlib.util.spec_from_file_location('update_news',Path(__file__).resolve().parents[1]/'scripts/update-news.py')
 updater=importlib.util.module_from_spec(spec);spec.loader.exec_module(updater)
@@ -44,6 +44,31 @@ class NewsTests(unittest.TestCase):
         self.assertNotIn('<script>',rendered)
         self.assertIn('&lt;script&gt;',rendered)
         self.assertIn('https://example.org/story',rendered)
+    def test_story_links_only_matching_on_site_episodes_in_order(self):
+        a=parse_feed(rss(),SOURCE,NOW)[0]
+        a.update(summary='A complete introduction to the work of a hosiery factory.',
+                 localSummary={'generatedAt':'2026-11-16T23:30:00Z','reviewPass':True},
+                 illustration={'src':'assets/news/portrait.webp','companion':{'src':'assets/news/samples.webp',
+                               'width':320,'height':410,'alt':'Details'}},
+                 sections=[{'heading':'Weaving','paragraphs':['Useful editorial text explaining the thread and the fabric. '*10]}])
+        meta={'authorUrl':a['url']+'/', 'thumbnail':'assets/video/film.jpg','duration':70,'title':'<Scene>'}
+        videos=[{**meta,'id':str(n),'originalTitle':f'Episode {n}'} for n in [3,1,2,2]]
+        videos.extend([{**meta,'id':'no','authorUrl':'https://example.org/different'},
+                       {**meta,'id':'invalid?redirect'}, {**meta,'id':'path','thumbnail':'assets/../private.jpg'}])
+        news={'items':[a]}
+        connect_films(news,videos)
+        self.assertEqual([f['id'] for f in a['relatedFilms']],['1','2','3'])
+        html=story(a)
+        self.assertIn('17 ноября 2026',html)
+        self.assertIn('assets/news/samples.webp',html)
+        self.assertIn('videos.html?video=1#video-player',html)
+        self.assertIn('1:10',html)
+        self.assertNotIn('<Scene>',html)
+        self.assertNotIn('iframe',html)
+        connect_films(news,[])
+        self.assertNotIn('relatedFilms',a)
+        self.assertNotIn('reader-films',story(a))
+
     def test_tip_is_separate_and_time_matches_article_length(self):
         item = parse_feed(rss(), SOURCE, NOW)[0]
         item.update(displayTitle='Колготки и мягкий блеск', summary='Введение в статью об отражениях на ткани.',

@@ -108,6 +108,61 @@ class LiveSections(unittest.TestCase):
         self.assertEqual(live.highlights(rows, "men"), ["a","dup","text"])
         self.assertEqual(len(rows), 7)
 
+    def test_review_of_old_source_leads_picks_without_redating_or_repeating_its_image(self):
+        common=dict(summary='A full translation of a hosiery article for readers. '*5,
+                    sections=[{'heading':'Details','paragraphs':['Precise review of the materials in this historic pair. '*11]}])
+        older=item('archive', **common, illustration={'src':'assets/news/held.webp','alt':'archive'},
+                   localSummary={'generatedAt':'2026-12-27T21:05:00Z','reviewPass':True})
+        older.update(title='История колготок',publishedAt='1999-11-15')
+        fresh=item('yesterday', **common, illustration={'src':'assets/news/recent.webp','alt':'recent'})
+        fresh.update(title='История чулок',publishedAt='2026-12-26',checked='2026-12-29')
+        data=live.prepare({'items':[fresh,older]}, {}, [])
+        self.assertEqual([i['id'] for i in data['items']],['yesterday','archive'])
+        self.assertIsNone(data['items'][0]['reviewedAt'])
+        for topic in ('home','journal','history','men'):
+            html=live.block(data,topic,'Публикации',['assets/news/held.webp'])
+            self.assertLess(html.index('data-live-item="archive"'),html.index('data-live-item="yesterday"'))
+            self.assertIn('Обзор ТОНКО от <time datetime="2026-12-27T21:05:00Z">28 декабря 2026</time>',html)
+            self.assertIn('data-publication-date="1999-11-15"',html)
+            self.assertNotIn('assets/news/held.webp',html)
+            self.assertEqual(html.count('class="live-edition"'),1)
+
+    def test_pair_uses_the_second_local_image_only_if_the_page_has_not_shown_it(self):
+        cover={'src':'assets/news/portrait.webp','companion':{'src':'assets/news/threads.webp','width':640,'height':800}}
+        card=item('studio',illustration=cover,summary='A full introduction to making tights. '*12,
+                  sections=[{'heading':'Details','paragraphs':['A detailed paragraph on the making of stockings. '*11]}])
+        data=live.prepare({'items':[card]}, {}, [])
+        html=live.block(data,'business','Business')
+        self.assertNotIn('class="live-pair"',html)
+        html=live.block(data,'journal','Review')
+        self.assertIn('class="live-pair"',html)
+        self.assertEqual(html.count('src="assets/news/threads.webp"'),1)
+        reserved=live.block(data,'journal','Review',['assets/news/threads.webp'])
+        self.assertIn('src="assets/news/portrait.webp"',reserved)
+        self.assertNotIn('assets/news/threads.webp',reserved)
+        for name in ('assets/news/portrait.webp','../hidden.jpg','https://example.org/external.webp'):
+            cover['companion']['src']=name
+            self.assertNotIn('companion',live.prepare({'items':[card]}, {}, [])['items'][0]['image'])
+
+    def test_review_dates_do_not_use_imports_unverified_drafts_or_impossible_dates(self):
+        self.assertIsNone(live.reviewed_at({'checked':'2026-12-16','publication':{'checkedAt':'2026-12-22'}}))
+        self.assertIsNone(live.reviewed_at({'localSummary':{'generatedAt':'2026-12-14'}}))
+        self.assertIsNone(live.reviewed_at({'localSummary':{'generatedAt':'2026-02-30','reviewPass':True}}))
+        self.assertEqual(live.reviewed_at({'localSummary':{'editorialReviewAt':'2026-11-29'}}),'2026-11-29')
+
+    def test_recent_review_survives_the_feed_limit_even_if_the_source_is_old(self):
+        rows=[]
+        for n in range(183):
+            record=item(str(n),summary='An introduction to hosiery made by this manufacturer. '*5,
+                        sections=[{'heading':'Details','paragraphs':['A long and factual report on production in a factory. '*10]}])
+            record['title']='History of tights '+str(n)
+            rows.append(record)
+        rows[-1].update(publishedAt='2001-01-01',localSummary={'reviewPass':True,'generatedAt':'2026-12-01'})
+        data=live.prepare({'items':rows}, {}, [])
+        self.assertEqual(len(data['items']),180)
+        self.assertEqual(data['items'][-1]['id'],'182')
+        self.assertEqual(live.highlights(data['items'],'history')[0],'182')
+
     def test_preview_keeps_filters_and_only_embeds_selected_stories(self):
         items = [dict(id=str(n), men=n%2 == 0, article={"summary":"full"}, title="From feed")
                  for n in range(10)]

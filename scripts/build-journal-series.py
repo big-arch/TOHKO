@@ -167,6 +167,15 @@ def story_photo(key, caption, eager):
 
 
 def inspiration_shelf():
+    feed_path = SITE / 'data/live-feed.json'
+    data = json.loads(feed_path.read_text('utf8')) if feed_path.is_file() else {}
+    ids = data.get('highlights', {}).get('profiles', [])
+    lead = next((i for i in data.get('items', []) if ids and i['id'] == ids[0] and i.get('profile')), None)
+    address = 'news.html#story-' + lead['id'] if lead else 'news.html'
+    latest = escape(lead['title']) if lead else ''
+    feature = f'''<div class="inspire-news" data-profile-shelf{"" if lead else " hidden"}>
+      <a data-profile-lead href="{escape(address)}"><span>История из журнала</span><strong>{latest}</strong></a>
+      <a data-profile-more href="#live-journal" hidden>Все герои журнала ↓</a></div>'''
     links = []
     for story in STORIES.values():
         links.append(f'''<a id="{story['url'].removesuffix('.html')}" href="{story['url']}"><div>{photo(story["portrait"])}</div>
@@ -174,7 +183,7 @@ def inspiration_shelf():
           <span>{escape(story["name"])} · {story["minutes"]} мин →</span></a>''')
     return f'''<section class="portal-container inspire-shelf" id="inspiration" aria-labelledby="inspire-title">
       <h2 id="inspire-title">Истории <em>вдохновения</em></h2>
-      <div class="inspire-list">{"".join(links)}</div></section>'''
+      {feature}<div class="inspire-list">{"".join(links)}</div></section>'''
 
 
 def inspiration_cover(keys, category, jump, jump_title):

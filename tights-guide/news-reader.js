@@ -12,13 +12,34 @@
       const a=el('a',label,cls);a.href=u.href;if(u.origin!==location.origin){a.target='_blank';a.rel='noopener noreferrer';}return a;
     }catch{return null;}
   }
+  function films(item,copy){
+    if(!Array.isArray(item.relatedFilms))return;
+    const list=el('section','','reader-films');
+    for(const film of item.relatedFilms){
+      if(!/^[\w-]{1,96}$/.test(film?.id||'')||!/^assets\/[\w/-]+\.(?:jpg|jpeg|webp|png)$/.test(film.thumbnail||''))continue;
+      const a=el('a');a.href='videos.html?video='+film.id+'#video-player';
+      const thumb=el('img');thumb.src=film.thumbnail;thumb.alt='';thumb.loading='lazy';thumb.decoding='async';
+      a.append(thumb,el('span',film.title));if(film.duration)a.append(el('small',film.duration));
+      list.append(a);
+    }
+    if(list.childElementCount){list.prepend(el('h3','Смотреть на ТОНКО'));copy.append(list);}
+  }
   function content(item) {
     const sections=Array.isArray(item.sections)?item.sections:[],expanded=sections.length>0;
     const words=[item.summary||item.excerpt||'',...sections.flatMap(s=>s.paragraphs||[])].join(' ').trim().split(/\s+/).length;
     const article=el('article','','reader-article'),head=el('header','','reader-head');
     const meta=el('p','','news-meta');
     meta.append(el('span',item.source),window.TonkoPublication.create(item.publishedAt),el('span',`${expanded?Math.max(1,Math.ceil(words/160))+' мин чтения':'Короткая новость'}${item.ai?' · AI-пересказ':''}`));
-    head.append(el('p',item.ai?'ТОНКО / Новости':expanded?'ТОНКО / Разбор':'ТОНКО / Лента','portal-eyebrow'),meta);
+    const review=item.localSummary;
+    const stamp=review?.editorialReviewAt||(review?.reviewPass&&review.generatedAt);
+    const date=window.TonkoPublication.timestamp?.(stamp);
+    const rubric=el('p',item.ai?'ТОНКО / Новости':expanded?'ТОНКО / Разбор':'ТОНКО / Лента','portal-eyebrow');
+    if(Number.isFinite(date)){
+      const label=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Moscow'}).format(date);
+      const when=el('time',label.replace(/\s*г\.$/,''));when.dateTime=stamp;
+      rubric.replaceChildren('Обзор ТОНКО от ',when);
+    }
+    head.append(rubric,meta);
     const heading=el('h2',item.displayTitle||item.title);heading.id='reader-title';heading.lang=item.displayTitle?'ru':item.language;head.append(heading);
     const lead=el('p',item.summary||item.excerpt||'Издание опубликовало материал на эту тему. В его ленте доступен только заголовок; развёрнутый текст для чтения на ТОНКО пока не подготовлен.','reader-excerpt');lead.lang=item.summary?'ru':item.language;head.append(lead);
     const layout=el('div','','news-story-layout'),copy=el('div','','reader-copy');
@@ -29,9 +50,19 @@
       img.addEventListener('error',()=>visual.remove());
       const caption=el('figcaption',photo.caption||'Иллюстрация к публикации.');
       const credit=link('Источник фотографии ↗',photo.source,'reader-image-source');if(credit)caption.append(credit);
-      visual.append(img,caption);layout.append(visual);
+      const second=photo.companion;
+      if(second&&/^assets\/news\/[\w-]+\.(jpg|webp)$/.test(second.src||'')&&
+          Number.isInteger(second.width)&&second.width>0&&Number.isInteger(second.height)&&second.height>0){
+        const detail=el('img');detail.src=second.src;detail.alt=second.alt||'';detail.decoding='async';
+        detail.width=second.width;detail.height=second.height;
+        visual.classList.add('reader-pair');
+        detail.addEventListener('error',()=>{visual.classList.remove('reader-pair');detail.remove();});
+        visual.append(img,detail,caption);
+      }else visual.append(img,caption);
+      layout.append(visual);
     }
     sections.forEach(s=>{const section=el('section');if(s.heading)section.append(el('h3',s.heading));(s.paragraphs||[]).forEach(p=>section.append(el('p',p)));copy.append(section);});
+    films(item,copy);
     // Match only explicit cues from the headline. Links and advice come from
     // our own template, never publisher HTML or fields supplied by the feed.
     const wordsInTitle=heading.textContent.toLowerCase().match(/[а-яёa-z0-9]+/g)||[];

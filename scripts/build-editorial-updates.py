@@ -8,7 +8,7 @@ import json
 import re
 from editorial_chapters import CHAPTERS, REVIEW_DATE
 from news_publication import is_ready
-from news_render import reader_template
+from news_render import reader_template, on_tonko
 from story_content import STORIES
 
 SITE=Path(__file__).resolve().parents[1]/'tights-guide'
@@ -40,7 +40,7 @@ def select(topic,items,limit=3):
         key=item.get('publisherUrl') or item.get('url')
         if key in seen:continue
         seen.add(key);result.append(item)
-    return sorted(result,key=lambda p:p.get('publishedAt') or '',reverse=True)[:limit]
+    return on_tonko(result)[:limit]
 
 
 def addition_date(items):

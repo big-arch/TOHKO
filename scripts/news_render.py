@@ -28,6 +28,32 @@ def publication_time(value):
     except (ValueError,OverflowError):
         return None
 
+def reviewed_at(article):
+    """The date of a completed Russian review, never the feed check or import date."""
+    local = article.get('localSummary')
+    if not isinstance(local, dict) or not (local.get('reviewPass') or local.get('editorialReviewAt')):
+        return None
+    value = local.get('editorialReviewAt') or local.get('generatedAt')
+    return value if publication_time(value) else None
+
+
+def review_label(value):
+    stamp = publication_time(value)
+    if not stamp:
+        return ''
+    day = stamp.astimezone(timezone(timedelta(hours=3)))
+    label = f'{day.day} {MONTHS[day.month-1]} {day.year}'
+    return f'<span class="live-edition">Обзор ТОНКО от <time datetime="{H(value)}">{label}</time></span>'
+
+
+def on_tonko(items):
+    """A review of an older source can still be today's lead. Keep both dates."""
+    def order(row):
+        source = publication_time(row.get('publishedAt'))
+        return publication_time(row.get('reviewedAt') or reviewed_at(row)) or source or datetime.min.replace(tzinfo=timezone.utc)
+    return sorted(items, key=order, reverse=True)
+
+
 def newest_publications(items):
     """Stable chronological order, with undated materials at the end."""
     return sorted(items,key=lambda item:publication_time(item.get('publishedAt')) or datetime.min.replace(tzinfo=timezone.utc),reverse=True)
@@ -124,6 +150,38 @@ def reader_template(text):
     return text.replace(anchor, f'<template id="reader-tips">{entries}</template>'+anchor, 1)
 
 
+def companion_photo(photo):
+    second=photo.get('companion') or {}
+    if not isinstance(second,dict) or not re.fullmatch(r'assets/news/[\w-]+\.(jpg|webp)',str(second.get('src') or ''),re.ASCII):
+        return None
+    if not all(type(second.get(k)) is int and second[k]>0 for k in ('width','height')):
+        return None
+    if second['src']==photo.get('src'):
+        return None
+    return {k:second.get(k,'') for k in ('src','alt','width','height')}
+
+
+def companion_markup(photo):
+    second=companion_photo(photo)
+    if not second:
+        return ''
+    return (f'<img src="{H(second["src"])}" alt="{H(second.get("alt",""))}" '
+            f'width="{second["width"]}" height="{second["height"]}" loading="lazy" decoding="async">')
+
+
+def films_markup(item):
+    links=[]
+    for film in item.get('relatedFilms') or []:
+        if (not re.fullmatch(r'[\w-]{1,96}',str(film.get('id') or ''),re.ASCII) or
+                not re.fullmatch(r'assets/[\w/-]+\.(?:jpg|jpeg|webp|png)',str(film.get('thumbnail') or ''),re.ASCII)):
+            continue
+        duration=f'<small>{H(film["duration"])}</small>' if film.get('duration') else ''
+        links.append(f'<a href="videos.html?video={H(film["id"])}#video-player">'
+                     f'<img src="{H(film["thumbnail"])}" alt="" loading="lazy" decoding="async">'
+                     f'<span>{H(film["title"])}</span>{duration}</a>')
+    return ('<section class="reader-films"><h3>Смотреть на ТОНКО</h3>'+''.join(links)+'</section>') if links else ''
+
+
 def story(item):
     if not is_ready(item):return ''
     sections=item.get('sections',[])
@@ -138,10 +196,12 @@ def story(item):
         dimensions=''
         if all(type(photo.get(k)) is int and photo[k]>0 for k in ('width','height')):
             dimensions=f' width="{photo["width"]}" height="{photo["height"]}"'
-        visual=f'<figure class="reader-visual"><img src="{H(photo["src"])}" alt="{H(photo.get("alt",""))}"{dimensions} loading="lazy" decoding="async"><figcaption>{H(photo.get("caption",""))}{link("Источник фотографии",photo.get("source"),"reader-image-source")}</figcaption></figure>'
+        companion=companion_markup(photo)
+        variant=' reader-pair' if companion else ''
+        visual=f'<figure class="reader-visual{variant}"><img src="{H(photo["src"])}" alt="{H(photo.get("alt",""))}"{dimensions} loading="lazy" decoding="async">{companion}<figcaption>{H(photo.get("caption",""))}{link("Источник фотографии",photo.get("source"),"reader-image-source")}</figcaption></figure>'
     credit='Разбор ТОНКО по указанным источникам. Рекомендации редакции отделены от сообщений изданий.' if sections else 'Короткий анонс из ленты источника. Полный текст издания здесь не перепечатывается.'
     if item.get('ai'):credit='Автоматический пересказ ТОНКО с помощью AI по тексту источника. Может содержать неточности; подробности и актуальные условия — в оригинале.'
     if item.get('localSummary'):credit='Самостоятельный обзор ТОНКО по материалу указанного источника. Подготовлен на русском с помощью локальной модели; возможны неточности. Дата относится к оригинальной публикации.'
     if item.get('localSummary',{}).get('sourceExcerpt'):credit+=' Обзор подготовлен по фрагменту длинного материала и не охватывает весь оригинал.'
     refs=link('Первоисточник: '+item['source'],item.get('publisherUrl') or item['url'])+''.join(link(r['label'],r['url']) for r in item.get('references',[]))
-    return f'''<article class="news-fallback" id="story-{H(item['id'])}"><div class="reader-article"><header class="reader-head"><p class="portal-eyebrow">ТОНКО / {'Разбор' if sections else 'Лента'}</p><p class="news-meta"><span>{H(item['source'])}</span>{publication_markup(item.get('publishedAt'))}<span>{length}</span></p><h2>{H(item.get('displayTitle') or item['title'])}</h2><p class="reader-excerpt">{H(brief)}</p></header><div class="news-story-layout">{visual}<div class="reader-copy">{body}{reading_tip(item)}<footer class="reader-credits"><p class="reader-credit">{H(credit)}</p>{refs}</footer></div></div><a class="news-return" href="index.html#fashion-news">← Вернуться к ленте</a></div></article>'''
+    return f'''<article class="news-fallback" id="story-{H(item['id'])}"><div class="reader-article"><header class="reader-head"><p class="portal-eyebrow">{review_label(reviewed_at(item)) or ('ТОНКО / Разбор' if sections else 'ТОНКО / Лента')}</p><p class="news-meta"><span>{H(item['source'])}</span>{publication_markup(item.get('publishedAt'))}<span>{length}</span></p><h2>{H(item.get('displayTitle') or item['title'])}</h2><p class="reader-excerpt">{H(brief)}</p></header><div class="news-story-layout">{visual}<div class="reader-copy">{body}{films_markup(item)}{reading_tip(item)}<footer class="reader-credits"><p class="reader-credit">{H(credit)}</p>{refs}</footer></div></div><a class="news-return" href="index.html#fashion-news">← Вернуться к ленте</a></div></article>'''

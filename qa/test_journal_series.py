@@ -1,6 +1,7 @@
 """Regression checks for journal features regenerated alongside the live feed."""
 import hashlib
 import importlib.util
+import json
 from pathlib import Path
 import shutil
 import tempfile
@@ -15,6 +16,19 @@ spec.loader.exec_module(series)
 
 
 class JournalSeriesTests(unittest.TestCase):
+    def test_portraits_use_the_newest_completed_article_and_keep_original_stories(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(series,'SITE',Path(directory)):
+            feed=series.SITE/'data/live-feed.json'
+            feed.parent.mkdir()
+            self.assertIn('data-profile-shelf hidden',series.inspiration_shelf())
+            feed.write_text(json.dumps({'items':[{'id':'first','profile':True,'title':'Early'},
+                                                {'id':'second','profile':True,'title':'Studio & Designer'}],
+                                        'highlights':{'profiles':['second','first']}}),encoding='utf8')
+            shelf=series.inspiration_shelf()
+            self.assertIn('href="news.html#story-second"',shelf)
+            self.assertIn('Studio &amp; Designer',shelf)
+            self.assertEqual(shelf.count('<a id="inspire-'),len(series.STORIES))
+
     def test_rebuild_preserves_neighbouring_feed_and_emits_each_object_once(self):
         with tempfile.TemporaryDirectory() as directory:
             site = Path(directory)
