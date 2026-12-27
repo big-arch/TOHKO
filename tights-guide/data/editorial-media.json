@@ -23,8 +23,30 @@
     "denVerified": false,
     "brand": "Better Tights",
     "model": "",
-    "srcset": "assets/style/style-better-shorts-thumb.webp 480w, assets/style/style-better-shorts.webp 1080w",
-    "outfitSlug": "loafers"
+    "srcset": "assets/responsive/style-better-shorts-320.webp 320w, assets/responsive/style-better-shorts-640.webp 640w, assets/responsive/style-better-shorts-960.webp 960w, assets/responsive/style-better-shorts-1080.webp 1080w",
+    "outfitSlug": "loafers",
+    "responsive": [
+      {
+        "src": "assets/responsive/style-better-shorts-320.webp",
+        "width": 320,
+        "bytes": 15450
+      },
+      {
+        "src": "assets/responsive/style-better-shorts-640.webp",
+        "width": 640,
+        "bytes": 35676
+      },
+      {
+        "src": "assets/responsive/style-better-shorts-960.webp",
+        "width": 960,
+        "bytes": 57480
+      },
+      {
+        "src": "assets/responsive/style-better-shorts-1080.webp",
+        "width": 1080,
+        "bytes": 63178
+      }
+    ]
   },
   {
     "id": "style-better-sneakers",
@@ -50,8 +72,30 @@
     "denVerified": false,
     "brand": "Better Tights",
     "model": "",
-    "srcset": "assets/style/style-better-sneakers-thumb.webp 480w, assets/style/style-better-sneakers.webp 1080w",
-    "outfitSlug": "sneakers"
+    "srcset": "assets/responsive/style-better-sneakers-320.webp 320w, assets/responsive/style-better-sneakers-640.webp 640w, assets/responsive/style-better-sneakers-960.webp 960w, assets/responsive/style-better-sneakers-1080.webp 1080w",
+    "outfitSlug": "sneakers",
+    "responsive": [
+      {
+        "src": "assets/responsive/style-better-sneakers-320.webp",
+        "width": 320,
+        "bytes": 30336
+      },
+      {
+        "src": "assets/responsive/style-better-sneakers-640.webp",
+        "width": 640,
+        "bytes": 70016
+      },
+      {
+        "src": "assets/responsive/style-better-sneakers-960.webp",
+        "width": 960,
+        "bytes": 111668
+      },
+      {
+        "src": "assets/responsive/style-better-sneakers-1080.webp",
+        "width": 1080,
+        "bytes": 116736
+      }
+    ]
   },
   {
     "id": "style-better-tailoring",
@@ -77,8 +121,30 @@
     "denVerified": false,
     "brand": "Better Tights",
     "model": "",
-    "srcset": "assets/style/style-better-tailoring-thumb.webp 480w, assets/style/style-better-tailoring.webp 1080w",
-    "outfitSlug": "blazer"
+    "srcset": "assets/responsive/style-better-tailoring-320.webp 320w, assets/responsive/style-better-tailoring-640.webp 640w, assets/responsive/style-better-tailoring-960.webp 960w, assets/responsive/style-better-tailoring-1080.webp 1080w",
+    "outfitSlug": "blazer",
+    "responsive": [
+      {
+        "src": "assets/responsive/style-better-tailoring-320.webp",
+        "width": 320,
+        "bytes": 10708
+      },
+      {
+        "src": "assets/responsive/style-better-tailoring-640.webp",
+        "width": 640,
+        "bytes": 24178
+      },
+      {
+        "src": "assets/responsive/style-better-tailoring-960.webp",
+        "width": 960,
+        "bytes": 40502
+      },
+      {
+        "src": "assets/responsive/style-better-tailoring-1080.webp",
+        "width": 1080,
+        "bytes": 46256
+      }
+    ]
   },
   {
     "id": "outfit-street-leather",
@@ -424,7 +490,29 @@
     "denVerified": false,
     "brand": "NYLO",
     "model": "",
-    "srcset": "assets/style/style-nylo-jacket-thumb.webp 480w, assets/style/style-nylo-jacket.webp 1600w"
+    "srcset": "assets/responsive/style-nylo-jacket-320.webp 320w, assets/responsive/style-nylo-jacket-640.webp 640w, assets/responsive/style-nylo-jacket-960.webp 960w, assets/responsive/style-nylo-jacket-1440.webp 1440w",
+    "responsive": [
+      {
+        "src": "assets/responsive/style-nylo-jacket-320.webp",
+        "width": 320,
+        "bytes": 7064
+      },
+      {
+        "src": "assets/responsive/style-nylo-jacket-640.webp",
+        "width": 640,
+        "bytes": 18406
+      },
+      {
+        "src": "assets/responsive/style-nylo-jacket-960.webp",
+        "width": 960,
+        "bytes": 38396
+      },
+      {
+        "src": "assets/responsive/style-nylo-jacket-1440.webp",
+        "width": 1440,
+        "bytes": 87874
+      }
+    ]
   },
   {
     "id": "style-nylo-knit",
@@ -450,7 +538,29 @@
     "denVerified": false,
     "brand": "NYLO",
     "model": "",
-    "srcset": "assets/style/style-nylo-knit-thumb.webp 480w, assets/style/style-nylo-knit.webp 1600w"
+    "srcset": "assets/responsive/style-nylo-knit-320.webp 320w, assets/responsive/style-nylo-knit-640.webp 640w, assets/responsive/style-nylo-knit-960.webp 960w, assets/responsive/style-nylo-knit-1440.webp 1440w",
+    "responsive": [
+      {
+        "src": "assets/responsive/style-nylo-knit-320.webp",
+        "width": 320,
+        "bytes": 5084
+      },
+      {
+        "src": "assets/responsive/style-nylo-knit-640.webp",
+        "width": 640,
+        "bytes": 12030
+      },
+      {
+        "src": "assets/responsive/style-nylo-knit-960.webp",
+        "width": 960,
+        "bytes": 20510
+      },
+      {
+        "src": "assets/responsive/style-nylo-knit-1440.webp",
+        "width": 1440,
+        "bytes": 36324
+      }
+    ]
   },
   {
     "id": "style-nylo-white-shirt",
@@ -476,7 +586,29 @@
     "denVerified": false,
     "brand": "NYLO",
     "model": "",
-    "srcset": "assets/style/style-nylo-white-shirt-thumb.webp 480w, assets/style/style-nylo-white-shirt.webp 1600w"
+    "srcset": "assets/responsive/style-nylo-white-shirt-320.webp 320w, assets/responsive/style-nylo-white-shirt-640.webp 640w, assets/responsive/style-nylo-white-shirt-960.webp 960w, assets/responsive/style-nylo-white-shirt-1440.webp 1440w",
+    "responsive": [
+      {
+        "src": "assets/responsive/style-nylo-white-shirt-320.webp",
+        "width": 320,
+        "bytes": 7284
+      },
+      {
+        "src": "assets/responsive/style-nylo-white-shirt-640.webp",
+        "width": 640,
+        "bytes": 18094
+      },
+      {
+        "src": "assets/responsive/style-nylo-white-shirt-960.webp",
+        "width": 960,
+        "bytes": 35702
+      },
+      {
+        "src": "assets/responsive/style-nylo-white-shirt-1440.webp",
+        "width": 1440,
+        "bytes": 73782
+      }
+    ]
   },
   {
     "id": "style-couple-city",
@@ -502,7 +634,24 @@
     "denVerified": false,
     "brand": "",
     "model": "",
-    "srcset": "assets/style/style-couple-city-thumb.webp 408w, assets/style/style-couple-city.webp 723w"
+    "srcset": "assets/responsive/style-couple-city-320.webp 320w, assets/responsive/style-couple-city-640.webp 640w, assets/responsive/style-couple-city-723.webp 723w",
+    "responsive": [
+      {
+        "src": "assets/responsive/style-couple-city-320.webp",
+        "width": 320,
+        "bytes": 44254
+      },
+      {
+        "src": "assets/responsive/style-couple-city-640.webp",
+        "width": 640,
+        "bytes": 105708
+      },
+      {
+        "src": "assets/responsive/style-couple-city-723.webp",
+        "width": 723,
+        "bytes": 121006
+      }
+    ]
   },
   {
     "id": "style-couple-cavallini",
@@ -528,7 +677,14 @@
     "denVerified": false,
     "brand": "Emilio Cavallini",
     "model": "",
-    "srcset": "assets/style/style-couple-cavallini-thumb.webp 317w, assets/style/style-couple-cavallini.webp 317w"
+    "srcset": "assets/responsive/style-couple-cavallini-317.webp 317w",
+    "responsive": [
+      {
+        "src": "assets/responsive/style-couple-cavallini-317.webp",
+        "width": 317,
+        "bytes": 18986
+      }
+    ]
   },
   {
     "id": "outfit-city-heels",
@@ -2357,9 +2513,234 @@
     "srcset": "assets/responsive/adrian-pattern-320.webp 320w, assets/responsive/adrian-pattern-640.webp 640w, assets/responsive/adrian-pattern-853.webp 853w"
   },
   {
+    "id": "style-glamory-classic20-black",
+    "image": "assets/style/style-glamory-classic20-black.webp",
+    "thumbnail": "assets/style/style-glamory-classic20-black-thumb.webp",
+    "title": "Glamory Classic20 · чёрные",
+    "category": "men",
+    "tags": [
+      "men",
+      "sheer",
+      "catalog",
+      "den-20"
+    ],
+    "author": "Glamory",
+    "source": "https://glamoryhosiery.com/mens-tights/classic20-sheer/",
+    "origin": "publisher",
+    "license": "Фотография из указанной публикации; права принадлежат её автору.",
+    "licenseUrl": "https://glamoryhosiery.com/mens-tights/classic20-sheer/",
+    "width": 881,
+    "height": 1800,
+    "alt": "Каталожный вид мужских чёрных колготок Glamory Classic20.",
+    "caption": "Каталожный вид мужских чёрных колготок Glamory Classic20. 20 DEN указано производителем для этой модели.",
+    "den": 20,
+    "denVerified": true,
+    "brand": "Glamory",
+    "model": "Classic20",
+    "srcset": "assets/responsive/style-glamory-classic20-black-320.webp 320w, assets/responsive/style-glamory-classic20-black-640.webp 640w, assets/responsive/style-glamory-classic20-black-881.webp 881w",
+    "responsive": [
+      {
+        "src": "assets/responsive/style-glamory-classic20-black-320.webp",
+        "width": 320,
+        "bytes": 11828
+      },
+      {
+        "src": "assets/responsive/style-glamory-classic20-black-640.webp",
+        "width": 640,
+        "bytes": 30394
+      },
+      {
+        "src": "assets/responsive/style-glamory-classic20-black-881.webp",
+        "width": 881,
+        "bytes": 51738
+      }
+    ]
+  },
+  {
+    "id": "style-glamory-classic20-teint",
+    "image": "assets/style/style-glamory-classic20-teint.webp",
+    "thumbnail": "assets/style/style-glamory-classic20-teint-thumb.webp",
+    "title": "Glamory Classic20 · Teint",
+    "category": "men",
+    "tags": [
+      "men",
+      "sheer",
+      "catalog",
+      "den-20"
+    ],
+    "author": "Glamory",
+    "source": "https://glamoryhosiery.com/mens-tights/classic20-sheer/",
+    "origin": "publisher",
+    "license": "Фотография из указанной публикации; права принадлежат её автору.",
+    "licenseUrl": "https://glamoryhosiery.com/mens-tights/classic20-sheer/",
+    "width": 881,
+    "height": 1800,
+    "alt": "Каталожный вид мужских колготок Glamory Classic20 в оттенке Teint.",
+    "caption": "Каталожный вид мужских колготок Glamory Classic20 в оттенке Teint. 20 DEN указано производителем для этой модели.",
+    "den": 20,
+    "denVerified": true,
+    "brand": "Glamory",
+    "model": "Classic20",
+    "srcset": "assets/responsive/style-glamory-classic20-teint-320.webp 320w, assets/responsive/style-glamory-classic20-teint-640.webp 640w, assets/responsive/style-glamory-classic20-teint-881.webp 881w",
+    "responsive": [
+      {
+        "src": "assets/responsive/style-glamory-classic20-teint-320.webp",
+        "width": 320,
+        "bytes": 10892
+      },
+      {
+        "src": "assets/responsive/style-glamory-classic20-teint-640.webp",
+        "width": 640,
+        "bytes": 27212
+      },
+      {
+        "src": "assets/responsive/style-glamory-classic20-teint-881.webp",
+        "width": 881,
+        "bytes": 43812
+      }
+    ]
+  },
+  {
+    "id": "style-glamory-support40-black",
+    "image": "assets/style/style-glamory-support40-black.webp",
+    "thumbnail": "assets/style/style-glamory-support40-black-thumb.webp",
+    "title": "Glamory Support40 · чёрные",
+    "category": "men",
+    "tags": [
+      "men",
+      "sheer",
+      "catalog",
+      "den-40"
+    ],
+    "author": "Glamory",
+    "source": "https://glamoryhosiery.com/mens-tights/support40-light-support/",
+    "origin": "publisher",
+    "license": "Фотография из указанной публикации; права принадлежат её автору.",
+    "licenseUrl": "https://glamoryhosiery.com/mens-tights/support40-light-support/",
+    "width": 881,
+    "height": 1800,
+    "alt": "Каталожный вид мужских чёрных колготок Glamory Support40.",
+    "caption": "Каталожный вид мужских чёрных колготок Glamory Support40. 40 DEN указано производителем для этой модели.",
+    "den": 40,
+    "denVerified": true,
+    "brand": "Glamory",
+    "model": "Support40",
+    "srcset": "assets/responsive/style-glamory-support40-black-320.webp 320w, assets/responsive/style-glamory-support40-black-640.webp 640w, assets/responsive/style-glamory-support40-black-881.webp 881w",
+    "responsive": [
+      {
+        "src": "assets/responsive/style-glamory-support40-black-320.webp",
+        "width": 320,
+        "bytes": 10848
+      },
+      {
+        "src": "assets/responsive/style-glamory-support40-black-640.webp",
+        "width": 640,
+        "bytes": 26056
+      },
+      {
+        "src": "assets/responsive/style-glamory-support40-black-881.webp",
+        "width": 881,
+        "bytes": 42592
+      }
+    ]
+  },
+  {
+    "id": "style-glamory-support40-teint",
+    "image": "assets/style/style-glamory-support40-teint.webp",
+    "thumbnail": "assets/style/style-glamory-support40-teint-thumb.webp",
+    "title": "Glamory Support40 · Teint",
+    "category": "men",
+    "tags": [
+      "men",
+      "sheer",
+      "catalog",
+      "den-40"
+    ],
+    "author": "Glamory",
+    "source": "https://glamoryhosiery.com/mens-tights/support40-light-support/",
+    "origin": "publisher",
+    "license": "Фотография из указанной публикации; права принадлежат её автору.",
+    "licenseUrl": "https://glamoryhosiery.com/mens-tights/support40-light-support/",
+    "width": 881,
+    "height": 1800,
+    "alt": "Каталожный вид мужских колготок Glamory Support40 в оттенке Teint.",
+    "caption": "Каталожный вид мужских колготок Glamory Support40 в оттенке Teint. 40 DEN указано производителем для этой модели.",
+    "den": 40,
+    "denVerified": true,
+    "brand": "Glamory",
+    "model": "Support40",
+    "srcset": "assets/responsive/style-glamory-support40-teint-320.webp 320w, assets/responsive/style-glamory-support40-teint-640.webp 640w, assets/responsive/style-glamory-support40-teint-881.webp 881w",
+    "responsive": [
+      {
+        "src": "assets/responsive/style-glamory-support40-teint-320.webp",
+        "width": 320,
+        "bytes": 11466
+      },
+      {
+        "src": "assets/responsive/style-glamory-support40-teint-640.webp",
+        "width": 640,
+        "bytes": 30734
+      },
+      {
+        "src": "assets/responsive/style-glamory-support40-teint-881.webp",
+        "width": 881,
+        "bytes": 50514
+      }
+    ]
+  },
+  {
+    "id": "style-nylo10-black",
+    "image": "assets/style/style-nylo10-black.webp",
+    "thumbnail": "assets/style/style-nylo10-black-thumb.webp",
+    "title": "NYLO 10D · чёрные",
+    "category": "men",
+    "tags": [
+      "men",
+      "sheer",
+      "catalog",
+      "den-10"
+    ],
+    "author": "NYLO",
+    "source": "https://nylo.us/products/10d-sheer-tights",
+    "origin": "publisher",
+    "license": "Фотография из указанной публикации; права принадлежат её автору.",
+    "licenseUrl": "https://nylo.us/products/10d-sheer-tights",
+    "width": 1200,
+    "height": 1800,
+    "alt": "Каталожная съёмка мужских прозрачных колготок NYLO 10D.",
+    "caption": "Каталожная съёмка мужских прозрачных колготок NYLO 10D. 10 DEN указано производителем для этой модели.",
+    "den": 10,
+    "denVerified": true,
+    "brand": "NYLO",
+    "model": "10D Sheer Tights",
+    "srcset": "assets/responsive/style-nylo10-black-320.webp 320w, assets/responsive/style-nylo10-black-640.webp 640w, assets/responsive/style-nylo10-black-960.webp 960w, assets/responsive/style-nylo10-black-1200.webp 1200w",
+    "responsive": [
+      {
+        "src": "assets/responsive/style-nylo10-black-320.webp",
+        "width": 320,
+        "bytes": 9806
+      },
+      {
+        "src": "assets/responsive/style-nylo10-black-640.webp",
+        "width": 640,
+        "bytes": 25830
+      },
+      {
+        "src": "assets/responsive/style-nylo10-black-960.webp",
+        "width": 960,
+        "bytes": 44756
+      },
+      {
+        "src": "assets/responsive/style-nylo10-black-1200.webp",
+        "width": 1200,
+        "bytes": 72862
+      }
+    ]
+  },
+  {
     "id": "auto-cd5e7f6fb43d88fe",
     "image": "assets/updates/auto-cd5e7f6fb43d88fe.webp",
-    "title": "Диалог с Сюмейей Дёнмез",
+    "title": "Dialogues with Sümeyya Donmez",
     "category": "collection",
     "author": "Swedish Stockings",
     "source": "https://swedishstockings.com/blogs/journal/dialogues-with-sumeyya-donmez",
@@ -2401,7 +2782,7 @@
   {
     "id": "auto-088e14598963e8f4",
     "image": "assets/updates/auto-088e14598963e8f4.webp",
-    "title": "Гольфы в центре внимания",
+    "title": "Podkolanówki na pierwszym planie",
     "category": "collection",
     "author": "Gabriella",
     "source": "https://www.gabriella.pl/blogs/gabriella/podkolanowki-na-pierwszym-planie",
@@ -2438,7 +2819,7 @@
   {
     "id": "auto-2b477982eaf46a2c",
     "image": "assets/updates/auto-2b477982eaf46a2c.webp",
-    "title": "Цветные колготки осенью и зимой",
+    "title": "Kolorowe rajstopy na jesień i zimę 2026/27",
     "category": "collection",
     "author": "Gabriella",
     "source": "https://www.gabriella.pl/blogs/gabriella/kolorowe-rajstopy-na-jesien-i-zime-2026-27",
@@ -2475,7 +2856,7 @@
   {
     "id": "auto-191d11411e207d23",
     "image": "assets/updates/auto-191d11411e207d23.webp",
-    "title": "Dressing Loud. Осень и зима 2026",
+    "title": "Dressing Loud. Gabriella wchodzi w sezon FW 2026/27 głośno",
     "category": "collection",
     "author": "Gabriella",
     "source": "https://www.gabriella.pl/blogs/gabriella/dressing-loud-gabriella-wchodzi-w-sezon-fw-2026-27-glosno",
@@ -2512,7 +2893,7 @@
   {
     "id": "auto-656fd5b35ce49c63",
     "image": "assets/updates/auto-656fd5b35ce49c63.webp",
-    "title": "С чем сочетать бордовый",
+    "title": "Moda na bordowe rajstopy",
     "category": "collection",
     "author": "Gabriella",
     "source": "https://www.gabriella.pl/blogs/gabriella/moda-na-bordowe-rajstopy",
@@ -2549,7 +2930,7 @@
   {
     "id": "auto-d4e8e16255104b16",
     "image": "assets/updates/auto-d4e8e16255104b16.webp",
-    "title": "Новый взгляд на коллекцию",
+    "title": "Introducing a New Era – Explore the new collection and packaging",
     "category": "collection",
     "author": "Swedish Stockings",
     "source": "https://swedishstockings.com/blogs/journal/introducing-a-new-era",
@@ -2591,7 +2972,7 @@
   {
     "id": "auto-cafab334c6b39ce1",
     "image": "assets/updates/auto-cafab334c6b39ce1.webp",
-    "title": "Every Detail. Весна и лето 2026",
+    "title": "Every Detail SS2026 – Kolekcja, w której detal tworzy całą stylizację",
     "category": "collection",
     "author": "Gabriella",
     "source": "https://www.gabriella.pl/blogs/gabriella/every-detail-ss2026-kolekcja-w-ktorej-detal-tworzy-cala-stylizacje",
@@ -2628,7 +3009,7 @@
   {
     "id": "auto-086972bc05b4c428",
     "image": "assets/updates/auto-086972bc05b4c428.webp",
-    "title": "Носки и гольфы на весну",
+    "title": "Najmodniejsze skarpetki rajstopowe i podkolanówki na wiosnę",
     "category": "collection",
     "author": "Gabriella",
     "source": "https://www.gabriella.pl/blogs/gabriella/najmodniejsze-skarpetki-rajstopowe-i-podkolanowki-na-wiosne",
@@ -2665,7 +3046,7 @@
   {
     "id": "auto-8f58410719a9ec7c",
     "image": "assets/updates/auto-8f58410719a9ec7c.webp",
-    "title": "Матовые колготки Gabriella",
+    "title": "Matowe rajstopy Gabriella – przegląd bestsellerów",
     "category": "collection",
     "author": "Gabriella",
     "source": "https://www.gabriella.pl/blogs/gabriella/matowe-rajstopy-gabriella-przeglad-bestsellerow",
@@ -2702,7 +3083,7 @@
   {
     "id": "auto-e71b4b6271bd0ad2",
     "image": "assets/updates/auto-e71b4b6271bd0ad2.webp",
-    "title": "Как надевать тонкие колготки",
+    "title": "Jak prawidłowo zakładać rajstopy?",
     "category": "collection",
     "author": "Gabriella",
     "source": "https://www.gabriella.pl/blogs/gabriella/jak-prawidlowo-zakladac-rajstopy",
@@ -2739,7 +3120,7 @@
   {
     "id": "auto-ecfefa91acbb25c6",
     "image": "assets/updates/auto-ecfefa91acbb25c6.webp",
-    "title": "Легинсы со штрипками в городе",
+    "title": "Stir-Up Leggings – Style Guide",
     "category": "collection",
     "author": "Swedish Stockings",
     "source": "https://swedishstockings.com/blogs/journal/stir-up-leggings-style-guide",
@@ -2777,140 +3158,5 @@
     ],
     "srcset": "assets/responsive/auto-ecfefa91acbb25c6-320.webp 320w, assets/responsive/auto-ecfefa91acbb25c6-640.webp 640w, assets/responsive/auto-ecfefa91acbb25c6-960.webp 960w, assets/responsive/auto-ecfefa91acbb25c6-1440.webp 1440w",
     "sourceImageUrl": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/Lia-Stir-Up-Leggings-Style-Guide-Swedish-Stockings-22.jpg?v=1776848984"
-  },
-  {
-    "id": "style-glamory-classic20-black",
-    "image": "assets/style/style-glamory-classic20-black.webp",
-    "thumbnail": "assets/style/style-glamory-classic20-black-thumb.webp",
-    "title": "Glamory Classic20 · чёрные",
-    "category": "men",
-    "tags": [
-      "men",
-      "sheer",
-      "catalog",
-      "den-20"
-    ],
-    "author": "Glamory",
-    "source": "https://glamoryhosiery.com/mens-tights/classic20-sheer/",
-    "origin": "publisher",
-    "license": "Фотография из указанной публикации; права принадлежат её автору.",
-    "licenseUrl": "https://glamoryhosiery.com/mens-tights/classic20-sheer/",
-    "width": 881,
-    "height": 1800,
-    "alt": "Каталожный вид мужских чёрных колготок Glamory Classic20.",
-    "caption": "Каталожный вид мужских чёрных колготок Glamory Classic20. 20 DEN указано производителем для этой модели.",
-    "den": 20,
-    "denVerified": true,
-    "brand": "Glamory",
-    "model": "Classic20",
-    "srcset": "assets/style/style-glamory-classic20-black-thumb.webp 318w, assets/style/style-glamory-classic20-black.webp 881w"
-  },
-  {
-    "id": "style-glamory-classic20-teint",
-    "image": "assets/style/style-glamory-classic20-teint.webp",
-    "thumbnail": "assets/style/style-glamory-classic20-teint-thumb.webp",
-    "title": "Glamory Classic20 · Teint",
-    "category": "men",
-    "tags": [
-      "men",
-      "sheer",
-      "catalog",
-      "den-20"
-    ],
-    "author": "Glamory",
-    "source": "https://glamoryhosiery.com/mens-tights/classic20-sheer/",
-    "origin": "publisher",
-    "license": "Фотография из указанной публикации; права принадлежат её автору.",
-    "licenseUrl": "https://glamoryhosiery.com/mens-tights/classic20-sheer/",
-    "width": 881,
-    "height": 1800,
-    "alt": "Каталожный вид мужских колготок Glamory Classic20 в оттенке Teint.",
-    "caption": "Каталожный вид мужских колготок Glamory Classic20 в оттенке Teint. 20 DEN указано производителем для этой модели.",
-    "den": 20,
-    "denVerified": true,
-    "brand": "Glamory",
-    "model": "Classic20",
-    "srcset": "assets/style/style-glamory-classic20-teint-thumb.webp 318w, assets/style/style-glamory-classic20-teint.webp 881w"
-  },
-  {
-    "id": "style-glamory-support40-black",
-    "image": "assets/style/style-glamory-support40-black.webp",
-    "thumbnail": "assets/style/style-glamory-support40-black-thumb.webp",
-    "title": "Glamory Support40 · чёрные",
-    "category": "men",
-    "tags": [
-      "men",
-      "sheer",
-      "catalog",
-      "den-40"
-    ],
-    "author": "Glamory",
-    "source": "https://glamoryhosiery.com/mens-tights/support40-light-support/",
-    "origin": "publisher",
-    "license": "Фотография из указанной публикации; права принадлежат её автору.",
-    "licenseUrl": "https://glamoryhosiery.com/mens-tights/support40-light-support/",
-    "width": 881,
-    "height": 1800,
-    "alt": "Каталожный вид мужских чёрных колготок Glamory Support40.",
-    "caption": "Каталожный вид мужских чёрных колготок Glamory Support40. 40 DEN указано производителем для этой модели.",
-    "den": 40,
-    "denVerified": true,
-    "brand": "Glamory",
-    "model": "Support40",
-    "srcset": "assets/style/style-glamory-support40-black-thumb.webp 318w, assets/style/style-glamory-support40-black.webp 881w"
-  },
-  {
-    "id": "style-glamory-support40-teint",
-    "image": "assets/style/style-glamory-support40-teint.webp",
-    "thumbnail": "assets/style/style-glamory-support40-teint-thumb.webp",
-    "title": "Glamory Support40 · Teint",
-    "category": "men",
-    "tags": [
-      "men",
-      "sheer",
-      "catalog",
-      "den-40"
-    ],
-    "author": "Glamory",
-    "source": "https://glamoryhosiery.com/mens-tights/support40-light-support/",
-    "origin": "publisher",
-    "license": "Фотография из указанной публикации; права принадлежат её автору.",
-    "licenseUrl": "https://glamoryhosiery.com/mens-tights/support40-light-support/",
-    "width": 881,
-    "height": 1800,
-    "alt": "Каталожный вид мужских колготок Glamory Support40 в оттенке Teint.",
-    "caption": "Каталожный вид мужских колготок Glamory Support40 в оттенке Teint. 40 DEN указано производителем для этой модели.",
-    "den": 40,
-    "denVerified": true,
-    "brand": "Glamory",
-    "model": "Support40",
-    "srcset": "assets/style/style-glamory-support40-teint-thumb.webp 318w, assets/style/style-glamory-support40-teint.webp 881w"
-  },
-  {
-    "id": "style-nylo10-black",
-    "image": "assets/style/style-nylo10-black.webp",
-    "thumbnail": "assets/style/style-nylo10-black-thumb.webp",
-    "title": "NYLO 10D · чёрные",
-    "category": "men",
-    "tags": [
-      "men",
-      "sheer",
-      "catalog",
-      "den-10"
-    ],
-    "author": "NYLO",
-    "source": "https://nylo.us/products/10d-sheer-tights",
-    "origin": "publisher",
-    "license": "Фотография из указанной публикации; права принадлежат её автору.",
-    "licenseUrl": "https://nylo.us/products/10d-sheer-tights",
-    "width": 1200,
-    "height": 1800,
-    "alt": "Каталожная съёмка мужских прозрачных колготок NYLO 10D.",
-    "caption": "Каталожная съёмка мужских прозрачных колготок NYLO 10D. 10 DEN указано производителем для этой модели.",
-    "den": 10,
-    "denVerified": true,
-    "brand": "NYLO",
-    "model": "10D Sheer Tights",
-    "srcset": "assets/style/style-nylo10-black-thumb.webp 433w, assets/style/style-nylo10-black.webp 1200w"
   }
 ]
