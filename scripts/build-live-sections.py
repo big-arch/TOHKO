@@ -6,6 +6,7 @@ from urllib.parse import urlsplit
 import json
 import re
 from news_publication import is_ready
+from editorial_topics import TOPICS, topics, eligible
 from news_render import reader_template, newest_publications, publication_markup, publication_time
 
 SITE = Path(__file__).resolve().parents[1] / 'tights-guide'
@@ -53,7 +54,7 @@ def prepare(news, publisher, media):
                       'via': 'Google News' if u.hostname == 'news.google.com' else None,
                       'publishedAt': p.get('publishedAt'), 'language': p.get('language', 'en'),
                       'ready': ready, 'url': 'news.html#story-' + p['id'] if ready else url,
-                      'article': p,
+                      'article': p, 'topics': topics(p),
                       'men': p.get('sourceId') == 'nylo' or bool(MEN.search(title + ' ' + (text or ''))),
                       'image': {'src': image['image'], 'alt': image['alt'], 'width': image['width'], 'height': image['height'], 'srcset': image.get('srcset', '')} if image else None})
     return {'version': 1, 'checkedAt': news.get('lastSuccessfulAt'), 'photoCheckedAt': publisher.get('checkedAt'),
@@ -78,7 +79,7 @@ def render_item(item, show_image=True):
 def highlights(items, audience, reserved=()):
     """Prefer distinct subjects and pictures within recent editions. Never delete an article."""
     count = 3 if audience == "home" else 4
-    candidates = [p for p in items if audience != "men" or p["men"]][:24]
+    candidates = [p for p in items if eligible(p, audience)][:24]
     picks, covers, sources = [], set(reserved), set()
     for diverse, require_picture in ((True, True), (False, True), (False, False)):
         for item in candidates:
@@ -96,7 +97,7 @@ def highlights(items, audience, reserved=()):
 
 
 def block(data, audience, title, reserved=()):
-    items = [p for p in data['items'] if audience != 'men' or p['men']]
+    items = [p for p in data['items'] if eligible(p, audience)]
     covers = set(reserved)
     cards = []
     selected = data.get('highlights', {}).get(audience) or highlights(items, audience, reserved)
@@ -108,12 +109,19 @@ def block(data, audience, title, reserved=()):
         if show_image:
             covers.add(image['src'])
         cards.append(render_item(item, show_image))
+    intros = {
+        'history': 'Как менялись материалы, одежда и привычки. Публикации собраны по теме и доступны целиком на русском.',
+        'business': 'Решения марок, производство, упаковка и торговля. Цифры и сроки в каждом материале относятся к его источнику.'
+    }
+    intro = intros.get(audience, 'Статьи на русском с фотографиями, разбором деталей и ссылками на источники.')
+    subjects = ('<button type="button" data-live-filter="history" aria-pressed="false">История</button>'
+                '<button type="button" data-live-filter="business" aria-pressed="false">Бизнес</button>') if audience in ('home','journal') else ''
     return (f'<section class="portal-container live-section" data-live-feed="{audience}" id="live-{audience}">'
             f'<p class="portal-eyebrow">Из журналов и блогов марок</p><h2>{H(title)}</h2>'
-            '<p class="live-intro">Статьи на русском с фотографиями, разбором деталей и ссылками на источники.</p>'
+            f'<p class="live-intro">{intro}</p>'
             '<p class="live-status" role="status"></p><button type="button" class="live-refresh" hidden>Появились обновления. Показать</button>'
             '<div class="live-filters" role="group" aria-label="Подборка публикаций" hidden><button type="button" data-live-filter="picks" aria-pressed="true">Подборка</button><button type="button" data-live-filter="all" aria-pressed="false">По дате</button>'
-            '<button type="button" data-live-filter="ru" aria-pressed="false">На русском</button><button type="button" data-live-filter="translated" aria-pressed="false">Переводы</button></div>'
+            f'{subjects}<button type="button" data-live-filter="ru" aria-pressed="false">Русские источники</button><button type="button" data-live-filter="translated" aria-pressed="false">Переводы</button></div>'
             '<div class="live-list">' + ''.join(cards) + '</div><button type="button" class="live-more" hidden>Ещё публикации</button>'
             '<noscript><p><a href="news.html">Полные статьи ТОНКО →</a>. Перезагрузите страницу для обновления подборки.</p></noscript></section>')
 
@@ -124,7 +132,7 @@ def reader_seed(data, audience):
     items = []
     if audience != "gallery":
         for row in data["items"]:
-            if audience == "men" and not row["men"]:
+            if not eligible(row, audience):
                 continue
             items.append(row if row["id"] in feature_ids else
                          {key: value for key, value in row.items() if key != "article"})
@@ -137,7 +145,9 @@ def build():
     media = json.loads((SITE / 'data/editorial-media.json').read_text(encoding='utf-8'))
     data = prepare(news, publisher, media)
     data["highlights"] = {}
-    for filename, audience in [("index.html","home"), ("men.html","men"), ("journal.html","journal")]:
+    audiences = {"index.html":"home", "men.html":"men", "journal.html":"journal",
+                 "history.html":"history", "business.html":"business"}
+    for filename, audience in audiences.items():
         source = (SITE / filename).read_text(encoding="utf-8")
         source = re.sub(r'<!-- live-sections -->.*?<!-- /live-sections -->', '', source, flags=re.S)
         main = source.split('<main', 1)[1].split('</main>', 1)[0]
@@ -147,6 +157,12 @@ def build():
     content = json.dumps([data[k] for k in ("items", "photos", "highlights")], ensure_ascii=False)
     data["revision"] = sha256(content.encode()).hexdigest()[:16]
     stamp = {k: data[k] for k in ("revision", "checkedAt", "photoCheckedAt", "sourcesFailed")}
+    data["topicRevisions"] = {
+        t: sha256(json.dumps([[i for i in data["items"] if eligible(i, t)], data["highlights"][t]],
+                             ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
+        for t in TOPICS
+    }
+    stamp["topicRevisions"] = data["topicRevisions"]
     for name, payload in [("live-feed.json", data), ("feed-status.json", stamp)]:
         (SITE / "data" / name).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     gallery = ('<section class="portal-container live-section" id="live-gallery"><p class="portal-eyebrow">Поступления из публикаций брендов</p><h2>Новые фотографии</h2>'
@@ -156,9 +172,11 @@ def build():
                + '</div><a class="live-link" href="lookbook.html?filter=updates#photo-collection">Все поступления →</a></section>')
     sections = {'index.html': None,
                 'journal.html': block(data, 'journal', 'Новые публикации'),
+                'history.html': block(data, 'history', 'История в журнале'),
+                'business.html': block(data, 'business', 'Деловая хроника'),
                 'men.html': block(data, 'men', 'Новое о мужском гардеробе'), 'lookbook.html': gallery}
     for filename, content in sections.items():
-        audience = {"index.html": "home", "journal.html": "journal", "men.html": "men"}.get(filename, "gallery")
+        audience = audiences.get(filename, "gallery")
         seed = json.dumps(reader_seed(data, audience), ensure_ascii=False, separators=(",", ":")).replace('<', '\\u003c')
         path = SITE / filename
         text = path.read_text(encoding='utf-8')

@@ -62,6 +62,7 @@
           "status": "ready"
         }
       },
+      "topics": [],
       "men": true,
       "image": null
     },
@@ -133,6 +134,7 @@
         "checked": "2026-12-27",
         "publisherUrl": "https://nylo.us/blogs/journal/business-casual-socks-men-chinos-loafers"
       },
+      "topics": [],
       "men": true,
       "image": {
         "src": "assets/news/nylo-black-tie.webp",
@@ -202,6 +204,7 @@
         "checked": "2026-12-27",
         "publisherUrl": "https://www.whowhatwear.com/fashion/celebrity-style/round-toe-heels-trend-sabrina-carpenter-2026"
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/editorial/golden-lady-studio.jpg",
@@ -295,6 +298,7 @@
         "checked": "2026-12-27",
         "publisherUrl": "https://nylo.us/blogs/journal/pantyhose-brands-in-usa-pairs-for-men"
       },
+      "topics": [],
       "men": true,
       "image": {
         "src": "assets/news/nylo-tights-detail.webp",
@@ -375,6 +379,7 @@
         "checked": "2026-12-27",
         "publisherUrl": "https://bracatus.com/falke-wolford-usilivayut-zimnie-linejki-golfov-noskov-smesyami-merinosa-kashemira-shyolka-s-ploskim-kettelnym-shvom"
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/wool-rib-texture-example.webp",
@@ -464,6 +469,7 @@
         "checked": "2026-12-27",
         "publisherUrl": "https://nylo.us/blogs/journal/mens-pantyhose-fashion-sheer-tights-wardrobe"
       },
+      "topics": [],
       "men": true,
       "image": {
         "src": "assets/news/nylo-shorts-styling.webp",
@@ -542,6 +548,7 @@
           "source": "https://nylo.us/blogs/journal/what-to-wear-with-brown-trousers-men"
         }
       },
+      "topics": [],
       "men": true,
       "image": null
     },
@@ -639,6 +646,7 @@
         "checked": "2026-12-27",
         "publisherUrl": "https://nylo.us/blogs/journal/nylo-pantyhose-for-men-every-pair"
       },
+      "topics": [],
       "men": true,
       "image": {
         "src": "assets/news/nylo-fit-stretch.webp",
@@ -705,6 +713,7 @@
           "source": "https://nylo.us/blogs/journal/stocking-stuffers-for-men-sheer-dress-socks-gift-card"
         }
       },
+      "topics": [],
       "men": true,
       "image": null
     },
@@ -778,6 +787,7 @@
         "checked": "2026-12-27",
         "publisherUrl": "https://nylo.us/blogs/journal/white-socks-with-shorts-sock-foot-look-for-men"
       },
+      "topics": [],
       "men": true,
       "image": {
         "src": "assets/style/style-better-sneakers.webp",
@@ -844,6 +854,7 @@
           "source": "https://nylo.us/blogs/journal/sheer-shirt-for-men-how-to-wear-sheer-black-tee"
         }
       },
+      "topics": [],
       "men": true,
       "image": null
     },
@@ -907,6 +918,7 @@
           "imageSource": "https://nylo.us/cdn/shop/files/FINAL_10D_DRESS_SOCK4.png"
         }
       },
+      "topics": [],
       "men": true,
       "image": {
         "src": "assets/news/nylo-black-socks-10d.webp",
@@ -967,6 +979,7 @@
           "reviewPass": true
         }
       },
+      "topics": [],
       "men": true,
       "image": null
     },
@@ -1029,6 +1042,7 @@
           "source": "https://www.gabriella.pl/blogs/gabriella/jak-prawidlowo-zakladac-rajstopy"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/updates/auto-e71b4b6271bd0ad2.webp",
@@ -1100,6 +1114,7 @@
         "checked": "2026-12-27",
         "publisherUrl": "https://nylo.us/blogs/journal/can-you-return-pantyhose-14-day-rule"
       },
+      "topics": [],
       "men": true,
       "image": null
     },
@@ -1163,6 +1178,7 @@
           "imageSource": "https://nylo.us/cdn/shop/articles/nylo-journal-cover-step-02_c0a5e70f-a17f-45bd-8923-3d229ab3691b.jpg?v=1796311260&width=1200"
         }
       },
+      "topics": [],
       "men": true,
       "image": {
         "src": "assets/news/nylo-tights-detail.webp",
@@ -1233,6 +1249,7 @@
           "source": "https://swedishstockings.com/pages/about-us"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/editorial/swedish-rib.jpg",
@@ -1303,6 +1320,7 @@
           "source": "https://us.wolford.com/en-us/individual-10-tights-18382.7005.L.html"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/editorial/wolford-3.jpg",
@@ -1372,6 +1390,7 @@
           "imageSource": "https://nylo.us/cdn/shop/articles/nylo-journal-cover-wedding-01_fa7d804e-23ea-41e2-8574-71e9a8ec441a.jpg?v=1796224627&width=1200"
         }
       },
+      "topics": [],
       "men": true,
       "image": {
         "src": "assets/news/nylo-black-tie.webp",
@@ -1442,6 +1461,7 @@
           "source": "https://us.wolford.com/en-us/individual-10-tights-18382.7005.L.html"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/editorial/wolford-3.jpg",
@@ -1505,6 +1525,7 @@
           "imageSource": "https://nylo.us/cdn/shop/articles/nylo-journal-cover-shorts-02_5af8f00c-4918-4770-aa05-9bb462e7a2e7.jpg?v=1796138083&width=1200"
         }
       },
+      "topics": [],
       "men": true,
       "image": {
         "src": "assets/news/nylo-shorts-styling.webp",
@@ -1573,6 +1594,7 @@
           "source": "https://us.wolford.com/en-us/individual-10-tights-18382.7005.L.html"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/editorial/wolford-4.jpg",
@@ -1639,6 +1661,7 @@
           "source": "https://nylo.us/blogs/journal/tights-vs-pantyhose-vs-leggings-mens-version"
         }
       },
+      "topics": [],
       "men": true,
       "image": null
     },
@@ -1702,6 +1725,7 @@
           "imageSource": "https://nylo.us/cdn/shop/articles/nylo-journal-cover-stretch-02_a75642ec-b287-484e-8030-a2143c86cb92.jpg?v=1795879101&width=1200"
         }
       },
+      "topics": [],
       "men": true,
       "image": {
         "src": "assets/news/nylo-fit-stretch.webp",
@@ -1787,6 +1811,7 @@
         "checked": "2026-12-27",
         "publisherUrl": "https://nylo.us/blogs/journal/where-to-buy-pantyhose-for-men"
       },
+      "topics": [],
       "men": true,
       "image": {
         "src": "assets/news/nylo-tights-style.webp",
@@ -1856,6 +1881,7 @@
           "imageSource": "https://nylo.us/cdn/shop/articles/nylo-journal-cover-turtleneck-01_400651a3-093b-46a9-b208-786cc5a2c005.jpg?v=1795706264&width=1200"
         }
       },
+      "topics": [],
       "men": true,
       "image": {
         "src": "assets/news/nylo-tights-style.webp",
@@ -1925,6 +1951,7 @@
           "source": "https://www.gabriella.pl/blogs/gabriella/jak-prawidlowo-zakladac-rajstopy"
         }
       },
+      "topics": [],
       "men": true,
       "image": {
         "src": "assets/updates/auto-e71b4b6271bd0ad2.webp",
@@ -1995,6 +2022,9 @@
           "source": "https://us.wolford.com/en-us/individual-10-tights-18382.7005.L.html"
         }
       },
+      "topics": [
+        "history"
+      ],
       "men": false,
       "image": {
         "src": "assets/editorial/wolford-3.jpg",
@@ -2064,6 +2094,7 @@
           "source": "https://nylo.us/"
         }
       },
+      "topics": [],
       "men": true,
       "image": {
         "src": "assets/style/style-nylo-white-shirt.webp",
@@ -2133,6 +2164,7 @@
           "source": "https://us.wolford.com/en-us/individual-10-tights-18382.7005.L.html"
         }
       },
+      "topics": [],
       "men": true,
       "image": {
         "src": "assets/editorial/wolford-4.jpg",
@@ -2202,6 +2234,7 @@
           "source": "https://swedishstockings.com/blogs/journal/dialogues-with-sumeyya-donmez"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/updates/auto-cd5e7f6fb43d88fe.webp",
@@ -2264,6 +2297,7 @@
           "editorialReviewAt": "2026-11-26T14:03:39.186153+00:00"
         }
       },
+      "topics": [],
       "men": true,
       "image": null
     },
@@ -2329,6 +2363,7 @@
         },
         "checked": "2026-11-16"
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/boots-who-what-wear.webp",
@@ -2406,6 +2441,7 @@
         ],
         "checked": "2026-11-16"
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/oroblu-cheryl-cashmere.webp",
@@ -2476,6 +2512,7 @@
         },
         "checked": "2026-11-16"
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/conte-tulle-stop-runs.webp",
@@ -2547,6 +2584,7 @@
         },
         "checked": "2026-11-16"
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/calzedonia-rainy-glitter.webp",
@@ -2624,6 +2662,7 @@
         ],
         "checked": "2026-11-16"
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/oroblu-thermo-nude-hearts.webp",
@@ -2695,6 +2734,7 @@
         },
         "checked": "2026-11-16"
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/calzedonia-party-diamante.webp",
@@ -2769,6 +2809,7 @@
           "sourceWords": 1203
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/csb-editorial-review.webp",
@@ -2837,6 +2878,7 @@
           "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/PACKAGING-250210_03_BLANK_Harriet_BLANK_Cotton_BLANK_Argyle_BLANK_Tights_BLANK_Grey_BLANK_Melange_087-with-comments.jpg?v=1765443563"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/grey-argyle-example.webp",
@@ -2909,6 +2951,7 @@
           "imageSource": "https://cdn.mos.cms.futurecdn.net/sc7vQWg2n8qS4mF4z34ffG.jpg"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/winter-leggings-coat-boots.webp",
@@ -2989,6 +3032,9 @@
           "imageSource": "https://bracatus.com/wp-content/uploads/2026/11/Image_53bbkt53bbkt53bb-770x439_c.jpg"
         }
       },
+      "topics": [
+        "history"
+      ],
       "men": false,
       "image": {
         "src": "assets/news/hosiery-calendar-illustration.webp",
@@ -3057,6 +3103,7 @@
           "imageSource": "https://bracatus.com/wp-content/uploads/2026/11/OMSA-Cotton-Fleece-300.jpg"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/omsa-cotton-fleece-waist.webp",
@@ -3121,6 +3168,7 @@
           "source": "https://nylo.us/blogs/journal/sheertex-for-men-how-its-tights-compare-with-nylo"
         }
       },
+      "topics": [],
       "men": true,
       "image": null
     },
@@ -3183,6 +3231,7 @@
           "imageSource": "https://bracatus.com/wp-content/uploads/2026/11/Chevron.jpg"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/philippe-matignon-chevron.webp",
@@ -3251,6 +3300,7 @@
           "imageSource": "https://bracatus.com/wp-content/uploads/2023/10/DSC_9620.jpg"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/minimi-cotton-wool-detail.webp",
@@ -3319,6 +3369,9 @@
           "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/desktophero-newpackaging-image.png?v=1785749091"
         }
       },
+      "topics": [
+        "business"
+      ],
       "men": false,
       "image": {
         "src": "assets/news/hosiery-retail-packaging.webp",
@@ -3387,6 +3440,7 @@
           "imageSource": "https://bracatus.com/wp-content/uploads/2026/11/Omsa-Groenland-2_5x.jpg"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/warm-tights-construction.webp",
@@ -3451,6 +3505,7 @@
           "source": "https://nylo.us/blogs/journal/nylon-vs-spandex-mens-sheer-tights-socks"
         }
       },
+      "topics": [],
       "men": true,
       "image": null
     },
@@ -3513,6 +3568,7 @@
           "imageSource": "https://bracatus.com/wp-content/uploads/2026/11/Omsa-Groenland-2_3.jpg"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/omsa-groenland-white.webp",
@@ -3577,6 +3633,7 @@
           "source": "https://nylo.us/blogs/journal/tights-vs-socks-sheer-tights-or-sheer-dress-socks"
         }
       },
+      "topics": [],
       "men": true,
       "image": null
     },
@@ -3633,6 +3690,7 @@
           "source": "https://nylo.us/blogs/journal/can-you-put-pantyhose-in-the-dryer"
         }
       },
+      "topics": [],
       "men": true,
       "image": null
     },
@@ -3691,6 +3749,7 @@
           "source": "https://nylo.us/blogs/journal/thanksgiving-outfit-for-men-smart-casual"
         }
       },
+      "topics": [],
       "men": true,
       "image": null
     },
@@ -3753,6 +3812,7 @@
           "imageSource": "https://bracatus.com/wp-content/uploads/2026/11/JulieKegelsSS27-02.jpg"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/julie-kegels-ss27.webp",
@@ -3821,6 +3881,7 @@
           "imageSource": "https://bracatus.com/wp-content/uploads/2024/12/DSC_0456.jpg"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/dvorak-c57-review.webp",
@@ -3889,6 +3950,7 @@
           "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/121045130-diana-rib-wool-tights-beige-melange-swedish-stockings-2_4cab1790-69e6-4a99-9633-4d3fed454f8a.jpg?v=1783358049"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/wool-rib-texture-example.webp",
@@ -3953,6 +4015,7 @@
           "source": "https://nylo.us/blogs/journal/wolford-tights-for-men-vs-nylo"
         }
       },
+      "topics": [],
       "men": true,
       "image": null
     },
@@ -4015,6 +4078,7 @@
           "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/11128515-nora-perfect-everyday-tights-black-camille-charriere-swedish-stockings-3.jpg?v=1765442898"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/red-wine-tights-example.webp",
@@ -4077,6 +4141,7 @@
           "editorialReviewAt": "2026-11-26T14:03:39.187027+00:00"
         }
       },
+      "topics": [],
       "men": true,
       "image": null
     },
@@ -4139,6 +4204,9 @@
           "imageSource": "https://bracatus.com/wp-content/uploads/2022/12/kendall_20jenner_20senza_20gonna_20e_20senza_20pantaloni.jpg"
         }
       },
+      "topics": [
+        "history"
+      ],
       "men": false,
       "image": {
         "src": "assets/news/hosiery-history-street-style.webp",
@@ -4206,6 +4274,9 @@
           "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/split-banner-roxana-tights-sharp-red-swedish-stockings-1.jpg?v=1791464400"
         }
       },
+      "topics": [
+        "business"
+      ],
       "men": false,
       "image": {
         "src": "assets/news/roxana-tiger-red.webp",
@@ -4267,6 +4338,7 @@
           "editorialReviewAt": "2026-11-26T13:29:43.596964+00:00"
         }
       },
+      "topics": [],
       "men": true,
       "image": null
     },
@@ -4322,6 +4394,7 @@
           "editorialReviewAt": "2026-11-26T13:29:43.598124+00:00"
         }
       },
+      "topics": [],
       "men": true,
       "image": null
     },
@@ -4377,6 +4450,7 @@
           "editorialReviewAt": "2026-11-26T13:29:43.599307+00:00"
         }
       },
+      "topics": [],
       "men": true,
       "image": null
     },
@@ -4440,6 +4514,7 @@
           "source": "https://www.gabriella.pl/blogs/gabriella/jak-prawidlowo-zakladac-rajstopy"
         }
       },
+      "topics": [],
       "men": true,
       "image": {
         "src": "assets/updates/auto-e71b4b6271bd0ad2.webp",
@@ -4509,6 +4584,7 @@
           "source": "https://www.activskin.com/a677-microfabric-support-pantyhose-for-men-mantyhose-tights-for-men-with-fly/"
         }
       },
+      "topics": [],
       "men": true,
       "image": {
         "src": "assets/editorial/activskin.png",
@@ -4569,6 +4645,7 @@
           "reviewPass": true
         }
       },
+      "topics": [],
       "men": true,
       "image": null
     },
@@ -4623,6 +4700,7 @@
           "reviewPass": true
         }
       },
+      "topics": [],
       "men": true,
       "image": null
     },
@@ -4687,6 +4765,7 @@
           "caption": "Тематическая съёмка NYLO: Белая рубашка и тёплый оттенок. Это иллюстрация сочетания с одеждой, а не фотография всех моделей из обзора."
         }
       },
+      "topics": [],
       "men": true,
       "image": {
         "src": "assets/style/style-nylo-white-shirt.webp",
@@ -4753,6 +4832,7 @@
           "status": "ready"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/updates/auto-088e14598963e8f4.webp",
@@ -4819,6 +4899,7 @@
           "status": "ready"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/updates/auto-191d11411e207d23.webp",
@@ -4887,6 +4968,7 @@
           "status": "ready"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/updates/auto-656fd5b35ce49c63.webp",
@@ -4961,6 +5043,9 @@
           "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/split-banner-xv-production-journal-22.jpg?v=1788788597"
         }
       },
+      "topics": [
+        "business"
+      ],
       "men": false,
       "image": {
         "src": "assets/news/swedish-xv-production.webp",
@@ -5028,6 +5113,7 @@
           "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/Nicole-walker-top-22.jpg?v=1788168286"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/swedish-nicole-walker.webp",
@@ -5089,6 +5175,7 @@
           "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/event-by-the-wall-desktop-hero.jpg?v=1787566668"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/swedish-tosto-evening.webp",
@@ -5171,6 +5258,7 @@
         ],
         "checked": "2026-12-27"
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/swedish-aw26-backstage.webp",
@@ -5247,6 +5335,9 @@
         ],
         "checked": "2026-12-27"
       },
+      "topics": [
+        "business"
+      ],
       "men": false,
       "image": {
         "src": "assets/news/swedish-new-packaging.webp",
@@ -5313,6 +5404,7 @@
           "status": "ready"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/updates/auto-cafab334c6b39ce1.webp",
@@ -5379,6 +5471,7 @@
           "status": "ready"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/updates/auto-086972bc05b4c428.webp",
@@ -5447,6 +5540,7 @@
           "status": "ready"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/updates/auto-e71b4b6271bd0ad2.webp",
@@ -5521,6 +5615,7 @@
           "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/hero-desktop-sylvi-sundkler-swedish-stockings-4.jpg?v=1782309763"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/swedish-sylvi-sundkler.webp",
@@ -5593,6 +5688,7 @@
           "imageSource": "https://cdn.shopify.com/s/files/1/0605/3458/7580/files/Bella-Size-F-50-Denier-Hot-Chocolate5_50a84747-1885-4821-8ae4-eed0158dd217.jpg?v=1778518689"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/snag-clothing-comfort.webp",
@@ -5662,6 +5758,7 @@
           "source": "https://us.wolford.com/en-us/individual-10-tights-18382.7005.L.html"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/editorial/wolford-3.jpg",
@@ -5723,6 +5820,7 @@
           "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/Lia-Stir-Up-Leggings-Style-Guide-Swedish-Stockings-22.jpg?v=1776848984"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/swedish-lia-stirrups.webp",
@@ -5790,6 +5888,7 @@
           "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/Ocassion-shoot-bts-journal-swedish-stockings-16.png?v=1776168346"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/swedish-lisbon-summer.webp",
@@ -5857,6 +5956,7 @@
           "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/Rave-review-journal-pic-1.jpg?v=1775570245"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/swedish-rave-review.webp",
@@ -5924,6 +6024,7 @@
           "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/Johanna-lager-desktop.jpg?v=1774015732"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/swedish-spring-lace.webp",
@@ -5990,6 +6091,7 @@
           "reviewPass": true
         }
       },
+      "topics": [],
       "men": true,
       "image": null
     },
@@ -6051,6 +6153,7 @@
           "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/Namnlos_design_1_31adb4c7-da5c-4cde-b3bb-c3aa38c07856.jpg?v=1773756273"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/swedish-august-barron.webp",
@@ -6118,6 +6221,7 @@
           "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/Namnlos_design_6.jpg?v=1772202072"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/swedish-london-aw26.webp",
@@ -6185,6 +6289,7 @@
           "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/Zankov.jpg?v=1771583124"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/swedish-new-york-aw26.webp",
@@ -6246,6 +6351,7 @@
           "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/desktop-hero-the-garment.jpg?v=1770639142"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/swedish-copenhagen-aw26.webp",
@@ -6307,6 +6413,7 @@
           "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/hero-desktop-BTS-swedish-stockings-1.jpg?v=1769518722"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/swedish-ss26-backstage.webp",
@@ -6374,6 +6481,9 @@
           "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/1600x1000-journal-words_from_our_ceo.jpg?v=1766997117"
         }
       },
+      "topics": [
+        "business"
+      ],
       "men": false,
       "image": {
         "src": "assets/news/swedish-year-review.webp",
@@ -6441,6 +6551,7 @@
           "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/Journal_img_1.jpg?v=1763999820"
         }
       },
+      "topics": [],
       "men": false,
       "image": {
         "src": "assets/news/swedish-ss26-runways.webp",
@@ -6892,7 +7003,22 @@
       "d2fa5471e5da5dde",
       "a9f84bef7ec3d7b6",
       "3a8c7adfd933dc1c"
+    ],
+    "history": [
+      "d97ca36124a1dd82",
+      "401469c4e6dfb62c",
+      "91cfd0326173c09a"
+    ],
+    "business": [
+      "2e20b7543f721dfc",
+      "3a8926fce2caa891",
+      "6b27edbb1086a9a4",
+      "d4e8e16255104b16"
     ]
   },
-  "revision": "a5b689b0da232774"
+  "revision": "ffa4e0d2597f7acc",
+  "topicRevisions": {
+    "history": "c3475e93601197c4",
+    "business": "387a60166e2ef002"
+  }
 }

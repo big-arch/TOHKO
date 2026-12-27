@@ -330,6 +330,138 @@
     window.addEventListener('hashchange', sync);
   }
 
+  function initMuseum() {
+    const section = document.getElementById('museum');
+    if (!section) return;
+    const records = Array.from(section.querySelectorAll('.met-record'));
+    const panel = section.querySelector('.met-controls');
+    const option = panel.querySelector('select');
+    const modal = section.querySelector('dialog');
+    const view = modal.querySelector('.met-viewport');
+    const more = modal.querySelector('[data-met-more]');
+    let index = 0;
+    const change = (i, commit) => {
+      index = (i + records.length) % records.length;
+      records.forEach((el, n) => { el.hidden = n !== index; });
+      option.selectedIndex = index;
+      if (commit) {
+        const url = new URL(location.href);
+        url.hash = records[index].id;
+        history.replaceState(history.state, '', url);
+      }
+    };
+    const direct = () => {
+      const selected = records.findIndex(el => '#' + el.id === location.hash);
+      if (selected >= 0) {
+        change(selected, false);
+        section.scrollIntoView({behavior:'instant', block:'start'});
+      }
+    };
+    // A direct link to a plate must work on initial load and after Back/Forward.
+    change(Math.max(0, records.findIndex(el => '#' + el.id === location.hash)), false);
+    panel.hidden = records.length < 2;
+    option.addEventListener('change', () => change(option.selectedIndex, true));
+    for (const button of panel.querySelectorAll('button')) {
+      button.addEventListener('click', () => change(index + Number(button.dataset.metStep), true));
+    }
+    window.addEventListener('hashchange', direct);
+    if (records.some(el => '#' + el.id === location.hash)) {
+      if (document.readyState === 'complete') direct();
+      else window.addEventListener('load', direct, {once:true});
+    }
+    if (!modal.showModal) return;
+    function magnify(zoom, x = .5, y = .5) {
+      view.classList.toggle('inspect', zoom);
+      more.setAttribute('aria-pressed', String(zoom));
+      more.textContent = zoom ? 'Весь снимок −' : 'Крупнее ＋';
+      view.scrollLeft = x * view.scrollWidth - view.clientWidth / 2;
+      view.scrollTop = y * view.scrollHeight - view.clientHeight / 2;
+    }
+    more.addEventListener('click', () => magnify(!view.classList.contains('inspect')));
+    modal.querySelector('[data-met-close]').addEventListener('click', () => modal.close());
+    modal.addEventListener('close', () => view.replaceChildren());
+    view.addEventListener('click', event => {
+      const img = view.querySelector('img');
+      if (!img) return;
+      const rect = img.getBoundingClientRect();
+      magnify(!view.classList.contains('inspect'), (event.clientX - rect.x) / rect.width, (event.clientY - rect.y) / rect.height);
+    });
+    for (const photo of section.querySelectorAll('[data-met-zoom]')) {
+      photo.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const big = new Image();
+        const preview = photo.querySelector('img');
+        big.alt = preview.alt;
+        big.addEventListener('error', () => { big.src = preview.src; }, {once:true});
+        big.src = photo.href;
+        view.replaceChildren(big);
+        modal.showModal();
+        magnify(false);
+      });
+    }
+  }
+
+  function initMarketReport() {
+    const payload = document.getElementById('market-days');
+    if (!payload) return;
+    const days = JSON.parse(payload.textContent);
+    const today = days[days.length - 1], panel = document.getElementById('prices');
+    const since = panel.querySelector('select');
+    const cards = panel.querySelectorAll('[data-mark]');
+    const reading = panel.querySelector('#market-reading');
+    const link = panel.querySelector('#market-link');
+    const number = new Intl.NumberFormat('ru-RU', {maximumFractionDigits:2});
+    const format = n => number.format(n);
+    const sign = n => n > 0 ? '+' + format(n) : format(n).replace('-', '−');
+    const date = iso => iso.split('-').reverse().join('.');
+    const line = (text, cls) => {
+      const p = document.createElement('p');
+      p.textContent = text;
+      if (cls) p.className = cls;
+      return p;
+    };
+    let key = 'all';
+    function render() {
+      const group = today.groups[key];
+      const previous = days.find(day => day.date === since?.value);
+      const before = previous?.groups[key];
+      const params = new URLSearchParams({kind:'колготки', stock:'yes'});
+      cards.forEach(card => card.setAttribute('aria-pressed', String(card.dataset.mark === key)));
+      if (key !== 'all') params.set('den', key);
+      link.href = 'catalog.html?' + params + '#catalog-collection';
+      panel.querySelector('#market-group').textContent = key === 'all' ? 'Все плотности' : key + ' DEN';
+      const text = [line(format(group.median) + ' ₽', 'market-number'),
+        line('Медианная цена на ' + date(today.date), 'market-kicker'),
+        line('Моделей в наличии — ' + format(group.count) + '. Брендов — ' + format(group.brands) +
+             '. Цены от ' + format(group.min) + ' до ' + format(group.max) + ' ₽.')];
+      if (before) {
+        const price = Math.round((group.median - before.median) * 100) / 100;
+        const count = group.count - before.count;
+        text.push(line('На ' + date(previous.date) + ' медиана составляла ' + format(before.median) +
+          ' ₽. ' + (price ? 'Разница ' + sign(price) + ' ₽.' : 'Медиана не изменилась.') +
+          (count ? ' Число моделей изменилось с ' + format(before.count) + ' до ' + format(group.count) +
+            ' (' + sign(count) + ').' : ' Число моделей осталось прежним.')));
+        const pair = before.matched;
+        if (pair) {
+          const same = pair.up + pair.down + pair.stable;
+          const result = pair.up || pair.down ?
+            'Дороже — ' + format(pair.up) + ', дешевле — ' + format(pair.down) + ', по той же цене — ' + format(pair.stable) + '.' :
+            'Цены всех этих моделей совпадают в обе даты.' + (price ? ' Медиана сдвинулась из-за состава выборки.' : '');
+          text.push(line('Общих артикулов в двух выборках — ' + format(same) + '. ' + result, 'market-matched'));
+        } else if (pair === null) {
+          text.push(line('В эти две даты в подборках нет общих артикулов.', 'market-matched'));
+        }
+      } else if (previous) text.push(line('На выбранную дату нет цен для этой плотности.'));
+      reading.replaceChildren(...text);
+    }
+    for (const card of cards) card.addEventListener('click', () => { key = card.dataset.mark; render(); });
+    since?.addEventListener('change', render);
+    render();
+  }
+
+  initMuseum();
+  initMarketReport();
   initInspiration();
   initArchive();
   initBatch();

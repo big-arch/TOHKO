@@ -17,6 +17,7 @@ from news_ai import SCHEMA, validate_result, text_fields, words, fetch_publisher
 from news_feed import safe_url, iso, date, EXCLUDE
 from news_sources import resolve_publisher, publisher_source
 from news_publication import is_ready, sync_publication
+from editorial_topics import editorial_brief, submission_order, topics, PACKAGING, RETAIL
 
 ROOT=Path(__file__).resolve().parents[1]
 SITE=ROOT/'tights-guide'
@@ -155,7 +156,7 @@ def ask_local(item, source_text, model, endpoint, engine='ollama', *, draft=None
     if draft is not None:
         instructions=REVIEW_INSTRUCTIONS;context['DRAFT']=draft
     brief,token_limit=review_scope(source_text)
-    instructions=brief+instructions
+    instructions=brief+editorial_brief(item)+instructions
     payload={'model':model,'system':instructions,'prompt':json.dumps(context,ensure_ascii=False),'stream':False,
              'think':False,'format':SCHEMA,'options':{'temperature':.15,'num_ctx':6144,'num_predict':token_limit},
              'keep_alive':'2m'}
@@ -207,6 +208,13 @@ def illustration(item,media):
     elif re.search(r'(?<!\d)(?:[4-9]\d|\d{3})\s*(?:denier|den|ден)\b',title,re.I):
         # A sheer 10 DEN macro cannot illustrate an opaque 50/120 DEN overview.
         selected='swedish-rib'
+    if item.get('sourceId')!='nylo':
+        labels=topics(item)
+        if 'history' in labels:
+            selected='golden-history'
+        elif 'business' in labels:
+            selected=('ss-pack' if PACKAGING.search(title) else
+                      'pack-omsa-attiva' if RETAIL.search(title) else 'golden-factory')
     m=next((m for m in media if m['id']==selected),None)
     if not m:return None
     caption=m['title']+'. Тематическая фотография из отдельной съёмки. Автор указан в источнике.'
@@ -260,16 +268,20 @@ def run(args):
     cache={};resolution_cache={};attempts=store.setdefault('attempts',{});outages={}
     started=time.monotonic();now=datetime.now(timezone.utc);made=0;processed=0
     executor='cloud' if os.environ.get('GITHUB_ACTIONS')=='true' else 'local'
-    candidates.sort(key=lambda p:p.get('publishedAt') or '',reverse=True)
+    waiting=[]
     for item in candidates:
-        if made>=args.limit or processed>=args.limit*4 or time.monotonic()-started>args.seconds:break
         if args.source_id and item.get('sourceId')!=args.source_id:continue
         url=canonical(item.get('publisherUrl') or item['url'])
         if is_ready(item) or url in known or EXCLUDE.search(item['title']):continue
-        if outages.get(item.get('sourceId'),0)>=2:continue
         previous=attempts.get(item['id'],{})
         if previous.get('executor',executor)==executor and date(previous.get('retryAt')) and date(previous['retryAt'])>now:continue
         if item.get('sourceId') not in ('google','nylo') and not illustration(item,media):continue
+        waiting.append(item)
+    tried=set()
+    for item in submission_order(waiting, store['items'], attempts):
+        if made>=args.limit or processed>=args.limit*4 or time.monotonic()-started>args.seconds:break
+        if item['id'] in tried or outages.get(item.get('sourceId'),0)>=2:continue
+        tried.add(item['id'])
         processed+=1
         try:
             url,source=resolve_publisher(item,configs,fetch_publisher_url,now,resolution_cache)

@@ -11,8 +11,9 @@ SITE = ROOT / 'tights-guide'
 def insert_figure(text):
     """Use the same garment paths in the fitting room and the saved-look previews."""
     template = (ROOT / 'scripts/series/figure.html').read_text('utf-8').strip()
-    shoes = (ROOT / 'scripts/series/footwear.svg').read_text('utf-8').strip()
-    template = template.replace('<!-- fit-footwear -->', shoes)
+    for name in ('footwear', 'stockings', 'tailoring'):
+        shapes = (ROOT / f'scripts/series/{name}.svg').read_text('utf-8').strip()
+        template = template.replace(f'<!-- fit-{name} -->', shapes)
     region = r'<!-- tonko-figure -->.*?<!-- /tonko-figure -->'
     if len(re.findall(region, text, flags=re.S)) != 1:
         raise ValueError("Expected one fitting-room figure slot")

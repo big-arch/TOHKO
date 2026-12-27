@@ -122,7 +122,7 @@ test('every outfit has three different alternatives with the same clothes, shoes
     count++;
   }
   visit({},0);
-  assert.equal(count,1080);
+  assert.equal(count,6*4*14*14*10);
   const clean = room.fromQuery('?tone=__proto__&cut=constructor&print=<b>&den=0&note=private');
   assert.deepEqual(clean,room.fromQuery(''));
   assert.ok(!room.params(clean).includes('private'));
@@ -143,8 +143,8 @@ test('saved women’s looks retain their exact key and each model rejects incomp
 
 test('all male outfits round-trip and keep their model and shorts length in comparisons', () => {
   const choices = room.forModel('man');
-  assert.deepEqual(Object.keys(choices.cut).sort(),['bermuda','regular','short']);
-  assert.deepEqual(Object.keys(choices.shoe).sort(),['chelsea','loafers','sneakers']);
+  assert.deepEqual(Object.keys(choices.cut).sort(),['bermuda','cargo','jeans','regular','short','sport']);
+  assert.deepEqual(Object.keys(choices.shoe).sort(),['chelsea','laced','loafers','sneakers']);
   for (const key of ['tone','print','den']) assert.deepEqual(choices[key],room.choices[key]);
   const urls = new Set();
   function visit(look, keys) {
@@ -166,7 +166,45 @@ test('all male outfits round-trip and keep their model and shorts length in comp
     }
   }
   visit({model:'man'},Object.keys(choices));
-  assert.equal(urls.size,1080);
+  assert.equal(urls.size,6*4*14*14*10);
+});
+
+test('layered clothing has unique links, with old defaults omitted and unchanged when comparing tights', () => {
+  for (const [model, collection] of Object.entries(room.galleries)) {
+    const state = room.fromQuery('model=' + model);
+    const extra = room.additions(state);
+    const options = Object.entries(extra);
+    const params = room.params(state);
+    const defaults = Object.fromEntries(options.map(([k,v]) => [k,Object.keys(v)[0]]));
+    assert.equal(room.params({...state,...defaults}),params);
+    assert.deepEqual(room.fromQuery(params + '&' + new URLSearchParams(defaults)),state);
+    assert.deepEqual(room.fromQuery(params + '&cloth=__proto__&hem=<b>&finish=bad&top=' + (model === 'man' ? 'jacket' : 'tee')),state);
+    const ids = new Set();
+    for (const top of Object.keys(extra.top)) for (const cloth of Object.keys(extra.cloth))
+      for (const hem of Object.keys(extra.hem)) for (const finish of Object.keys(extra.finish)) {
+        const url = room.params({...state,top,cloth,hem,finish});
+        ids.add(url);
+        const parsed = room.fromQuery(url);
+        assert.equal(room.params(parsed),url);
+        for (const variant of room.compare(parsed)) {
+          for (const k of Object.keys(extra)) assert.equal(room.valueOf(variant,k),room.valueOf({...state,top,cloth,hem,finish},k));
+          assert.doesNotMatch(room.describe(variant),/undefined|NaN/);
+        }
+      }
+    assert.equal(ids.size,6*7*7*3);
+    assert.equal(collection.looks.length,10);
+    assert.equal(new Set(collection.looks.map(room.params)).size,collection.names.length);
+    for (const outfit of collection.looks) assert.deepEqual(room.fromQuery(room.params(outfit)),outfit);
+  }
+  assert.deepEqual(Object.keys(room.opacity),Object.keys(room.choices.den));
+  assert.deepEqual(Object.keys(room.colors),Object.keys(room.choices.tone));
+  for (const den of Object.keys(room.opacity)) {
+    const values=room.compare(room.fromQuery('den='+den));
+    assert.notEqual(values[0].den, values[1].den);
+    assert.equal(values[0].print, values[1].print);
+    assert.equal(values[0].den, values[2].den);
+    assert.notEqual(values[0].print, values[2].print);
+  }
 });
 
 const pairs = require('../tights-guide/pairs.js');

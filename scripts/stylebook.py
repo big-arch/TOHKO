@@ -5,6 +5,8 @@ from pathlib import Path
 import re
 from urllib.parse import urlencode
 
+import periodicals
+
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / "scripts/series"
 ARROW = '<svg viewBox="0 0 28 16" width="26" height="16" aria-hidden="true"><path d="M1 8h25m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.45"/></svg>'
@@ -117,6 +119,9 @@ def front(media, looks, items):
         hidden = " hidden" if index else ""
         tabs.append(f'<button type="button" aria-controls="issue-{key}" aria-pressed="{str(index == 0).lower()}">{title}</button>')
         tiles = []
+        if key in ('archive', 'business') and 'latest-' + key in media:
+            new = media['latest-' + key]
+            entries = [('latest-' + key, new['category'], new['title'], new['url']), *entries[:3]]
         for src, category, name, url in entries:
             tiles.append(f'<a href="{escape(url)}" data-image="{src}"><div>{photo(media, src)}</div>'
                          f'<span>{escape(category)}</span><h3>{escape(name)}</h3></a>')
@@ -264,7 +269,7 @@ def home_edition(text, media, looks, items):
     return re.sub(r'<meta property="og:image"[^>]*>', '<meta property="og:image" content="https://big-arch.github.io/TOHKO/assets/editorial/swedish-rib.jpg">', text)
 
 
-def search_index(site, looks, items, media):
+def search_index(site, looks, items, media, objects=(), reports=()):
     """Search the same set of public entries after each refresh. No hidden drafts or prices."""
     page = site / "search.html"
     feed = read(site / "data/live-feed.json")
@@ -273,6 +278,15 @@ def search_index(site, looks, items, media):
         return photo.get("thumbnail") or (sizes[0]["src"] if sizes else photo["image"])
 
     data = []
+    for row in objects:
+        title, _, first, second, *_ = periodicals.caption(row, objects)
+        data.append([title, row['culture'] + ' · ' + row['period'] + ' · ' + row['material'],
+                     'history.html#met-' + str(row['id']), 'История',
+                     f"Музей чулок The Met {row['number']} {first} {second}", row['image']])
+    if reports:
+        data.append(['Сколько стоит пара', 'Медианная цена колготок по плотности · ' + periodicals.human_date(reports[-1]['date']),
+                     'business.html#prices', 'Бизнес', 'Цены в рознице Лоретта стоимость наличие ассортимент модели DEN сравнить',
+                     thumb(media['pack-nilina'])])
     for look in looks:
         tag = {"men": "мужские парни", "women": "женские девушки", "duo": "пара вдвоём"}[look["group"]]
         density = look["fit"].rsplit(",", 1)[1]
@@ -306,7 +320,7 @@ def search_index(site, looks, items, media):
     <div class="reading-suggestions" role="group" aria-label="Частые темы">
       <button type="button">20 DEN</button><button type="button">Мужские образы</button>
       <button type="button">Дарья Иванова</button><button type="button">Истории вдохновения</button>
-      <button type="button">Кристаллы</button><button type="button">Бизнес</button>
+      <button type="button">Кристаллы</button><button type="button">Музей чулок</button><button type="button">Бизнес</button>
     </div>
     <p class="search-count" id="search-count" role="status"></p><div class="search-results" id="search-results"></div>
     <button id="search-more" type="button" class="issue-cta" hidden>Показать ещё</button>
@@ -321,7 +335,17 @@ def mount(site):
     media.update(read(TEMPLATES / "inspiration-media.json"))
     looks = read(TEMPLATES / "looks.json")
     items = read(site / "data/catalog.json")["items"]
-    search_index(site, looks, items, media)
+    objects, reports = periodicals.mount(site)
+    if objects:
+        first = objects[0]
+        title, alt, *_ = periodicals.caption(first, objects)
+        media['latest-archive'] = dict(first, title=title, alt=alt, category='Музей чулок · The Met',
+                                       url='history.html#met-' + str(first['id']))
+    if reports:
+        media['latest-business'] = dict(media['pack-nilina'], title='Сколько стоит пара в рознице',
+                                        category='Цены · ' + periodicals.human_date(reports[-1]['date']),
+                                        url='business.html#prices')
+    search_index(site, looks, items, media, objects, reports)
     journal_path = site / "journal.html"
     journal = journal_path.read_text("utf-8")
     journal = re.sub(r'<section class="journal-cover portal-container"><div>.*?</div><figure', '''<section class="journal-cover portal-container"><div>

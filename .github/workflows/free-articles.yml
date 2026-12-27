@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/free-articles.yml'
       - 'scripts/free_news.py'
+      - 'scripts/editorial_topics.py'
       - 'qa/test_free_news.py'
   schedule:
     - cron: '42 * * * *'

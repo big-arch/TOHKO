@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": 156429,
+      "number": "2009.300.1687a, b",
+      "period": "Последняя четверть XIX века",
+      "culture": "Великобритания",
+      "material": "хлопок",
+      "source": "https://www.metmuseum.org/art/collection/search/156429",
+      "original": "https://images.metmuseum.org/CRDImages/ci/web-large/28.28.2a-b_CP4.jpg",
+      "publicDomain": true,
+      "width": 412,
+      "height": 625,
+      "image": "assets/museum/met-156429.jpg",
+      "hash": "754ad75d433500daf4fdddc9da38bcdace877bcca3a71c8d601f483b8e42e9e6",
+      "addedAt": "2026-12-27T22:22:07Z",
+      "highResolution": "https://images.metmuseum.org/CRDImages/ci/original/28.28.2a-b_CP4.jpg",
+      "full": "assets/museum/met-156429-full.jpg"
+    },
+    {
+      "id": 121499,
+      "number": "C.I.44.8.12a, b",
+      "period": "Конец XVIII века",
+      "culture": "Европа",
+      "material": "шёлк",
+      "source": "https://www.metmuseum.org/art/collection/search/121499",
+      "original": "https://images.metmuseum.org/CRDImages/ci/web-large/CI44.8.12ab.jpg",
+      "publicDomain": true,
+      "width": 317,
+      "height": 625,
+      "image": "assets/museum/met-121499.jpg",
+      "hash": "66fa6b266a8109ec87799245ae491238859fa367baa548d20301f8e088579e4b",
+      "addedAt": "2026-12-27T22:22:07Z",
+      "highResolution": "https://images.metmuseum.org/CRDImages/ci/original/CI44.8.12ab.jpg",
+      "full": "assets/museum/met-121499-full.jpg"
+    },
+    {
+      "id": 121565,
+      "number": "C.I.55.52.3a, b",
+      "period": "XIX век",
+      "culture": "Франция",
+      "material": "хлопок, шёлк",
+      "source": "https://www.metmuseum.org/art/collection/search/121565",
+      "original": "https://images.metmuseum.org/CRDImages/ci/web-large/CI55.52.3ab.jpg",
+      "publicDomain": true,
+      "width": 362,
+      "height": 624,
+      "image": "assets/museum/met-121565.jpg",
+      "hash": "6553173d0e06aea446afa15065e6e9d6067f26d09e10189b4bc31a4c02ec8dad",
+      "addedAt": "2026-12-27T22:22:07Z",
+      "highResolution": "https://images.metmuseum.org/CRDImages/ci/original/CI55.52.3ab.jpg",
+      "full": "assets/museum/met-121565-full.jpg"
+    }
+  ],
+  "lastAddedAt": "2026-12-27T22:22:07Z",
+  "skipped": []
+}

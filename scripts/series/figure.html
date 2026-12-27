@@ -40,8 +40,8 @@
       <path d="M380 545H510V844H423L416 695Z"/>
     </clipPath>
     <clipPath id="fit-hands">
-      <path d="M27 440L175 449 194 496 200 497Q227 500 239 507L241 514 225 515 210 514 234 529 246 539 244 545 225 537 239 549 236 555 220 548 224 557 221 563 181 553 163 577 137 603 24 575Z"/>
-      <path d="M387 536L397 594 411 647 423 688 413 717 416 769 414 795 421 802 432 755 440 769 410 813 409 825 429 813 469 781 490 775H490V544Z"/>
+      <path d="M104 510L158 531 194 496 200 497Q227 500 239 507L241 514 225 515 210 514 234 529 246 539 244 545 225 537 239 549 236 555 220 548 224 557 221 563 181 553 163 577 137 603 103 563Z"/>
+      <path d="M392 572L397 594 411 647 423 688 413 717 416 769 414 795 421 802 432 755 440 769 410 813 409 825 429 813 469 781 490 775H490V566Z"/>
     </clipPath>
     <g id="fit-woman"><use href="#fit-plate" clip-path="url(#fit-w)"/></g>
     <g id="fit-man"><use href="#fit-plate" clip-path="url(#fit-m)"/></g>
@@ -75,7 +75,6 @@
       <path fill="#130f15" opacity=".5" d="M180 558L144 1158 169 1180 200 622 214 650 223 1182 259 1185 229 690 241 547ZM311 534L399 1176 431 1171 339 552Z"/>
       <path fill="#f5ddd1" opacity=".12" d="M185 560L93 1167 137 1175 180 630ZM332 532L397 1177 374 1179Z"/>
       <path fill="none" stroke="#baa19c" opacity=".48" stroke-width="2" d="M47 1147Q148 1178 300 1173L281 908M349 1169Q419 1170 479 1152M269 531L288 902M211 531L169 1175"/>
-      <use href="#fit-plate" clip-path="url(#fit-hands)"/>
     </g>
     <g id="fit-shorts">
       <path fill="url(#fit-tailor)" stroke="#221a1f" stroke-width="3" d="M184 513L357 522Q390 552 400 636L434 805Q370 832 271 823L252 714 254 818Q163 818 85 786L119 643Q140 570 184 513Z"/>
@@ -86,7 +85,6 @@
       <path fill="none" stroke="#8f7970" stroke-width="2" d="M183 522L163 560M281 538L277 629Q273 655 254 655M315 535L353 805M214 523Q192 594 189 804"/>
       <path fill="#3b3033" stroke="#1a1116" stroke-width="2" d="M85 760Q168 793 256 792L257 822Q159 820 81 787ZM265 796Q357 806 432 778L438 808Q352 837 270 825Z"/>
       <path fill="none" stroke="#937972" stroke-width="2" d="M87 763Q169 795 254 795M266 799Q358 809 430 781"/>
-      <use href="#fit-plate" clip-path="url(#fit-hands)"/>
     </g>
     <!-- Three hems share the polo, belt, pockets and the same tailored fabric. -->
     <clipPath id="fit-m-long"><path d="M543 0H1024V716H543ZM543 867H1024V1536H543Z"/></clipPath>
@@ -115,6 +113,8 @@
     <g id="fit-mini"/><g id="fit-regular"/>
     <g id="fit-original-shoes"/>
     <!-- fit-footwear -->
+    <!-- fit-stockings -->
+    <!-- fit-tailoring -->
   </defs>
 </svg>
 <template id="fit-figure">
@@ -131,7 +131,18 @@
       <use data-layer="feet" href="#fit-woman-feet"/>
     </g>
     <use data-layer="legs" href="#fit-woman-legs" fill="url(#fit-calf)" mask="url(#fit-shine)"/>
+    <g class="fit-finish" fill="none" mask="url(#fit-shine)">
+      <use data-layer="legs" href="#fit-woman-legs"/>
+    </g>
     <use data-layer="shoe" href="#fit-original-shoes"/>
-    <use data-layer="cut" href="#fit-mini"/>
+    <g class="fit-upper">
+      <use data-layer="surface" href="#surface-woman" visibility="hidden"/>
+      <use data-layer="top" href="#outfit-shirt"/>
+    </g>
+    <g class="fit-lower">
+      <use data-layer="base" href="#fit-no-layer"/>
+      <use data-layer="cut" href="#fit-mini"/>
+    </g>
+    <use data-layer="hands" href="#fit-free-hands"/>
   </svg>
 </template>
