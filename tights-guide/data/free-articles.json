@@ -2324,6 +2324,51 @@
         "imageSource": "https://nylo.us/cdn/shop/articles/nylo-sheer-dress-socks-navy-suit-wide.jpg?v=1792121517&width=1200",
         "caption": "Что видно из-под брючины, когда человек садится. На снимке тонкие носки. Фото из отдельного руководства NYLO о носках с костюмом."
       }
+    },
+    {
+      "id": "d8f00a8ce3fc456f",
+      "title": "Тоньше — не значит слабее: Teijin Group представила высокопрочную нить PASMO EX для износостойких полотен",
+      "url": "https://bracatus.com/tonshe-ne-znachit-slabee-teijin-group-predstavila-vysokoprochnuyu-nit-pasmo-ex-dlya-iznosostojkih-poloten",
+      "source": "Bracatus",
+      "sourceId": "bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publishedAt": "2026-12-27T07:09:58Z",
+      "displayTitle": "Новая нить PASMO EX для прочных тонких колготок",
+      "summary": "Подразделение TA Frontier представило полиэфирную нить PASMO EX, обеспечивающую высокую прочность и износостойкость даже в тонких сечениях. Это позволяет создавать легкие полотна без утяжеления или грубых усилений, сохраняя эстетическую тонкость изделия.",
+      "sections": [
+        {
+          "heading": "Преимущества новой нити",
+          "paragraphs": [
+            "Традиционно тонкие нити быстро протираются и цепляются за одежду, поэтому фабрики утяжеляют полотно, нарушая силуэт. PASMO EX сохраняет износостойкость в тонких сечениях, позволяя вязать гладкие полотна без утолщения в зонах контакта с обувью. Повышенная прочность снижает риск дефектов при зацепах и растяжении, а меньшая толщина упрощает комбинацию с мягкими волокнами, сохраняя комфорт без жесткости."
+          ]
+        },
+        {
+          "heading": "Области применения",
+          "paragraphs": [
+            "Нить эффективна в тонких городских колготках, повышая срок службы без перехода на тяжелую вязку. Она идеальна для повседневных носков: усиление мыска и пятки происходит при сохранении тонкой стенки для узкой обуви. Также подходит для компрессионного трикотажа, обеспечивая стабильную геометрию. Долговечность теперь доступна в сегменте тонкого трикотажа."
+          ]
+        }
+      ],
+      "publisherUrl": "https://bracatus.com/tonshe-ne-znachit-slabee-teijin-group-predstavila-vysokoprochnuyu-nit-pasmo-ex-dlya-iznosostojkih-poloten",
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2026-12-28T03:26:25.813595Z",
+        "sourceWords": 354,
+        "sourceHash": "a10901b29dd3649a673ef0bdd7ce02fcd2623a67a4c81f3d1fc6afd185daa180",
+        "sourceLanguage": "ru",
+        "sourceExcerpt": false,
+        "reviewPass": true
+      },
+      "illustration": {
+        "src": "assets/editorial/wolford-3.jpg",
+        "width": 1440,
+        "height": 1920,
+        "alt": "Крупный план тонкого полотна и верхней части Wolford Individual 10.",
+        "caption": "Individual 10 · фактура. Тематическая фотография из отдельной съёмки. Автор указан в источнике.",
+        "source": "https://us.wolford.com/en-us/individual-10-tights-18382.7005.L.html"
+      }
     }
   ],
   "attempts": {
@@ -2669,12 +2714,6 @@
       "checkedAt": "2026-12-27T14:00:40.411957Z",
       "retryAt": "2026-12-28T02:00:40.411957Z"
     },
-    "d8f00a8ce3fc456f": {
-      "reason": "ValueError",
-      "executor": "cloud",
-      "checkedAt": "2026-12-27T14:00:40.411957Z",
-      "retryAt": "2026-12-28T02:00:40.411957Z"
-    },
     "055f491b0d710908": {
       "reason": "ValueError",
       "executor": "cloud",
@@ -2728,7 +2767,13 @@
       "executor": "cloud",
       "checkedAt": "2026-12-27T23:52:09.423923Z",
       "retryAt": "2026-12-28T11:52:09.423923Z"
+    },
+    "52db363cd5c34489": {
+      "reason": "SourceError",
+      "executor": "cloud",
+      "checkedAt": "2026-12-28T03:21:14.732562Z",
+      "retryAt": "2026-12-28T15:21:14.732562Z"
     }
   },
-  "checkedAt": "2026-12-27T23:52:09.423923Z"
+  "checkedAt": "2026-12-28T03:21:14.732562Z"
 }
