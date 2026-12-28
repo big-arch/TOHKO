@@ -67,8 +67,8 @@ def cover(img, photos):
       <div class="choice-intro">
         <p class="issue-kicker">Фотогид ТОНКО</p>
         <h1 id="choice-heading">Как выбрать<br><em>колготки</em></h1>
-        <p>Посмотрите, как ткань выглядит на ноге и вблизи. Сравните оттенки, плотность и блеск или подберите пару к своей одежде.</p>
-        <div class="studio-links"><a class="studio-primary" href="#examples">Смотреть примеры ↓</a><a href="#picker">Подобрать пару</a></div>
+        <p>Примерьте колготки на 3D-модели. Сравните плотность, цвет и блеск на фотографиях и подберите пару к своей одежде.</p>
+        <div class="studio-links"><a class="studio-primary" href="#simulator">Примерить в 3D ↓</a><a href="#examples">Фотогид</a><a href="#picker">Подобрать пару</a></div>
       </div>
       <figure class="choice-diptych" aria-label="Одна модель, два ракурса">
         <div>{panel(a, '(max-width:760px) 54vw, 37vw', 'fetchpriority="high"')}

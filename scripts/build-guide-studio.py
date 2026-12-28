@@ -55,7 +55,13 @@ def build():
         </figcaption>
       </figure>
     </section>'''
-    chapters=[('examples','Фотогид'),('picker','Подбор'),('photo-lab','Сравнение'),('den-lab','Ткань в 3D'),('motion-room','Видео'),('anatomy','Посадка'),('care','Уход и цена'),('quiz','Тест')]
+    simulator=Path(__file__).with_name('guide-simulator.html').read_text('utf-8')
+    # A real pair in two views stays available without JavaScript or WebGL.
+    pair=''.join(f'<a class="choice-shot" data-choice-shot="{key}" href="{media[key]["image"]}">'
+                 f'{image(key,sizes="(max-width: 760px) 44vw, 24vw")}<span aria-hidden="true">＋</span></a>'
+                 for key in ('t48_6','t48_3'))
+    simulator=simulator.replace('<!-- photo pair -->',pair)
+    chapters=[('simulator','Симулятор 3D'),('examples','Фотогид'),('picker','Подбор'),('photo-lab','Сравнение'),('den-lab','Лаборатория DEN'),('motion-room','Видео'),('anatomy','Посадка'),('care','Уход и цена'),('quiz','Тест')]
     nav='<nav class="chapter-nav studio-nav" aria-label="Содержание мастерской">'+''.join(f'<a href="#{key}">{label}</a>' for key,label in chapters)+'<a href="fitting.html">Примерочная →</a><span id="tonko-help-slot"></span></nav>'
     picker=f'''
     <section class="portal-container studio-section" id="picker">
@@ -85,7 +91,7 @@ def build():
             <a class="studio-primary" href="read-product-card.html">Как прочитать карточку модели →</a>
             <a id="choice-fit" href="fitting.html?den=20&amp;print=plain">Примерить →</a>
           </div>
-          <div id="choice-next"><a id="choice-lab" href="#den-lab">Посмотреть ткань</a><a id="choice-read" href="read-construction.html">Как проверить посадку →</a></div>
+          <div id="choice-next"><a id="choice-sim" href="#simulator" hidden>На модели в 3D ↑</a><a id="choice-lab" href="#den-lab">Посмотреть ткань</a><a id="choice-read" href="read-construction.html">Как проверить посадку →</a></div>
         </aside>
       </div>
       <dialog id="studio-zoom" aria-labelledby="zoom-caption">
@@ -178,9 +184,9 @@ def build():
     </section>'''
     practice=Path(__file__).with_name('guide-practice.html').read_text('utf-8')
     sources='''<div class="portal-container studio-sources"><p>Фото обложки — <a href="https://lesbelles.co/products/semi-gloss" target="_blank" rel="noopener noreferrer">Les Belles</a>. В фотогиде каждая пара связана с карточкой и источником. Сведения о конструкции и плотности —  <a href="https://www.wolford.com/en-ie/tights-and-hosiery/shop-by-category/tights/individual-10-tights-183827005.html" target="_blank" rel="noopener noreferrer">Wolford Individual 10</a> и <a href="https://swedishstockings.com/products/tuva-sculpting-tights-black" target="_blank" rel="noopener noreferrer">Swedish Stockings Tuva 20</a>. Советы по уходу от <a href="https://snagtights.eu/blogs/snag-it-yourself/how-to-care-for-your-tights-to-help-them-last-longer" target="_blank" rel="noopener noreferrer">Snag</a>. Указания на ярлыке конкретной пары имеют приоритет. Посадка зависит от модели и размера. Медицинские компрессионные изделия требуют отдельного подбора.</p></div>'''
-    body=hero+nav+library+picker+compare+lens+den+motion+anatomy+practice+sources
+    body=hero+nav+simulator+library+picker+compare+lens+den+motion+anatomy+practice+sources
     text=re.sub(r'<title>.*?</title>', '<title>Как выбрать колготки — фотогид по плотности, цвету и посадке · ТОНКО</title>',text,count=1)
-    description="Сравните колготки на фото в двух ракурсах. Подберите плотность, оттенок, рисунок и посадку. Видео YouTube о выборе, сочетаниях и уходе."
+    description="Примерьте колготки в 3D, потяните ткань и сравните оттенки, блеск и DEN. В фотогиде — реальные модели в двух ракурсах, советы по посадке и видео."
     for key, value in [('og:title','Как выбрать колготки · Фотогид ТОНКО'),('description',description),
                        ('og:description',description),('og:image','https://big-arch.github.io/TOHKO/'+media[COVERS[0][0]]['image']),
                        ('og:image:alt',media[COVERS[0][0]]['alt'])]:
@@ -191,19 +197,23 @@ def build():
     config['photos'].update(collection)
     config['covers']=COVERS
     config['fabricVersion']=sha256((SITE/'guide-fabric.mjs').read_bytes()).hexdigest()[:12]
+    config['simulator']={name:sha256((SITE/name).read_bytes()).hexdigest()[:12]
+                         for name in ('guide-figure.mjs','guide-renderer.mjs')}
+    products=json.loads((SITE/'data/catalog.json').read_text('utf-8'))['items']
+    config['catalogDen']=sorted({p['den'] for p in products if p['productKind']=='колготки' and p.get('den')})
     version=sha256((SITE/'editorial.js').read_bytes()).hexdigest()[:12]
     text=re.sub(r'src="editorial\.js(?:\?v=[^"]*)?"',f'src="editorial.js?v={version}"',text)
     text=text.replace('assistant.css?v=2','assistant.css?v=3').replace('assistant.js?v=2','assistant.js?v=3')
     text=re.sub(r'<!-- guide-studio:.*?<!-- /guide-studio -->','',text,flags=re.S)
     seed=json.dumps(config,ensure_ascii=False).replace('<','\\u003c')
-    for name,tag in [('guide-studio.css','style'),('guide-practice.css','style'),('choice.css','style'),('video-sound.css','style'),('guide-studio.js','script'),('video-sound.js','script'),('choice.js','script'),('guide-depth.js','script')]:
+    for name,tag in [('guide-studio.css','style'),('guide-practice.css','style'),('choice.css','style'),('guide-simulator.css','style'),('video-sound.css','style'),('guide-studio.js','script'),('video-sound.js','script'),('choice.js','script'),('guide-depth.js','script'),('guide-simulator.js','script')]:
         version=sha256((SITE/name).read_bytes()).hexdigest()[:12]
         if tag=='style':text=text.replace('</head>',f'<!-- guide-studio:style --><link rel="stylesheet" href="{name}?v={version}"><!-- /guide-studio --></head>')
         else:
             payload=f'<script type="application/json" id="guide-studio-data">{seed}</script>' if name=='guide-studio.js' else ''
             text=text.replace('</body>',f'<!-- guide-studio:script -->{payload}<script src="{name}?v={version}" defer></script><!-- /guide-studio --></body>')
     path.write_text(text,encoding='utf-8')
-    print('Built visual guide: cover, picker, photo comparison, DEN, videos, fit, care and quiz')
+    print('Built visual guide: cover, simulator, picker, photo comparison, DEN, videos, fit, care and quiz')
 
 
 if __name__=='__main__':build()

@@ -281,7 +281,8 @@
     // Only offer tools that model the recommended garment.
     fit.hidden=sport;
     $('choice-next').hidden=sport;
-    $('choice-lab').textContent='Образец '+choice.label+' в 3D ↓';
+    $('choice-sim').textContent='Примерить '+choice.label+' в 3D ↑';
+    $('choice-lab').textContent='К образцам ткани ↓';
     const [topic,label] = look==='pattern'?['patterns','Как сочетать рисунки']:
       priority==='wear'?['product-card','Как читать этикетку']:['construction','Как проверить посадку'];
     $('choice-read').href='read-'+topic+'.html';
