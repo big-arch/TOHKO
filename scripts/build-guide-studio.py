@@ -196,7 +196,7 @@ def build():
     text=text.replace('assistant.css?v=2','assistant.css?v=3').replace('assistant.js?v=2','assistant.js?v=3')
     text=re.sub(r'<!-- guide-studio:.*?<!-- /guide-studio -->','',text,flags=re.S)
     seed=json.dumps(config,ensure_ascii=False).replace('<','\\u003c')
-    for name,tag in [('guide-studio.css','style'),('guide-practice.css','style'),('choice.css','style'),('guide-studio.js','script'),('choice.js','script'),('guide-depth.js','script')]:
+    for name,tag in [('guide-studio.css','style'),('guide-practice.css','style'),('choice.css','style'),('video-sound.css','style'),('guide-studio.js','script'),('video-sound.js','script'),('choice.js','script'),('guide-depth.js','script')]:
         version=sha256((SITE/name).read_bytes()).hexdigest()[:12]
         if tag=='style':text=text.replace('</head>',f'<!-- guide-studio:style --><link rel="stylesheet" href="{name}?v={version}"><!-- /guide-studio --></head>')
         else:

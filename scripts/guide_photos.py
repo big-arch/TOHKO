@@ -137,7 +137,7 @@ def cinema(videos):
         <div class="choice-screen" id="choice-screen">
           <a class="choice-play" href="videos.html?video={first}#video-player">
             <img loading="lazy" src="{v['thumbnail']}" width="{v['thumbnailWidth']}" height="{v['thumbnailHeight']}" alt="">
-            <span>▶&ensp; Смотреть на сайте</span>
+            <span>▶&ensp; Смотреть со звуком</span>
           </a>
         </div>
         <div class="choice-film-info" aria-live="polite">

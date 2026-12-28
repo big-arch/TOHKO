@@ -1,0 +1,28 @@
+/* Outside the embedded YouTube frame, sized to its own column. */
+.video-media {min-width:0}
+.tonko-sound {container-type:inline-size;color:#302b29;border-bottom:1px solid #d9d1c8;font-size:14px;line-height:1.4}
+.tonko-sound[hidden],.tonko-sound [hidden] {display:none!important}
+.tonko-sound-row {display:flex;align-items:center;gap:12px;min-height:56px}
+#content .tonko-sound button {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:5px 0;background:none;color:inherit;border:0;border-radius:0;white-space:nowrap;font:inherit;cursor:pointer}
+#content .tonko-sound .tonko-sound-switch {font-weight:550}
+#content .tonko-sound.is-quiet .tonko-sound-switch {background:#78233e;color:white;padding-inline:12px}
+#content .tonko-sound .tonko-sound-info {margin-left:auto;text-decoration:underline;text-underline-offset:4px;color:#732039;font-size:13px}
+#content .tonko-sound input[type=range] {flex:1 1 114px;min-width:52px;width:auto;max-width:214px;height:44px;accent-color:#79203a;cursor:pointer;padding:0;border:0;background:transparent;margin:0}
+.tonko-sound .sound-percent {font-size:13px;min-width:4.3ch;font-variant-numeric:tabular-nums;text-align:right}
+.tonko-sound.is-quiet .sound-waves,.tonko-sound:not(.is-quiet) .sound-cross {display:none}
+#content .tonko-sound :is(button,input):focus-visible {outline:2px solid #79203a;outline-offset:2px}
+#content .tonko-sound-help, #content .tonko-sound-native {padding:2px 0 16px}
+#content .tonko-sound .sound-manual, #content .tonko-sound-native button {margin-top:10px}
+#content .tonko-sound-help p, #content .tonko-sound-native p {font-size:14px;line-height:1.6;margin:10px 0 0;color:#554c46}
+#content .tonko-sound-help button, #content .tonko-sound-native button {border:1px solid #79203a;color:#79203a;padding-inline:13px}
+@container (max-width: 415px) {
+  .tonko-sound-row {gap:7px;font-size:13px}
+  #content .tonko-sound.is-quiet .tonko-sound-switch {padding-inline:6px;gap:4px}
+  .tonko-sound .sound-percent {font-size:12px}
+  #content .tonko-sound .tonko-sound-info {font-size:12px}
+}
+@container (max-width: 333px) {
+  .tonko-sound-row {flex-wrap:wrap;row-gap:0;padding:5px 0}
+  .is-quiet .tonko-sound-row input[type=range] {flex-basis:80px!important}
+  #content .tonko-sound.is-quiet .tonko-sound-info {flex:0 0 100%;justify-content:flex-end;min-height:38px}
+}

@@ -78,8 +78,17 @@
   const play=one('.choice-play',screen), info=one('.choice-film-info'), close=one('button',info);
   const languages={ru:'На русском',en:'На английском',none:'Без речи',original:'Язык оригинала'};
   const notes=all('[data-film-note]',one('#motion-room'));
-  let selected=0;
+  const sound=window.TonkoVideoSound?.mount(screen, offset=>start(offset));
+  let selected=0, player=null;
+  function release(){
+    sound?.close();
+    if(player) {
+      try { Promise.resolve(player.destroy()).catch(()=>{}); } catch { /* Already closed. */ }
+      player=null;
+    }
+  }
   function select(i){
+    release();
     selected=i;
     const link=queue[selected], thumb=one('img',link);
     screen.replaceChildren(play);close.hidden=true;
@@ -91,7 +100,7 @@
     const poster=one('img',play);
     poster.src=thumb.src;poster.width=thumb.width;poster.height=thumb.height;
     const name=one('strong',link).textContent;
-    play.setAttribute('aria-label','Смотреть на сайте · '+name);
+    play.setAttribute('aria-label','Смотреть со звуком · '+name);
     one('h3',info).textContent=name.replace(/(\d+) DEN/g,'$1\u00A0DEN');
     one('.choice-by',info).textContent=link.dataset.by+' · '+languages[link.dataset.lang]+' · YouTube';
     one('.choice-note',info).textContent=link.dataset.advice;
@@ -99,16 +108,29 @@
       if(index===i)row.setAttribute('aria-current','true');else row.removeAttribute('aria-current');
     });
   }
-  function start(){
+  function start(manualOffset=null){
     const video=queue[selected].dataset.film;
     if(!/^[\w-]{11}$/.test(video))return;
+    release();
     const frame=document.createElement('iframe');
     frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
     frame.title=one('h3',info).textContent+' · YouTube';
     frame.referrerPolicy='strict-origin-when-cross-origin';
     frame.allowFullscreen=true;
-    frame.src='https://www.youtube.com/embed/'+video+'?playsinline=1&autoplay=1&rel=0';
+    const embed=new URL('https://www.youtube.com/embed/'+video);
+    embed.search=new URLSearchParams({playsinline:1,autoplay:manualOffset===null?1:0,rel:0,enablejsapi:1,origin:location.origin});
+    if(manualOffset) embed.searchParams.set('start', String(manualOffset));
+    frame.src=embed.href;
+    frame.id='choice-video-player';
     screen.replaceChildren(frame);close.hidden=false;
+    if(sound) window.TonkoVideoSound.loadPlayerAPI().then(YT=>{
+      if(!screen.contains(frame)) return;
+      player=new YT.Player(frame,{events:{
+        onReady(e){if(screen.contains(frame)) sound.activate(e.target,true);},
+        onStateChange(){if(screen.contains(frame)) sound.sync();},
+        onError(){if(screen.contains(frame)) sound.close();}
+      }});
+    }).catch(()=>{ if(screen.contains(frame)) sound.fallback(); });
     frame.focus({preventScroll:true});
     const bounds=screen.getBoundingClientRect();
     if(touch()||bounds.top<90||bounds.bottom>innerHeight)screen.scrollIntoView({block:'center',behavior:'instant'});
@@ -119,7 +141,7 @@
     const u=new URL(location.href);u.searchParams.set('film',queue[i].dataset.film);u.hash='motion-room';history.replaceState(history.state,'',u);
   };
   queue.forEach((link,i)=>{
-    link.setAttribute('aria-label','Смотреть на сайте · '+one('strong',link).textContent);
+    link.setAttribute('aria-label','Смотреть со звуком · '+one('strong',link).textContent);
     link.addEventListener('click',e=>go(e,i));
   });
   play.addEventListener('click',e=>go(e,selected));

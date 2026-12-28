@@ -6,6 +6,9 @@
   const videos = window.TONKO_VIDEOS || [];
   if (!videos.length) return;
   const $ = id => document.getElementById(id);
+  const sound = window.TonkoVideoSound?.mount($('video-screen'), start => {
+    selectVideo(current, true, true, {manual:true, requestSound:true, start});
+  });
   const key = 'tonko-video-shelf-v1';
   const memory=window.TonkoVideoMemory;
   let progressTimer=0;
@@ -104,7 +107,7 @@
   const normal = text => text.toLocaleLowerCase('ru').replaceAll('ё', 'е');
   let saved = readSaved();
   let topic = 'all', savedOnly = false, current = orderedVideos()[0], shown = [...videos];
-  let playing = false, player = null, playerSession = 0, playerTimer = 0, apiPromise = null;
+  let playing = false, player = null, playerSession = 0, playerTimer = 0;
   const params = new URLSearchParams(location.search);
   let shelf = rails.some(b => b.dataset.videoSection === params.get('section')) ? params.get('section') : 'all';
   let freshOnly = params.get('fresh') === '1';
@@ -217,54 +220,41 @@
     youtubeHelp.hidden = !alternative;
   }
 
-  function loadPlayerAPI() {
-    if (window.YT?.Player) return Promise.resolve(window.YT);
-    if (apiPromise) return apiPromise;
-    apiPromise = new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      const previous = window.onYouTubeIframeAPIReady;
-      const ready = () => { cleanup(); resolve(window.YT); if (typeof previous === 'function') previous(); };
-      const cleanup = () => {
-        clearTimeout(timer);
-        script.onerror = null;
-        if (window.onYouTubeIframeAPIReady === ready) window.onYouTubeIframeAPIReady = previous;
-      };
-      const fail = () => { cleanup(); script.remove(); reject(new Error('YouTube API unavailable')); };
-      const timer = setTimeout(fail, 15000);
-      window.onYouTubeIframeAPIReady = ready;
-      script.src = 'https://www.youtube.com/iframe_api';
-      script.async = true;
-      script.referrerPolicy = 'strict-origin-when-cross-origin';
-      script.onerror = fail;
-      document.head.append(script);
-    }).catch(error => { apiPromise = null; throw error; });
-    return apiPromise;
-  }
-
-  function observePlayer(frame, session, start) {
+  function observePlayer(frame, session, {start, requestSound, manual}) {
     const active = () => playing && session === playerSession;
     let hasProblem = false;
     playerTimer = setTimeout(() => {
       if (!active()) return;
       $('video-screen').setAttribute('aria-busy', 'false');
+      sound?.fallback();
       playbackStatus('Плеер долго загружается. Если видео не появилось, повторите запуск или выберите другое.', true, true);
     }, 18000);
-    loadPlayerAPI().then(YT => {
+    if (!sound) {
+      clearTimeout(playerTimer);
+      $('video-screen').setAttribute('aria-busy', 'false');
+      playbackStatus('Для управления звуком нажмите на динамик внутри плеера.');
+      return;
+    }
+    window.TonkoVideoSound.loadPlayerAPI().then(YT => {
       if (!active()) return;
       player = new YT.Player(frame, { events: {
         onReady(event) {
           if (!active()) return;
           clearTimeout(playerTimer);
           const videoId=current.id;
+          sound.activate(event.target, requestSound);
           // A chapter chosen by the viewer takes precedence over saved progress.
           const resume = start || memory.get(videoId);
-          if (resume > 0) event.target.seekTo(resume, true);
+          // Manual mode uses the embed's start parameter. Seeking here
+          // would start some players before a tap inside the iframe.
+          if (resume > 0 && !manual) event.target.seekTo(resume, true);
           progressTimer=setInterval(()=>{if(active()){try{memory.save(videoId,event.target.getCurrentTime(),event.target.getDuration());}catch{}}},2000);
           $('video-screen').setAttribute('aria-busy', 'false');
-          if (!hasProblem) playbackStatus();
+          if (!hasProblem) playbackStatus(manual ? 'Нажмите ▶ на самом видео, чтобы продолжить со звуком.' : '');
         },
         onStateChange(event) {
           if (!active()) return;
+          sound.sync();
           if ([0, 1, 2, 5].includes(event.data)) {
             clearTimeout(playerTimer);
             $('video-screen').setAttribute('aria-busy', 'false');
@@ -279,13 +269,14 @@
           clearTimeout(playerTimer);
           hasProblem = true;
           $('video-screen').setAttribute('aria-busy', 'false');
-          playbackStatus('Браузер ждёт нажатия: нажмите ▶ внутри плеера, чтобы смотреть здесь.');
+          playbackStatus('Нажмите ▶ внутри плеера, чтобы смотреть со звуком.');
         },
         onError(event) {
           if (!active()) return;
           clearTimeout(playerTimer);
           hasProblem = true;
           $('video-screen').setAttribute('aria-busy', 'false');
+          sound.close();
           const errors = {
             2: 'Не удалось открыть этот ролик. Выберите другое видео из подборки.',
             5: 'Браузер не смог воспроизвести видео. Попробуйте повторить запуск.',
@@ -301,11 +292,13 @@
       if (!active()) return;
       clearTimeout(playerTimer);
       $('video-screen').setAttribute('aria-busy', 'false');
-      playbackStatus('Используйте кнопки внутри плеера. Если он не загрузился, повторите запуск.', true, true);
+      sound.fallback();
+      playbackStatus('Если плеер не загрузился, повторите запуск.', true, true);
     });
   }
 
   function poster() {
+    sound?.close();
     clearInterval(progressTimer);
     ++playerSession; // Ignore late API callbacks after another selection or closing.
     clearTimeout(playerTimer);
@@ -321,10 +314,10 @@
     image.width = current.thumbnailWidth || 480; image.height = current.thumbnailHeight || 360;
     const button = document.createElement('button');
     button.type = 'button'; button.className = 'video-start'; button.dataset.videoPlay = current.id;
-    button.innerHTML = '<span aria-hidden="true">▶</span><span>Смотреть на сайте</span>';
+    button.innerHTML = '<span aria-hidden="true">▶</span><span>Смотреть со звуком</span>';
     const resume=memory.get(current.id);
-    if(resume>0)button.lastElementChild.textContent=`Продолжить с ${Math.floor(resume/60)}:${String(resume%60).padStart(2,'0')}`;
-    button.setAttribute('aria-label', `Смотреть на сайте: ${current.title}`);
+    if(resume>0)button.lastElementChild.textContent=`Продолжить со звуком · ${Math.floor(resume/60)}:${String(resume%60).padStart(2,'0')}`;
+    button.setAttribute('aria-label', `${button.lastElementChild.textContent} · ${current.title}`);
     screen.append(image, button);
     $('video-stop').hidden = true;
   }
@@ -334,7 +327,7 @@
     $('video-player').focus({ preventScroll: true });
   }
 
-  function selectVideo(video, play = false, scroll = false, start = 0) {
+  function selectVideo(video, play = false, scroll = false, options = {}) {
     current = video;
     const channelId = channelByVideo.get(video.id);
     const authorLink = $('video-by-author');
@@ -375,8 +368,8 @@
     if (play) {
       const frame = document.createElement('iframe');
       const embed = new URL(`https://www.youtube.com/embed/${video.id}`);
-      embed.searchParams.set('autoplay', '1');
-      if (start) embed.searchParams.set('start', String(start));
+      embed.searchParams.set('autoplay', options.manual ? '0' : '1');
+      if (options.start) embed.searchParams.set('start', String(options.start));
       embed.searchParams.set('playsinline', '1');
       embed.searchParams.set('rel', '0');
       embed.searchParams.set('enablejsapi', '1');
@@ -392,7 +385,7 @@
       playing = true;
       $('video-screen').setAttribute('aria-busy', 'true');
       playbackStatus('Загружаем плеер…');
-      observePlayer(frame, playerSession, start);
+      observePlayer(frame, playerSession, options);
       if (!scroll) frame.focus({ preventScroll: true });
       const url = new URL(location.href); url.searchParams.set('video', video.id); url.hash='video-player';
       history.replaceState(null, '', url);
@@ -433,7 +426,7 @@
           player.seekTo(seconds, true);
           player.playVideo();
           focusPlayer();
-        } else selectVideo(current, true, true, seconds);
+        } else selectVideo(current, true, true, {start:seconds});
       } else focusPlayer();
       return;
     }
@@ -455,7 +448,7 @@
     const play = event.target.closest('[data-video-play]');
     if (play) {
       const video = videos.find(v => v.id === play.dataset.videoPlay);
-      if (video) selectVideo(video, true, !play.closest('#video-screen'));
+      if (video) selectVideo(video, true, !play.closest('#video-screen'), {requestSound:true});
     }
     const save = event.target.closest('[data-video-save]');
     if (save) {
