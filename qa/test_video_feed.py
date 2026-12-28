@@ -147,6 +147,63 @@ class FeedTests(unittest.TestCase):
         self.assertEqual(recovered["sources"][0]["failures"], 0)
         self.assertEqual(recovered["sources"][0]["status"], "ok")
 
+    def test_503_spreads_retries_and_preserves_the_latest_snapshot(self):
+        existing = [{"id": "approved", "originalTitle": "Look", "author": "TONKO"}]
+        def down(url):
+            raise FetchError(503)
+        now, state = NOW, {}
+        for minutes in (30, 60, 120, 240, 240):
+            held, state = collect(config(), existing, state, down, store, now)
+            self.assertEqual(existing, held)
+            retry = datetime.fromisoformat(state["sources"][0]["nextRetryAt"].replace("Z", "+00:00"))
+            self.assertGreaterEqual(retry, now + timedelta(minutes=minutes))
+            self.assertLess(retry, now + timedelta(minutes=minutes + 30))
+            now = retry
+        _, states = collect(CONFIG, existing, {}, down, store, NOW)
+        self.assertGreater(len({row["nextRetryAt"] for row in states["sources"]}), 2)
+
+    def test_old_503_timer_migrates_without_shortening_server_pause(self):
+        timer = dict(id=SOURCE["id"], error="HTTP 503", failures=2,
+                     lastAttemptAt="2026-11-16T12:00:00Z", nextRetryAt="2026-11-16T16:00:00Z")
+        def fetch(url):
+            return feed() if "feeds/" in url else embed()
+        archive, state = collect(config(), [], {"sources": [timer]}, fetch, store, NOW + timedelta(minutes=25))
+        self.assertFalse(archive)
+        self.assertLess(state["sources"][0]["nextRetryAt"], "2026-11-16T13:30:00Z")
+        updated, ok = collect(config(), [], state, fetch, store, NOW + timedelta(minutes=90))
+        self.assertEqual([v["id"] for v in updated], [ID])
+        self.assertEqual(ok["sources"][0]["failures"], 0)
+        def unavailable(url):
+            raise FetchError(503, NOW + timedelta(hours=4))
+        _, advised = collect(config(), [], {"sources": [dict(timer, nextRetryAt=None, failures=1)]},
+                             unavailable, store, NOW)
+        deferred, report = collect(config(), [], advised, self.fail, store, NOW + timedelta(hours=3))
+        self.assertFalse(deferred)
+        self.assertEqual(report["sources"][0]["nextRetryAt"], timer["nextRetryAt"])
+        _, ok = collect(config(), [], report, fetch, store, NOW + timedelta(hours=4))
+        self.assertNotIn("serverRetryAt", ok["sources"][0])
+
+    def test_retry_after_header_parsing(self):
+        parse = updater.retry_after
+        self.assertEqual(parse(" 3600 ", NOW), NOW + timedelta(hours=1))
+        self.assertEqual(parse("Mon, 16 Nov 2026 14:00:00 GMT", NOW), NOW + timedelta(hours=2))
+        self.assertEqual(parse("999999999999999", NOW), NOW + timedelta(days=7))
+        for bad in ["", "-60", "an error", "Sun, 15 Nov 2026 10:00:00 GMT", "0", "1"*160]:
+            self.assertIsNone(parse(bad, NOW))
+
+    def test_curl_reads_retry_after_without_altering_preview_bytes(self):
+        from unittest.mock import patch
+        get = updater.Fetcher(config())
+        with patch.object(updater.subprocess, "run") as request:
+            request.return_value.returncode = 0
+            request.return_value.stdout = b"\x89PNG\n\nabc\n200\n\n"
+            self.assertEqual(get(SOURCE["url"]), b"\x89PNG\n\nabc")
+            request.return_value.stdout = b"unavailable\n503\n\n14400"
+            with self.assertRaises(FetchError) as failed:
+                get(SOURCE["url"])
+            self.assertEqual(failed.exception.status, 503)
+            self.assertGreater(failed.exception.retry_at, datetime.now(timezone.utc) + timedelta(hours=3))
+
     def test_oembed_unavailable_does_not_replace_originals(self):
         original = [{"id": "curated", "originalTitle": "Existing", "author": "Author"}]
         def fetch(url):

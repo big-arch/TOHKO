@@ -7,7 +7,8 @@ and source backoff state. A failure restoring the live snapshot fails the job.
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 import json
 from pathlib import Path
 import re
@@ -16,12 +17,30 @@ import subprocess
 import time
 from urllib.parse import urlsplit
 
-from video_feed import FetchError, collect, https_url, identity, validate_config
+from video_feed import FetchError, collect, date, https_url, identity, validate_config
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "tights-guide"
 DATA = SITE / "data"
 PUBLIC = "https://big-arch.github.io/TOHKO/"
+
+
+def retry_after(value, now):
+    """Honor Retry-After seconds and HTTP dates without retaining raw headers."""
+    value = value.strip()
+    if not value or len(value) > 80:
+        return None
+    try:
+        if re.fullmatch(r"[0-9]+", value):
+            target = now + timedelta(seconds=min(int(value), 604800))
+        else:
+            target = parsedate_to_datetime(value)
+            if target.tzinfo is None:
+                return None
+            target = target.astimezone(timezone.utc)
+    except (ValueError, OverflowError, TypeError):
+        return None
+    return min(target, now + timedelta(days=7)) if target > now else None
 
 
 class Fetcher:
@@ -52,14 +71,14 @@ class Fetcher:
                     self.curl, "--silent", "--show-error", "--compressed", "--proto", "=https",
                     "--connect-timeout", "8", "--max-time", "22", "--max-filesize", str(limit),
                     "--user-agent", "TONKO-Videos/1.0 (+https://big-arch.github.io/TOHKO/)",
-                    "--write-out", "\n%{http_code}\n%{redirect_url}", url,
+                    "--write-out", "\n%{http_code}\n%{redirect_url}\n%header{retry-after}", url,
                 ], capture_output=True, timeout=27)
             except (subprocess.TimeoutExpired, OSError) as error:
                 raise FetchError() from error
-            parts = result.stdout.rsplit(b"\n", 2)
-            if len(parts) != 3:
+            parts = result.stdout.rsplit(b"\n", 3)
+            if len(parts) != 4:
                 raise FetchError()
-            body, raw_code, redirect = parts
+            body, raw_code, redirect, delay = parts
             code = int(raw_code) if raw_code.isdigit() else 0
             if result.returncode or len(body) > limit:
                 raise FetchError(code)
@@ -68,7 +87,7 @@ class Fetcher:
                 url = redirect.decode("utf-8", "strict")
                 continue
             if not 200 <= code < 300:
-                raise FetchError(code)
+                raise FetchError(code, retry_after(delay.decode("ascii", "replace"), datetime.now(timezone.utc)))
             return body
         raise FetchError()
 
@@ -170,8 +189,18 @@ def main():
     # Write only after all validation and preview restoration succeed.
     atomic_write(DATA / "videos.json", (json.dumps(catalog, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
     atomic_write(state_path, (json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+    recent = 0
+    since = now - timedelta(hours=24)
     for source in result["sources"]:
-        print(f"{source['name']}: {source['status']}; candidates={source.get('candidates', 0)}; added={source['added']}; rejected={source.get('rejected', 0)}")
+        last_ok = source.get("lastSuccessfulAt")
+        if (last_check := date(last_ok, now)) and last_check >= since:
+            recent += 1
+        reason = (f"; {source.get('error')}; retry={source.get('nextRetryAt')}"
+                  if source.get("nextRetryAt") else "")
+        print(f"{source['name']}: {source['status']}; candidates={source.get('candidates', 0)}; "
+              f"added={source['added']}; rejected={source.get('rejected', 0)}; last_ok={last_ok or 'never'}{reason}")
+    print(f"Video feeds: {recent}/{len(result['sources'])} verified in the last 24 hours; "
+          f"waiting: {sum(bool(s.get('nextRetryAt')) for s in result['sources'])}")
     print(f"Videos: {len(catalog)}; added: {result['added']}; network requests: {fetch.calls}")
 
 

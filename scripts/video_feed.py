@@ -7,6 +7,7 @@ watch-page internals, follow arbitrary feed links or work around authentication.
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
+from zlib import crc32
 from html import unescape
 from html.parser import HTMLParser
 import json
@@ -67,9 +68,32 @@ TOPICS = (
 
 
 class FetchError(OSError):
-    def __init__(self, status=0):
+    def __init__(self, status=0, retry_at=None):
         super().__init__(f"HTTP {status}" if status else "network unavailable")
         self.status = status
+        self.retry_at = retry_at
+
+
+def retry_delay(source_id, failures, code):
+    if code == 503:
+        # Intermittent feed outages can clear in minutes. Spread retries across
+        # scheduled builds, without sleeping or retrying during the same build.
+        minutes = min(30 * 2 ** (failures - 1), 240)
+        return timedelta(minutes=minutes + crc32(source_id.encode("ascii")) % 30)
+    return timedelta(hours=min(2 ** failures, 48))
+
+
+def pending_retry(old, now):
+    retry = date(old.get("nextRetryAt"), now + timedelta(days=8))
+    if not retry or old.get("error") != "HTTP 503" or old.get("serverRetryAt"):
+        return retry
+    # Shorten only the exact old 2–48 h timer in already deployed snapshots.
+    started = date(old.get("lastAttemptAt"), now)
+    failures = old.get("failures")
+    if (started and type(failures) is int and 1 <= failures <= 8
+            and retry == started + retry_delay(old["id"], failures, None)):
+        return min(retry, started + retry_delay(old["id"], failures, 503))
+    return retry
 
 
 class TextParser(HTMLParser):
@@ -386,19 +410,25 @@ def collect(config, previous, state, fetch, store_thumbnail, now, force=False):
     def fail(status, error):
         failures = min(int(status.get("failures", 0)) + 1, 8)
         code = getattr(error, "status", None)
+        retry = now + retry_delay(status["id"], failures, code)
+        server_retry = getattr(error, "retry_at", None)
+        if server_retry and server_retry > retry:
+            retry = server_retry
+            status["serverRetryAt"] = stamp(retry)
         status.update(status="error", failures=failures,
                       error="HTTP " + str(code) if code else "feed or metadata unavailable",
-                      nextRetryAt=stamp(now + timedelta(hours=min(2 ** failures, 48))))
+                      nextRetryAt=stamp(retry))
 
     for source in config["sources"]:
         sid = source["id"]
         old = old_states.get(sid, {})
         status = {**old, "id": sid, "name": source["name"], "url": source["url"]}
         report.append(status)
-        retry = date(old.get("nextRetryAt"), now + timedelta(days=8))
+        retry = pending_retry(old, now)
         if retry and retry > now and not force:
-            status.update(status="backoff", added=0, candidates=0, rejected=0)
+            status.update(status="backoff", nextRetryAt=stamp(retry), added=0, candidates=0, rejected=0)
             continue
+        status.pop("serverRetryAt", None)
         status.update(lastAttemptAt=stamp(now), added=0, candidates=0, rejected=0)
         try:
             found = candidates(fetch(source["url"]), source, now, config["maxAgeDays"])
