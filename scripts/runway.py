@@ -122,10 +122,19 @@ def movies(videos, section):
         <span class="rw-play" aria-hidden="true">▶</span></div>
         <small>{label} · {date_label(v['publishedAt'])}</small><h3>{h(title)}</h3></a>''')
     name = {'men':'Мужской гардероб', 'leggings':'Легинсы и велосипедки','tights':'Колготки'}[section]
+    collection = ''
+    if section == 'men':
+        films = [v for v in eligible if v.get('menNylons')]
+        if films:
+            items = ''.join(
+                f'<a href="videos.html?section=nylons&amp;language={code}">{name_lang} · {sum(v["language"] == code for v in films)}</a>'
+                for code, name_lang in [('ru', 'На русском'), ('en', 'На английском')])
+            collection = f'''<nav class="nylons-index" aria-label="Видеоподборка">
+              <a href="videos.html?section=nylons">Стоит ли мужчинам носить колготки? →</a>{items}</nav>'''
     return f'''<section class="rw-block portal-container" id="cinema">
     <div class="rw-cap"><div><p class="issue-kicker">{name}</p><h2>Смотреть на ТОНКО</h2></div>
     <a class="rw-text" href="videos.html?section={section}">Все видео по теме · {len(eligible)} →</a></div>
-    <div class="rw-grid rw-reels">{''.join(cards)}</div></section>'''
+    {collection}<div class="rw-grid rw-reels">{''.join(cards)}</div></section>'''
 
 
 def newest(labels, page='leggings'):

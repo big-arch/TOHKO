@@ -119,5 +119,56 @@ class StaticBuildTests(unittest.TestCase):
             self.assertIn('title="Опубликовано за последние 7 дней" hidden>Новое', card)
 
 
+class MenNylonsSelection(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.site = ROOT / "tights-guide"
+        videos = json.loads((cls.site / "data/videos.json").read_text("utf-8"))
+        cls.items = sorted((v for v in videos if v.get("menNylons")), key=lambda v: v["menNylons"]["order"])
+
+    def test_two_languages_and_four_distinct_chapters(self):
+        self.assertEqual(self.items[0]["id"], "S3bnBr_841M")
+        self.assertEqual(len({v["id"] for v in self.items}), len(self.items))
+        for lang, minimum in (("ru", 12), ("en", 30)):
+            videos = [v for v in self.items if v["language"] == lang]
+            self.assertGreaterEqual(len(videos), minimum)
+            self.assertEqual({v["menNylons"]["chapter"] for v in videos},
+                             {"voices", "everyday", "fit", "history"})
+        for v in self.items:
+            self.assertEqual((v["provider"], v["addedBy"], v["embedStatus"]), ("youtube", "curated", "oembed"))
+            self.assertEqual(v["url"], "https://www.youtube.com/watch?v=" + v["id"])
+            self.assertRegex(v["description"], "[А-Яа-яЁё]")
+            self.assertTrue((self.site / v["thumbnail"]).is_file())
+            self.assertIsNotNone(builder.publication_time(v["publishedAt"]))
+
+    def test_public_entry_points_and_verified_chapters(self):
+        page = (self.site / "videos.html").read_text("utf-8")
+        men = (self.site / "men.html").read_text("utf-8")
+        for document in (page, men):
+            self.assertIn('href="videos.html?section=nylons"', document)
+        for lang in ("ru", "en"):
+            self.assertIn('data-nylons-language="' + lang + '"', page)
+            self.assertIn('href="videos.html?section=nylons&amp;language=' + lang + '"', men)
+        for key, seconds in [("USRcxRcnfWY", 261), ("4d4r-UT30Fc", 67)]:
+            note = page.split(f'data-film-note="{key}"')[1].split("</article>")[0]
+            self.assertIn(f'data-film-seek="{seconds}"', note)
+
+    def test_reject_ambiguous_order_and_unchecked_entries(self):
+        first = self.items[0]
+        for invalid in (dict(first, addedBy="feed"), dict(first, language="none"),
+                        dict(first, embedStatus="unknown"), dict(first, id="other")):
+            with self.assertRaises(ValueError):
+                builder.collection_markup([first, invalid] if invalid["id"] == "other" else [invalid])
+
+    def test_directory_links_to_each_original_and_onsite_player_once(self):
+        directory = (self.site / "men-videos.html").read_text("utf-8")
+        for v in self.items:
+            self.assertEqual(directory.count(f'href="{v["url"]}"'), 1)
+            url = f'videos.html?section=nylons&amp;language={v["language"]}&amp;video={v["id"]}#video-player'
+            self.assertEqual(directory.count(f'href="{url}"'), 1)
+        self.assertNotIn('<iframe', directory)
+        self.assertNotIn('src="data/videos.js', directory)
+
+
 if __name__ == "__main__":
     unittest.main()

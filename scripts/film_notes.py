@@ -73,6 +73,12 @@ def note_markup(note, videos, compact=False):
         name, url = BRANDS[key]
         extra.append(f'<a href="{url}" target="_blank" rel="noopener noreferrer">{escape(name)} у марки ↗</a>')
     title = escape(note["headline"])
+    discussion = note.get("discussion", False)
+    first = "О чём говорят" if discussion else "На что смотреть"
+    second = "Вопрос к себе" if discussion else "Попробуйте при примерке"
+    chapters = " и главы" if note.get("chapters") else ""
+    provenance = (f"Тема разговора{chapters} — из публикации {author}. Вопросы подготовлены ТОНКО."
+                  if discussion else f"Сведения о модели{chapters} взяты из публикации {author}. Разбор и советы подготовлены ТОНКО.")
     # A guide note sits next to its own player. The library also has a
     # direct route back to the player after opening a review from the grid.
     transport = '<div class="film-transport"><a href="#video-player" data-film-back>↑ К плееру</a>'
@@ -83,9 +89,9 @@ def note_markup(note, videos, compact=False):
         transport += f'<div class="film-chapters" role="group" aria-label="Главы по описанию автора">{marks}</div>'
     transport += '</div>'
     text = f'''<p class="film-nameplate">{escape(note["label"])}</p>
-      {"" if compact else transport}<div class="film-notes-body"><div><h4>На что смотреть</h4><p>{escape(note["observation"])}</p></div>
-      <div><h4>Попробуйте при примерке</h4><p>{escape(note["tryon"])}</p></div></div>
-      <p class="film-provenance">Сведения о модели{(" и главы" if note.get("chapters") else "")} взяты из публикации {author}. Разбор и советы подготовлены ТОНКО.</p>
+      {"" if compact else transport}<div class="film-notes-body"><div><h4>{first}</h4><p>{escape(note["observation"])}</p></div>
+      <div><h4>{second}</h4><p>{escape(note["tryon"])}</p></div></div>
+      <p class="film-provenance">{provenance}</p>
       <div class="film-compare">{''.join(extra)}</div>'''
     if compact:
         return f'''<details class="film-notes compact" data-film-note="{key}" hidden>

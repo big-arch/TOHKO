@@ -66,6 +66,71 @@ def build_channels(videos, sources):
   if names[channel['name'].casefold()]>1:channel['label']+=' · '+channel_identity(channel['url'])
  return sorted(channels.values(),key=lambda channel:(channel['name'].casefold(),channel['id']))
 
+def collection_markup(videos, featured_id=None):
+ """Build a durable selection without adding a second copy of any video."""
+ selected = [v for v in videos if v.get("menNylons")]
+ chapters = {"all":"Все темы", "voices":"Мнения", "everyday":"Личный опыт",
+             "fit":"Выбор пары", "history":"История"}
+ languages = {"all":"Оба языка", "ru":"На русском", "en":"На английском"}
+ positions = set()
+ for video in selected:
+  entry = video["menNylons"]
+  if (entry["chapter"] not in chapters or entry["chapter"] == "all"
+      or type(entry["order"]) is not int or entry["order"] < 1 or entry["order"] in positions
+      or video["language"] not in ("ru", "en") or video.get("addedBy") != "curated"
+      or video.get("embedStatus") != "oembed" or "men" not in video.get("shelves", [])):
+   raise ValueError("Invalid selection entry: " + video["id"])
+  positions.add(entry["order"])
+ if not selected:
+  return "", ""
+ # When the opener is also the newest upload, avoid two copies of its poster.
+ cover = min(selected, key=lambda v: (v["id"] == featured_id, v["menNylons"]["order"]))
+ title = "Стоит ли мужчинам носить колготки?"
+ teaser = f'''<a class="nylons-teaser" href="videos.html?section=nylons">
+   <img src="{html.escape(cover['thumbnail'])}" width="112" height="63" alt="">
+   <span><small>Подборка · {len(selected)} видео</small>{title} <span aria-hidden="true">→</span></span></a>'''
+ def choices(kind, labels):
+  return "".join(f'<button type="button" data-nylons-{kind}="{key}" aria-pressed="{str(key=="all").lower()}">{label} <span></span></button>'
+                 for key, label in labels.items())
+ controls = f'''<div id="nylons-filters" hidden data-title="{title}">
+   <div class="nylons-languages" role="group" aria-label="Язык выпуска">{choices('language',languages)}</div>
+   <div class="nylons-chapters" role="group" aria-label="Темы подборки">{choices('chapter',chapters)}</div>
+ </div>'''
+ return teaser, controls
+
+
+def link_directory(template, videos):
+ """Readable, shareable index of the same releases, including without JS."""
+ selected = sorted((v for v in videos if v.get('menNylons')), key=lambda v: v['menNylons']['order'])
+ if not selected:
+  return None
+ title = "Стоит ли мужчинам носить колготки?"
+ parts = []
+ for code, language in (('ru', 'На русском'), ('en', 'На английском')):
+  group = [v for v in selected if v['language'] == code]
+  url = 'videos.html?section=nylons&amp;language=' + code
+  rows = []
+  for v in group:
+   href = f'{url}&amp;video={v["id"]}#video-player'
+   label = html.escape(v['title'])
+   rows.append(f'''<li><div><a href="{href}">{label}</a>
+     <small>{html.escape(v['author'])} · {html.escape(v['duration'])}</small></div>
+     <a class="nylons-source" href="{html.escape(v['url'])}" aria-label="YouTube · {label}" target="_blank" rel="noopener">YouTube ↗</a></li>''')
+  parts.append(f'''<section id="{code}"><header><h2>{language} · {len(group)}</h2>
+    <a href="{url}">Открыть в плеере →</a></header><ol>{"".join(rows)}</ol></section>''')
+ body = f'''<main id="content"><div class="portal-container nylons-directory">
+    <a href="videos.html?section=nylons">← К подборке</a>
+    <h1>{title}</h1><p>Нажмите на название, чтобы посмотреть выпуск на ТОНКО. По ссылке YouTube откроется оригинал.</p>
+    <nav aria-label="Язык оригинала"><a href="#ru">На русском ↓</a><a href="#en">На английском ↓</a></nav>
+    {"".join(parts)}<a href="#content">К началу ↑</a></div></main>'''
+ page = re.sub(r'<main\b[^>]*>.*?</main>',lambda _: body,template,flags=re.S)
+ page = re.sub(r'<title>.*?</title>',f'<title>{title} Все выпуски — ТОНКО</title>',page)
+ page = re.sub(r'<meta name="description" content="[^"]*">',
+               f'<meta name="description" content="{len(selected)} видео о мужских колготках на русском и английском. Авторы, длительность, встроенный плеер ТОНКО и оригиналы YouTube.">',page)
+ return re.sub(r'<meta property="og:image" content="[^"]*">',
+               f'<meta property="og:image" content="https://big-arch.github.io/TOHKO/{selected[0]["thumbnail"]}">',page)
+
+
 def main(argv=None):
  parser=argparse.ArgumentParser(description=__doc__)
  parser.add_argument('--videos-only',action='store_true',help='Build videos.html and videos.js without touching other pages')
@@ -121,7 +186,8 @@ def main(argv=None):
   if key=='notes':return len(notes)
   return sum(key=='all' or key in v['shelves'] for v in videos)
  rails=''.join(f'<button type="button" data-video-section="{key}" aria-pressed="{str(key=="all").lower()}">{label} <span>{count(key)}</span></button>' for key,label in sections.items())
- body=f'''<section class="portal-container video-intro"><p class="portal-eyebrow">Видеотека ТОНКО · {len(videos)} видео</p><div class="video-heading-row"><h1 id="video-heading" tabindex="-1">В движении</h1><button id="video-all-authors" hidden type="button">Все авторы ×</button></div><div class="video-rails" role="group" aria-label="Подборка видео" hidden>{rails}<button id="video-fresh" type="button" aria-pressed="false">За 7 дней <span></span></button></div>{authors(channels)}<div class="video-links"><a href="#video-library" id="video-browse">К списку видео ↓</a><a href="guide.html#motion-room">Как выбрать по видео →</a></div></section>
+ teaser, controls = collection_markup(videos, first['id'])
+ body=f'''<section class="portal-container video-intro"><p class="portal-eyebrow" id="library-kicker">Видеотека ТОНКО · {len(videos)} видео</p><nav class="nylons-nav" aria-label="Видеотека" hidden><a class="nylons-back" href="videos.html">← Вся видеотека</a><a class="nylons-back" href="men-videos.html">Список ссылок →</a></nav><div class="video-heading-row"><h1 id="video-heading" tabindex="-1">В движении</h1><button id="video-all-authors" hidden type="button">Все авторы ×</button>{teaser}</div>{controls}<div class="video-rails" role="group" aria-label="Подборка видео" hidden>{rails}<button id="video-fresh" type="button" aria-pressed="false">За 7 дней <span></span></button></div>{authors(channels)}<div class="video-links"><a href="#video-library" id="video-browse">К списку видео ↓</a><a id="video-guide" href="guide.html#motion-room">Как выбрать по видео →</a></div></section>
  <section class="portal-container video-feature" id="video-player" aria-labelledby="video-current-title" tabindex="-1"><div class="video-media"><div class="video-screen" id="video-screen">{image(first,True)}<button class="video-start" type="button" data-video-play="{first['id']}" hidden><span aria-hidden="true">▶</span><span>Смотреть со звуком</span></button></div></div><div class="video-feature-copy"><p class="portal-eyebrow" id="video-current-kind">{H(first['kind'])} · {languages[first['language']]}</p><h2 id="video-current-title">{H(first['title'])}</h2><p id="video-current-description">{H(first['description'])}</p><div class="video-publication" id="video-current-publication">{published(first)}</div><p class="video-viewing-note" id="video-viewing-note">YouTube · Просмотр на ТОНКО</p>
  <div class="video-reading"><a href="#video-breakdown" id="video-note-link" hidden>Читать разбор ТОНКО ↓</a>
  <a id="video-companion" hidden></a>
@@ -153,6 +219,10 @@ def main(argv=None):
  t=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="Видеотека ТОНКО. Колготки, легинсы, лосины и велосипедки. Новинки, примерки, сочетания, производство и ASMR. Поиск, фильтры и личная подборка видео YouTube.">',t)
  t=re.sub(r'<meta property="og:title" content="[^"]*">','<meta property="og:title" content="Видеотека ТОНКО">',t)
  t=re.sub(r'<meta property="og:image" content="[^"]*">',f'<meta property="og:image" content="https://big-arch.github.io/TOHKO/{first["thumbnail"]}">',t)
+ if not args.videos_only:
+  directory = link_directory(base, videos)
+  if directory:
+   (S/'men-videos.html').write_text(directory, encoding='utf-8')
  audio_version=hashlib.sha256((S/'video-sound.js').read_bytes()+(S/'video-sound.css').read_bytes()).hexdigest()[:12]
  t=t.replace('</head>',f'<link rel="stylesheet" href="video-sound.css?v={audio_version}"></head>')
  t=t.replace('</body>',f'<script src="data/videos.js"></script><script src="video-memory.js?v=20261116-8"></script><script src="video-sound.js?v={audio_version}"></script><script src="videos.js"></script></body>')

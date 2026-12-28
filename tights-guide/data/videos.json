@@ -175,32 +175,39 @@
   {
     "id": "REcJ-tZGL0A",
     "provider": "youtube",
-    "title": "Мужская примерка. Коричневые колготки на флисе",
+    "title": "Коричневые колготки на флисе крупным планом",
     "originalTitle": "Men Wearing Brown Fleece Pantyhose – A Closer Look & Try-On",
-    "description": "Утеплённая пара крупным планом. Посмотрите, как на сгибе меняется коричневый оттенок и насколько заметна подкладка.",
+    "description": "Утеплённая мужская примерка. Посмотрите, как на сгибе меняется коричневый оттенок и насколько заметна подкладка. Для зимней обуви важна и толщина ткани у щиколотки.",
     "topics": [
-      "choice",
       "tryon",
-      "styling"
+      "reviews"
+    ],
+    "shelves": [
+      "tights",
+      "men"
     ],
     "language": "en",
-    "kind": "Видео канала",
+    "kind": "Примерка",
     "author": "MenStyle World",
     "authorUrl": "https://www.youtube.com/@menstyleworld",
     "url": "https://www.youtube.com/watch?v=REcJ-tZGL0A",
+    "duration": "4:21",
+    "thumbnail": "assets/videos-new/REcJ-tZGL0A.jpg",
     "thumbnailSource": "https://i.ytimg.com/vi/REcJ-tZGL0A/maxresdefault.jpg",
     "thumbnailWidth": 1280,
     "thumbnailHeight": 720,
-    "publishedAt": "2026-12-24T08:00:34Z",
-    "dateSource": "youtube:atom.published",
-    "sourceId": "menstyle-world-youtube",
-    "sourceUrl": "https://www.youtube.com/watch?v=REcJ-tZGL0A",
-    "addedBy": "feed",
-    "discoveredAt": "2026-12-28T05:15:33Z",
     "checked": "2026-12-28",
-    "embedCheckedAt": "2026-12-28T05:15:33Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/REcJ-tZGL0A.jpg"
+    "addedBy": "curated",
+    "publishedAt": "2026-12-24T08:00:34Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=REcJ-tZGL0A",
+    "menNylons": {
+      "chapter": "fit",
+      "order": 37
+    },
+    "sourceId": "menstyle-world-youtube"
   },
   {
     "id": "hcWMZArjzrE",
@@ -3887,33 +3894,40 @@
   {
     "id": "USRcxRcnfWY",
     "provider": "youtube",
-    "title": "Мужчины в колготках. Вопросы к Threads",
+    "title": "Почему мужчины покупают колготки. Вопросы к Threads",
     "originalTitle": "The Men's Episode: All About Our Male Community | Office Hours Ep. 5",
-    "description": "Редакция Threads посвящает выпуск Office Hours мужчинам, которые носят колготки. В центре разговора — вопросы покупателей марки и их повседневный опыт.",
+    "description": "Основательница Threads Ксения Чен отвечает на вопросы покупателей о четырёх мотивах, популярных моделях и реакции окружающих. В разборе ТОНКО можно сразу перейти к нужному вопросу.",
     "topics": [
-      "choice"
+      "choice",
+      "styling"
     ],
     "shelves": [
       "tights",
       "men"
     ],
     "language": "en",
-    "kind": "Архив · выбор редакции",
+    "kind": "Архив · Интервью",
     "author": "Threads Tights, Hosiery & Intimates",
     "authorUrl": "https://www.youtube.com/@yourthreads",
     "url": "https://www.youtube.com/watch?v=USRcxRcnfWY",
+    "duration": "24:15",
     "thumbnail": "assets/video/USRcxRcnfWY.jpg",
     "thumbnailSource": "https://i.ytimg.com/vi/USRcxRcnfWY/maxresdefault.jpg",
     "thumbnailWidth": 1280,
     "thumbnailHeight": 720,
     "checked": "2026-12-28",
     "embedStatus": "oembed",
-    "archive": true,
-    "dateStatus": "verified",
     "addedBy": "curated",
     "publishedAt": "2025-06-30T16:00:52Z",
     "dateSource": "youtube:datePublished",
-    "dateVerificationUrl": "https://www.youtube.com/watch?v=USRcxRcnfWY"
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=USRcxRcnfWY",
+    "menNylons": {
+      "chapter": "voices",
+      "order": 5
+    },
+    "archive": true,
+    "sourceId": "threads-youtube"
   },
   {
     "id": "PR3CHKULO4c",
@@ -4763,12 +4777,12 @@
   {
     "id": "L5qlnHvyJjk",
     "provider": "youtube",
-    "title": "Мужская примерка. Лёгкий блеск MeMoi",
+    "title": "Тонкие колготки MeMoi с лёгким блеском",
     "originalTitle": "I Wore Pantyhose as a Guy… 😳",
-    "description": "Автор MenStyle World рассказывает, как ощущается тонкая блестящая пара под одеждой. Это личный опыт. При примерке проверьте высоту пояса и свободу шага.",
+    "description": "Короткая мужская примерка MeMoi Shimmer Sheer. Автор рассказывает об ощущениях под одеждой. На летней паре удобно посмотреть, сколько света отражает тонкая нить.",
     "topics": [
       "tryon",
-      "choice"
+      "styling"
     ],
     "shelves": [
       "tights",
@@ -4776,54 +4790,64 @@
       "shine"
     ],
     "language": "en",
-    "kind": "Выбор редакции",
+    "kind": "Примерка",
     "author": "MenStyle World",
     "authorUrl": "https://www.youtube.com/@menstyleworld",
     "url": "https://www.youtube.com/watch?v=L5qlnHvyJjk",
+    "duration": "0:53",
     "thumbnail": "assets/video/L5qlnHvyJjk.jpg",
     "thumbnailSource": "https://i.ytimg.com/vi/L5qlnHvyJjk/maxresdefault.jpg",
     "thumbnailWidth": 1280,
     "thumbnailHeight": 720,
     "checked": "2026-12-28",
-    "embedCheckedAt": "2026-12-28T05:13:57Z",
     "embedStatus": "oembed",
     "addedBy": "curated",
     "publishedAt": "2026-05-07T06:33:36Z",
     "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
     "dateVerificationUrl": "https://www.youtube.com/watch?v=L5qlnHvyJjk",
-    "dateStatus": "verified"
+    "menNylons": {
+      "chapter": "everyday",
+      "order": 29
+    },
+    "sourceId": "menstyle-world-youtube"
   },
   {
     "id": "Zb1dYeU1pwU",
     "provider": "youtube",
     "title": "Мужские колготки в повседневной одежде",
     "originalTitle": "Pantyhose for Men Compilation | Comfort Hack or Fashion Trend?",
-    "description": "В подборке MenStyle World разные мужчины пробуют колготки, в том числе под джинсами. Сравните способы носить два слоя и то, как сидит пояс при движении.",
+    "description": "Несколько примеров в одном ролике. В одном комплекте трикотаж оказывается под джинсами, в другом он заметен сразу. Сравните, как меняется его роль в одежде.",
     "topics": [
-      "tryon",
-      "styling"
+      "styling",
+      "tryon"
     ],
     "shelves": [
       "tights",
       "men"
     ],
     "language": "en",
-    "kind": "Выбор редакции",
+    "kind": "Образы",
     "author": "MenStyle World",
     "authorUrl": "https://www.youtube.com/@menstyleworld",
     "url": "https://www.youtube.com/watch?v=Zb1dYeU1pwU",
+    "duration": "2:47",
     "thumbnail": "assets/video/Zb1dYeU1pwU.jpg",
     "thumbnailSource": "https://i.ytimg.com/vi/Zb1dYeU1pwU/maxresdefault.jpg",
     "thumbnailWidth": 1280,
     "thumbnailHeight": 720,
     "checked": "2026-12-28",
-    "embedCheckedAt": "2026-12-28T05:13:57Z",
     "embedStatus": "oembed",
     "addedBy": "curated",
     "publishedAt": "2026-04-18T13:58:56Z",
     "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
     "dateVerificationUrl": "https://www.youtube.com/watch?v=Zb1dYeU1pwU",
-    "dateStatus": "verified"
+    "menNylons": {
+      "chapter": "everyday",
+      "order": 28
+    },
+    "sourceId": "menstyle-world-youtube"
   },
   {
     "id": "iKSEIvSPWoM",
@@ -5221,38 +5245,40 @@
   },
   {
     "id": "F3wGbRa1WzM",
-    "author": "MenStyle World",
-    "authorUrl": "https://www.youtube.com/@menstyleworld",
-    "url": "https://www.youtube.com/watch?v=F3wGbRa1WzM",
-    "originalTitle": "Men Wearing Pantyhose & Tights? Here’s How to Choose the Right Pair!",
-    "thumbnailSource": "https://i.ytimg.com/vi/F3wGbRa1WzM/maxresdefault.jpg",
-    "thumbnailWidth": 1280,
-    "thumbnailHeight": 720,
-    "publishedAt": "2025-12-05T22:53:05-08:00",
     "provider": "youtube",
     "title": "Первая пара мужских колготок",
-    "description": "MenStyle World о выборе пары для мужского гардероба. Перед покупкой сравните крой и таблицы размеров выбранных марок.",
+    "originalTitle": "Men Wearing Pantyhose & Tights? Here’s How to Choose the Right Pair!",
+    "description": "MenStyle World о выборе первой пары. Прежде чем переносить привычный размер на другую марку, сравните рост и вес в таблице именно этой модели. Проверьте, доходит ли пояс до удобной высоты.",
     "topics": [
-      "choice",
-      "styling"
+      "choice"
     ],
     "shelves": [
       "tights",
       "men"
     ],
     "language": "en",
-    "kind": "Архив · Образы",
-    "addedBy": "curated",
-    "archive": true,
-    "checked": "2026-12-28",
-    "embedCheckedAt": "2026-12-28T06:28:10Z",
-    "embedStatus": "oembed",
-    "sourceId": "menstyle-world-youtube",
-    "sourceUrl": "https://www.youtube.com/watch?v=F3wGbRa1WzM",
+    "kind": "Архив · Как выбрать",
+    "author": "MenStyle World",
+    "authorUrl": "https://www.youtube.com/@menstyleworld",
+    "url": "https://www.youtube.com/watch?v=F3wGbRa1WzM",
+    "duration": "2:17",
     "thumbnail": "assets/videos-new/F3wGbRa1WzM.jpg",
-    "dateVerificationUrl": "https://www.youtube.com/watch?v=F3wGbRa1WzM",
+    "thumbnailSource": "https://i.ytimg.com/vi/F3wGbRa1WzM/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2025-12-05T22:53:05-08:00",
+    "dateSource": "youtube:datePublished",
     "dateStatus": "verified",
-    "dateSource": "youtube:datePublished"
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=F3wGbRa1WzM",
+    "menNylons": {
+      "chapter": "fit",
+      "order": 30
+    },
+    "archive": true,
+    "sourceId": "menstyle-world-youtube"
   },
   {
     "id": "QZ8Eftc68uU",
@@ -8265,5 +8291,1352 @@
     "dateVerificationUrl": "https://www.youtube.com/watch?v=rHZxwG9e_zk",
     "dateStatus": "verified",
     "dateSource": "youtube:datePublished"
+  },
+  {
+    "id": "S3bnBr_841M",
+    "provider": "youtube",
+    "title": "Эмма Сирус о споре вокруг NYLO",
+    "originalTitle": "Should Men Wear Nylons? The Internet Is Divided! | Nylon Sofa Talk w/ Emma Sirus",
+    "description": "Эмма Сирус возвращается к спору, который вызвали её примерки NYLO. Разбирает практические причины и даёт свой ответ. По её мнению, для выбора пары достаточно того, что в ней удобно.",
+    "topics": [
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Разговор",
+    "author": "Emma S",
+    "authorUrl": "https://www.youtube.com/@SiruslyNylons",
+    "url": "https://www.youtube.com/watch?v=S3bnBr_841M",
+    "duration": "6:24",
+    "thumbnail": "assets/video/S3bnBr_841M.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/S3bnBr_841M/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2026-12-28T14:00:05Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=S3bnBr_841M",
+    "menNylons": {
+      "chapter": "voices",
+      "order": 1
+    },
+    "sourceId": "sirusly-nylons-youtube"
+  },
+  {
+    "id": "HZEX-IYQyU8",
+    "provider": "youtube",
+    "title": "«Я мужчина и ношу женские колготки»",
+    "originalTitle": "Я мужчина и ношу женские колготки. Мужчины, которые носят колготки. Ношения колготок мужчинами",
+    "description": "Любовь Леонова разбирает вопрос от первого лица. Как быть, если вам удобно в колготках, но вы стесняетесь покупать вещь из женского отдела?",
+    "topics": [
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "ru",
+    "kind": "Архив · Разговор",
+    "author": "Психолог Любовь Леонова",
+    "authorUrl": "https://www.youtube.com/@user-leonovalyubow",
+    "url": "https://www.youtube.com/watch?v=HZEX-IYQyU8",
+    "duration": "18:17",
+    "thumbnail": "assets/video/HZEX-IYQyU8.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/HZEX-IYQyU8/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2024-09-10T18:04:55Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=HZEX-IYQyU8",
+    "menNylons": {
+      "chapter": "voices",
+      "order": 2
+    },
+    "archive": true
+  },
+  {
+    "id": "qw4eh4mYSOU",
+    "provider": "youtube",
+    "title": "Можно ли носить нейлон и парням, и девушкам?",
+    "originalTitle": "Can guys and girls wear nylons and tights? 🤔| Watch Nylon Street Interview #44 and find out 😃🥳",
+    "description": "Вопрос о колготках задают прямо на улице. Короткий выпуск Nylon Street Interview № 44 даёт повод сравнить свою первую реакцию с чужой.",
+    "topics": [
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Архив · Уличное интервью",
+    "author": "Lovable Sole",
+    "authorUrl": "https://www.youtube.com/@LovableSole",
+    "url": "https://www.youtube.com/watch?v=qw4eh4mYSOU",
+    "duration": "2:53",
+    "thumbnail": "assets/video/qw4eh4mYSOU.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/qw4eh4mYSOU/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2022-08-12T01:52:29Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=qw4eh4mYSOU",
+    "menNylons": {
+      "chapter": "voices",
+      "order": 3
+    },
+    "archive": true
+  },
+  {
+    "id": "_IUGtj4azzw",
+    "provider": "youtube",
+    "title": "Колготки под джинсами зимой",
+    "originalTitle": "Колготки под джинсы, тепло ногам",
+    "description": "Алексей выбрал второй слой для тепла. В этом бытовом влоге интересно само сочетание вещей. Если решите его повторить, сначала присядьте и проверьте, не давят ли два пояса сразу.",
+    "topics": [
+      "styling",
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "ru",
+    "kind": "Архив · Видеодневник",
+    "author": "ДНЕВНИК АЛЕКСЕЯ",
+    "authorUrl": "https://www.youtube.com/@%D0%94%D0%9D%D0%95%D0%92%D0%9D%D0%98%D0%9A%D0%90%D0%9B%D0%95%D0%9A%D0%A1%D0%95%D0%AF",
+    "url": "https://www.youtube.com/watch?v=_IUGtj4azzw",
+    "duration": "30:50",
+    "thumbnail": "assets/video/_IUGtj4azzw.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/_IUGtj4azzw/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2021-12-21T14:00:12Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=_IUGtj4azzw",
+    "menNylons": {
+      "chapter": "everyday",
+      "order": 4
+    },
+    "archive": true
+  },
+  {
+    "id": "Wq4Xc5YLTZs",
+    "provider": "youtube",
+    "title": "Как рассказать о своём выборе близким",
+    "originalTitle": "Как сказать близким и девушке, что я ношу колготки/ что делать если нашли мои колготки",
+    "description": "Любовь Леонова обсуждает две разные ситуации. В первой мужчина сам решает начать разговор о колготках. Во второй близкие уже нашли пару и задают вопросы.",
+    "topics": [
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "ru",
+    "kind": "Разговор",
+    "author": "Психолог Любовь Леонова",
+    "authorUrl": "https://www.youtube.com/@user-leonovalyubow",
+    "url": "https://www.youtube.com/watch?v=Wq4Xc5YLTZs",
+    "duration": "24:41",
+    "thumbnail": "assets/video/Wq4Xc5YLTZs.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/Wq4Xc5YLTZs/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2026-10-29T14:18:54Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=Wq4Xc5YLTZs",
+    "menNylons": {
+      "chapter": "voices",
+      "order": 6
+    }
+  },
+  {
+    "id": "SZcEo8xLvCE",
+    "provider": "youtube",
+    "title": "Как вы относитесь к мужчинам в колготках?",
+    "originalTitle": "How Do You Feel About Men Who Wear Pantyhose? | Should Men Wear Pantyhose?",
+    "description": "Адеола Краун задаёт зрителям два вопроса о мужских колготках. Сопоставьте свою реакцию на такой образ с тем, что вы посоветовали бы человеку, который его выбрал.",
+    "topics": [
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Архив · Мнение",
+    "author": "Adeola Crown",
+    "authorUrl": "https://www.youtube.com/@AdeolaCrown",
+    "url": "https://www.youtube.com/watch?v=SZcEo8xLvCE",
+    "duration": "6:21",
+    "thumbnail": "assets/video/SZcEo8xLvCE.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/SZcEo8xLvCE/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2021-02-01T22:00:07Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=SZcEo8xLvCE",
+    "menNylons": {
+      "chapter": "voices",
+      "order": 7
+    },
+    "archive": true
+  },
+  {
+    "id": "rOI9b0T9ZPA",
+    "provider": "youtube",
+    "title": "Ещё одна пара. Примерка Алексея",
+    "originalTitle": "Купил ещё одни колготки, примерка",
+    "description": "Продолжение видеодневника о зимней одежде. Алексей показывает новую покупку и примеряет её. Для сравнения посмотрите его предыдущий выпуск про колготки под джинсами.",
+    "topics": [
+      "tryon"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "ru",
+    "kind": "Архив · Примерка",
+    "author": "ДНЕВНИК АЛЕКСЕЯ",
+    "authorUrl": "https://www.youtube.com/@%D0%94%D0%9D%D0%95%D0%92%D0%9D%D0%98%D0%9A%D0%90%D0%9B%D0%95%D0%9A%D0%A1%D0%95%D0%AF",
+    "url": "https://www.youtube.com/watch?v=rOI9b0T9ZPA",
+    "duration": "11:07",
+    "thumbnail": "assets/video/rOI9b0T9ZPA.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/rOI9b0T9ZPA/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2021-12-30T08:00:15Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=rOI9b0T9ZPA",
+    "menNylons": {
+      "chapter": "everyday",
+      "order": 8
+    },
+    "archive": true
+  },
+  {
+    "id": "0yfbMaEpJ4I",
+    "provider": "youtube",
+    "title": "Надя из Loose Women возражает",
+    "originalTitle": "Nadia Does Not Like Men in Tights | Loose Women",
+    "description": "Участницы британского ток-шоу спорят о мужских аксессуарах и колготках. Надя высказывается против такого образа. Сравните её реакцию с позицией Эммы Сирус.",
+    "topics": [
+      "styling"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Архив · Теледискуссия",
+    "author": "Loose Women",
+    "authorUrl": "https://www.youtube.com/@loosewomen",
+    "url": "https://www.youtube.com/watch?v=0yfbMaEpJ4I",
+    "duration": "3:09",
+    "thumbnail": "assets/video/0yfbMaEpJ4I.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/0yfbMaEpJ4I/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2018-08-15T06:26:13Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=0yfbMaEpJ4I",
+    "menNylons": {
+      "chapter": "voices",
+      "order": 9
+    },
+    "archive": true
+  },
+  {
+    "id": "YJ9emC_pnBU",
+    "provider": "youtube",
+    "title": "Мне нравятся колготки. Как с этим быть?",
+    "originalTitle": "Что делать, если я мужчина и ношу колготки? (рекомендации)",
+    "description": "В следующем выпуске Любовь Леонова переходит от вопроса «почему?» к тому, что делать с неловкостью. Советы автора можно сопоставить с рассказом Алексея о повседневной носке.",
+    "topics": [
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "ru",
+    "kind": "Архив · Разговор",
+    "author": "Психолог Любовь Леонова",
+    "authorUrl": "https://www.youtube.com/@user-leonovalyubow",
+    "url": "https://www.youtube.com/watch?v=YJ9emC_pnBU",
+    "duration": "16:41",
+    "thumbnail": "assets/video/YJ9emC_pnBU.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/YJ9emC_pnBU/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2024-09-12T17:19:15Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=YJ9emC_pnBU",
+    "menNylons": {
+      "chapter": "voices",
+      "order": 10
+    },
+    "archive": true
+  },
+  {
+    "id": "ta03UeVqy7E",
+    "provider": "youtube",
+    "title": "Откуда берутся предубеждения. Сони Панда, часть 1",
+    "originalTitle": "BY SONI PANDA X | 🤵🏾THE STIGMA WITH HOSIERY & MEN🤷🏾‍♂️",
+    "description": "Сони Панда собрала вопросы, которые ей задают о мужчинах и чулочном трикотаже. Её интересует, почему за выбором ткани так часто ищут скрытый мотив.",
+    "topics": [
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Архив · Разговор",
+    "author": "By Soni Panda x",
+    "authorUrl": "https://www.youtube.com/@BySoniPandax",
+    "url": "https://www.youtube.com/watch?v=ta03UeVqy7E",
+    "duration": "9:20",
+    "thumbnail": "assets/video/ta03UeVqy7E.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/ta03UeVqy7E/sddefault.jpg",
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 480,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2021-02-04T15:50:47Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=ta03UeVqy7E",
+    "menNylons": {
+      "chapter": "voices",
+      "order": 11
+    },
+    "archive": true
+  },
+  {
+    "id": "c2oExjKGkvE",
+    "provider": "youtube",
+    "title": "Как выглядят полупрозрачные мужские колготки ORTO",
+    "originalTitle": "Колготки для мужчин полупрозрачные ORTO обзор",
+    "description": "За минуту «Орто Проф» знакомит с мужской моделью. Обратите внимание на прозрачность полотна и конструкцию верха. Это обзор компрессионного трикотажа. Класс компрессии по виду определить нельзя.",
+    "topics": [
+      "reviews",
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "ru",
+    "kind": "Архив · Обзор марки",
+    "author": "Орто Проф",
+    "authorUrl": "https://www.youtube.com/@%D0%9E%D1%80%D1%82%D0%BE%D0%9F%D1%80%D0%BE%D1%84",
+    "url": "https://www.youtube.com/watch?v=c2oExjKGkvE",
+    "duration": "0:53",
+    "thumbnail": "assets/video/c2oExjKGkvE.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/c2oExjKGkvE/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2019-05-22T21:14:26Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=c2oExjKGkvE",
+    "menNylons": {
+      "chapter": "fit",
+      "order": 12
+    },
+    "archive": true
+  },
+  {
+    "id": "CdQigqmJqjc",
+    "provider": "youtube",
+    "title": "Почему мужчины выбирают колготки. Сони Панда, часть 2",
+    "originalTitle": "BY SONI PANDA X | 🤵🏾THE STIGMA WITH HOSIERY & MEN (PT 2)🤷🏾‍♂️",
+    "description": "После первого разговора Сони возвращается к причинам выбора. Она говорит о мужчинах, которым нравится носить колготки, и о том, как важна поддержка близких.",
+    "topics": [
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Архив · Разговор",
+    "author": "By Soni Panda x",
+    "authorUrl": "https://www.youtube.com/@BySoniPandax",
+    "url": "https://www.youtube.com/watch?v=CdQigqmJqjc",
+    "duration": "9:00",
+    "thumbnail": "assets/video/CdQigqmJqjc.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/CdQigqmJqjc/sddefault.jpg",
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 480,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2021-02-05T18:44:49Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=CdQigqmJqjc",
+    "menNylons": {
+      "chapter": "voices",
+      "order": 13
+    },
+    "archive": true
+  },
+  {
+    "id": "4d4r-UT30Fc",
+    "provider": "youtube",
+    "title": "Зачем Генриху VIII было важно показать икры",
+    "originalTitle": "Каблуки и колготки придумали для мужчин?! | Мужское прошлое женской моды #1",
+    "description": "Короткая история того, как менялся мужской гардероб. С 1:07 авторы переходят от каблуков к чулкам и колготкам. Иллюстрации выпуска созданы с помощью ИИ.",
+    "topics": [
+      "styling"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "ru",
+    "kind": "История моды",
+    "author": "Fashion Decoded — Мода в расшифровке",
+    "authorUrl": "https://www.youtube.com/@fashion-decoded-321",
+    "url": "https://www.youtube.com/watch?v=4d4r-UT30Fc",
+    "duration": "4:48",
+    "thumbnail": "assets/video/4d4r-UT30Fc.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/4d4r-UT30Fc/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2026-12-11T16:00:28Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=4d4r-UT30Fc",
+    "menNylons": {
+      "chapter": "history",
+      "order": 14
+    }
+  },
+  {
+    "id": "UvvO2EF0aaQ",
+    "provider": "youtube",
+    "title": "Что рассказывают мужчины, которые носят колготки",
+    "originalTitle": "Why Do Men Wear Pantyhose? Real Stories From Men Who Love Hosiery",
+    "description": "MenStyle World собирает рассказы о носке и приводит примеры марок, в том числе Hanes и L’eggs. Интересно сравнить, что для разных людей означает удобная пара.",
+    "topics": [
+      "choice",
+      "styling"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Истории",
+    "author": "MenStyle World",
+    "authorUrl": "https://www.youtube.com/@menstyleworld",
+    "url": "https://www.youtube.com/watch?v=UvvO2EF0aaQ",
+    "duration": "10:44",
+    "thumbnail": "assets/video/UvvO2EF0aaQ.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/UvvO2EF0aaQ/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2026-08-12T15:23:41Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=UvvO2EF0aaQ",
+    "menNylons": {
+      "chapter": "voices",
+      "order": 15
+    },
+    "sourceId": "menstyle-world-youtube"
+  },
+  {
+    "id": "HD4Q9OcZzoM",
+    "provider": "youtube",
+    "title": "Белые чулки на портрете Людовика XIV",
+    "originalTitle": "Почему мужчины носили каблуки, чулки и парики? | Мужчины, женщины и прочие неприятности #3",
+    "description": "Ведущие NEUROSCOPE FM разбирают парадный портрет 1701 года. Посмотрите, как светлые чулки и красные каблуки привлекают взгляд к постановке ног короля.",
+    "topics": [
+      "styling"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "ru",
+    "kind": "Подкаст",
+    "author": "NEUROSCOPE FM",
+    "authorUrl": "https://www.youtube.com/@NeuroscopeFM",
+    "url": "https://www.youtube.com/watch?v=HD4Q9OcZzoM",
+    "duration": "13:55",
+    "thumbnail": "assets/video/HD4Q9OcZzoM.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/HD4Q9OcZzoM/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2026-12-23T12:00:17Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=HD4Q9OcZzoM",
+    "menNylons": {
+      "chapter": "history",
+      "order": 16
+    }
+  },
+  {
+    "id": "tsJi3cEKVwQ",
+    "provider": "youtube",
+    "title": "Как впервые выйти в колготках на улицу",
+    "originalTitle": "My advice for guys who want to openly wear pantyhose in public.",
+    "description": "Трейси Маршалл делится личными советами для тех, кто хочет носить колготки открыто. Это разговор о первых шагах и уверенности. Для примеров одежды рядом есть выпуски про шорты и цвет.",
+    "topics": [
+      "styling"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Архив · Личный опыт",
+    "author": "Tracy L Marshall",
+    "authorUrl": "https://www.youtube.com/@Tracy-ut6zb",
+    "url": "https://www.youtube.com/watch?v=tsJi3cEKVwQ",
+    "duration": "12:25",
+    "thumbnail": "assets/video/tsJi3cEKVwQ.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/tsJi3cEKVwQ/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2025-01-17T18:45:26Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=tsJi3cEKVwQ",
+    "menNylons": {
+      "chapter": "everyday",
+      "order": 17
+    },
+    "archive": true
+  },
+  {
+    "id": "KIeQYd1HN28",
+    "provider": "youtube",
+    "title": "В списке покупок Алексея появились колготки",
+    "originalTitle": "Купил себе колготки, а Пэксу мясо",
+    "description": "Декабрьская запись из повседневного влога. Алексей рассказывает о покупке колготок для себя среди других домашних дел. Для подробной примерки откройте выпуск «Ещё одна пара».",
+    "topics": [
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "ru",
+    "kind": "Архив · Видеодневник",
+    "author": "ДНЕВНИК АЛЕКСЕЯ",
+    "authorUrl": "https://www.youtube.com/@%D0%94%D0%9D%D0%95%D0%92%D0%9D%D0%98%D0%9A%D0%90%D0%9B%D0%95%D0%9A%D0%A1%D0%95%D0%AF",
+    "url": "https://www.youtube.com/watch?v=KIeQYd1HN28",
+    "duration": "31:37",
+    "thumbnail": "assets/video/KIeQYd1HN28.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/KIeQYd1HN28/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2020-12-20T06:01:01Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=KIeQYd1HN28",
+    "menNylons": {
+      "chapter": "everyday",
+      "order": 18
+    },
+    "archive": true
+  },
+  {
+    "id": "Fl4cRNNreTY",
+    "provider": "youtube",
+    "title": "Шорты и колготки. Что замечают окружающие?",
+    "originalTitle": "What Happens When Men Wear Pantyhose With Shorts?",
+    "description": "MenStyle World разбирает реакцию на сочетание открытых коленей и тонкого трикотажа. Сравните, где заканчиваются шорты и как меняется силуэт, если обувь совпадает по цвету с колготками.",
+    "topics": [
+      "styling"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Образы",
+    "author": "MenStyle World",
+    "authorUrl": "https://www.youtube.com/@menstyleworld",
+    "url": "https://www.youtube.com/watch?v=Fl4cRNNreTY",
+    "duration": "5:10",
+    "thumbnail": "assets/video/Fl4cRNNreTY.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/Fl4cRNNreTY/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2026-08-18T06:38:33Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=Fl4cRNNreTY",
+    "menNylons": {
+      "chapter": "everyday",
+      "order": 19
+    },
+    "sourceId": "menstyle-world-youtube"
+  },
+  {
+    "id": "0QVKf20rvSw",
+    "provider": "youtube",
+    "title": "Чем отличаются плотные мужские чулки ORTO",
+    "originalTitle": "Чулки мужские с хлопком и мультифиброй, плотные ORTO обзор",
+    "description": "Вторая конструкция для сравнения с колготками той же марки. У чулок нет общего пояса. В этом коротком обзоре «Орто Проф» показывает модель с хлопком и мультифиброй.",
+    "topics": [
+      "reviews",
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "ru",
+    "kind": "Архив · Обзор марки",
+    "author": "Орто Проф",
+    "authorUrl": "https://www.youtube.com/@%D0%9E%D1%80%D1%82%D0%BE%D0%9F%D1%80%D0%BE%D1%84",
+    "url": "https://www.youtube.com/watch?v=0QVKf20rvSw",
+    "duration": "1:02",
+    "thumbnail": "assets/video/0QVKf20rvSw.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/0QVKf20rvSw/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2019-05-12T20:02:24Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=0QVKf20rvSw",
+    "menNylons": {
+      "chapter": "fit",
+      "order": 20
+    },
+    "archive": true
+  },
+  {
+    "id": "MsCXXLmFqmA",
+    "provider": "youtube",
+    "title": "Зачем носить колготки под джинсами",
+    "originalTitle": "Why Do Men Wear Pantyhose Under Jeans? (Real Answers from Real Men)",
+    "description": "Авторы собрали объяснения мужчин, которые выбирают тонкий слой под деним. Среди причин называют тепло и комфорт при движении. На русском похожий опыт есть в дневнике Алексея.",
+    "topics": [
+      "choice",
+      "styling"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Гардероб",
+    "author": "MenStyle World",
+    "authorUrl": "https://www.youtube.com/@menstyleworld",
+    "url": "https://www.youtube.com/watch?v=MsCXXLmFqmA",
+    "duration": "4:12",
+    "thumbnail": "assets/video/MsCXXLmFqmA.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/MsCXXLmFqmA/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2026-02-24T14:47:36Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=MsCXXLmFqmA",
+    "menNylons": {
+      "chapter": "everyday",
+      "order": 21
+    },
+    "sourceId": "menstyle-world-youtube"
+  },
+  {
+    "id": "BhCcaGdZQZ0",
+    "provider": "youtube",
+    "title": "До нейлона. Мужские шоссы XIII века",
+    "originalTitle": "Что носили на ногах.  Шоссы а-ля чулки.  Часть 2.  Медиевальный бложик",
+    "description": "«Медиевальный бложик» рассказывает о средневековых шоссах, которые надевали на каждую ногу отдельно. Сравните их длину и способ крепления с привычной парой на общем поясе.",
+    "topics": [
+      "styling"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "ru",
+    "kind": "Архив · История костюма",
+    "author": "Медиевальный бложик",
+    "authorUrl": "https://www.youtube.com/@medievblog",
+    "url": "https://www.youtube.com/watch?v=BhCcaGdZQZ0",
+    "duration": "7:59",
+    "thumbnail": "assets/video/BhCcaGdZQZ0.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/BhCcaGdZQZ0/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2020-12-12T14:45:00Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=BhCcaGdZQZ0",
+    "menNylons": {
+      "chapter": "history",
+      "order": 22
+    },
+    "archive": true
+  },
+  {
+    "id": "A5nIu89318M",
+    "provider": "youtube",
+    "title": "Как носить колготки на работе под брюками",
+    "originalTitle": "Pantyhose at Work? How Men Can Wear Them Discreetly",
+    "description": "Выпуск о незаметном слое в офисном гардеробе. Садясь в кресло, проверьте высоту края брюк. Именно в этом положении обычно видно, как сочетаются трикотаж и обувь.",
+    "topics": [
+      "choice",
+      "styling"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Гардероб",
+    "author": "MenStyle World",
+    "authorUrl": "https://www.youtube.com/@menstyleworld",
+    "url": "https://www.youtube.com/watch?v=A5nIu89318M",
+    "duration": "8:14",
+    "thumbnail": "assets/video/A5nIu89318M.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/A5nIu89318M/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2026-11-02T03:30:18Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=A5nIu89318M",
+    "menNylons": {
+      "chapter": "everyday",
+      "order": 23
+    },
+    "sourceId": "menstyle-world-youtube"
+  },
+  {
+    "id": "PyEeQ2jQNWM",
+    "provider": "youtube",
+    "title": "Как изменились шоссы в XIV веке",
+    "originalTitle": "Что носили на ногах. Шоссы а-ля чулки. Часть 3. Медиевальный бложик",
+    "description": "Следующая часть исторической серии посвящена XIV веку. Проследите, как высота чулок связана с длиной верхней одежды и какую часть ноги видно при ходьбе.",
+    "topics": [
+      "styling"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "ru",
+    "kind": "Архив · История костюма",
+    "author": "Медиевальный бложик",
+    "authorUrl": "https://www.youtube.com/@medievblog",
+    "url": "https://www.youtube.com/watch?v=PyEeQ2jQNWM",
+    "duration": "14:36",
+    "thumbnail": "assets/video/PyEeQ2jQNWM.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/PyEeQ2jQNWM/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2020-12-29T17:30:03Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=PyEeQ2jQNWM",
+    "menNylons": {
+      "chapter": "history",
+      "order": 24
+    },
+    "archive": true
+  },
+  {
+    "id": "5LC1flv6XoY",
+    "provider": "youtube",
+    "title": "Цветные колготки с шортами и кроссовками",
+    "originalTitle": "Men Wearing Colorful Tights Outdoors – Which Look Is Your Favorite?",
+    "description": "Варианты с ярким цветом на улице. Попробуйте повторить оттенок колготок в куртке или оставить их единственным ярким пятном в комплекте.",
+    "topics": [
+      "styling"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Образы",
+    "author": "MenStyle World",
+    "authorUrl": "https://www.youtube.com/@menstyleworld",
+    "url": "https://www.youtube.com/watch?v=5LC1flv6XoY",
+    "duration": "1:39",
+    "thumbnail": "assets/video/5LC1flv6XoY.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/5LC1flv6XoY/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2026-11-05T00:09:25Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=5LC1flv6XoY",
+    "menNylons": {
+      "chapter": "everyday",
+      "order": 25
+    },
+    "sourceId": "menstyle-world-youtube"
+  },
+  {
+    "id": "2AvBm8lodNs",
+    "provider": "youtube",
+    "title": "Почему мне нравится глянцевый нейлон",
+    "originalTitle": "Why I Wear Glossy Pantyhose as a Man | Comfort, Confidence & Style Tips",
+    "description": "Автор MenStyle World объясняет, за что ценит колготки с блеском. Если выбираете между матовой и глянцевой парой, посмотрите на блик вдоль голени при повороте.",
+    "topics": [
+      "styling"
+    ],
+    "shelves": [
+      "tights",
+      "men",
+      "shine"
+    ],
+    "language": "en",
+    "kind": "Личный опыт",
+    "author": "MenStyle World",
+    "authorUrl": "https://www.youtube.com/@menstyleworld",
+    "url": "https://www.youtube.com/watch?v=2AvBm8lodNs",
+    "duration": "1:55",
+    "thumbnail": "assets/video/2AvBm8lodNs.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/2AvBm8lodNs/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2025-08-02T11:13:50Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=2AvBm8lodNs",
+    "menNylons": {
+      "chapter": "everyday",
+      "order": 26
+    },
+    "sourceId": "menstyle-world-youtube"
+  },
+  {
+    "id": "vdC5RLDumaU",
+    "provider": "youtube",
+    "title": "Колготки в походе. Зачем их берут с собой?",
+    "originalTitle": "Would You Wear Pantyhose Hiking? Here's Why Some Men Do",
+    "description": "MenStyle World задаёт вопрос о дополнительном слое в походной одежде. При примерке с ботинками особенно важно, как лежит шов на пальцах под носком.",
+    "topics": [
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Гардероб",
+    "author": "MenStyle World",
+    "authorUrl": "https://www.youtube.com/@menstyleworld",
+    "url": "https://www.youtube.com/watch?v=vdC5RLDumaU",
+    "duration": "2:33",
+    "thumbnail": "assets/video/vdC5RLDumaU.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/vdC5RLDumaU/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2026-10-26T10:06:20Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=vdC5RLDumaU",
+    "menNylons": {
+      "chapter": "everyday",
+      "order": 27
+    },
+    "sourceId": "menstyle-world-youtube"
+  },
+  {
+    "id": "nBR-H2iuQnY",
+    "provider": "youtube",
+    "title": "Обычные или мужские. Что значит mantyhose?",
+    "originalTitle": "Pantyhose vs Mantyhose — Which One Should Men Wear?",
+    "description": "Два названия встречаются рядом в англоязычных магазинах. Автор сравнивает обычные колготки и модели для мужчин. Обратите внимание на форму передней части и расположение швов.",
+    "topics": [
+      "choice",
+      "reviews"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Сравнение",
+    "author": "MenStyle World",
+    "authorUrl": "https://www.youtube.com/@menstyleworld",
+    "url": "https://www.youtube.com/watch?v=nBR-H2iuQnY",
+    "duration": "2:04",
+    "thumbnail": "assets/video/nBR-H2iuQnY.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/nBR-H2iuQnY/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2025-12-16T14:11:00Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=nBR-H2iuQnY",
+    "menNylons": {
+      "chapter": "fit",
+      "order": 31
+    },
+    "sourceId": "menstyle-world-youtube"
+  },
+  {
+    "id": "YSVx4vr_hc8",
+    "provider": "youtube",
+    "title": "Письма покупателей. Что мужчины пишут в Threads",
+    "originalTitle": "We Read Our Reviews From Our Male Customers!",
+    "description": "Сотрудницы Threads читают отзывы мужчин о колготках. Выпуск вышел в 2021 году. Его интересно сопоставить с отзывами о появившейся позже мужской линейке TFM.",
+    "topics": [
+      "reviews",
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Архив · Отзывы покупателей",
+    "author": "Threads Tights, Hosiery & Intimates",
+    "authorUrl": "https://www.youtube.com/@yourthreads",
+    "url": "https://www.youtube.com/watch?v=YSVx4vr_hc8",
+    "duration": "6:53",
+    "thumbnail": "assets/video/YSVx4vr_hc8.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/YSVx4vr_hc8/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2021-04-08T16:59:27Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=YSVx4vr_hc8",
+    "menNylons": {
+      "chapter": "voices",
+      "order": 32
+    },
+    "archive": true,
+    "sourceId": "threads-youtube"
+  },
+  {
+    "id": "Nazm8hNfpxM",
+    "provider": "youtube",
+    "title": "Первые отзывы о линейке Threads for Men",
+    "originalTitle": "We Read Reviews For Our Threads For Men (TFM) Line!",
+    "description": "Через несколько недель после запуска TFM Ксения Чен читает отзывы покупателей о новой посадке. Подбор отзывов сделала сама марка.",
+    "topics": [
+      "reviews",
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Архив · Отзывы покупателей",
+    "author": "Threads Tights, Hosiery & Intimates",
+    "authorUrl": "https://www.youtube.com/@yourthreads",
+    "url": "https://www.youtube.com/watch?v=Nazm8hNfpxM",
+    "duration": "9:15",
+    "thumbnail": "assets/video/Nazm8hNfpxM.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/Nazm8hNfpxM/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2021-10-05T21:14:16Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=Nazm8hNfpxM",
+    "menNylons": {
+      "chapter": "fit",
+      "order": 33
+    },
+    "archive": true,
+    "sourceId": "threads-youtube"
+  },
+  {
+    "id": "X3RCVK2Fd-8",
+    "provider": "youtube",
+    "title": "SUREPOCH 20 DEN. Тонкая пара с плотным верхом",
+    "originalTitle": "Can Men Wear 20D Pantyhose? I Tried Them So You Don’t Have To. SUREPOCH Pantyhose Review",
+    "description": "Подойдёт ли мужчинам модель с маркировкой Control Top? Сравните прозрачность на ноге и плотность верхней части. Они могут заметно различаться у одной пары.",
+    "topics": [
+      "reviews",
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Обзор",
+    "author": "MenStyle World",
+    "authorUrl": "https://www.youtube.com/@menstyleworld",
+    "url": "https://www.youtube.com/watch?v=X3RCVK2Fd-8",
+    "duration": "3:29",
+    "thumbnail": "assets/video/X3RCVK2Fd-8.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/X3RCVK2Fd-8/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2026-05-22T15:01:19Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=X3RCVK2Fd-8",
+    "menNylons": {
+      "chapter": "fit",
+      "order": 34
+    },
+    "sourceId": "menstyle-world-youtube"
+  },
+  {
+    "id": "NN66vQfNFH8",
+    "provider": "youtube",
+    "title": "FALKE Pure Matt 100 DEN в мужском гардеробе",
+    "originalTitle": "Can Men Wear FALKE Tights? A Closer Look at These Classic Black Pantyhose",
+    "description": "Обзор плотной чёрной пары. Для сравнения с 20 DEN посмотрите, насколько меняется цвет на согнутом колене и как поверхность выглядит под боковым светом.",
+    "topics": [
+      "reviews",
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Обзор",
+    "author": "MenStyle World",
+    "authorUrl": "https://www.youtube.com/@menstyleworld",
+    "url": "https://www.youtube.com/watch?v=NN66vQfNFH8",
+    "duration": "4:44",
+    "thumbnail": "assets/video/NN66vQfNFH8.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/NN66vQfNFH8/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2026-11-08T13:51:54Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=NN66vQfNFH8",
+    "menNylons": {
+      "chapter": "fit",
+      "order": 35
+    },
+    "sourceId": "menstyle-world-youtube"
+  },
+  {
+    "id": "WzFAQGXQXtY",
+    "provider": "youtube",
+    "title": "Как сидят бесшовные колготки",
+    "originalTitle": "Trying Seamless Pantyhose — The Fit on Men Is Actually Amazing",
+    "description": "Автор впервые примеряет бесшовную модель. Оцените, как распределяется полотно от пояса к бедру. Удобно сравнить эту конструкцию с парой, у которой спереди есть шов.",
+    "topics": [
+      "tryon",
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Примерка",
+    "author": "MenStyle World",
+    "authorUrl": "https://www.youtube.com/@menstyleworld",
+    "url": "https://www.youtube.com/watch?v=WzFAQGXQXtY",
+    "duration": "2:10",
+    "thumbnail": "assets/video/WzFAQGXQXtY.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/WzFAQGXQXtY/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2025-11-30T06:54:07Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=WzFAQGXQXtY",
+    "menNylons": {
+      "chapter": "fit",
+      "order": 36
+    },
+    "sourceId": "menstyle-world-youtube"
+  },
+  {
+    "id": "yYRHxJOnzDw",
+    "provider": "youtube",
+    "title": "Adrian Sport. Мужская непрозрачная пара",
+    "originalTitle": "Adrian Sport Opaque Tights, vid review  12 10 2017",
+    "description": "Hoseman MS показывает упаковку и разбирает плотные мужские колготки Adrian Sport. Посмотрите, какие детали кроя можно понять по маркировке ещё до примерки.",
+    "topics": [
+      "reviews",
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Архив · Обзор",
+    "author": "Hoseman MS (HosemanMS)",
+    "authorUrl": "https://www.youtube.com/@hosemanms9473",
+    "url": "https://www.youtube.com/watch?v=yYRHxJOnzDw",
+    "duration": "7:37",
+    "thumbnail": "assets/video/yYRHxJOnzDw.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/yYRHxJOnzDw/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2017-12-11T09:08:07Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=yYRHxJOnzDw",
+    "menNylons": {
+      "chapter": "fit",
+      "order": 38
+    },
+    "archive": true
+  },
+  {
+    "id": "3AGdfS9MFlc",
+    "provider": "youtube",
+    "title": "OMSA Velour 70 глазами мужчины",
+    "originalTitle": "Legwear Fashion Video Review: Omsa Velour 70 Tights",
+    "description": "Автор Legwear Fashion For Men разбирает плотную итальянскую модель. Для сравнения рядом есть Attiva той же марки. Число на двух упаковках совпадает, а назначение пар различается.",
+    "topics": [
+      "reviews",
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Архив · Обзор",
+    "author": "Legwear Fashion For men",
+    "authorUrl": "https://www.youtube.com/@legwearfashionformen8879",
+    "url": "https://www.youtube.com/watch?v=3AGdfS9MFlc",
+    "duration": "9:53",
+    "thumbnail": "assets/video/3AGdfS9MFlc.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/3AGdfS9MFlc/sddefault.jpg",
+    "thumbnailWidth": 640,
+    "thumbnailHeight": 480,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2017-02-28T10:18:26Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=3AGdfS9MFlc",
+    "menNylons": {
+      "chapter": "fit",
+      "order": 39
+    },
+    "archive": true
+  },
+  {
+    "id": "dL1fzFB1mKs",
+    "provider": "youtube",
+    "title": "OMSA Attiva 70. Как устроена поддержка",
+    "originalTitle": "Legwear Fashion Video Review: Omsa Attiva 70 Tights",
+    "description": "Подробный мужской обзор Attiva 70 с распределённой поддержкой. Сравните её с Velour 70 и обратите внимание, как по-разному производитель описывает посадку двух моделей.",
+    "topics": [
+      "reviews",
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Архив · Обзор",
+    "author": "Legwear Fashion For men",
+    "authorUrl": "https://www.youtube.com/@legwearfashionformen8879",
+    "url": "https://www.youtube.com/watch?v=dL1fzFB1mKs",
+    "duration": "16:44",
+    "thumbnail": "assets/video/dL1fzFB1mKs.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/dL1fzFB1mKs/maxresdefault.jpg",
+    "thumbnailWidth": 1280,
+    "thumbnailHeight": 720,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2017-02-20T11:06:09Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=dL1fzFB1mKs",
+    "menNylons": {
+      "chapter": "fit",
+      "order": 40
+    },
+    "archive": true
+  },
+  {
+    "id": "sREOqjWMhOU",
+    "provider": "youtube",
+    "title": "Мужские колготки в 2002 году. Интервью с основателем Comfilon",
+    "originalTitle": "Comfilon Men's Pantyhose Interview on NPR, Feb. 23, 2002",
+    "description": "Ведущий NPR расспрашивает основателя Comfilon Стива Каца о мужских колготках. Архивное интервью опубликовано на YouTube позднее. Здесь главное — звук.",
+    "topics": [
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Архив · Радиоинтервью",
+    "author": "jakebwotha",
+    "authorUrl": "https://www.youtube.com/@jakebwotha",
+    "url": "https://www.youtube.com/watch?v=sREOqjWMhOU",
+    "duration": "2:58",
+    "thumbnail": "assets/video/sREOqjWMhOU.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/sREOqjWMhOU/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2009-08-31T22:06:54Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=sREOqjWMhOU",
+    "menNylons": {
+      "chapter": "history",
+      "order": 41
+    },
+    "archive": true
+  },
+  {
+    "id": "gubzTLZgrLk",
+    "provider": "youtube",
+    "title": "Почему мужчины носят колготки. Эфир BFBS 2009 года",
+    "originalTitle": "ActivSkin Men's Pantyhose Interview: BFBS Radio, Aug. 28, 2009",
+    "description": "Ведущая спрашивает Стива Ньюмана, представителя ActivSkin, о причинах покупки и бытовых вопросах мужчин. Это радиозапись с иллюстрацией.",
+    "topics": [
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Архив · Радиоинтервью",
+    "author": "jakebwotha",
+    "authorUrl": "https://www.youtube.com/@jakebwotha",
+    "url": "https://www.youtube.com/watch?v=gubzTLZgrLk",
+    "duration": "10:56",
+    "thumbnail": "assets/video/gubzTLZgrLk.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/gubzTLZgrLk/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2009-08-31T21:07:44Z",
+    "dateSource": "youtube:datePublished",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=gubzTLZgrLk",
+    "menNylons": {
+      "chapter": "history",
+      "order": 42
+    },
+    "archive": true
   }
 ]

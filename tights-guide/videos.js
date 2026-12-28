@@ -58,9 +58,11 @@
     return t != null && t <= now && now - t < newWindow;
   };
   const originalPosition = new Map(videos.map((video, index) => [video.id, index]));
-  function orderedVideos() {
+  function orderedVideos(items = videos) {
+    if ($('video-sort').value === 'selection')
+      return [...items].sort((a, b) => a.menNylons.order - b.menNylons.order);
     const direction = $('video-sort').value === 'oldest' ? 1 : -1;
-    return [...videos].sort((a, b) => {
+    return [...items].sort((a, b) => {
       const left = publications.get(a.id), right = publications.get(b.id);
       if (left === null || right === null) return left === right ? originalPosition.get(a.id) - originalPosition.get(b.id) : left === null ? 1 : -1;
       return direction * (left - right) || originalPosition.get(a.id) - originalPosition.get(b.id);
@@ -109,15 +111,68 @@
   let topic = 'all', savedOnly = false, current = orderedVideos()[0], shown = [...videos];
   let playing = false, player = null, playerSession = 0, playerTimer = 0;
   const params = new URLSearchParams(location.search);
+  const collectionPanel = $('nylons-filters');
+  const collection = params.get('section') === 'nylons' && !!collectionPanel;
+  const collectionVideos = collection ? videos.filter(v => v.menNylons) : [];
+  const languageChoices = [...document.querySelectorAll('[data-nylons-language]')];
+  const chapterChoices = [...document.querySelectorAll('[data-nylons-chapter]')];
+  let chapter = collection && chapterChoices.some(b => b.dataset.nylonsChapter === params.get('chapter'))
+    ? params.get('chapter') : 'all';
+  if (collection) {
+    const intro = collectionPanel.closest('.video-intro');
+    intro.classList.add('is-collection');
+    intro.querySelector('.nylons-nav').hidden = false;
+    intro.querySelector('.nylons-teaser').hidden = true;
+    $('library-kicker').hidden = true;
+    collectionPanel.hidden = false;
+    document.title = collectionPanel.dataset.title + ' — ТОНКО';
+    $('video-guide').href = 'men.html';
+    $('video-guide').textContent = 'Мужской гардероб →';
+    // Only offer languages, topics and authors represented in this edition.
+    const authors = new Set(collectionVideos.map(v => channelByVideo.get(v.id)));
+    for (const [id, option] of channels) {
+      option.hidden = option.disabled = !authors.has(id);
+      option.textContent = option.dataset.channelName;
+    }
+    $('video-channel').options[0].textContent = 'Все каналы · ' + authors.size;
+    for (const option of $('video-language').options)
+      option.disabled = option.hidden = !languageChoices.some(b => b.dataset.nylonsLanguage === option.value);
+    for (const button of buttons)
+      button.hidden = button.dataset.videoTopic !== 'all' && !collectionVideos.some(v => v.topics.includes(button.dataset.videoTopic));
+    $('video-sort').prepend(new Option('Выбор редакции', 'selection'));
+    $('video-sort').value = 'selection';
+    $('video-search').placeholder = 'Например, Сони Панда или Threads';
+  }
   let shelf = rails.some(b => b.dataset.videoSection === params.get('section')) ? params.get('section') : 'all';
-  let freshOnly = params.get('fresh') === '1';
-  if (buttons.some(b => b.dataset.videoTopic === params.get('topic'))) topic = params.get('topic');
+  let freshOnly = !collection && params.get('fresh') === '1';
+  if (buttons.some(b => !b.hidden && b.dataset.videoTopic === params.get('topic'))) topic = params.get('topic');
   savedOnly = params.get('saved') === '1';
   $('video-search').value = params.get('q') || '';
-  if (languages[params.get('language')]) $('video-language').value = params.get('language');
-  if (channels.has(params.get('channel'))) $('video-channel').value = params.get('channel');
-  if (params.get('sort') === 'oldest') $('video-sort').value = 'oldest';
-  current = videos.find(v => v.id === params.get('video')) || current;
+  for (const param of ['language', 'channel', 'sort']) {
+    const select = $('video-' + param);
+    if ([...select.options].some(o => !o.disabled && o.value === params.get(param))) select.value = params.get(param);
+  }
+  current = videos.find(v => v.id === params.get('video')) || orderedVideos(collection ? collectionVideos : videos)[0];
+
+  function collectionResults(candidates, language) {
+    const byChapter = v => chapter === 'all' || v.menNylons.chapter === chapter;
+    const byLanguage = v => language === 'all' || v.language === language;
+    const inChapter = candidates.filter(byChapter);
+    const inLanguage = candidates.filter(byLanguage);
+    const reflect = (button, active, count) => {
+      button.setAttribute('aria-pressed', String(active));
+      button.querySelector('span').textContent = count;
+    };
+    for (const button of languageChoices) {
+      const value = button.dataset.nylonsLanguage;
+      reflect(button, value === language, inChapter.filter(v => value === 'all' || v.language === value).length);
+    }
+    for (const button of chapterChoices) {
+      const value = button.dataset.nylonsChapter;
+      reflect(button, value === chapter, inLanguage.filter(v => value === 'all' || v.menNylons.chapter === value).length);
+    }
+    return inLanguage.filter(byChapter);
+  }
 
   function updateURL() {
     const url = new URL(location.href);
@@ -125,16 +180,21 @@
     const values = { section: shelf === 'all' ? '' : shelf, fresh: freshOnly ? '1' : '', topic: topic === 'all' ? '' : topic, saved: savedOnly ? '1' : '', q: $('video-search').value.trim(), language: $('video-language').value === 'all' ? '' : $('video-language').value };
     url.searchParams.delete('provider');
     values.channel = $('video-channel').value === 'all' ? '' : $('video-channel').value;
-    values.sort = $('video-sort').value === 'oldest' ? 'oldest' : '';
+    const sort = $('video-sort').value;
+    values.sort = sort === (collection ? 'selection' : 'newest') ? '' : sort;
+    if (collection) {
+      values.section = 'nylons';
+      values.chapter = chapter === 'all' ? '' : chapter;
+    }
     for (const [name, value] of Object.entries(values)) value ? url.searchParams.set(name, value) : url.searchParams.delete(name);
     history.replaceState(null, '', url);
   }
 
-  function filter(update = true) {
+  function filter(update = true, startList = false) {
     const query = normal($('video-search').value.trim());
     const language = $('video-language').value;
     const channel = $('video-channel').value;
-    const ordered = orderedVideos();
+    const ordered = orderedVideos(collection ? collectionVideos : videos);
     // Move existing cards: their details, saved state and listeners stay intact.
     for (const [index, video] of ordered.entries()) {
       const card = cardByVideo.get(video.id);
@@ -144,10 +204,11 @@
       card.querySelector('.video-number').textContent = String(index + 1).padStart(2, '0');
     }
     const now = Date.now();
-    const matches = ordered.filter(v => (topic === 'all' || v.topics.includes(topic)) &&
-      (!savedOnly || saved.has(v.id)) && (language === 'all' || v.language === language) &&
+    const candidates = ordered.filter(v => (topic === 'all' || v.topics.includes(topic)) &&
+      (!savedOnly || saved.has(v.id)) && (collection || language === 'all' || v.language === language) &&
       (channel === 'all' || channelByVideo.get(v.id) === channel) &&
       normal([...searchText(v), v.shelves?.includes('leggings') ? 'легинсы леггинсы лосины тайтсы' : '', v.shelves?.includes('tights') ? 'колготки' : '', v.shelves?.includes('cycling') ? 'велосипедки' : '', v.shelves?.includes('men') ? 'мужские' : ''].join(' ')).includes(query));
+    const matches = collection ? collectionResults(candidates, language) : candidates;
     for (const button of rails) {
       const name = button.dataset.videoSection;
       button.setAttribute('aria-pressed', String(name === shelf));
@@ -160,6 +221,7 @@
     $('video-fresh').querySelector('span').textContent = latest.length;
     $('video-fresh').setAttribute('aria-pressed', String(freshOnly));
     shown = freshOnly ? latest : selected;
+    if (collection && playing && !shown.includes(current)) poster();
     $('video-browse').textContent = shown.length ? 'К списку видео · ' + shown.length + ' ↓' : 'Нет совпадений · Изменить фильтры ↓';
     $('video-player').hidden = !playing && !shown.length;
     $('video-breakdown').hidden = $('video-player').hidden || !notes.has(current.id);
@@ -167,28 +229,30 @@
       if (link.dataset.featuredChannel === channel) link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
     }
-    if (!playing && shown.length && !shown.some(v => v.id === current.id)) selectVideo(shown[0]);
+    if (!playing && shown.length && (startList || !shown.includes(current))) selectVideo(shown[0]);
     const visible = new Set(shown.map(v => v.id));
     for (const card of cards) card.hidden = !visible.has(card.dataset.videoCard);
     shown.forEach((v, i) => { cardByVideo.get(v.id).querySelector('.video-number').textContent = String(i + 1).padStart(2, '0'); });
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.videoTopic === topic));
     $('video-saved').setAttribute('aria-pressed', String(savedOnly));
     $('video-saved-count').textContent = saved.size;
-    $('video-count').textContent = `Показано ${shown.length} из ${videos.length} видео${savedOnly ? ' · Смотреть позже' : ''}`;
+    $('video-count').textContent = `Показано ${shown.length} из ${collection ? collectionVideos.length : videos.length} видео${savedOnly ? ' · Смотреть позже' : ''}`;
     const context = rails.find(b => b.dataset.videoSection === shelf)?.firstChild?.textContent.trim();
     const heading = [shelf === 'all' ? '' : context, freshOnly ? 'За 7 дней' : ''].filter(Boolean);
     const extra = ['video-channel','video-language','video-sort']
-      .map($).filter(select => select.value !== 'all' && select.value !== 'newest')
+      .map($).filter(select => select.value !== 'all' && select.value !== (collection ? 'selection' : 'newest'))
       .map(select => select.selectedOptions[0]?.textContent);
     $('video-applied').textContent = extra.length ? ' · ' + extra.join(' / ') : '';
-    $('video-clear').hidden = !(heading.length || extra.length || topic !== 'all' || savedOnly || query);
+    $('video-clear').hidden = !(heading.length || extra.length || topic !== 'all' || chapter !== 'all' || savedOnly || query);
     $('video-empty').hidden = shown.length !== 0;
     $('video-empty-text').textContent = savedOnly && saved.size === 0 ? 'Нажмите «Смотреть позже» у интересного ролика. Он появится в вашей подборке.' : 'Попробуйте другую тему, язык или сократите запрос.';
     const selectedChannel = channels.get(channel);
     const authorTitle = selectedChannel?.dataset.channelName;
-    $('video-heading').textContent = authorTitle ? (channel==='sirusly-nylons-youtube'?'Emma S':authorTitle) :
+    $('video-heading').textContent = collection ? collectionPanel.dataset.title : authorTitle ? (channel==='sirusly-nylons-youtube'?'Emma S':authorTitle) :
         shelf==='notes'?'Разборы ТОНКО':'В движении';
     $('video-all-authors').hidden = !authorTitle;
+    if (collection) heading.push(chapter === 'all' ? 'Все выпуски' :
+      chapterChoices.find(b => b.dataset.nylonsChapter === chapter).firstChild.textContent.trim());
     $('video-library-title').textContent = [...heading, authorTitle].filter(Boolean).join(' · ') || 'Что посмотрим?';
     $('video-channel-source').hidden = !selectedChannel;
     if (selectedChannel) {
@@ -200,6 +264,7 @@
       if (Number(channelCount) === 0) $('video-empty-text').textContent = `В каталоге пока нет видео канала «${channelName}». Можно открыть канал автора или выбрать другой источник.`;
       else if (!shown.length && !(savedOnly && saved.size === 0)) $('video-empty-text').textContent = 'У этого канала есть видео, но они не подходят под выбранные фильтры. Измените тему, язык или поисковый запрос.';
     } else $('video-channel-description').textContent = 'Все каналы и авторы подборки, в том числе пока без видео. Число рядом с названием — ролики в каталоге.';
+    if (collection) $('video-channel-description').textContent = 'В списке только авторы этой подборки.';
     $('video-next').disabled = shown.length === 0 || (shown.length === 1 && shown[0].id === current.id);
     for (const button of document.querySelectorAll('[data-video-save]')) {
       const active = saved.has(button.dataset.videoSave);
@@ -208,7 +273,6 @@
       button.textContent = active ? 'Сохранено ✓' : 'Смотреть позже';
       button.setAttribute('aria-label', `${active ? 'Убрать из подборки' : 'Смотреть позже'}: ${video.title}`);
     }
-    if (update && !playing && shown.length && !shown.includes(current)) selectVideo(shown[0]);
     if (update) updateURL();
   }
 
@@ -481,11 +545,21 @@
     filter();
     if (!playing && shown.length) { selectVideo(preferred()); updateURL(); }
   });
-  document.querySelector('.video-rails').hidden = false;
+  document.querySelector('.video-rails').hidden = collection;
+  if (collection) {
+    for (const button of languageChoices) button.addEventListener('click', () => {
+      $('video-language').value = button.dataset.nylonsLanguage;
+      filter(true, true);
+    });
+    for (const button of chapterChoices) button.addEventListener('click', () => {
+      chapter = button.dataset.nylonsChapter;
+      filter(true, true);
+    });
+  }
   for (const button of buttons) button.addEventListener('click', () => { topic = button.dataset.videoTopic; filter(); });
   $('video-saved').addEventListener('click', () => { savedOnly = !savedOnly; filter(); });
   $('video-search').addEventListener('input', () => filter());
-  $('video-language').addEventListener('change', () => filter());
+  $('video-language').addEventListener('change', () => filter(true, collection));
   $('video-channel').addEventListener('change', () => filter());
   $('video-all-authors').addEventListener('click', () => {
     $('video-channel').value='all';
@@ -493,11 +567,14 @@
     if (!playing && shown.length) {selectVideo(preferred());updateURL();}
     $('video-heading').focus({preventScroll:true});
   });
-  $('video-sort').addEventListener('change', () => filter());
+  $('video-sort').addEventListener('change', () => filter(true, collection));
   $('video-clear').addEventListener('click', () => $('video-reset').click());
   $('video-reset').addEventListener('click', () => {
     $('video-advanced').open = false;
-    shelf = 'all'; freshOnly = false; topic = 'all'; savedOnly = false; $('video-search').value = ''; $('video-language').value = 'all'; $('video-channel').value = 'all'; $('video-sort').value = 'newest'; filter(); $('video-search').focus();
+    shelf = 'all'; freshOnly = false; topic = 'all'; savedOnly = false; chapter = 'all';
+    $('video-search').value = ''; $('video-language').value = 'all'; $('video-channel').value = 'all';
+    $('video-sort').value = collection ? 'selection' : 'newest';
+    filter(true, collection); $('video-search').focus();
   });
   $('video-stop').addEventListener('click', () => {
     poster();
@@ -517,7 +594,14 @@
     selectVideo(shown[(index + 1) % shown.length], true);
   });
   $('video-copy').addEventListener('click', async () => {
-    const url = new URL('videos.html', location.href); url.searchParams.set('video', current.id);
+    const url = collection ? new URL(location.href) : new URL('videos.html', location.href);
+    if (collection) {
+      url.search = '?section=nylons';
+      if (chapter !== 'all') url.searchParams.set('chapter', chapter);
+      if ($('video-language').value !== 'all') url.searchParams.set('language', current.language);
+      url.hash = 'video-player';
+    }
+    url.searchParams.set('video', current.id);
     try {
       await navigator.clipboard.writeText(url.href);
       $('video-status').textContent = 'Ссылка скопирована.';
