@@ -79,6 +79,54 @@
   ],
   "items": [
     {
+      "id": "d8f00a8ce3fc456f",
+      "title": "Тоньше — не значит слабее: Teijin Group представила высокопрочную нить PASMO EX для износостойких полотен",
+      "url": "https://bracatus.com/tonshe-ne-znachit-slabee-teijin-group-predstavila-vysokoprochnuyu-nit-pasmo-ex-dlya-iznosostojkih-poloten",
+      "source": "Bracatus",
+      "sourceId": "bracatus",
+      "sourceSite": "https://bracatus.com",
+      "via": null,
+      "language": "ru",
+      "publishedAt": "2026-12-27T07:09:58Z",
+      "displayTitle": "Новая нить PASMO EX для прочных тонких колготок",
+      "summary": "Подразделение TA Frontier представило полиэфирную нить PASMO EX, обеспечивающую высокую прочность и износостойкость даже в тонких сечениях. Это позволяет создавать легкие полотна без утяжеления или грубых усилений, сохраняя эстетическую тонкость изделия.",
+      "sections": [
+        {
+          "heading": "Преимущества новой нити",
+          "paragraphs": [
+            "Традиционно тонкие нити быстро протираются и цепляются за одежду, поэтому фабрики утяжеляют полотно, нарушая силуэт. PASMO EX сохраняет износостойкость в тонких сечениях, позволяя вязать гладкие полотна без утолщения в зонах контакта с обувью. Повышенная прочность снижает риск дефектов при зацепах и растяжении, а меньшая толщина упрощает комбинацию с мягкими волокнами, сохраняя комфорт без жесткости."
+          ]
+        },
+        {
+          "heading": "Области применения",
+          "paragraphs": [
+            "Нить эффективна в тонких городских колготках, повышая срок службы без перехода на тяжелую вязку. Она идеальна для повседневных носков: усиление мыска и пятки происходит при сохранении тонкой стенки для узкой обуви. Также подходит для компрессионного трикотажа, обеспечивая стабильную геометрию. Долговечность теперь доступна в сегменте тонкого трикотажа."
+          ]
+        }
+      ],
+      "publisherUrl": "https://bracatus.com/tonshe-ne-znachit-slabee-teijin-group-predstavila-vysokoprochnuyu-nit-pasmo-ex-dlya-iznosostojkih-poloten",
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2026-12-28T03:26:25.813595Z",
+        "sourceWords": 354,
+        "sourceHash": "a10901b29dd3649a673ef0bdd7ce02fcd2623a67a4c81f3d1fc6afd185daa180",
+        "sourceLanguage": "ru",
+        "sourceExcerpt": false,
+        "reviewPass": true
+      },
+      "illustration": {
+        "src": "assets/editorial/wolford-3.jpg",
+        "width": 1440,
+        "height": 1920,
+        "alt": "Крупный план тонкого полотна и верхней части Wolford Individual 10.",
+        "caption": "Individual 10 · фактура. Тематическая фотография из отдельной съёмки. Автор указан в источнике.",
+        "source": "https://us.wolford.com/en-us/individual-10-tights-18382.7005.L.html"
+      },
+      "publication": {
+        "status": "ready"
+      }
+    },
+    {
       "id": "3810dafdcc0953da",
       "title": "Sheer long sleeve shirt for men: the 10D Sheer Long Sleeve T-shirt",
       "url": "https://nylo.us/blogs/journal/sheer-long-sleeve-shirt-for-men",
@@ -6223,7 +6271,15 @@
         "caption": "В мастерской XV Production. Фотография из интервью Swedish Stockings о повторном использовании колготок.",
         "source": "https://swedishstockings.com/blogs/journal/meet-the-changemakers-xv-production",
         "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/split-banner-xv-production-journal-22.jpg?v=1788788597"
-      }
+      },
+      "relatedFilms": [
+        {
+          "id": "vimeo-1224898418",
+          "title": "Вторая жизнь колготок в мастерской XV Production",
+          "thumbnail": "assets/videos-new/vimeo-1224898418.jpg",
+          "duration": "0:23"
+        }
+      ]
     },
     {
       "id": "ec69a51c86814bde",
@@ -7843,7 +7899,7 @@
     "model": "gpt-6-luna"
   },
   "queue": {
-    "ready": 97,
+    "ready": 98,
     "pending": 144,
     "failed": 0
   }

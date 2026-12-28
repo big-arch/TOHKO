@@ -145,4 +145,12 @@
   .catalog-tools .catalog-fast {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
   .catalog-tools .catalog-fast button {grid-column:span 3;font-size:clamp(12px,3vw,14px);min-height:44px}
   .catalog-tools .catalog-fast button:not([data-filter="den"]) {grid-column:span 4}
+  .catalog-tools .catalog-fast button[data-filter="stock"] {grid-column:span 12}
+  .catalog-tools .catalog-fast button[data-filter="kind"] {padding-inline:3px}
+}
+
+@media(min-width:901px) {
+ .catalog-collection .catalog-tools {grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 12px}
+ .catalog-collection .catalog-tools .catalog-search,.catalog-collection .catalog-tools .catalog-sort-field {grid-column:auto}
+ .catalog-collection .catalog-tools select {text-overflow:ellipsis}
 }

@@ -191,6 +191,34 @@ class FeedTests(unittest.TestCase):
         self.assertIn(fixed,catalog)
         self.assertEqual([x['id'] for x in catalog if x.get('addedBy')=='feed'],['4','3'])
 
+    def test_full_catalog_ignores_an_older_entry_before_oembed(self):
+        settings = config()
+        settings['maxAutoVideos'] = 1
+        newest = dict(id="stored", title="A new pair", author="Brand", addedBy="feed",
+                      publishedAt="2026-11-16T09:00:00Z")
+        def fetch(url):
+            self.assertEqual(url, SOURCE['url'])
+            return feed(published="2026-11-14T01:00:00Z")
+        items, state = collect(settings, [newest], {}, fetch, store, NOW)
+        self.assertEqual(items, [newest])
+        self.assertEqual(state['added'], 0)
+
+    def test_newest_source_wins_even_at_end_of_config(self):
+        settings = config()
+        settings['maxNewPerRun'] = 1
+        channel = 'UC' + '7' * 22
+        url = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + channel
+        settings['sources'].append({**SOURCE, 'id':'another-source', 'channelId':channel, 'url':url})
+        def fetch(address):
+            if address == SOURCE['url']:
+                return feed(published='2026-11-11T00:00:00Z').replace(ID.encode(), b'olderclip01')
+            if address == url:
+                return feed(channel=channel)
+            return embed()
+        items, state = collect(settings, [], {}, fetch, store, NOW)
+        self.assertEqual([x['id'] for x in items], [ID])
+        self.assertEqual(state['sources'][1]['added'], 1)
+
     def test_max_new_limits_oembed_and_thumbnail_requests(self):
         settings=config();settings['maxNewPerRun']=1
         # Three distinct feed videos with no extra discovery pages.

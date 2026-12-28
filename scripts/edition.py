@@ -65,12 +65,20 @@ def local_type(text):
 
 
 def mount(site=SITE):
+    import runway
+    guide = runway.load(site)
     media_path = site / "data/editorial-media.json"
     images = {m["id"]: m for m in json.loads(media_path.read_text("utf-8"))} if media_path.exists() else {}
     images.update(json.loads((ROOT / "scripts/series/inspiration-media.json").read_text("utf-8")))
+    if guide:
+        for name, key in {"style":"satin", "men":"theatre", "leggings":"pair"}.items():
+            images[COVERS[name]] = {"image":"assets/runway/"+key+".webp", "alt":runway.ART[key]}
     masthead = (ROOT / 'scripts/series/masthead.html').read_text('utf-8').strip()
     versions = {name: hashlib.sha256((site / name).read_bytes()).hexdigest()[:12]
                 for name in ['edition.css', 'edition.js', 'chapters.css', 'portal.js', 'fitting.js', 'fitting.css']}
+    if guide:
+        for name in ('runway.css', 'runway.js'):
+            versions[name] = hashlib.sha256((site / name).read_bytes()).hexdigest()[:12]
     if (site / 'tools.js').exists():
         versions['tools.js'] = hashlib.sha256((site / 'tools.js').read_bytes()).hexdigest()[:12]
     for page in site.glob('*.html'):
@@ -107,9 +115,14 @@ def mount(site=SITE):
         text = re.sub(r'<body(?: class="tonko-home")?>', '<body class="tonko-home">' if home else '<body>', text, count=1)
         text = re.sub(r'<!-- edition -->.*?<!-- /edition -->', '', text, flags=re.S)
         styles = ['edition.css'] if home else ['edition.css', 'chapters.css']
+        if guide and page.stem in runway.CHAPTERS:
+            styles.append('runway.css')
+            text = runway.mount(text, page.stem, guide)
         bundle = ''.join(f'<link rel="stylesheet" href="{name}?v={versions[name]}">' for name in styles)
         if home or page.name == 'style.html':
             bundle += f'<script defer src="edition.js?v={versions["edition.js"]}"></script>'
+        if guide and page.stem in runway.CHAPTERS and not home:
+            bundle += f'<script defer src="runway.js?v={versions["runway.js"]}"></script>'
         text = text.replace('</head>', '<!-- edition -->' + bundle + '<!-- /edition --></head>', 1)
         text = re.sub(r'src="(portal\.js|fitting\.js|tools\.js)(?:\?v=[^"]+)?"',
                       lambda m: f'src="{m[1]}?v={versions[m[1]]}"', text)

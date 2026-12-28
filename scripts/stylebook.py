@@ -292,6 +292,23 @@ def search_index(site, looks, items, media, objects=(), reports=()):
         density = look["fit"].rsplit(",", 1)[1]
         data.append([look["title"], look["lead"], "style.html?look=" + look["slug"], "Образы",
                      f'{tag} образы {media[look["image"]]["author"]} {density} DEN {look["try"]} {look["change"]}', thumb(media[look["image"]])])
+    if (site / 'data/label-collection.json').is_file():
+        labels = {item["id"]:item for item in items}
+        for look in read(TEMPLATES / "outfit-guide.json"):
+            ident = look["image"]
+            item = labels.get(ident)
+            image = item["thumbnail"] if item else "assets/runway/"+ident+"-480.webp"
+            garment = " ".join({"leggings":"легинсы лосины", "cycling":"велосипедки",
+                                "shine":"блеск глянец","tights":"колготки"}[tag] for tag in look["tags"])
+            gender = "мужские" if look["sex"]=="men" else "женские"
+            data.append([look["title"],look["wear"],"style.html?set="+ident+"#wardrobe","Образы",
+                         gender+" "+garment+" "+(item["title"] if item else "ТОНКО"),image])
+        data.append(["Легинсы и велосипедки","Зал, дом, улица и сочетания с колготками","leggings.html","Образы",
+                     "лосины леггинсы тайтсы шорты одежда для спорта","assets/runway/pair-480.webp"])
+        data.append(["Притяжение ткани","О том, почему нас привлекают прикосновение, блеск и звук материала.",
+                     "style.html#touch","Журнал","фетиш на колготки психология тактильность фактура шорох нейлон капрон ASMR","assets/runway/pearls-480.webp"])
+        data.append(["Как ложится свет","Пять фактур крупным планом. Сравните сатин, люрекс и лак.",
+                     "style.html#gleam","Журнал","блеск глянцевые колготки легинсы глянец перелив серебро","assets/runway/satin-480.webp"])
     for row in feed["items"]:
         article = row.get("article", {})
         if not row.get("ready") or not article.get("sections") or not re.fullmatch(r"[\w-]+", row["id"]):
@@ -306,7 +323,11 @@ def search_index(site, looks, items, media, objects=(), reports=()):
                    "unisex": "Унисекс"}.get(item.get("gender"))]
         if item.get("den") is not None:
             details.append(str(item["den"]) + " DEN")
-        details.append("Артикул " + str(item["sku"]))
+        if item.get("sku"):
+            details.append("Артикул " + str(item["sku"]))
+        if item.get("origin"):
+            details.append("Упаковка" if item["origin"] == "archive" else "Коллекция бренда")
+            details.extend(c["name"] for c in item.get("categories", []) if c.get("name") in {"Блеск", "Лосины"})
         data.append([item["title"], " · ".join(s for s in details if s), product_url(item),
                      "Каталог", item.get("brand", ""), "" if item.get("imageNeedsReview") else item.get("thumbnail", "")])
     encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
@@ -345,7 +366,8 @@ def mount(site):
         media['latest-business'] = dict(media['pack-nilina'], title='Сколько стоит пара в рознице',
                                         category='Цены · ' + periodicals.human_date(reports[-1]['date']),
                                         url='business.html#prices')
-    search_index(site, looks, items, media, objects, reports)
+    from collections_index import combined
+    search_index(site, looks, combined(site, {"items": items})["items"], media, objects, reports)
     journal_path = site / "journal.html"
     journal = journal_path.read_text("utf-8")
     journal = re.sub(r'<section class="journal-cover portal-container"><div>.*?</div><figure', '''<section class="journal-cover portal-container"><div>
@@ -363,7 +385,8 @@ def mount(site):
     index = site / "index.html"
     save(index, home_edition(index.read_text("utf-8"), media, looks, items))
     men = site / "men.html"
-    header = template("male-cover", jacket=photo(media, "style-better-tailoring", "32vw", True),
-                      denim=photo(media, "style-better-shorts", "32vw", True), arrow=ARROW)
+    from runway import art
+    header = template("male-cover", jacket=art("city", "(max-width:780px) 44vw, 26vw", True),
+                      evening=art("theatre", "(max-width:780px) 44vw, 26vw", True), arrow=ARROW)
     text = one(men.read_text("utf-8"), r'<section class="(?:editorial-intro|men-feature) portal-container"[^>]*>.*?</section>', header)
     save(men, text)

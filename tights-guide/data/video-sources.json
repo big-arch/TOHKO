@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "maxAutoVideos": 60,
-  "maxNewPerRun": 12,
+  "maxAutoVideos": 320,
+  "maxNewPerRun": 18,
   "maxCandidatesPerSource": 12,
   "maxAgeDays": 540,
   "sources": [
@@ -465,6 +465,280 @@
       "verifiedAt": "2026-11-17",
       "verificationUrl": "https://www.youtube.com/@OonaLinna",
       "verificationVideo": "https://www.youtube.com/watch?v=JPRIvuKUCyI"
+    },
+    {
+      "id": "kolgot-net-youtube",
+      "name": "KOLGOT.NET",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0tk1jbMB1psDVmRPDPIXhw",
+      "channelId": "UC0tk1jbMB1psDVmRPDPIXhw",
+      "authorUrls": [
+        "https://www.youtube.com/@KOLGOTnet",
+        "https://www.youtube.com/channel/UC0tk1jbMB1psDVmRPDPIXhw"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/@KOLGOTnet",
+      "language": "original"
+    },
+    {
+      "id": "angela-mashelle-youtube",
+      "name": "Angela Mashelle",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCUWOuDU2xtjQwhkxt1q6Tjg",
+      "channelId": "UCUWOuDU2xtjQwhkxt1q6Tjg",
+      "authorUrls": [
+        "https://www.youtube.com/@AngelaMashelle",
+        "https://www.youtube.com/channel/UCUWOuDU2xtjQwhkxt1q6Tjg"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/@AngelaMashelle",
+      "language": "en"
+    },
+    {
+      "id": "kapow-youtube",
+      "name": "Kapow Meggings",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmWYHOjaUS3EtGA2QX6E-Hg",
+      "channelId": "UCmWYHOjaUS3EtGA2QX6E-Hg",
+      "authorUrls": [
+        "https://www.youtube.com/@KapowMeggings",
+        "https://www.youtube.com/channel/UCmWYHOjaUS3EtGA2QX6E-Hg"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/@KapowMeggings",
+      "language": "en"
+    },
+    {
+      "id": "kathryn-mueller-youtube",
+      "name": "Kathryn Mueller",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCqOC1SiA6v994Sx_WR1-xew",
+      "channelId": "UCqOC1SiA6v994Sx_WR1-xew",
+      "authorUrls": [
+        "https://www.youtube.com/@KathrynMueller",
+        "https://www.youtube.com/channel/UCqOC1SiA6v994Sx_WR1-xew"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/@KathrynMueller",
+      "language": "en"
+    },
+    {
+      "id": "karcz-youtube",
+      "name": "Anna Karcz",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCEIixhWWZRUSpvZ28ubQj3g",
+      "channelId": "UCEIixhWWZRUSpvZ28ubQj3g",
+      "authorUrls": [
+        "https://www.youtube.com/@annakarcz",
+        "https://www.youtube.com/channel/UCEIixhWWZRUSpvZ28ubQj3g"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/@annakarcz",
+      "language": "original"
+    },
+    {
+      "id": "cassie-thorpe-youtube",
+      "name": "Cassie Thorpe",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCx5xZSr6ng-xpMMe09FYsHg",
+      "channelId": "UCx5xZSr6ng-xpMMe09FYsHg",
+      "authorUrls": [
+        "https://www.youtube.com/@CassieThorpe",
+        "https://www.youtube.com/channel/UCx5xZSr6ng-xpMMe09FYsHg"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/@CassieThorpe",
+      "language": "en"
+    },
+    {
+      "id": "christine-le-youtube",
+      "name": "Christine Le",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCvaslozYkHmrCU-vUaXZ9SQ",
+      "channelId": "UCvaslozYkHmrCU-vUaXZ9SQ",
+      "authorUrls": [
+        "https://www.youtube.com/@christineleeee",
+        "https://www.youtube.com/channel/UCvaslozYkHmrCU-vUaXZ9SQ"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/@christineleeee",
+      "language": "en"
+    },
+    {
+      "id": "running-company-youtube",
+      "name": "The Running Company Australia",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCzCPLlPpKf4w6xMhaPmDK-w",
+      "channelId": "UCzCPLlPpKf4w6xMhaPmDK-w",
+      "authorUrls": [
+        "https://www.youtube.com/@therunningcompanyaustralia4006",
+        "https://www.youtube.com/channel/UCzCPLlPpKf4w6xMhaPmDK-w"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/@therunningcompanyaustralia4006",
+      "language": "en"
+    },
+    {
+      "id": "run-with-j-youtube",
+      "name": "RunWithJ",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCFV3qrRHWVlptkeYvuANt3Q",
+      "channelId": "UCFV3qrRHWVlptkeYvuANt3Q",
+      "authorUrls": [
+        "https://www.youtube.com/@RunWithJ",
+        "https://www.youtube.com/channel/UCFV3qrRHWVlptkeYvuANt3Q"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/@RunWithJ",
+      "language": "en"
+    },
+    {
+      "id": "threads-youtube",
+      "name": "Threads Tights, Hosiery & Intimates",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCJcsEzDDucjlca02U9Edi0Q",
+      "channelId": "UCJcsEzDDucjlca02U9Edi0Q",
+      "authorUrls": [
+        "https://www.youtube.com/@yourthreads",
+        "https://www.youtube.com/channel/UCJcsEzDDucjlca02U9Edi0Q"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/@yourthreads",
+      "language": "en"
+    },
+    {
+      "id": "bogdanov-youtube",
+      "name": "ALEXANDER BOGDANOV | женская дизайнерская одежда",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCN3Qa8Qbpp3u0fEDlEmIWDQ",
+      "channelId": "UCN3Qa8Qbpp3u0fEDlEmIWDQ",
+      "authorUrls": [
+        "https://www.youtube.com/@alexanderbogdanov_",
+        "https://www.youtube.com/channel/UCN3Qa8Qbpp3u0fEDlEmIWDQ"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/@alexanderbogdanov_",
+      "language": "ru"
+    },
+    {
+      "id": "nylon-bea-youtube",
+      "name": "Nylon Bea",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCJzb3Nar-M52OzAbiKa70XA",
+      "channelId": "UCJzb3Nar-M52OzAbiKa70XA",
+      "authorUrls": [
+        "https://www.youtube.com/@Nylonbea",
+        "https://www.youtube.com/channel/UCJzb3Nar-M52OzAbiKa70XA"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/@Nylonbea",
+      "language": "en",
+      "profile": "fashion-review"
+    },
+    {
+      "id": "aksenova-youtube",
+      "name": "Aksenova Tights",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjvFlzKZlo3A8JJjOJcDudg",
+      "channelId": "UCjvFlzKZlo3A8JJjOJcDudg",
+      "authorUrls": [
+        "https://www.youtube.com/@AksenovaTights",
+        "https://www.youtube.com/channel/UCjvFlzKZlo3A8JJjOJcDudg"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/@AksenovaTights",
+      "language": "en",
+      "profile": "fashion-review"
+    },
+    {
+      "id": "run-testers-youtube",
+      "name": "The Run Testers",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCOBM9FasII4dKbyE_HKkbjw",
+      "channelId": "UCOBM9FasII4dKbyE_HKkbjw",
+      "authorUrls": [
+        "https://www.youtube.com/@TheRunTesters",
+        "https://www.youtube.com/channel/UCOBM9FasII4dKbyE_HKkbjw"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/watch?v=a1Yy5NIzAMY",
+      "language": "en",
+      "profile": "fashion"
+    },
+    {
+      "id": "zerkalo-youtube",
+      "name": "Школа стиля Зеркало",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC8NBe66Y5nJfZnyxMdqJs5Q",
+      "channelId": "UC8NBe66Y5nJfZnyxMdqJs5Q",
+      "authorUrls": [
+        "https://www.youtube.com/@zerkalomoda",
+        "https://www.youtube.com/channel/UC8NBe66Y5nJfZnyxMdqJs5Q"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/watch?v=GMGxySev76M",
+      "language": "ru",
+      "profile": "fashion"
+    },
+    {
+      "id": "what-laura-wears-youtube",
+      "name": "Laura | What Laura Wears",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCuYv_BBSKCJ6HGuxjNJvoaQ",
+      "channelId": "UCuYv_BBSKCJ6HGuxjNJvoaQ",
+      "authorUrls": [
+        "https://www.youtube.com/@whatlaurawears",
+        "https://www.youtube.com/channel/UCuYv_BBSKCJ6HGuxjNJvoaQ"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/watch?v=j7QTyma73-g",
+      "language": "en",
+      "profile": "fashion-review"
+    },
+    {
+      "id": "menstyle-world-youtube",
+      "name": "MenStyle World",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCOFC6U-mI9NRWYW9O5FQh-Q",
+      "channelId": "UCOFC6U-mI9NRWYW9O5FQh-Q",
+      "authorUrls": [
+        "https://www.youtube.com/@menstyleworld",
+        "https://www.youtube.com/channel/UCOFC6U-mI9NRWYW9O5FQh-Q"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/watch?v=L5qlnHvyJjk",
+      "language": "en",
+      "profile": "fashion-review"
+    },
+    {
+      "id": "emily-adis-youtube",
+      "name": "Emily Adis",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmgR6bROYJNYhaqFEmFrANg",
+      "channelId": "UCmgR6bROYJNYhaqFEmFrANg",
+      "authorUrls": [
+        "https://www.youtube.com/@emilyadis",
+        "https://www.youtube.com/channel/UCmgR6bROYJNYhaqFEmFrANg"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/watch?v=eMW-yeAf1So",
+      "language": "en",
+      "profile": "fashion"
+    },
+    {
+      "id": "julia-pelar-youtube",
+      "name": "Julia Pelar",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC1PjyL4bUma-zroLP8I71XA",
+      "channelId": "UC1PjyL4bUma-zroLP8I71XA",
+      "authorUrls": [
+        "https://www.youtube.com/@JuliaPelar",
+        "https://www.youtube.com/channel/UC1PjyL4bUma-zroLP8I71XA"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/watch?v=ZMQztF23My8",
+      "language": "ru",
+      "profile": "fashion"
     }
   ],
   "maxNewPerSource": 3

@@ -8,7 +8,7 @@
   'use strict';
   const PAGE_SIZE = 48;
   const STALE_MS = 48 * 60 * 60 * 1000;
-  const DEFAULTS = Object.freeze({q: '', den: 'all', brand: 'all', kind: 'all', gender: 'all', price: 'all', photo: 'all', stock: 'all', sort: 'brand'});
+  const DEFAULTS = Object.freeze({q: '', den: 'all', brand: 'all', kind: 'all', gender: 'all', price: 'all', origin: 'all', pack: 'all', shine: 'all', photo: 'all', stock: 'all', sort: 'brand'});
   const BANDS = Object.freeze({under500: [0, 500], '500-999': [500, 1000], '1000-1999': [1000, 2000], '2000-4999': [2000, 5000], '5000plus': [5000, Infinity]});
   const GENDERS = Object.freeze({women: 'Женские', men: 'Мужские', unisex: 'Унисекс', kids: 'Детские', unknown: 'Не уточнено'});
   const collator = new Intl.Collator('ru', {sensitivity: 'base', numeric: true});
@@ -53,6 +53,8 @@
     return validDay(value) ? dayFormat.format(new Date(value + 'T12:00:00Z')) : 'дата не указана';
   }
   function priceText(item, rate, now = Date.now()) {
+    if (item.origin === 'label') return {rub: 'Коллекция бренда', usd: ''};
+    if (item.origin === 'archive') return {rub: 'Архивный выпуск', usd: ''};
     if (!validPrice(item.priceRub)) return {rub: 'Цена не указана', usd: ''};
     const usableRate = validRate(rate, now);
     const from = item.priceFrom ? 'от ' : '';
@@ -65,6 +67,10 @@
     return Boolean(range && validPrice(item.priceRub) && item.priceRub >= range[0] && item.priceRub < range[1]);
   }
   function compareItems(a, b, sort = 'brand') {
+    if (sort === 'listed') {
+      const newer = String(b.listedAt || '').localeCompare(String(a.listedAt || ''));
+      if (newer) return newer;
+    }
     if (sort === 'price-asc' || sort === 'price-desc') {
       const aKnown = validPrice(a.priceRub), bKnown = validPrice(b.priceRub);
       if (aKnown !== bKnown) return aKnown ? -1 : 1;
@@ -79,17 +85,20 @@
       if (state.brand !== 'all' && item.brand !== state.brand) return false;
       if (state.kind !== 'all' && item.productKind !== state.kind) return false;
       if (state.gender !== 'all' && (item.gender || 'unknown') !== state.gender) return false;
+      if (state.origin && state.origin !== 'all' && state.origin !== (item.origin || 'retail')) return false;
+      if (state.pack === 'yes' && !item.packageId) return false;
+      if (state.shine === 'yes' && !((item.categories || []).some(c => c.name === 'Блеск') || /блеск|блестящ|глянц|shimmer|gloss|shine|shiny|lurex|glitter/i.test(item.title))) return false;
       if (state.photo === 'yes' && (!imagePath(item.image) || item.imageNeedsReview)) return false;
       if (state.stock === 'yes' && item.availability !== 'in_stock') return false;
       if (!priceBand(item, state.price)) return false;
-      const haystack = normal([item.brand, item.model, item.title, item.sku, item.productKind, item.den == null ? '' : item.den + ' DEN', ...(item.categories || []).map(c => c.name || '')].join(' '));
+      const haystack = normal([item.brand, item.model, item.title, item.sku, item.productKind, item.productKind === 'легинсы' ? 'леггинсы лосины leggings' : '', item.den == null ? '' : item.den + ' DEN', ...(item.categories || []).map(c => c.name || '')].join(' '));
       return tokens.every(token => /^\d+den$/.test(token) ? String(item.den) === token.slice(0,-3) : haystack.includes(token));
     }).sort((a, b) => compareItems(a, b, state.sort));
   }
   function readState(search, rows) {
     const params = new URLSearchParams(search);
     const state = {...DEFAULTS, q: (params.get('q') || '').trim().slice(0, 200)};
-    const choices = {photo: new Set(['yes']), stock: new Set(['yes']), den: new Set(rows.filter(r => r.den != null).map(r => String(r.den))), brand: new Set(rows.map(r => r.brand)), kind: new Set(rows.map(r => r.productKind)), gender: new Set(rows.map(r => r.gender || 'unknown')), price: new Set([...Object.keys(BANDS), 'unknown']), sort: new Set(['brand', 'price-asc', 'price-desc'])};
+    const choices = {origin: new Set(['label','retail','archive']), pack: new Set(['yes']), shine: new Set(['yes']), photo: new Set(['yes']), stock: new Set(['yes']), den: new Set(rows.filter(r => r.den != null).map(r => String(r.den))), brand: new Set(rows.map(r => r.brand)), kind: new Set(rows.map(r => r.productKind)), gender: new Set(rows.map(r => r.gender || 'unknown')), price: new Set([...Object.keys(BANDS), 'unknown']), sort: new Set(['brand', 'listed', 'price-asc', 'price-desc'])};
     for (const [key, allowed] of Object.entries(choices)) if (allowed.has(params.get(key))) state[key] = params.get(key);
     return state;
   }
@@ -106,9 +115,11 @@
     try { const url = new URL(value); return url.protocol === 'https:' && url.hostname ? url.href : ''; } catch (_) { return ''; }
   }
   function imagePath(value) {
-    return typeof value === 'string' && /^assets\/catalog\/[a-zA-Z0-9_./%-]+$/.test(value) && !value.includes('..') ? value : '';
+    return typeof value === 'string' && /^assets\/(?:catalog|updates|packaging|packaging18-special|editorial|responsive)\/[a-zA-Z0-9_./%-]+$/.test(value) && !value.includes('..') ? value : '';
   }
   function checkedText(item, now = Date.now()) {
+    if (item.origin === 'archive') return 'Из архива упаковок';
+    if (item.origin === 'label') return validDay(item.listedAt) ? 'На витрине с ' + effectiveDate(item.listedAt) : item.brand;
     const state = freshness(item.checkedAt, now);
     if (state === 'unknown') return 'Дата проверки не указана';
     return (validPrice(item.priceRub) ? 'Цена проверена ' : 'Проверено ') + dateText(item.checkedAt) + (state === 'stale' ? ' · требует обновления' : '');
@@ -121,7 +132,7 @@
     const source = httpsUrl(item.source);
     const picture = image ? `<img src="${esc(image)}" alt="${esc(item.title)} — ${detailPhoto(image) ? 'фрагмент фотографии' : 'каталожное изображение'}" width="${Number(item.width) || 480}" height="${Number(item.height) || 640}" loading="lazy" decoding="async">` : '<span class="catalog-no-image">Фото пока недоступно</span>';
     const facts = [item.productKind, item.den == null ? '' : item.den + ' DEN'].filter(Boolean).join(' · ');
-    return `<article class="catalog-card" data-id="${esc(item.id)}"><a class="catalog-open" data-product="${esc(item.id)}" href="${esc(stateQuery(state, item.id))}" aria-label="Подробнее: ${esc(item.title)}"><span class="catalog-image${detailPhoto(image) ? ' catalog-detail-photo' : ''}">${picture}<span class="catalog-image-open" aria-hidden="true">↗</span></span><span class="catalog-brand">${esc(item.brand)}</span><h3>${esc(item.model || item.title)}</h3></a><p class="catalog-card-facts">${esc(facts)}</p><p class="catalog-price${validPrice(item.priceRub) ? '' : ' is-unknown'}"><strong>${esc(price.rub)}</strong>${price.usd ? `<span>${esc(price.usd)}</span>` : ''}</p><p class="catalog-checked${freshness(item.checkedAt, now) === 'stale' ? ' is-stale' : ''}">${esc(checkedText(item, now))}</p>${item.availability === 'out_of_stock' ? '<p class="catalog-availability">Нет в наличии</p>' : ''}${source ? `<a class="catalog-seller" href="${esc(source)}" target="_blank" rel="noopener noreferrer">У продавца <span aria-hidden="true">↗</span><span class="catalog-sr-only"> — ${esc(item.title)}</span></a>` : ''}</article>`;
+    return `<article class="catalog-card" data-id="${esc(item.id)}"><a class="catalog-open" data-product="${esc(item.id)}" href="${esc(stateQuery(state, item.id))}" aria-label="Подробнее: ${esc(item.title)}"><span class="catalog-image${detailPhoto(image) ? ' catalog-detail-photo' : ''}">${picture}<span class="catalog-image-open" aria-hidden="true">↗</span></span><span class="catalog-brand">${esc(item.brand)}</span><h3>${esc(item.model || item.title)}</h3></a><p class="catalog-card-facts">${esc(facts)}</p><p class="catalog-price${validPrice(item.priceRub) ? '' : ' is-unknown'}"><strong>${esc(price.rub)}</strong>${price.usd ? `<span>${esc(price.usd)}</span>` : ''}</p><p class="catalog-checked${!item.origin && freshness(item.checkedAt, now) === 'stale' ? ' is-stale' : ''}">${esc(checkedText(item, now))}</p>${item.availability === 'out_of_stock' ? '<p class="catalog-availability">Нет в наличии</p>' : ''}${source ? `<a class="catalog-seller" href="${esc(source)}" target="_blank" rel="noopener noreferrer">${item.origin === 'label' ? 'У марки' : item.origin === 'archive' ? 'Источник' : 'У продавца'} <span aria-hidden="true">↗</span><span class="catalog-sr-only"> — ${esc(item.title)}</span></a>` : ''}</article>`;
   }
   function rateMarkup(rate, now = Date.now()) {
     const usable = validRate(rate, now);
@@ -143,7 +154,7 @@
     const byId = new Map(rows.map(row => [row.id, row]));
     let state = readState(win.location.search, rows), limit = PAGE_SIZE, shown = [], opener = null, activeProduct = '', priorOverflow = '';
     const dialog = $('catalog-dialog');
-    const controls = {q: $('catalog-query'), den: $('catalog-den'), brand: $('catalog-brand'), kind: $('catalog-kind'), gender: $('catalog-gender'), price: $('catalog-price'), sort: $('catalog-sort')};
+    const controls = {q: $('catalog-query'), den: $('catalog-den'), brand: $('catalog-brand'), kind: $('catalog-kind'), gender: $('catalog-gender'), price: $('catalog-price'), origin: $('catalog-origin'), sort: $('catalog-sort')};
     $('catalog-tools').hidden = false;
     $('catalog-actions').hidden = false;
     $('catalog-rate').innerHTML = rateMarkup(rate);
@@ -163,7 +174,7 @@
       adjustTools();
     });
     adjustTools();
-    for (const [key, value, caption] of [['den','10','10 DEN'], ['den','20','20 DEN'], ['den','40','40 DEN'], ['den','80','80 DEN'], ['gender','men','Мужские'], ['photo','yes','С фото'], ['stock','yes','В наличии']]) {
+    for (const [key, value, caption] of [['den','10','10 DEN'], ['den','20','20 DEN'], ['den','40','40 DEN'], ['den','80','80 DEN'], ['kind','легинсы','Легинсы'], ['kind','велосипедки','Велосипедки'], ['gender','men','Мужские'], ['shine','yes','С блеском'], ['pack','yes','С упаковкой'], ['photo','yes','С фото'], ['stock','yes','В наличии']]) {
       if (controls[key] && ![...controls[key].options].some(option => option.value === value)) continue;
       const button = doc.createElement('button');
       button.type = 'button';
@@ -228,7 +239,7 @@
     }
     function change(push = false) {
       win.clearTimeout(searchTimer);
-      const params = new URLSearchParams({photo: state.photo, stock: state.stock});
+      const params = new URLSearchParams({pack: state.pack, shine: state.shine, photo: state.photo, stock: state.stock});
       for (const [key, control] of Object.entries(controls)) params.set(key, control.value);
       state = readState(params, rows); limit = PAGE_SIZE; syncControls(); syncUrl('', push); render();
     }
@@ -260,7 +271,12 @@
       const price = priceText(item, rate);
       $('catalog-detail-price').innerHTML = `<strong>${esc(price.rub)}</strong>${price.usd ? `<span>${esc(price.usd)}</span>` : ''}`;
       $('catalog-detail-price').classList.toggle('is-unknown', !validPrice(item.priceRub));
-      $('catalog-detail-checked').textContent = timestamp(item.checkedAt) === null ? 'Дата проверки не указана.' : `${validPrice(item.priceRub) ? 'Цена проверена' : 'Карточка проверена'} ${dateText(item.checkedAt, true)}.${freshness(item.checkedAt) === 'stale' ? ' Требует обновления.' : ''}`;
+      const archive = item.origin === 'archive', label = item.origin === 'label';
+      $('catalog-source').textContent = archive ? 'Источник упаковки ↗' : label ? 'На сайте марки ↗' : 'У продавца ↗';
+      $('catalog-source-details').textContent = archive ? 'Модель могла выйти из продажи.' : label ? 'Цвет, размеры и наличие уточняйте на сайте марки.' : 'Размер, цвет и итоговая цена — в карточке продавца.';
+      doc.querySelector('.catalog-photo-caption').textContent = archive ? 'Оформление конкретного выпуска. Коробки разных лет могут отличаться.' : label ? 'Фотография из коллекции ' + item.brand + '.' : 'Изображение изделия из каталога продавца. Цвет и вариант могут отличаться.';
+      $('catalog-detail-rate').hidden = !validPrice(item.priceRub);
+      $('catalog-detail-checked').textContent = item.origin ? checkedText(item) : timestamp(item.checkedAt) === null ? 'Дата проверки не указана.' : `${validPrice(item.priceRub) ? 'Цена проверена' : 'Карточка проверена'} ${dateText(item.checkedAt, true)}.${freshness(item.checkedAt) === 'stale' ? ' Требует обновления.' : ''}`;
       $('catalog-description').textContent = item.description || '';
       $('catalog-description').hidden = !item.description;
       const facts = [['Изделие', item.productKind || 'Не уточнено'], ['Категория', GENDERS[item.gender] || GENDERS.unknown], ['Плотность', item.den == null ? 'Не указана' : item.den + ' DEN'], ['Наличие у источника', {in_stock: 'В наличии', out_of_stock: 'Нет в наличии', unknown: 'Не уточнено'}[item.availability] || 'Не уточнено']];

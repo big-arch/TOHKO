@@ -28,6 +28,7 @@ class Fetcher:
     """Bounded requests, verified TLS, and redirects restricted to known hosts."""
     def __init__(self, config):
         self.calls = 0
+        self.restore_budget = config["maxAutoVideos"]
         self.deadline = time.monotonic() + 8 * 60
         self.hosts = {"www.youtube.com", "vimeo.com", "i.ytimg.com", "i.vimeocdn.com", "big-arch.github.io"}
         self.hosts.update(s["publisherHost"] for s in config["sources"] if s.get("publisherHost"))
@@ -42,9 +43,9 @@ class Fetcher:
             if not https_url(url, self.hosts):
                 raise ValueError("Fetch URL is outside the HTTPS allowlist")
             self.calls += 1
-            # Restore up to 60 published previews, then poll the expanded
-            # allowlist and verify up to 12 new items. Still a hard ceiling.
-            if self.calls > 160:
+            # Budget for a retained preview per automatic video, plus the bounded
+            # list of channels, metadata lookups and new thumbnails.
+            if self.calls > 160 + self.restore_budget:
                 raise FetchError()
             try:
                 result = subprocess.run([
@@ -73,7 +74,7 @@ class Fetcher:
 
 
 def validate_catalog(videos):
-    if not isinstance(videos, list) or len(videos) > 200:
+    if not isinstance(videos, list) or len(videos) > 600:
         raise ValueError("Invalid video snapshot")
     seen = set()
     for video in videos:

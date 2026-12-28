@@ -133,8 +133,24 @@ class StyleBookTest(unittest.TestCase):
         records = json.loads(match[1])
         self.assertEqual(len(records), len({row[2] for row in records}))
         total = sum(row[3]=="Каталог" for row in records)
-        self.assertEqual(total, len(book.read(self.site / "data/catalog.json")['items']))
-        self.assertEqual(sum(row[3]=="Образы" for row in records), len(self.looks))
+        # The search index and the browser must expose the same model identities,
+        # including label and archive entries outside the retail price sample.
+        wrapper = (self.site / "data/catalog.js").read_text("utf-8")
+        catalog = json.loads(wrapper.split(" = ",1)[1].strip().removesuffix(";"))["items"]
+        ids = {i["id"] for i in catalog}
+        self.assertEqual(total, len(ids))
+        self.assertEqual({row[2] for row in records if row[3] == "Каталог"},
+                         {"catalog.html?product=" + ident for ident in ids})
+        # The retailer's next raw feed may already have landed before the page generator runs.
+        manual = book.read(self.site / "data/label-collection.json")["items"]
+        self.assertLessEqual({item["id"] for item in manual}, ids)
+        self.assertTrue(any(i["id"].startswith("loretta-") for i in catalog))
+        self.assertTrue(any(i.get("origin") == "archive" for i in catalog))
+        sets = book.read(book.TEMPLATES / "outfit-guide.json")
+        self.assertEqual({row[2] for row in records if row[3]=="Образы"},
+                         {"style.html?look=" + look["slug"] for look in self.looks} |
+                         {"style.html?set=" + look["image"] + "#wardrobe" for look in sets} |
+                         {"leggings.html"})
         self.assertLess(html.index('src="data/videos.js'), html.index('src="tools.js'))
         self.assertLess(html.index('src="data/inspiration.js'), html.index('src="tools.js'))
         for title, summary, url, kind, keywords, thumbnail in records:

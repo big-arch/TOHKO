@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "contentHash": "fbc2ed21c70e72d357219688a94c13061a6e6b4b55fc919d667c0a0a6049f057",
+  "contentHash": "ce2fe088a9a1d0f2f9ed6d5f600e9b557edba95e02b62ff84eb38ccc58f779f9",
   "scope": "Редакционные материалы ТОНКО, архив упаковок, реестр фото и только готовые статьи новостей; без сырых RSS-анонсов, пользовательских сообщений и актуальных цен.",
   "documents": [
     {
@@ -20869,6 +20869,2485 @@
       ]
     },
     {
+      "id": "pkg-loretta-54115",
+      "kind": "package",
+      "brand": "Adrian",
+      "brandKey": "adrian",
+      "title": "Jasmine Adrian",
+      "href": "packaging.html?brand=Adrian&pack=pkg-loretta-54115",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Jasmine Adrian, бренд Adrian. DEN из названия карточки: не извлечён. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": null,
+      "keywords": [
+        "Adrian",
+        "Jasmine Adrian"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-93104",
+      "kind": "package",
+      "brand": "Cecilia de Rafael",
+      "brandKey": "cecilia-de-rafael",
+      "title": "2850 Zafiro 50 Cecilia de Rafael",
+      "href": "packaging.html?brand=Cecilia+de+Rafael&pack=pkg-loretta-93104",
+      "text": "Архивное изображение упаковки / фирменного вкладыша 2850 Zafiro 50 Cecilia de Rafael, бренд Cecilia de Rafael. DEN из названия карточки: 50. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 50,
+      "keywords": [
+        "Cecilia de Rafael",
+        "2850 Zafiro 50 Cecilia de Rafael"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-296429",
+      "kind": "package",
+      "brand": "Cecilia de Rafael",
+      "brandKey": "cecilia-de-rafael",
+      "title": "Cristal Cecilia de Rafael",
+      "href": "packaging.html?brand=Cecilia+de+Rafael&pack=pkg-loretta-296429",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Cristal Cecilia de Rafael, бренд Cecilia de Rafael. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Cecilia de Rafael",
+        "Cristal Cecilia de Rafael"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-175742",
+      "kind": "package",
+      "brand": "Cecilia de Rafael",
+      "brandKey": "cecilia-de-rafael",
+      "title": "Eterno Breeze Cecilia de Rafael",
+      "href": "packaging.html?brand=Cecilia+de+Rafael&pack=pkg-loretta-175742",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Eterno Breeze Cecilia de Rafael, бренд Cecilia de Rafael. DEN из названия карточки: 12. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 12,
+      "keywords": [
+        "Cecilia de Rafael",
+        "Eterno Breeze Cecilia de Rafael"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-246573",
+      "kind": "package",
+      "brand": "Cecilia de Rafael",
+      "brandKey": "cecilia-de-rafael",
+      "title": "Eterno Super Lucido 10 Cecilia de Rafael",
+      "href": "packaging.html?brand=Cecilia+de+Rafael&pack=pkg-loretta-246573",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Eterno Super Lucido 10 Cecilia de Rafael, бренд Cecilia de Rafael. DEN из названия карточки: 10. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 10,
+      "keywords": [
+        "Cecilia de Rafael",
+        "Eterno Super Lucido 10 Cecilia de Rafael"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-164975",
+      "kind": "package",
+      "brand": "Cecilia de Rafael",
+      "brandKey": "cecilia-de-rafael",
+      "title": "Eterno Super Lucido 20 Cecilia de Rafael",
+      "href": "packaging.html?brand=Cecilia+de+Rafael&pack=pkg-loretta-164975",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Eterno Super Lucido 20 Cecilia de Rafael, бренд Cecilia de Rafael. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Cecilia de Rafael",
+        "Eterno Super Lucido 20 Cecilia de Rafael"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-93101",
+      "kind": "package",
+      "brand": "Cecilia de Rafael",
+      "brandKey": "cecilia-de-rafael",
+      "title": "Gemini 40 Cecilia de Rafael",
+      "href": "packaging.html?brand=Cecilia+de+Rafael&pack=pkg-loretta-93101",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Gemini 40 Cecilia de Rafael, бренд Cecilia de Rafael. DEN из названия карточки: 40. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 40,
+      "keywords": [
+        "Cecilia de Rafael",
+        "Gemini 40 Cecilia de Rafael"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-276299",
+      "kind": "package",
+      "brand": "Cecilia de Rafael",
+      "brandKey": "cecilia-de-rafael",
+      "title": "Hedda 15 Cecilia de Rafael",
+      "href": "packaging.html?brand=Cecilia+de+Rafael&pack=pkg-loretta-276299",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Hedda 15 Cecilia de Rafael, бренд Cecilia de Rafael. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Cecilia de Rafael",
+        "Hedda 15 Cecilia de Rafael"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-276300",
+      "kind": "package",
+      "brand": "Cecilia de Rafael",
+      "brandKey": "cecilia-de-rafael",
+      "title": "Hedda 90 Cecilia de Rafael",
+      "href": "packaging.html?brand=Cecilia+de+Rafael&pack=pkg-loretta-276300",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Hedda 90 Cecilia de Rafael, бренд Cecilia de Rafael. DEN из названия карточки: 90. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 90,
+      "keywords": [
+        "Cecilia de Rafael",
+        "Hedda 90 Cecilia de Rafael"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-93094",
+      "kind": "package",
+      "brand": "Cecilia de Rafael",
+      "brandKey": "cecilia-de-rafael",
+      "title": "Hyde Park 20 Cecilia de Rafael",
+      "href": "packaging.html?brand=Cecilia+de+Rafael&pack=pkg-loretta-93094",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Hyde Park 20 Cecilia de Rafael, бренд Cecilia de Rafael. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Cecilia de Rafael",
+        "Hyde Park 20 Cecilia de Rafael"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-93099",
+      "kind": "package",
+      "brand": "Cecilia de Rafael",
+      "brandKey": "cecilia-de-rafael",
+      "title": "Jumbo Evo Cecilia de Rafael",
+      "href": "packaging.html?brand=Cecilia+de+Rafael&pack=pkg-loretta-93099",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Jumbo Evo Cecilia de Rafael, бренд Cecilia de Rafael. DEN из названия карточки: 150. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 150,
+      "keywords": [
+        "Cecilia de Rafael",
+        "Jumbo Evo Cecilia de Rafael"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-282006",
+      "kind": "package",
+      "brand": "Cecilia de Rafael",
+      "brandKey": "cecilia-de-rafael",
+      "title": "Sublime Q-Nova 20 Cecilia de Rafael",
+      "href": "packaging.html?brand=Cecilia+de+Rafael&pack=pkg-loretta-282006",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Sublime Q-Nova 20 Cecilia de Rafael, бренд Cecilia de Rafael. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Cecilia de Rafael",
+        "Sublime Q-Nova 20 Cecilia de Rafael"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-284127",
+      "kind": "package",
+      "brand": "Doyeah",
+      "brandKey": "doyeah",
+      "title": "0128 Doyeah",
+      "href": "packaging.html?brand=Doyeah&pack=pkg-loretta-284127",
+      "text": "Архивное изображение упаковки / фирменного вкладыша 0128 Doyeah, бренд Doyeah. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Doyeah",
+        "0128 Doyeah"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-284153",
+      "kind": "package",
+      "brand": "Doyeah",
+      "brandKey": "doyeah",
+      "title": "0158 Seamless 20 Doyeah",
+      "href": "packaging.html?brand=Doyeah&pack=pkg-loretta-284153",
+      "text": "Архивное изображение упаковки / фирменного вкладыша 0158 Seamless 20 Doyeah, бренд Doyeah. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Doyeah",
+        "0158 Seamless 20 Doyeah"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-284122",
+      "kind": "package",
+      "brand": "Doyeah",
+      "brandKey": "doyeah",
+      "title": "0178 Doyeah",
+      "href": "packaging.html?brand=Doyeah&pack=pkg-loretta-284122",
+      "text": "Архивное изображение упаковки / фирменного вкладыша 0178 Doyeah, бренд Doyeah. DEN из названия карточки: 50. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 50,
+      "keywords": [
+        "Doyeah",
+        "0178 Doyeah"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-284125",
+      "kind": "package",
+      "brand": "Doyeah",
+      "brandKey": "doyeah",
+      "title": "0878 Shine Tights Doyeah",
+      "href": "packaging.html?brand=Doyeah&pack=pkg-loretta-284125",
+      "text": "Архивное изображение упаковки / фирменного вкладыша 0878 Shine Tights Doyeah, бренд Doyeah. DEN из названия карточки: 10. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 10,
+      "keywords": [
+        "Doyeah",
+        "0878 Shine Tights Doyeah"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-295294",
+      "kind": "package",
+      "brand": "Doyeah",
+      "brandKey": "doyeah",
+      "title": "0898 MenTights Doyeah",
+      "href": "packaging.html?brand=Doyeah&pack=pkg-loretta-295294",
+      "text": "Архивное изображение упаковки / фирменного вкладыша 0898 MenTights Doyeah, бренд Doyeah. DEN из названия карточки: 80. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 80,
+      "keywords": [
+        "Doyeah",
+        "0898 MenTights Doyeah"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-139873",
+      "kind": "package",
+      "brand": "Hudson",
+      "brandKey": "hudson",
+      "title": "Design Net Hudson",
+      "href": "packaging.html?brand=Hudson&pack=pkg-loretta-139873",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Design Net Hudson, бренд Hudson. DEN из названия карточки: не извлечён. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": null,
+      "keywords": [
+        "Hudson",
+        "Design Net Hudson"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-256529",
+      "kind": "package",
+      "brand": "Hudson",
+      "brandKey": "hudson",
+      "title": "Glamour 20 Hudson",
+      "href": "packaging.html?brand=Hudson&pack=pkg-loretta-256529",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Glamour 20 Hudson, бренд Hudson. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Hudson",
+        "Glamour 20 Hudson"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-256530",
+      "kind": "package",
+      "brand": "Hudson",
+      "brandKey": "hudson",
+      "title": "H1510 Skin 10 Hudson",
+      "href": "packaging.html?brand=Hudson&pack=pkg-loretta-256530",
+      "text": "Архивное изображение упаковки / фирменного вкладыша H1510 Skin 10 Hudson, бренд Hudson. DEN из названия карточки: 10. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 10,
+      "keywords": [
+        "Hudson",
+        "H1510 Skin 10 Hudson"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-256539",
+      "kind": "package",
+      "brand": "Hudson",
+      "brandKey": "hudson",
+      "title": "Hip 20 Hudson",
+      "href": "packaging.html?brand=Hudson&pack=pkg-loretta-256539",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Hip 20 Hudson, бренд Hudson. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Hudson",
+        "Hip 20 Hudson"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-256535",
+      "kind": "package",
+      "brand": "Hudson",
+      "brandKey": "hudson",
+      "title": "Mini Net Hudson",
+      "href": "packaging.html?brand=Hudson&pack=pkg-loretta-256535",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Mini Net Hudson, бренд Hudson. DEN из названия карточки: не извлечён. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": null,
+      "keywords": [
+        "Hudson",
+        "Mini Net Hudson"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-288288",
+      "kind": "package",
+      "brand": "Hudson",
+      "brandKey": "hudson",
+      "title": "Relax Softskin 20 Hudson",
+      "href": "packaging.html?brand=Hudson&pack=pkg-loretta-288288",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Relax Softskin 20 Hudson, бренд Hudson. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Hudson",
+        "Relax Softskin 20 Hudson"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-256533",
+      "kind": "package",
+      "brand": "Hudson",
+      "brandKey": "hudson",
+      "title": "Soft 15 Hudson",
+      "href": "packaging.html?brand=Hudson&pack=pkg-loretta-256533",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Soft 15 Hudson, бренд Hudson. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Hudson",
+        "Soft 15 Hudson"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-28384",
+      "kind": "package",
+      "brand": "Kunert",
+      "brandKey": "kunert",
+      "title": "3540 Velvet 40 Kunert",
+      "href": "packaging.html?brand=Kunert&pack=pkg-loretta-28384",
+      "text": "Архивное изображение упаковки / фирменного вкладыша 3540 Velvet 40 Kunert, бренд Kunert. DEN из названия карточки: 40. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 40,
+      "keywords": [
+        "Kunert",
+        "3540 Velvet 40 Kunert"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-256522",
+      "kind": "package",
+      "brand": "Kunert",
+      "brandKey": "kunert",
+      "title": "Chinchillan 20 Kunert",
+      "href": "packaging.html?brand=Kunert&pack=pkg-loretta-256522",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Chinchillan 20 Kunert, бренд Kunert. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Kunert",
+        "Chinchillan 20 Kunert"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-139300",
+      "kind": "package",
+      "brand": "Kunert",
+      "brandKey": "kunert",
+      "title": "Forming Effect 40 Kunert",
+      "href": "packaging.html?brand=Kunert&pack=pkg-loretta-139300",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Forming Effect 40 Kunert, бренд Kunert. DEN из названия карточки: 40. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 40,
+      "keywords": [
+        "Kunert",
+        "Forming Effect 40 Kunert"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-256521",
+      "kind": "package",
+      "brand": "Kunert",
+      "brandKey": "kunert",
+      "title": "Fresh Up 10 Kunert",
+      "href": "packaging.html?brand=Kunert&pack=pkg-loretta-256521",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Fresh Up 10 Kunert, бренд Kunert. DEN из названия карточки: 10. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 10,
+      "keywords": [
+        "Kunert",
+        "Fresh Up 10 Kunert"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-288296",
+      "kind": "package",
+      "brand": "Kunert",
+      "brandKey": "kunert",
+      "title": "Leg Control 40 Kunert",
+      "href": "packaging.html?brand=Kunert&pack=pkg-loretta-288296",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Leg Control 40 Kunert, бренд Kunert. DEN из названия карточки: 40. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 40,
+      "keywords": [
+        "Kunert",
+        "Leg Control 40 Kunert"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-288295",
+      "kind": "package",
+      "brand": "Kunert",
+      "brandKey": "kunert",
+      "title": "Leg Control 70 Kunert",
+      "href": "packaging.html?brand=Kunert&pack=pkg-loretta-288295",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Leg Control 70 Kunert, бренд Kunert. DEN из названия карточки: 70. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 70,
+      "keywords": [
+        "Kunert",
+        "Leg Control 70 Kunert"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-21243",
+      "kind": "package",
+      "brand": "Kunert",
+      "brandKey": "kunert",
+      "title": "Moonlight 15 Kunert",
+      "href": "packaging.html?brand=Kunert&pack=pkg-loretta-21243",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Moonlight 15 Kunert, бренд Kunert. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Kunert",
+        "Moonlight 15 Kunert"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-256526",
+      "kind": "package",
+      "brand": "Kunert",
+      "brandKey": "kunert",
+      "title": "Satin Look 20 Kunert",
+      "href": "packaging.html?brand=Kunert&pack=pkg-loretta-256526",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Satin Look 20 Kunert, бренд Kunert. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Kunert",
+        "Satin Look 20 Kunert"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-282344",
+      "kind": "package",
+      "brand": "Pierre Mantoux",
+      "brandKey": "pierre-mantoux",
+      "title": "Douceur 8 Pierre Mantoux",
+      "href": "packaging.html?brand=Pierre+Mantoux&pack=pkg-loretta-282344",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Douceur 8 Pierre Mantoux, бренд Pierre Mantoux. DEN из названия карточки: 8. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 8,
+      "keywords": [
+        "Pierre Mantoux",
+        "Douceur 8 Pierre Mantoux"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-282345",
+      "kind": "package",
+      "brand": "Pierre Mantoux",
+      "brandKey": "pierre-mantoux",
+      "title": "Legere 15 Pierre Mantoux",
+      "href": "packaging.html?brand=Pierre+Mantoux&pack=pkg-loretta-282345",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Legere 15 Pierre Mantoux, бренд Pierre Mantoux. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Pierre Mantoux",
+        "Legere 15 Pierre Mantoux"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-290134",
+      "kind": "package",
+      "brand": "Pierre Mantoux",
+      "brandKey": "pierre-mantoux",
+      "title": "Libera 30 collant Pierre Mantoux",
+      "href": "packaging.html?brand=Pierre+Mantoux&pack=pkg-loretta-290134",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Libera 30 collant Pierre Mantoux, бренд Pierre Mantoux. DEN из названия карточки: 30. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 30,
+      "keywords": [
+        "Pierre Mantoux",
+        "Libera 30 collant Pierre Mantoux"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-282358",
+      "kind": "package",
+      "brand": "Pierre Mantoux",
+      "brandKey": "pierre-mantoux",
+      "title": "Micronette Pierre Mantoux",
+      "href": "packaging.html?brand=Pierre+Mantoux&pack=pkg-loretta-282358",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Micronette Pierre Mantoux, бренд Pierre Mantoux. DEN из названия карточки: не извлечён. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": null,
+      "keywords": [
+        "Pierre Mantoux",
+        "Micronette Pierre Mantoux"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-282346",
+      "kind": "package",
+      "brand": "Pierre Mantoux",
+      "brandKey": "pierre-mantoux",
+      "title": "Nude 15 Pierre Mantoux",
+      "href": "packaging.html?brand=Pierre+Mantoux&pack=pkg-loretta-282346",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Nude 15 Pierre Mantoux, бренд Pierre Mantoux. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Pierre Mantoux",
+        "Nude 15 Pierre Mantoux"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-282348",
+      "kind": "package",
+      "brand": "Pierre Mantoux",
+      "brandKey": "pierre-mantoux",
+      "title": "Passion 40 Pierre Mantoux",
+      "href": "packaging.html?brand=Pierre+Mantoux&pack=pkg-loretta-282348",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Passion 40 Pierre Mantoux, бренд Pierre Mantoux. DEN из названия карточки: 40. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 40,
+      "keywords": [
+        "Pierre Mantoux",
+        "Passion 40 Pierre Mantoux"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-282347",
+      "kind": "package",
+      "brand": "Pierre Mantoux",
+      "brandKey": "pierre-mantoux",
+      "title": "Precieuse 20 Pierre Mantoux",
+      "href": "packaging.html?brand=Pierre+Mantoux&pack=pkg-loretta-282347",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Precieuse 20 Pierre Mantoux, бренд Pierre Mantoux. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Pierre Mantoux",
+        "Precieuse 20 Pierre Mantoux"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-282991",
+      "kind": "package",
+      "brand": "Pierre Mantoux",
+      "brandKey": "pierre-mantoux",
+      "title": "Premium Fit 20 Pierre Mantoux",
+      "href": "packaging.html?brand=Pierre+Mantoux&pack=pkg-loretta-282991",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Premium Fit 20 Pierre Mantoux, бренд Pierre Mantoux. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Pierre Mantoux",
+        "Premium Fit 20 Pierre Mantoux"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-282992",
+      "kind": "package",
+      "brand": "Pierre Mantoux",
+      "brandKey": "pierre-mantoux",
+      "title": "Premium Fit 40 Pierre Mantoux",
+      "href": "packaging.html?brand=Pierre+Mantoux&pack=pkg-loretta-282992",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Premium Fit 40 Pierre Mantoux, бренд Pierre Mantoux. DEN из названия карточки: 40. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 40,
+      "keywords": [
+        "Pierre Mantoux",
+        "Premium Fit 40 Pierre Mantoux"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-282993",
+      "kind": "package",
+      "brand": "Pierre Mantoux",
+      "brandKey": "pierre-mantoux",
+      "title": "Veloutine 0 Pierre Mantoux",
+      "href": "packaging.html?brand=Pierre+Mantoux&pack=pkg-loretta-282993",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Veloutine 0 Pierre Mantoux, бренд Pierre Mantoux. DEN из названия карточки: 8. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 8,
+      "keywords": [
+        "Pierre Mantoux",
+        "Veloutine 0 Pierre Mantoux"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-282994",
+      "kind": "package",
+      "brand": "Pierre Mantoux",
+      "brandKey": "pierre-mantoux",
+      "title": "Veloutine 15 Pierre Mantoux",
+      "href": "packaging.html?brand=Pierre+Mantoux&pack=pkg-loretta-282994",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Veloutine 15 Pierre Mantoux, бренд Pierre Mantoux. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Pierre Mantoux",
+        "Veloutine 15 Pierre Mantoux"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-282353",
+      "kind": "package",
+      "brand": "Pierre Mantoux",
+      "brandKey": "pierre-mantoux",
+      "title": "Veloutine 30 Pierre Mantoux",
+      "href": "packaging.html?brand=Pierre+Mantoux&pack=pkg-loretta-282353",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Veloutine 30 Pierre Mantoux, бренд Pierre Mantoux. DEN из названия карточки: 30. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 30,
+      "keywords": [
+        "Pierre Mantoux",
+        "Veloutine 30 Pierre Mantoux"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-21230",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AKQ2 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-21230",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AKQ2 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 60. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 60,
+      "keywords": [
+        "Pretty Polly",
+        "AKQ2 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-22203",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "APA5 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-22203",
+      "text": "Архивное изображение упаковки / фирменного вкладыша APA5 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 8. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 8,
+      "keywords": [
+        "Pretty Polly",
+        "APA5 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-22201",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "APA6 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-22201",
+      "text": "Архивное изображение упаковки / фирменного вкладыша APA6 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 8. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 8,
+      "keywords": [
+        "Pretty Polly",
+        "APA6 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-22200",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "Apa7 Oiled Tights Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-22200",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Apa7 Oiled Tights Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 8. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 8,
+      "keywords": [
+        "Pretty Polly",
+        "Apa7 Oiled Tights Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-111891",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "APA9 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-111891",
+      "text": "Архивное изображение упаковки / фирменного вкладыша APA9 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 10. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 10,
+      "keywords": [
+        "Pretty Polly",
+        "APA9 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-37751",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "APP5 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-37751",
+      "text": "Архивное изображение упаковки / фирменного вкладыша APP5 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 60. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 60,
+      "keywords": [
+        "Pretty Polly",
+        "APP5 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-42940",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AQS8 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-42940",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AQS8 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 30. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 30,
+      "keywords": [
+        "Pretty Polly",
+        "AQS8 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-42937",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AQU4 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-42937",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AQU4 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Pretty Polly",
+        "AQU4 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-61440",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "ARE7 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-61440",
+      "text": "Архивное изображение упаковки / фирменного вкладыша ARE7 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 60. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 60,
+      "keywords": [
+        "Pretty Polly",
+        "ARE7 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-48895",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "ARE9 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-48895",
+      "text": "Архивное изображение упаковки / фирменного вкладыша ARE9 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Pretty Polly",
+        "ARE9 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-82310",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "ARR1 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-82310",
+      "text": "Архивное изображение упаковки / фирменного вкладыша ARR1 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Pretty Polly",
+        "ARR1 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-82316",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "ARY5 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-82316",
+      "text": "Архивное изображение упаковки / фирменного вкладыша ARY5 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 50. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 50,
+      "keywords": [
+        "Pretty Polly",
+        "ARY5 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-112579",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "ASX3 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-112579",
+      "text": "Архивное изображение упаковки / фирменного вкладыша ASX3 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Pretty Polly",
+        "ASX3 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-127052",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "ATG6 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-127052",
+      "text": "Архивное изображение упаковки / фирменного вкладыша ATG6 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 80. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 80,
+      "keywords": [
+        "Pretty Polly",
+        "ATG6 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-138661",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "ATV1 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-138661",
+      "text": "Архивное изображение упаковки / фирменного вкладыша ATV1 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Pretty Polly",
+        "ATV1 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-138662",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "ATV2 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-138662",
+      "text": "Архивное изображение упаковки / фирменного вкладыша ATV2 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 30. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 30,
+      "keywords": [
+        "Pretty Polly",
+        "ATV2 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-138665",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "ATY4 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-138665",
+      "text": "Архивное изображение упаковки / фирменного вкладыша ATY4 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Pretty Polly",
+        "ATY4 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-152864",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AUN5 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-152864",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AUN5 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Pretty Polly",
+        "AUN5 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-150078",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AUP4 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-150078",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AUP4 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 60. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 60,
+      "keywords": [
+        "Pretty Polly",
+        "AUP4 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-152070",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AUU3 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-152070",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AUU3 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: не извлечён. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": null,
+      "keywords": [
+        "Pretty Polly",
+        "AUU3 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-152072",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AUU5 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-152072",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AUU5 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Pretty Polly",
+        "AUU5 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-184825",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AUZ3 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-184825",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AUZ3 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 50. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 50,
+      "keywords": [
+        "Pretty Polly",
+        "AUZ3 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-165025",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AUZ4 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-165025",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AUZ4 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 30. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 30,
+      "keywords": [
+        "Pretty Polly",
+        "AUZ4 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-158476",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AVA3 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-158476",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AVA3 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 40. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 40,
+      "keywords": [
+        "Pretty Polly",
+        "AVA3 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-158477",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AVA4 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-158477",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AVA4 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 60. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 60,
+      "keywords": [
+        "Pretty Polly",
+        "AVA4 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-158478",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AVA5 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-158478",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AVA5 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 80. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 80,
+      "keywords": [
+        "Pretty Polly",
+        "AVA5 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-158640",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AVA6 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-158640",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AVA6 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 150. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 150,
+      "keywords": [
+        "Pretty Polly",
+        "AVA6 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-158641",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AVA7 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-158641",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AVA7 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 120. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 120,
+      "keywords": [
+        "Pretty Polly",
+        "AVA7 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-209743",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AVD8 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-209743",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AVD8 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: не извлечён. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": null,
+      "keywords": [
+        "Pretty Polly",
+        "AVD8 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-165036",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AVG3 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-165036",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AVG3 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Pretty Polly",
+        "AVG3 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-181767",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AVN5 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-181767",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AVN5 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 40. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 40,
+      "keywords": [
+        "Pretty Polly",
+        "AVN5 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-181773",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AVP6 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-181773",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AVP6 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: не извлечён. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": null,
+      "keywords": [
+        "Pretty Polly",
+        "AVP6 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-181346",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AVQ6 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-181346",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AVQ6 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 60. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 60,
+      "keywords": [
+        "Pretty Polly",
+        "AVQ6 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-238533",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AVQ7 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-238533",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AVQ7 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Pretty Polly",
+        "AVQ7 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-181350",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AVR3 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-181350",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AVR3 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 50. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 50,
+      "keywords": [
+        "Pretty Polly",
+        "AVR3 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-181352",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AVR5 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-181352",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AVR5 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Pretty Polly",
+        "AVR5 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-181359",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AVS7 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-181359",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AVS7 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 40. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 40,
+      "keywords": [
+        "Pretty Polly",
+        "AVS7 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-181361",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AVS9 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-181361",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AVS9 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Pretty Polly",
+        "AVS9 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-181362",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AVT1 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-181362",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AVT1 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Pretty Polly",
+        "AVT1 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-209744",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AVT5 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-209744",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AVT5 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Pretty Polly",
+        "AVT5 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-209746",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AVT7 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-209746",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AVT7 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Pretty Polly",
+        "AVT7 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-209747",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AVT8 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-209747",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AVT8 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Pretty Polly",
+        "AVT8 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-209749",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AVU3 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-209749",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AVU3 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Pretty Polly",
+        "AVU3 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-209750",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AVU4 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-209750",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AVU4 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Pretty Polly",
+        "AVU4 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-209752",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AVU6 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-209752",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AVU6 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Pretty Polly",
+        "AVU6 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-209762",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AVY5 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-209762",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AVY5 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Pretty Polly",
+        "AVY5 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-253205",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AVY7 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-253205",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AVY7 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 70. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 70,
+      "keywords": [
+        "Pretty Polly",
+        "AVY7 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-238538",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AWB1 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-238538",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AWB1 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 40. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 40,
+      "keywords": [
+        "Pretty Polly",
+        "AWB1 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-260535",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AWB3 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-260535",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AWB3 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 50. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 50,
+      "keywords": [
+        "Pretty Polly",
+        "AWB3 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-238539",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AWB6 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-238539",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AWB6 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Pretty Polly",
+        "AWB6 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-241852",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AWC7 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-241852",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AWC7 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 60. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 60,
+      "keywords": [
+        "Pretty Polly",
+        "AWC7 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-241855",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AWD4 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-241855",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AWD4 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 40. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 40,
+      "keywords": [
+        "Pretty Polly",
+        "AWD4 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-253213",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AWJ1 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-253213",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AWJ1 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Pretty Polly",
+        "AWJ1 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-253214",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AWJ2 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-253214",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AWJ2 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Pretty Polly",
+        "AWJ2 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-253215",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AWJ3 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-253215",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AWJ3 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Pretty Polly",
+        "AWJ3 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-253223",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AWL9 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-253223",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AWL9 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 40. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 40,
+      "keywords": [
+        "Pretty Polly",
+        "AWL9 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-266833",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AWS9 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-266833",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AWS9 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Pretty Polly",
+        "AWS9 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-266832",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AWT7 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-266832",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AWT7 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 40. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 40,
+      "keywords": [
+        "Pretty Polly",
+        "AWT7 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-260537",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AWU5 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-260537",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AWU5 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 80. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 80,
+      "keywords": [
+        "Pretty Polly",
+        "AWU5 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-266831",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AXB6 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-266831",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AXB6 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Pretty Polly",
+        "AXB6 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-266830",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AXB8 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-266830",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AXB8 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Pretty Polly",
+        "AXB8 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-266829",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AXB9 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-266829",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AXB9 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Pretty Polly",
+        "AXB9 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-266828",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AXC1 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-266828",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AXC1 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Pretty Polly",
+        "AXC1 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-266827",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AXC2 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-266827",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AXC2 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: не извлечён. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": null,
+      "keywords": [
+        "Pretty Polly",
+        "AXC2 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-291657",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AXH3 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-291657",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AXH3 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 60. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 60,
+      "keywords": [
+        "Pretty Polly",
+        "AXH3 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-292691",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AXH5 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-292691",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AXH5 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 60. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 60,
+      "keywords": [
+        "Pretty Polly",
+        "AXH5 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-291670",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AXH6 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-291670",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AXH6 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 60. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 60,
+      "keywords": [
+        "Pretty Polly",
+        "AXH6 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-271092",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AXJ5 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-271092",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AXJ5 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 40. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 40,
+      "keywords": [
+        "Pretty Polly",
+        "AXJ5 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-271093",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AXK1 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-271093",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AXK1 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 120. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 120,
+      "keywords": [
+        "Pretty Polly",
+        "AXK1 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-271094",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AXK6 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-271094",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AXK6 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 30. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 30,
+      "keywords": [
+        "Pretty Polly",
+        "AXK6 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-271095",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AXK7 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-271095",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AXK7 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 40. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 40,
+      "keywords": [
+        "Pretty Polly",
+        "AXK7 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-306352",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "AYR9 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-306352",
+      "text": "Архивное изображение упаковки / фирменного вкладыша AYR9 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 30. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 30,
+      "keywords": [
+        "Pretty Polly",
+        "AYR9 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-82304",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "ERM5 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-82304",
+      "text": "Архивное изображение упаковки / фирменного вкладыша ERM5 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 60. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 60,
+      "keywords": [
+        "Pretty Polly",
+        "ERM5 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-125866",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "ERQ7 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-125866",
+      "text": "Архивное изображение упаковки / фирменного вкладыша ERQ7 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 40. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 40,
+      "keywords": [
+        "Pretty Polly",
+        "ERQ7 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-165019",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "EUN3 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-165019",
+      "text": "Архивное изображение упаковки / фирменного вкладыша EUN3 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Pretty Polly",
+        "EUN3 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-20326",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "GK30 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-20326",
+      "text": "Архивное изображение упаковки / фирменного вкладыша GK30 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Pretty Polly",
+        "GK30 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-165046",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "GVH2 Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-165046",
+      "text": "Архивное изображение упаковки / фирменного вкладыша GVH2 Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Pretty Polly",
+        "GVH2 Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-280890",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "Large Diamond Tights Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-280890",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Large Diamond Tights Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 30. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 30,
+      "keywords": [
+        "Pretty Polly",
+        "Large Diamond Tights Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-280878",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "Premium Fashion Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-280878",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Premium Fashion Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Pretty Polly",
+        "Premium Fashion Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-280881",
+      "kind": "package",
+      "brand": "Pretty Polly",
+      "brandKey": "pretty-polly",
+      "title": "Sparkle Mock Overknee Tights Pretty Polly",
+      "href": "packaging.html?brand=Pretty+Polly&pack=pkg-loretta-280881",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Sparkle Mock Overknee Tights Pretty Polly, бренд Pretty Polly. DEN из названия карточки: 40. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 40,
+      "keywords": [
+        "Pretty Polly",
+        "Sparkle Mock Overknee Tights Pretty Polly"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-147752",
+      "kind": "package",
+      "brand": "Relaxsan",
+      "brandKey": "relaxsan",
+      "title": "art. 790 maternity 70 Relaxsan",
+      "href": "packaging.html?brand=Relaxsan&pack=pkg-loretta-147752",
+      "text": "Архивное изображение упаковки / фирменного вкладыша art. 790 maternity 70 Relaxsan, бренд Relaxsan. DEN из названия карточки: 70. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 70,
+      "keywords": [
+        "Relaxsan",
+        "art. 790 maternity 70 Relaxsan"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-147753",
+      "kind": "package",
+      "brand": "Relaxsan",
+      "brandKey": "relaxsan",
+      "title": "Collant 140 Relaxsan",
+      "href": "packaging.html?brand=Relaxsan&pack=pkg-loretta-147753",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Collant 140 Relaxsan, бренд Relaxsan. DEN из названия карточки: 140. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 140,
+      "keywords": [
+        "Relaxsan",
+        "Collant 140 Relaxsan"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-147756",
+      "kind": "package",
+      "brand": "Relaxsan",
+      "brandKey": "relaxsan",
+      "title": "Collant 140 micro Relaxsan",
+      "href": "packaging.html?brand=Relaxsan&pack=pkg-loretta-147756",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Collant 140 micro Relaxsan, бренд Relaxsan. DEN из названия карточки: 140. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 140,
+      "keywords": [
+        "Relaxsan",
+        "Collant 140 micro Relaxsan"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-147757",
+      "kind": "package",
+      "brand": "Relaxsan",
+      "brandKey": "relaxsan",
+      "title": "Collant 280 Relaxsan",
+      "href": "packaging.html?brand=Relaxsan&pack=pkg-loretta-147757",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Collant 280 Relaxsan, бренд Relaxsan. DEN из названия карточки: 280. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 280,
+      "keywords": [
+        "Relaxsan",
+        "Collant 280 Relaxsan"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-147751",
+      "kind": "package",
+      "brand": "Relaxsan",
+      "brandKey": "relaxsan",
+      "title": "Collant 70 micro Relaxsan",
+      "href": "packaging.html?brand=Relaxsan&pack=pkg-loretta-147751",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Collant 70 micro Relaxsan, бренд Relaxsan. DEN из названия карточки: 70. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 70,
+      "keywords": [
+        "Relaxsan",
+        "Collant 70 micro Relaxsan"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-48550",
+      "kind": "package",
+      "brand": "Silky",
+      "brandKey": "silky",
+      "title": "Full Foot Dance Silky",
+      "href": "packaging.html?brand=Silky&pack=pkg-loretta-48550",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Full Foot Dance Silky, бренд Silky. DEN из названия карточки: 60. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 60,
+      "keywords": [
+        "Silky",
+        "Full Foot Dance Silky"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-48551",
+      "kind": "package",
+      "brand": "Silky",
+      "brandKey": "silky",
+      "title": "Stirrup Dance Silky",
+      "href": "packaging.html?brand=Silky&pack=pkg-loretta-48551",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Stirrup Dance Silky, бренд Silky. DEN из названия карточки: 50. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 50,
+      "keywords": [
+        "Silky",
+        "Stirrup Dance Silky"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-182884",
+      "kind": "package",
+      "brand": "Vogue",
+      "brandKey": "vogue",
+      "title": "95960 melange Vogue",
+      "href": "packaging.html?brand=Vogue&pack=pkg-loretta-182884",
+      "text": "Архивное изображение упаковки / фирменного вкладыша 95960 melange Vogue, бренд Vogue. DEN из названия карточки: 100. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 100,
+      "keywords": [
+        "Vogue",
+        "95960 melange Vogue"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-237162",
+      "kind": "package",
+      "brand": "Vogue",
+      "brandKey": "vogue",
+      "title": "95987 Sensual Matte 15 Vogue",
+      "href": "packaging.html?brand=Vogue&pack=pkg-loretta-237162",
+      "text": "Архивное изображение упаковки / фирменного вкладыша 95987 Sensual Matte 15 Vogue, бренд Vogue. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Vogue",
+        "95987 Sensual Matte 15 Vogue"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-279030",
+      "kind": "package",
+      "brand": "Vogue",
+      "brandKey": "vogue",
+      "title": "96323 Harmony 20 Vogue",
+      "href": "packaging.html?brand=Vogue&pack=pkg-loretta-279030",
+      "text": "Архивное изображение упаковки / фирменного вкладыша 96323 Harmony 20 Vogue, бренд Vogue. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Vogue",
+        "96323 Harmony 20 Vogue"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-279031",
+      "kind": "package",
+      "brand": "Vogue",
+      "brandKey": "vogue",
+      "title": "96324 Harmony Shape 20 Vogue",
+      "href": "packaging.html?brand=Vogue&pack=pkg-loretta-279031",
+      "text": "Архивное изображение упаковки / фирменного вкладыша 96324 Harmony Shape 20 Vogue, бренд Vogue. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Vogue",
+        "96324 Harmony Shape 20 Vogue"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-88734",
+      "kind": "package",
+      "brand": "Vogue",
+      "brandKey": "vogue",
+      "title": "97002 Sideria 17 Vogue",
+      "href": "packaging.html?brand=Vogue&pack=pkg-loretta-88734",
+      "text": "Архивное изображение упаковки / фирменного вкладыша 97002 Sideria 17 Vogue, бренд Vogue. DEN из названия карточки: 17. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 17,
+      "keywords": [
+        "Vogue",
+        "97002 Sideria 17 Vogue"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-19571",
+      "kind": "package",
+      "brand": "Vogue",
+      "brandKey": "vogue",
+      "title": "art. 95048 opaque brilliante 70 Vogue",
+      "href": "packaging.html?brand=Vogue&pack=pkg-loretta-19571",
+      "text": "Архивное изображение упаковки / фирменного вкладыша art. 95048 opaque brilliante 70 Vogue, бренд Vogue. DEN из названия карточки: 70. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 70,
+      "keywords": [
+        "Vogue",
+        "art. 95048 opaque brilliante 70 Vogue"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-124563",
+      "kind": "package",
+      "brand": "Vogue",
+      "brandKey": "vogue",
+      "title": "art. 95585 cotton support Vogue",
+      "href": "packaging.html?brand=Vogue&pack=pkg-loretta-124563",
+      "text": "Архивное изображение упаковки / фирменного вкладыша art. 95585 cotton support Vogue, бренд Vogue. DEN из названия карточки: 100. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 100,
+      "keywords": [
+        "Vogue",
+        "art. 95585 cotton support Vogue"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-178536",
+      "kind": "package",
+      "brand": "Vogue",
+      "brandKey": "vogue",
+      "title": "Art. 95963 silky cotton Vogue",
+      "href": "packaging.html?brand=Vogue&pack=pkg-loretta-178536",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Art. 95963 silky cotton Vogue, бренд Vogue. DEN из названия карточки: 100. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 100,
+      "keywords": [
+        "Vogue",
+        "Art. 95963 silky cotton Vogue"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-229968",
+      "kind": "package",
+      "brand": "Vogue",
+      "brandKey": "vogue",
+      "title": "Elegant support 40 Vogue",
+      "href": "packaging.html?brand=Vogue&pack=pkg-loretta-229968",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Elegant support 40 Vogue, бренд Vogue. DEN из названия карточки: 40. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 40,
+      "keywords": [
+        "Vogue",
+        "Elegant support 40 Vogue"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-168037",
+      "kind": "package",
+      "brand": "Vogue",
+      "brandKey": "vogue",
+      "title": "Lift up support 20 Vogue",
+      "href": "packaging.html?brand=Vogue&pack=pkg-loretta-168037",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Lift up support 20 Vogue, бренд Vogue. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Vogue",
+        "Lift up support 20 Vogue"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-12021",
+      "kind": "package",
+      "brand": "Vogue",
+      "brandKey": "vogue",
+      "title": "Pleasure 15 Vogue",
+      "href": "packaging.html?brand=Vogue&pack=pkg-loretta-12021",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Pleasure 15 Vogue, бренд Vogue. DEN из названия карточки: 15. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 15,
+      "keywords": [
+        "Vogue",
+        "Pleasure 15 Vogue"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-12023",
+      "kind": "package",
+      "brand": "Vogue",
+      "brandKey": "vogue",
+      "title": "Pleasure 30 Vogue",
+      "href": "packaging.html?brand=Vogue&pack=pkg-loretta-12023",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Pleasure 30 Vogue, бренд Vogue. DEN из названия карточки: 30. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 30,
+      "keywords": [
+        "Vogue",
+        "Pleasure 30 Vogue"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-16464",
+      "kind": "package",
+      "brand": "Vogue",
+      "brandKey": "vogue",
+      "title": "Silhouette control top 20 Vogue",
+      "href": "packaging.html?brand=Vogue&pack=pkg-loretta-16464",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Silhouette control top 20 Vogue, бренд Vogue. DEN из названия карточки: 20. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 20,
+      "keywords": [
+        "Vogue",
+        "Silhouette control top 20 Vogue"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "pkg-loretta-12041",
+      "kind": "package",
+      "brand": "Vogue",
+      "brandKey": "vogue",
+      "title": "Support 40 Vogue",
+      "href": "packaging.html?brand=Vogue&pack=pkg-loretta-12041",
+      "text": "Архивное изображение упаковки / фирменного вкладыша Support 40 Vogue, бренд Vogue. DEN из названия карточки: 40. Источник изображения: Лоретта · карточка модели. Дата проверки источника: 2026-12-27. Можно открыть изображение и источник на сайте. Состав, размерная таблица, цена и текущее наличие в этих данных не подтверждены.",
+      "den": 40,
+      "keywords": [
+        "Vogue",
+        "Support 40 Vogue"
+      ],
+      "intents": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "news-d8f00a8ce3fc456f",
+      "kind": "news",
+      "title": "Новая нить PASMO EX для прочных тонких колготок",
+      "href": "news.html#story-d8f00a8ce3fc456f",
+      "text": "Дата публикации источника: 2026-12-27. Источник: Bracatus. Подготовленный редакционный разбор по указанному источнику.\nПодразделение TA Frontier представило полиэфирную нить PASMO EX, обеспечивающую высокую прочность и износостойкость даже в тонких сечениях. Это позволяет создавать легкие полотна без утяжеления или грубых усилений, сохраняя эстетическую тонкость изделия.\nТрадиционно тонкие нити быстро протираются и цепляются за одежду, поэтому фабрики утяжеляют полотно, нарушая силуэт. PASMO EX сохраняет износостойкость в тонких сечениях, позволяя вязать гладкие полотна без утолщения в зонах контакта с обувью. Повышенная прочность снижает риск дефектов при зацепах и растяжении, а меньшая толщина упрощает комбинацию с мягкими волокнами, сохраняя комфорт без жесткости.\nНить эффективна в тонких городских колготках, повышая срок службы без перехода на тяжелую вязку. Она идеальна для повседневных носков: усиление мыска и пятки происходит при сохранении тонкой стенки для узкой обуви. Также подходит для компрессионного трикотажа, обеспечивая стабильную геометрию. Долговечность теперь доступна в сегменте тонкого трикотажа.",
+      "publishedAt": "2026-12-27T07:09:58Z",
+      "keywords": [
+        "Bracatus"
+      ],
+      "intents": [
+        "news"
+      ]
+    },
+    {
       "id": "news-3810dafdcc0953da",
       "kind": "news",
       "title": "Черная прозрачная футболка с длинным рукавом NYLO: 10D Sheer Long Sleeve T-shirt",
@@ -21973,20 +24452,6 @@
       "intents": [
         "news"
       ]
-    },
-    {
-      "id": "news-e71b4b6271bd0ad2",
-      "kind": "news",
-      "title": "Как надевать колготки без рывков: памятка по советам Gabriella",
-      "href": "news.html#story-e71b4b6271bd0ad2",
-      "text": "Дата публикации источника: 2026-07-25. Источник: Gabriella. Подготовленный редакционный разбор по указанному источнику.\nВ руководстве Gabriella надевание колготок разделено на небольшие последовательные действия. Основное внимание уделено подготовке рук, постепенному распределению ткани и выбору размера.\nБренд советует проверить, нет ли острых краёв на ногтях, и снять украшения, которые могут зацепить трикотаж. Затем одну штанину собирают в руках до мыска, надевают на пальцы и аккуратно размещают пятку.\nТкань постепенно распределяют вверх, без сильного натяжения в одном месте. После второй ноги корректируют положение верхней части. Если нужна поправка, автор предлагает перераспределять материал снизу вверх, а не тянуть только за пояс.\nСреди частых ошибок названы спешка, зацепки украшениями и чрезмерное растяжение. Шероховатые участки кожи также могут цеплять тонкие нити, поэтому осторожность нужна не только при первом движении, но и при дальнейших поправках.\nРазмер Gabriella предлагает выбирать по таблице конкретного изделия с учётом роста и обхвата бёдер. Слишком маленькая пара может давить и испытывать лишнее натяжение, а слишком большая — сползать. Памятка описывает обращение с изделием; она не обещает, что определённый DEN исключает повреждения.",
-      "publishedAt": "2026-07-25T08:07:00Z",
-      "keywords": [
-        "Gabriella"
-      ],
-      "intents": [
-        "news"
-      ]
     }
   ],
   "photos": [
@@ -22068,7 +24533,7 @@
     },
     {
       "id": "gallery-auto-086972bc05b4c428",
-      "title": "Najmodniejsze skarpetki rajstopowe i podkolanówki na wiosnę",
+      "title": "Носки и гольфы на весну",
       "src": "assets/updates/auto-086972bc05b4c428.webp",
       "thumb": "assets/responsive/auto-086972bc05b4c428-320.webp",
       "alt": "Несколько вариантов коротких носков в сочетании с цветной обувью. Сравните высоту манжеты и рисунок на подъёме стопы.",
@@ -22087,7 +24552,7 @@
     },
     {
       "id": "gallery-auto-088e14598963e8f4",
-      "title": "Podkolanówki na pierwszym planie",
+      "title": "Гольфы в центре внимания",
       "src": "assets/updates/auto-088e14598963e8f4.webp",
       "thumb": "assets/responsive/auto-088e14598963e8f4-320.webp",
       "alt": "Леопардовый принт и тёмные гольфы в интерьере с деревянными панелями. Чёрная обувь продолжает линию гольфа.",
@@ -22106,7 +24571,7 @@
     },
     {
       "id": "gallery-auto-191d11411e207d23",
-      "title": "Dressing Loud. Gabriella wchodzi w sezon FW 2026/27 głośno",
+      "title": "Dressing Loud. Осень и зима 2026",
       "src": "assets/updates/auto-191d11411e207d23.webp",
       "thumb": "assets/responsive/auto-191d11411e207d23-320.webp",
       "alt": "Светлый верх, тёмная юбка и тонкие колготки в интерьере с креслом. Видно, как меняется прозрачность на согнутой ноге.",
@@ -22125,7 +24590,7 @@
     },
     {
       "id": "gallery-auto-2b477982eaf46a2c",
-      "title": "Kolorowe rajstopy na jesień i zimę 2026/27",
+      "title": "Цветные колготки осенью и зимой",
       "src": "assets/updates/auto-2b477982eaf46a2c.webp",
       "thumb": "assets/responsive/auto-2b477982eaf46a2c-320.webp",
       "alt": "Розовый с головы до ног. На фоне стен и ковра особенно заметен контраст с тёмной полосой колготок.",
@@ -22144,7 +24609,7 @@
     },
     {
       "id": "gallery-auto-656fd5b35ce49c63",
-      "title": "Moda na bordowe rajstopy",
+      "title": "С чем сочетать бордовый",
       "src": "assets/updates/auto-656fd5b35ce49c63.webp",
       "thumb": "assets/responsive/auto-656fd5b35ce49c63-320.webp",
       "alt": "Серый жакет и винный оттенок колготок на фоне красного автомобиля. Два близких тона подчёркивают разницу фактур.",
@@ -22163,7 +24628,7 @@
     },
     {
       "id": "gallery-auto-8f58410719a9ec7c",
-      "title": "Matowe rajstopy Gabriella – przegląd bestsellerów",
+      "title": "Матовые колготки Gabriella",
       "src": "assets/updates/auto-8f58410719a9ec7c.webp",
       "thumb": "assets/responsive/auto-8f58410719a9ec7c-320.webp",
       "alt": "Тонкая чёрная пара с тёмными лодочками на светлом фоне. Сравните плотность тона на голени и у щиколотки.",
@@ -22182,7 +24647,7 @@
     },
     {
       "id": "gallery-auto-cafab334c6b39ce1",
-      "title": "Every Detail SS2026 – Kolekcja, w której detal tworzy całą stylizację",
+      "title": "Every Detail. Весна и лето 2026",
       "src": "assets/updates/auto-cafab334c6b39ce1.webp",
       "thumb": "assets/responsive/auto-cafab334c6b39ce1-320.webp",
       "alt": "Два образа в розовой студии. Обратите внимание на светлые носки, линию обуви и открытые щиколотки.",
@@ -22201,7 +24666,7 @@
     },
     {
       "id": "gallery-auto-cd5e7f6fb43d88fe",
-      "title": "Dialogues with Sümeyya Donmez",
+      "title": "Диалог с Сюмейей Дёнмез",
       "src": "assets/updates/auto-cd5e7f6fb43d88fe.webp",
       "thumb": "assets/responsive/auto-cd5e7f6fb43d88fe-320.webp",
       "alt": "Детали прозрачного сценического костюма с кристаллами. Слева видна фигура в движении, справа можно рассмотреть отделку вблизи.",
@@ -22220,7 +24685,7 @@
     },
     {
       "id": "gallery-auto-d4e8e16255104b16",
-      "title": "Introducing a New Era – Explore the new collection and packaging",
+      "title": "Новый взгляд на коллекцию",
       "src": "assets/updates/auto-d4e8e16255104b16.webp",
       "thumb": "assets/responsive/auto-d4e8e16255104b16-320.webp",
       "alt": "Голубые ромбы на сером фоне рядом с тонкой чёрной парой. В обоих комплектах объёмный трикотаж оставляет ноги открытыми.",
@@ -22239,7 +24704,7 @@
     },
     {
       "id": "gallery-auto-e71b4b6271bd0ad2",
-      "title": "Jak prawidłowo zakładać rajstopy?",
+      "title": "Как надевать тонкие колготки",
       "src": "assets/updates/auto-e71b4b6271bd0ad2.webp",
       "thumb": "assets/responsive/auto-e71b4b6271bd0ad2-320.webp",
       "alt": "Модель в чёрных колготках на светлом фоне. У сгиба колена видна разница между натянутым полотном и участком в тени.",
@@ -22258,7 +24723,7 @@
     },
     {
       "id": "gallery-auto-ecfefa91acbb25c6",
-      "title": "Stir-Up Leggings – Style Guide",
+      "title": "Легинсы со штрипками в городе",
       "src": "assets/updates/auto-ecfefa91acbb25c6.webp",
       "thumb": "assets/responsive/auto-ecfefa91acbb25c6-320.webp",
       "alt": "Два сочетания с жакетом и большой сумкой. Штрипки удерживают край легинсов у обуви и оставляют подъём стопы открытым.",

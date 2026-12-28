@@ -1,5 +1,148 @@
 window.TONKO_VIDEOS = [
   {
+    "id": "tonko-light",
+    "title": "Как увидеть блеск ткани",
+    "originalTitle": "Как увидеть блеск ткани",
+    "description": "Винный сатин, прозрачный графит и чёрный глянец. Посмотрите, где проходит блик и как его меняет направление света.",
+    "provider": "native",
+    "streamUrl": "assets/video/tonko-light.mp4",
+    "thumbnail": "assets/video/tonko-light.jpg",
+    "thumbnailHeight": 720,
+    "thumbnailWidth": 1280,
+    "chapters": [
+      {
+        "title": "Глубокий винный",
+        "advice": "Взгляните на колено. Светлая полоса подчёркивает изгиб даже в одном цвете.",
+        "start": 0
+      },
+      {
+        "title": "Солнце на ступенях",
+        "advice": "Встаньте боком к окну. Сравните тон на свету и в тени под шортами.",
+        "start": 8
+      },
+      {
+        "title": "Лаковый блик",
+        "advice": "Повернитесь к лампе. На гладкой поверхности блик станет резче.",
+        "start": 16
+      }
+    ],
+    "language": "none",
+    "kind": "Видеогид ТОНКО · 24 с",
+    "topics": [
+      "styling",
+      "choice"
+    ],
+    "author": "ТОНКО",
+    "authorUrl": "https://big-arch.github.io/TOHKO/",
+    "url": "https://big-arch.github.io/TOHKO/videos.html?video=tonko-light",
+    "checked": "2026-12-28",
+    "publishedAt": "2026-12-28",
+    "dateSource": "tonko:editorial",
+    "shelves": [
+      "tights",
+      "shine",
+      "leggings"
+    ],
+    "duration": 24,
+    "addedBy": "curated"
+  },
+  {
+    "id": "tonko-layers",
+    "title": "Велосипедки поверх колготок и тайтсов",
+    "originalTitle": "Велосипедки поверх колготок и тайтсов",
+    "description": "Два слоя под пиджаком, на беговой дорожке и на скамье. Как совместить пояса и выбрать длину верха.",
+    "provider": "native",
+    "streamUrl": "assets/video/tonko-layers.mp4",
+    "thumbnail": "assets/video/tonko-layers.jpg",
+    "thumbnailHeight": 720,
+    "thumbnailWidth": 1280,
+    "chapters": [
+      {
+        "title": "Велосипедки и горошек",
+        "advice": "Сначала наденьте колготки. Расправьте горошек, затем добавьте плотные шорты.",
+        "start": 0
+      },
+      {
+        "title": "Для бега и разминки",
+        "advice": "Длинные тайтсы — вниз. Шорты — сверху. Поднимите колено и проверьте пояс.",
+        "start": 8
+      },
+      {
+        "title": "Длина верха",
+        "advice": "Если верх свободный, оставьте край велосипедок на виду. Проверьте сидя.",
+        "start": 16
+      }
+    ],
+    "language": "none",
+    "kind": "Видеогид ТОНКО · 24 с",
+    "topics": [
+      "styling",
+      "choice"
+    ],
+    "author": "ТОНКО",
+    "authorUrl": "https://big-arch.github.io/TOHKO/",
+    "url": "https://big-arch.github.io/TOHKO/videos.html?video=tonko-layers",
+    "checked": "2026-12-28",
+    "publishedAt": "2026-12-28",
+    "dateSource": "tonko:editorial",
+    "shelves": [
+      "leggings",
+      "cycling",
+      "tights",
+      "men"
+    ],
+    "duration": 24,
+    "addedBy": "curated"
+  },
+  {
+    "id": "tonko-men",
+    "title": "Три мужских образа. Город, дом и вечер",
+    "originalTitle": "Три мужских образа. Город, дом и вечер",
+    "description": "Бермуды с тонкими колготками, мягкий трикотаж с носками и лаковые легинсы под свободной рубашкой.",
+    "provider": "native",
+    "streamUrl": "assets/video/tonko-men.mp4",
+    "thumbnail": "assets/video/tonko-men.jpg",
+    "thumbnailHeight": 720,
+    "thumbnailWidth": 1280,
+    "chapters": [
+      {
+        "title": "Бермуды и колготки",
+        "advice": "Оставьте колено открытым. Тон обуви повторите в поясе или пиджаке.",
+        "start": 0
+      },
+      {
+        "title": "Трикотаж для дома",
+        "advice": "Проверьте пояс в кресле. Если он скручивается, примерьте другую высоту.",
+        "start": 8
+      },
+      {
+        "title": "Синий и глянец",
+        "advice": "К блестящим легинсам подберите матовую рубашку. Оставьте её навыпуск.",
+        "start": 16
+      }
+    ],
+    "language": "none",
+    "kind": "Видеогид ТОНКО · 24 с",
+    "topics": [
+      "styling",
+      "choice"
+    ],
+    "author": "ТОНКО",
+    "authorUrl": "https://big-arch.github.io/TOHKO/",
+    "url": "https://big-arch.github.io/TOHKO/videos.html?video=tonko-men",
+    "checked": "2026-12-28",
+    "publishedAt": "2026-12-28",
+    "dateSource": "tonko:editorial",
+    "shelves": [
+      "men",
+      "leggings",
+      "tights",
+      "shine"
+    ],
+    "duration": 24,
+    "addedBy": "curated"
+  },
+  {
     "id": "snag-motion",
     "provider": "native",
     "title": "Полотно в движении",
@@ -18,7 +161,10 @@ window.TONKO_VIDEOS = [
     "thumbnailWidth": 405,
     "thumbnailHeight": 720,
     "duration": 19.904,
-    "checked": "2026-11-16"
+    "checked": "2026-11-16",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "snag-details",
@@ -39,14 +185,403 @@ window.TONKO_VIDEOS = [
     "thumbnailWidth": 405,
     "thumbnailHeight": 720,
     "duration": 9.533333,
-    "checked": "2026-11-16"
+    "checked": "2026-11-16",
+    "shelves": [
+      "tights"
+    ]
+  },
+  {
+    "id": "eBtBHh9pfug",
+    "provider": "youtube",
+    "title": "Зимний гид по плотности и цвету колготок",
+    "originalTitle": "КОЛГОТКИ | ПОЛНЫЙ ЗИМНИЙ ГИД | плотность, цвета, как подобрать в образ, ошибки",
+    "description": "С чего начать зимний комплект, как подобрать оттенок под обувь и где можно ошибиться с плотностью.",
+    "topics": [
+      "choice",
+      "styling"
+    ],
+    "language": "ru",
+    "kind": "Видео канала",
+    "author": "Алла Науменко",
+    "authorUrl": "https://www.youtube.com/@style_support",
+    "url": "https://www.youtube.com/watch?v=eBtBHh9pfug",
+    "thumbnailSource": "https://i.ytimg.com/vi/eBtBHh9pfug/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "publishedAt": "2026-12-27T11:04:21Z",
+    "dateSource": "youtube:atom.published",
+    "sourceId": "style-support-youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=eBtBHh9pfug",
+    "addedBy": "feed",
+    "discoveredAt": "2026-12-27T13:30:12Z",
+    "checked": "2026-12-27",
+    "embedCheckedAt": "2026-12-27T13:30:12Z",
+    "embedStatus": "oembed",
+    "thumbnail": "assets/videos-new/eBtBHh9pfug.jpg",
+    "shelves": [
+      "tights"
+    ]
+  },
+  {
+    "id": "q7d9wIMaFoo",
+    "provider": "youtube",
+    "title": "Несколько слоёв для холодного дня",
+    "originalTitle": "Layer up in hosiery and beat the cold weather… in style ❄️",
+    "description": "Короткая идея от Лоры. Проследите, как меняются глубина цвета и контур ноги, когда одно полотно ложится поверх другого.",
+    "topics": [
+      "styling"
+    ],
+    "language": "en",
+    "kind": "Видео канала",
+    "author": "Laura | What Laura Wears",
+    "authorUrl": "https://www.youtube.com/@whatlaurawears",
+    "url": "https://www.youtube.com/watch?v=q7d9wIMaFoo",
+    "thumbnailSource": "https://i.ytimg.com/vi/q7d9wIMaFoo/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "publishedAt": "2026-12-26T19:04:51Z",
+    "dateSource": "youtube:atom.published",
+    "sourceId": "what-laura-wears-youtube",
+    "sourceUrl": "https://www.youtube.com/shorts/q7d9wIMaFoo",
+    "addedBy": "feed",
+    "discoveredAt": "2026-12-28T05:15:33Z",
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:15:33Z",
+    "embedStatus": "oembed",
+    "thumbnail": "assets/videos-new/q7d9wIMaFoo.jpg",
+    "shelves": [
+      "tights"
+    ]
+  },
+  {
+    "id": "TXzzo8XNAic",
+    "provider": "youtube",
+    "title": "Как надеть две пары зимой",
+    "originalTitle": "How to Layer Tights in Winter! ❤️ My Top Tips",
+    "description": "Подробное объяснение зимней многослойности. Для собственной примерки проверьте, не собирается ли лишняя ткань в щиколотке.",
+    "topics": [
+      "choice",
+      "styling"
+    ],
+    "language": "en",
+    "kind": "Видео канала",
+    "author": "Laura | What Laura Wears",
+    "authorUrl": "https://www.youtube.com/@whatlaurawears",
+    "url": "https://www.youtube.com/watch?v=TXzzo8XNAic",
+    "thumbnailSource": "https://i.ytimg.com/vi/TXzzo8XNAic/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "publishedAt": "2026-12-26T19:00:29Z",
+    "dateSource": "youtube:atom.published",
+    "sourceId": "what-laura-wears-youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=TXzzo8XNAic",
+    "addedBy": "feed",
+    "discoveredAt": "2026-12-28T05:15:33Z",
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:15:33Z",
+    "embedStatus": "oembed",
+    "thumbnail": "assets/videos-new/TXzzo8XNAic.jpg",
+    "shelves": [
+      "tights"
+    ]
+  },
+  {
+    "id": "_gLko1VUMq8",
+    "provider": "youtube",
+    "title": "Белые или прозрачные к праздничному образу",
+    "originalTitle": "Christmas Pantyhose Try-On | Sheer vs. White Tights",
+    "description": "В одной примерке показаны два разных эффекта. Сравните, какая пара продолжает цвет обуви, а какая выделяет силуэт.",
+    "topics": [
+      "choice",
+      "reviews",
+      "tryon"
+    ],
+    "language": "en",
+    "kind": "Видео канала",
+    "author": "Layla Fashion",
+    "authorUrl": "https://www.youtube.com/@layla_fashion",
+    "url": "https://www.youtube.com/watch?v=_gLko1VUMq8",
+    "thumbnailSource": "https://i.ytimg.com/vi/_gLko1VUMq8/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "publishedAt": "2026-12-25T13:00:05Z",
+    "dateSource": "youtube:atom.published",
+    "sourceId": "layla-fashion-youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=_gLko1VUMq8",
+    "addedBy": "feed",
+    "discoveredAt": "2026-12-25T13:58:33Z",
+    "checked": "2026-12-25",
+    "embedCheckedAt": "2026-12-25T13:58:33Z",
+    "embedStatus": "oembed",
+    "thumbnail": "assets/videos-new/_gLko1VUMq8.jpg",
+    "shelves": [
+      "tights"
+    ]
+  },
+  {
+    "id": "Rw6bn5lHauk",
+    "provider": "youtube",
+    "title": "Что учесть при выборе колготок на 2027 год",
+    "originalTitle": "НЕ ПОКУПАЙТЕ эти колготки в 2027 году! Советы дизайнера #стиль #мода",
+    "description": "Советы дизайнера Александра Богданова. Оцените, какие из рекомендаций подходят к вещам, которые у вас уже есть.",
+    "topics": [
+      "styling"
+    ],
+    "language": "ru",
+    "kind": "Видео канала",
+    "author": "ALEXANDER BOGDANOV | женская дизайнерская одежда",
+    "authorUrl": "https://www.youtube.com/@alexanderbogdanov_",
+    "url": "https://www.youtube.com/watch?v=Rw6bn5lHauk",
+    "thumbnailSource": "https://i.ytimg.com/vi/Rw6bn5lHauk/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "publishedAt": "2026-12-24T13:09:00Z",
+    "dateSource": "youtube:atom.published",
+    "sourceId": "bogdanov-youtube",
+    "sourceUrl": "https://www.youtube.com/shorts/Rw6bn5lHauk",
+    "addedBy": "feed",
+    "discoveredAt": "2026-12-28T04:40:08Z",
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T04:40:08Z",
+    "embedStatus": "oembed",
+    "thumbnail": "assets/videos-new/Rw6bn5lHauk.jpg",
+    "shelves": [
+      "tights"
+    ]
+  },
+  {
+    "id": "5txUEa8fQVk",
+    "provider": "youtube",
+    "title": "Glamory Plaisir Ouvert 20 в чёрном цвете",
+    "originalTitle": "Glamory Plaisir Ouvert 20 Tights in Black | 20 Denier Plus Size Suspender & Open Crotch Tights",
+    "description": "Обзор кроя модели с открытыми участками из размерной линии Plus Size. Обратите внимание на расположение соединительных деталей и переход от плотной части к тонкой.",
+    "topics": [
+      "choice",
+      "styling"
+    ],
+    "language": "en",
+    "kind": "Видео канала",
+    "author": "TightsTV",
+    "authorUrl": "https://www.youtube.com/@TightsTV",
+    "url": "https://www.youtube.com/watch?v=5txUEa8fQVk",
+    "thumbnailSource": "https://i.ytimg.com/vi/5txUEa8fQVk/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "publishedAt": "2026-12-24T09:47:06Z",
+    "dateSource": "youtube:atom.published",
+    "sourceId": "the-tight-spot-youtube",
+    "sourceUrl": "https://www.youtube.com/shorts/5txUEa8fQVk",
+    "addedBy": "feed",
+    "discoveredAt": "2026-12-24T12:12:36Z",
+    "checked": "2026-12-24",
+    "embedCheckedAt": "2026-12-24T12:12:36Z",
+    "embedStatus": "oembed",
+    "thumbnail": "assets/videos-new/5txUEa8fQVk.jpg",
+    "shelves": [
+      "tights"
+    ]
+  },
+  {
+    "id": "REcJ-tZGL0A",
+    "provider": "youtube",
+    "title": "Мужская примерка. Коричневые колготки на флисе",
+    "originalTitle": "Men Wearing Brown Fleece Pantyhose – A Closer Look & Try-On",
+    "description": "Утеплённая пара крупным планом. Посмотрите, как на сгибе меняется коричневый оттенок и насколько заметна подкладка.",
+    "topics": [
+      "choice",
+      "tryon",
+      "styling"
+    ],
+    "language": "en",
+    "kind": "Видео канала",
+    "author": "MenStyle World",
+    "authorUrl": "https://www.youtube.com/@menstyleworld",
+    "url": "https://www.youtube.com/watch?v=REcJ-tZGL0A",
+    "thumbnailSource": "https://i.ytimg.com/vi/REcJ-tZGL0A/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "publishedAt": "2026-12-24T08:00:34Z",
+    "dateSource": "youtube:atom.published",
+    "sourceId": "menstyle-world-youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=REcJ-tZGL0A",
+    "addedBy": "feed",
+    "discoveredAt": "2026-12-28T05:15:33Z",
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:15:33Z",
+    "embedStatus": "oembed",
+    "thumbnail": "assets/videos-new/REcJ-tZGL0A.jpg",
+    "shelves": [
+      "tights",
+      "men"
+    ]
+  },
+  {
+    "id": "hcWMZArjzrE",
+    "provider": "youtube",
+    "title": "Тонкие чёрные колготки Ballerina’s Secret",
+    "originalTitle": "Ballerina's Secret Black Sheer Pantyhose Review | Silvia",
+    "description": "В обзоре Сильвии можно сравнить прозрачность на участках с разным натяжением. Особенно хорошо разницу видно между коленом и лодыжкой.",
+    "topics": [
+      "choice",
+      "reviews",
+      "styling"
+    ],
+    "language": "original",
+    "kind": "Видео канала",
+    "author": "Glamissima Official",
+    "authorUrl": "https://www.youtube.com/@Glamissima",
+    "url": "https://www.youtube.com/watch?v=hcWMZArjzrE",
+    "thumbnailSource": "https://i.ytimg.com/vi/hcWMZArjzrE/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "publishedAt": "2026-12-23T11:50:10Z",
+    "dateSource": "youtube:atom.published",
+    "sourceId": "glamissima-youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=hcWMZArjzrE",
+    "addedBy": "feed",
+    "discoveredAt": "2026-12-23T13:58:07Z",
+    "checked": "2026-12-23",
+    "embedCheckedAt": "2026-12-23T13:58:07Z",
+    "embedStatus": "oembed",
+    "thumbnail": "assets/videos-new/hcWMZArjzrE.jpg",
+    "shelves": [
+      "tights"
+    ]
+  },
+  {
+    "id": "xcoBu2kVr2Q",
+    "provider": "youtube",
+    "title": "Первая примерка утеплённой мужской пары",
+    "originalTitle": "Men Try On Brown Fleece Pantyhose! First Look!",
+    "description": "Первые впечатления от коричневой модели. Сравните, как выглядят флис в свободном состоянии и готовое полотно на ноге.",
+    "topics": [
+      "tryon",
+      "styling"
+    ],
+    "language": "en",
+    "kind": "Видео канала",
+    "author": "MenStyle World",
+    "authorUrl": "https://www.youtube.com/@menstyleworld",
+    "url": "https://www.youtube.com/watch?v=xcoBu2kVr2Q",
+    "thumbnailSource": "https://i.ytimg.com/vi/xcoBu2kVr2Q/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "publishedAt": "2026-12-23T10:18:41Z",
+    "dateSource": "youtube:atom.published",
+    "sourceId": "menstyle-world-youtube",
+    "sourceUrl": "https://www.youtube.com/shorts/xcoBu2kVr2Q",
+    "addedBy": "feed",
+    "discoveredAt": "2026-12-28T05:15:33Z",
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:15:33Z",
+    "embedStatus": "oembed",
+    "thumbnail": "assets/videos-new/xcoBu2kVr2Q.jpg",
+    "shelves": [
+      "tights",
+      "men"
+    ]
+  },
+  {
+    "id": "ULV6zfQRbPw",
+    "provider": "youtube",
+    "title": "Красный поверх синего",
+    "originalTitle": "Red and blue tights layering",
+    "description": "Две цветные пары в одном комплекте. При наложении тонкой пряжи важны и оттенок самого полотна, и то, сколько света пропускает верхний слой.",
+    "topics": [
+      "choice"
+    ],
+    "language": "ru",
+    "kind": "Видео канала",
+    "author": "Nylon Tahlia",
+    "authorUrl": "https://www.youtube.com/@funkyredfoxx",
+    "url": "https://www.youtube.com/watch?v=ULV6zfQRbPw",
+    "thumbnailSource": "https://i.ytimg.com/vi/ULV6zfQRbPw/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "publishedAt": "2026-12-22T20:46:52Z",
+    "dateSource": "youtube:atom.published",
+    "sourceId": "funkyredfox-youtube",
+    "sourceUrl": "https://www.youtube.com/shorts/ULV6zfQRbPw",
+    "addedBy": "feed",
+    "discoveredAt": "2026-12-24T01:53:48Z",
+    "checked": "2026-12-24",
+    "embedCheckedAt": "2026-12-24T01:53:48Z",
+    "embedStatus": "oembed",
+    "thumbnail": "assets/videos-new/ULV6zfQRbPw.jpg",
+    "shelves": [
+      "tights"
+    ]
+  },
+  {
+    "id": "X9wZ5KJN38s",
+    "provider": "youtube",
+    "title": "Как смешать два цвета колготок",
+    "originalTitle": "Layering Red & Blue Tights | Holiday Color Experiment",
+    "description": "Эксперимент с синей и красной парами. Попробуйте поменять слои местами и сравнить цвет у окна.",
+    "topics": [
+      "choice",
+      "styling"
+    ],
+    "language": "ru",
+    "kind": "Видео канала",
+    "author": "Nylon Tahlia",
+    "authorUrl": "https://www.youtube.com/@funkyredfoxx",
+    "url": "https://www.youtube.com/watch?v=X9wZ5KJN38s",
+    "thumbnailSource": "https://i.ytimg.com/vi/X9wZ5KJN38s/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "publishedAt": "2026-12-22T15:32:43Z",
+    "dateSource": "youtube:atom.published",
+    "sourceId": "funkyredfox-youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=X9wZ5KJN38s",
+    "addedBy": "feed",
+    "discoveredAt": "2026-12-24T01:53:48Z",
+    "checked": "2026-12-24",
+    "embedCheckedAt": "2026-12-24T01:53:48Z",
+    "embedStatus": "oembed",
+    "thumbnail": "assets/videos-new/X9wZ5KJN38s.jpg",
+    "shelves": [
+      "tights"
+    ]
+  },
+  {
+    "id": "_Lmcjks_7iM",
+    "provider": "youtube",
+    "title": "Цветочный рисунок FALKE Scarlet, 20 DEN",
+    "originalTitle": "Falke Scarlet Floral Mock Suspender Tights | 20 Denier Patterned Tights",
+    "description": "Узор имитирует крепления чулок. Посмотрите, сколько рисунка останется на виду с юбкой разной длины.",
+    "topics": [
+      "choice",
+      "styling"
+    ],
+    "language": "en",
+    "kind": "Видео канала",
+    "author": "TightsTV",
+    "authorUrl": "https://www.youtube.com/@TightsTV",
+    "url": "https://www.youtube.com/watch?v=_Lmcjks_7iM",
+    "thumbnailSource": "https://i.ytimg.com/vi/_Lmcjks_7iM/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "publishedAt": "2026-12-21T16:19:24Z",
+    "dateSource": "youtube:atom.published",
+    "sourceId": "the-tight-spot-youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=_Lmcjks_7iM",
+    "addedBy": "feed",
+    "discoveredAt": "2026-12-21T20:07:14Z",
+    "checked": "2026-12-21",
+    "embedCheckedAt": "2026-12-21T20:07:14Z",
+    "embedStatus": "oembed",
+    "thumbnail": "assets/videos-new/_Lmcjks_7iM.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "2hZMvW19lHk",
     "provider": "youtube",
-    "title": "Chocolate Brown Shiny Tights Try On | Cecilia de Rafael Eterno Super Lucido 20",
+    "title": "Шоколадный глянец Cecilia de Rafael",
     "originalTitle": "Chocolate Brown Shiny Tights Try On | Cecilia de Rafael Eterno Super Lucido 20",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Dasha Daiz. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "В примерке Eterno Super Lucido 20 важен поворот ноги. Светлая полоса смещается по ткани и меняет глубину коричневого цвета.",
     "topics": [
       "tryon"
     ],
@@ -67,14 +602,18 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-20",
     "embedCheckedAt": "2026-12-20T20:37:48Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/2hZMvW19lHk.jpg"
+    "thumbnail": "assets/videos-new/2hZMvW19lHk.jpg",
+    "shelves": [
+      "tights",
+      "shine"
+    ]
   },
   {
     "id": "b2ONB5CHWt0",
     "provider": "youtube",
-    "title": "FASHION HACK: Liquid Gold Nylon Layering - you need to try this!",
+    "title": "Золотой отлив в два слоя",
     "originalTitle": "FASHION HACK: Liquid Gold Nylon Layering - you need to try this!",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Poppy Attic. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "Автор сочетает нейлоновые пары ради металлического отблеска. Обратите внимание, какой слой даёт цвет, а какой ловит свет.",
     "topics": [
       "choice",
       "styling"
@@ -96,18 +635,54 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-19",
     "embedCheckedAt": "2026-12-19T19:05:13Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/b2ONB5CHWt0.jpg"
+    "thumbnail": "assets/videos-new/b2ONB5CHWt0.jpg",
+    "shelves": [
+      "tights"
+    ]
+  },
+  {
+    "id": "F81eX3BTAA8",
+    "provider": "youtube",
+    "title": "Как выглядят мужские колготки с флисом",
+    "originalTitle": "Men Try On Fleece Pantyhose! How Do They Look?",
+    "description": "Примерка объёмной зимней модели. Сравните линию икры и щиколотки с тем, как сидит обычная тонкая пара.",
+    "topics": [
+      "tryon",
+      "styling"
+    ],
+    "language": "en",
+    "kind": "Видео канала",
+    "author": "MenStyle World",
+    "authorUrl": "https://www.youtube.com/@menstyleworld",
+    "url": "https://www.youtube.com/watch?v=F81eX3BTAA8",
+    "thumbnailSource": "https://i.ytimg.com/vi/F81eX3BTAA8/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "publishedAt": "2026-12-18T12:25:34Z",
+    "dateSource": "youtube:atom.published",
+    "sourceId": "menstyle-world-youtube",
+    "sourceUrl": "https://www.youtube.com/shorts/F81eX3BTAA8",
+    "addedBy": "feed",
+    "discoveredAt": "2026-12-28T05:15:33Z",
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:15:33Z",
+    "embedStatus": "oembed",
+    "thumbnail": "assets/videos-new/F81eX3BTAA8.jpg",
+    "shelves": [
+      "tights",
+      "men"
+    ]
   },
   {
     "id": "hr7pW-C04_I",
     "provider": "youtube",
-    "title": "КОЛГОТКИ НА ЗИМУ ❤️‍🔥 #мода #fashion #стилист #стиль",
+    "title": "Колготки для зимнего гардероба",
     "originalTitle": "КОЛГОТКИ НА ЗИМУ ❤️‍🔥 #мода #fashion #стилист #стиль",
-    "description": "Видео Алла Науменко: КОЛГОТКИ НА ЗИМУ ❤️‍🔥 #мода #fashion #стилист #стиль.",
+    "description": "Короткая зимняя подборка. Чтобы повторить образ, начните с цвета обуви, затем подберите плотность под выбранную длину юбки.",
     "topics": [
       "styling"
     ],
-    "language": "original",
+    "language": "ru",
     "kind": "Видео канала",
     "author": "Алла Науменко",
     "authorUrl": "https://www.youtube.com/@style_support",
@@ -124,14 +699,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-17",
     "embedCheckedAt": "2026-12-17T10:50:55Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/hr7pW-C04_I.jpg"
+    "thumbnail": "assets/videos-new/hr7pW-C04_I.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "cdMu2j3Zm-0",
     "provider": "youtube",
-    "title": "Pink Grapes Alisha Oil Shine Tights Review | Gina",
+    "title": "Pink Grapes Alisha с эффектом влажного блеска",
     "originalTitle": "Pink Grapes Alisha Oil Shine Tights Review | Gina",
-    "description": "Gina ci propone una recensione del collant Alisha Oil Shine di Pink Grapes, marca inglese, un modello lucido color tan con riga posteriore, che mette alla prova indossandolo in due outfit completi. Leggi l'articolo completo, guarda la galleria fotografica esclusiva e accedi alla versione integrale…",
+    "description": "Джина знакомится с серией Oil Shine. Следите за тем, насколько широким становится блик при повороте к свету.",
     "topics": [
       "reviews",
       "styling"
@@ -153,14 +731,18 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-15",
     "embedCheckedAt": "2026-12-15T23:33:08Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/cdMu2j3Zm-0.jpg"
+    "thumbnail": "assets/videos-new/cdMu2j3Zm-0.jpg",
+    "shelves": [
+      "tights",
+      "shine"
+    ]
   },
   {
     "id": "gP70dRRVf5g",
     "provider": "youtube",
-    "title": "FASHION HACK: Retro Nylon Layering!",
+    "title": "Двойной слой в стиле ретро",
     "originalTitle": "FASHION HACK: Retro Nylon Layering!",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Poppy Attic. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "Как построить винтажный образ с помощью двух тонких пар. Сравните получившийся оттенок с цветом обуви и подола.",
     "topics": [
       "choice",
       "styling"
@@ -182,14 +764,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-16",
     "embedCheckedAt": "2026-12-16T02:26:44Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/gP70dRRVf5g.jpg"
+    "thumbnail": "assets/videos-new/gP70dRRVf5g.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "ESx51Ug1DPU",
     "provider": "youtube",
-    "title": "No Lines Under Party Dresses! ✨ Cecilia De Rafael Seamless Tights #shorts #christmasoutfits",
+    "title": "Бесшовные Cecilia de Rafael под платьем",
     "originalTitle": "No Lines Under Party Dresses! ✨ Cecilia De Rafael Seamless Tights #shorts #christmasoutfits",
-    "description": "Getting ready for Christmas parties and NYE celebrations? ✨ Discover the secret to a flawless, airbrushed leg look with the Cecilia De Rafael Sevilla Libero Seamless Tights (15 Denier) in Moreno! Featuring a completely seamless, sheer-to-waist design and a luxurious high-shine finish—the ultimate…",
+    "description": "Короткая демонстрация посадки под нарядной тканью. Посмотрите, заметны ли край пояса и переход к основной части колготок.",
     "topics": [
       "making",
       "choice",
@@ -212,18 +797,21 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-15",
     "embedCheckedAt": "2026-12-15T23:33:08Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/ESx51Ug1DPU.jpg"
+    "thumbnail": "assets/videos-new/ESx51Ug1DPU.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "sbQYjVXUE9M",
     "provider": "youtube",
-    "title": "ПОДБОРКА КОЛГОТОК ПОД ВЕЧЕРНИЕ ОБРАЗЫ ❤️‍🔥 #мода #fashion #стилист #стиль",
+    "title": "Пары для вечернего выхода",
     "originalTitle": "ПОДБОРКА КОЛГОТОК ПОД ВЕЧЕРНИЕ ОБРАЗЫ ❤️‍🔥 #мода #fashion #стилист #стиль",
-    "description": "Видео Алла Науменко: ПОДБОРКА КОЛГОТОК ПОД ВЕЧЕРНИЕ ОБРАЗЫ ❤️‍🔥 #мода #fashion #стилист #стиль.",
+    "description": "Подборка сочетаний с нарядной одеждой. Отметьте, в каком варианте фактура колготок поддерживает ткань платья, а в каком становится главным акцентом.",
     "topics": [
       "styling"
     ],
-    "language": "original",
+    "language": "ru",
     "kind": "Видео канала",
     "author": "Алла Науменко",
     "authorUrl": "https://www.youtube.com/@style_support",
@@ -240,14 +828,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-13",
     "embedCheckedAt": "2026-12-13T21:51:56Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/sbQYjVXUE9M.jpg"
+    "thumbnail": "assets/videos-new/sbQYjVXUE9M.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "SNVX_HtENt4",
     "provider": "youtube",
-    "title": "The Stockings Gift She’ll Actually Love | Vogel Vere Try-On",
+    "title": "Чулки Vogel Vere в примерке",
     "originalTitle": "The Stockings Gift She’ll Actually Love | Vogel Vere Try-On",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Dasha Daiz. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "Автор рассматривает чулки как подарок. Помимо рисунка, присмотритесь к ширине верхней полосы и её расположению.",
     "topics": [
       "reviews",
       "tryon",
@@ -270,14 +861,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-13",
     "embedCheckedAt": "2026-12-13T21:51:56Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/SNVX_HtENt4.jpg"
+    "thumbnail": "assets/videos-new/SNVX_HtENt4.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "HQwDefC0ah8",
     "provider": "youtube",
-    "title": "100 Denier Warmth That Looks Like 30 Denier! 🖤 Oroblu Thermo Velvet Heart Sheer Effect Tights",
+    "title": "Эффект прозрачности Oroblù Thermo Velvet Heart",
     "originalTitle": "100 Denier Warmth That Looks Like 30 Denier! 🖤 Oroblu Thermo Velvet Heart Sheer Effect Tights",
-    "description": "Get the cozy warmth of 100 denier thermal hosiery with the delicate look of 30 denier sheer tights! ✨ The Oroblu Thermo Nude Velvet Heart Sheer Effect Tights combine a skin-tone insulating inner layer with a chic black sheer illusion and subtle velvet heart details—the ultimate winter wardrobe…",
+    "description": "Как выглядит плотная зимняя модель с имитацией тонкого полотна. Числа 100 и 30 DEN в названии ролика автор использует для сравнения внешнего вида.",
     "topics": [
       "choice",
       "styling"
@@ -299,14 +893,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-13",
     "embedCheckedAt": "2026-12-13T21:51:56Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/HQwDefC0ah8.jpg"
+    "thumbnail": "assets/videos-new/HQwDefC0ah8.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "E4VopuZW85M",
     "provider": "youtube",
-    "title": "The Secret to Glowing Legs? 5 Reasons to Try High-Shine Glossy Nylon Layering!",
+    "title": "Пять причин попробовать глянцевые слои",
     "originalTitle": "The Secret to Glowing Legs? 5 Reasons to Try High-Shine Glossy Nylon Layering!",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Poppy Attic. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "Как на одной ноге сочетаются два блестящих полотна. Сравните интенсивность блика на голени и колене.",
     "topics": [
       "choice",
       "styling"
@@ -328,18 +925,22 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-13",
     "embedCheckedAt": "2026-12-13T21:51:56Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/E4VopuZW85M.jpg"
+    "thumbnail": "assets/videos-new/E4VopuZW85M.jpg",
+    "shelves": [
+      "tights",
+      "shine"
+    ]
   },
   {
     "id": "SIt3ERJuHKE",
     "provider": "youtube",
-    "title": "КОЛГОТКИ ПОД НАРЯДНЫЕ ОБРАЗЫ 😱 #мода #стиль #стилист #fashion #тренды",
+    "title": "Как завершить нарядный образ",
     "originalTitle": "КОЛГОТКИ ПОД НАРЯДНЫЕ ОБРАЗЫ 😱 #мода #стиль #стилист #fashion #тренды",
-    "description": "Видео Алла Науменко: КОЛГОТКИ ПОД НАРЯДНЫЕ ОБРАЗЫ 😱 #мода #стиль #стилист #fashion #тренды.",
+    "description": "Короткий пример работы с колготками в праздничном комплекте. Воспроизведите сочетание сначала при дневном свете, затем при вечернем.",
     "topics": [
       "styling"
     ],
-    "language": "original",
+    "language": "ru",
     "kind": "Видео канала",
     "author": "Алла Науменко",
     "authorUrl": "https://www.youtube.com/@style_support",
@@ -356,14 +957,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-12",
     "embedCheckedAt": "2026-12-12T15:31:04Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/SIt3ERJuHKE.jpg"
+    "thumbnail": "assets/videos-new/SIt3ERJuHKE.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "dUMu_JGw1yM",
     "provider": "youtube",
-    "title": "I Wear Pantyhose With My Pajamas… Here's Why!",
+    "title": "Колготки под пижамой. Личный опыт",
     "originalTitle": "I Wear Pantyhose With My Pajamas… Here's Why!",
-    "description": "Hi guys! Welcome back to Layla Fashion! Today we're doing something a little different, and I'm so excited because we're getting into the Christmas spirit! Instead of my usual pantyhose try-on or fashion review, I'm decorating my door for Christmas while wearing my adorable holiday pajamas and…",
+    "description": "Автор объясняет непривычный выбор домашнего комплекта. Это частная история об ощущениях от ткани и собственных привычках.",
     "topics": [
       "reviews",
       "tryon",
@@ -386,14 +990,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-13",
     "embedCheckedAt": "2026-12-13T02:29:43Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/dUMu_JGw1yM.jpg"
+    "thumbnail": "assets/videos-new/dUMu_JGw1yM.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "IjXf1L3e7NQ",
     "provider": "youtube",
-    "title": "100 Denier Winter Warmth That Looks Like Sheer Tights! ❄️ Couture Sheer Effect Thermal Opaque Tights",
+    "title": "Зимние Couture с эффектом тонких колготок",
     "originalTitle": "100 Denier Winter Warmth That Looks Like Sheer Tights! ❄️ Couture Sheer Effect Thermal Opaque Tights",
-    "description": "Beat the winter chill without sacrificing style! ❄️🧣 The Couture Sheer Effect Thermal Opaque Tights (100 Denier) are engineered for freezing winter days—combining a plush, heat-trapping nude thermal interior with a sleek sheer-black outer illusion so you can keep wearing your favourite dresses…",
+    "description": "Модель Sheer Effect Thermal Opaque. Понаблюдайте за зоной колена и сравните тон подкладки с открытой кожей.",
     "topics": [
       "choice",
       "styling"
@@ -415,14 +1022,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-11",
     "embedCheckedAt": "2026-12-11T20:33:27Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/IjXf1L3e7NQ.jpg"
+    "thumbnail": "assets/videos-new/IjXf1L3e7NQ.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "LzDo-6_GrHM",
     "provider": "youtube",
-    "title": "Christmas Party Ready! ✨ Pearl & Poseidon Ultra Shine Seamless Pantyhose #shorts #hosiery",
+    "title": "Бесшовная пара Pearl & Poseidon Ultra Shine",
     "originalTitle": "Christmas Party Ready! ✨ Pearl & Poseidon Ultra Shine Seamless Pantyhose #shorts #hosiery",
-    "description": "Step into Christmas party season with a flawless, high-gloss finish! 🎄✨ The Pearl & Poseidon Cassandra Ultra Shine Seamless Pantyhose in Brown bring a smooth, leg-sculpting sheen and seamless fit, the ultimate finishing touch for festive dresses, Christmas dinners, and NYE nights out. 🥂 🛍️ Shop…",
+    "description": "Короткое знакомство с глянцевой моделью. Посмотрите, как рисунок света на ткани сочетается с праздничным верхом.",
     "topics": [
       "choice"
     ],
@@ -443,14 +1053,18 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-10",
     "embedCheckedAt": "2026-12-10T22:58:22Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/LzDo-6_GrHM.jpg"
+    "thumbnail": "assets/videos-new/LzDo-6_GrHM.jpg",
+    "shelves": [
+      "tights",
+      "shine"
+    ]
   },
   {
     "id": "6v2ERoUF5jY",
     "provider": "youtube",
-    "title": "FASHION HACK: You NEED to layer your hosiery (make your collection work harder for you!)",
+    "title": "Что получится из двух знакомых пар",
     "originalTitle": "FASHION HACK: You NEED to layer your hosiery (make your collection work harder for you!)",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Poppy Attic. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "Вариант для тех, кто хочет поменять цвет или прозрачность знакомого комплекта. Проверьте, как ведут себя два пояса вместе.",
     "topics": [
       "choice",
       "styling"
@@ -472,14 +1086,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-10",
     "embedCheckedAt": "2026-12-10T10:37:52Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/6v2ERoUF5jY.jpg"
+    "thumbnail": "assets/videos-new/6v2ERoUF5jY.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "Nh1FWF-kUGk",
     "provider": "youtube",
-    "title": "Winter White Party Trend! ❄️✨ Oroblu Pure Lace Floral Tights in White (20 Denier)",
+    "title": "Белые цветы Oroblù Pure Lace, 20 DEN",
     "originalTitle": "Winter White Party Trend! ❄️✨ Oroblu Pure Lace Floral Tights in White (20 Denier)",
-    "description": "Embrace the Winter White trend this December with the Oroblu Pure Lace Floral Tights (20 Denier) in White! ❄️✨ Featuring an intricate all-over botanical lace pattern on a crisp, luminous white base—the ultimate romantic statement piece for Christmas parties, winter weddings, and NYE celebrations.…",
+    "description": "Мелкий ажур на светлом фоне в зимнем образе. Проследите, на каком расстоянии ещё различимы отдельные лепестки.",
     "topics": [
       "making",
       "choice",
@@ -502,14 +1119,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-09",
     "embedCheckedAt": "2026-12-09T21:14:42Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/Nh1FWF-kUGk.jpg"
+    "thumbnail": "assets/videos-new/Nh1FWF-kUGk.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "A325q0SCt0Y",
     "provider": "youtube",
-    "title": "Vintage Fashion Hacks: How I Style Nylon Hosiery for a Retro Look",
+    "title": "Как собрать ретрообраз с нейлоном",
     "originalTitle": "Vintage Fashion Hacks: How I Style Nylon Hosiery for a Retro Look",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Poppy Attic. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "Автор показывает работу с винтажной стилистикой. Сравните длину подола и форму туфель с сегодняшними повседневными вариантами.",
     "topics": [
       "choice",
       "styling"
@@ -531,18 +1151,21 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-09",
     "embedCheckedAt": "2026-12-09T21:14:42Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/A325q0SCt0Y.jpg"
+    "thumbnail": "assets/videos-new/A325q0SCt0Y.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "DRVNihaIj7M",
     "provider": "youtube",
-    "title": "НЕ НОСИ КОЛГОТКИ ПОД ДЖИНСЫ ❌ #стиль #мода #стилист",
+    "title": "Колготки под джинсами. Позиция стилиста",
     "originalTitle": "НЕ НОСИ КОЛГОТКИ ПОД ДЖИНСЫ ❌ #стиль #мода #стилист",
-    "description": "Видео Алла Науменко: НЕ НОСИ КОЛГОТКИ ПОД ДЖИНСЫ ❌ #стиль #мода #стилист.",
+    "description": "Автор высказывается о зимнем сочетании. При собственной примерке ориентируйтесь на свободу шага и посадку обоих поясов.",
     "topics": [
       "styling"
     ],
-    "language": "original",
+    "language": "ru",
     "kind": "Видео канала",
     "author": "Алла Науменко",
     "authorUrl": "https://www.youtube.com/@style_support",
@@ -559,14 +1182,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-09",
     "embedCheckedAt": "2026-12-09T21:14:42Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/DRVNihaIj7M.jpg"
+    "thumbnail": "assets/videos-new/DRVNihaIj7M.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "7kIjzqfELQQ",
     "provider": "youtube",
-    "title": "Falke Glitzy Bow Sparkly Tights 🎀✨ | 50 Denier Festive Party Tights",
+    "title": "FALKE Glitzy Bow с блестящими бантами",
     "originalTitle": "Falke Glitzy Bow Sparkly Tights 🎀✨ | 50 Denier Festive Party Tights",
-    "description": "Add a little sparkle and a whole lot of charm with the **Falke Glitzy Bow Sparkly Tights!** 🎀✨ Featuring a gorgeous all-over shimmering Lurex bow pattern, these elegant 50 denier tights create the appearance of 25 denier hosiery for a beautiful sheer-look finish. Crafted with Falke's renowned…",
+    "description": "Как выглядят декоративные банты на полотне 50 DEN. Проверьте, не закроет ли выбранная высота обуви часть рисунка.",
     "topics": [
       "choice",
       "styling"
@@ -588,14 +1214,18 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-08",
     "embedCheckedAt": "2026-12-08T18:41:03Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/7kIjzqfELQQ.jpg"
+    "thumbnail": "assets/videos-new/7kIjzqfELQQ.jpg",
+    "shelves": [
+      "tights",
+      "shine"
+    ]
   },
   {
     "id": "WLef3Qqn_KA",
     "provider": "youtube",
-    "title": "Falke All Over Glitter Tights ✨ | 30 Denier Sparkly Party-Perfect Hosiery",
+    "title": "Равномерное сияние FALKE All Over Glitter",
     "originalTitle": "Falke All Over Glitter Tights ✨ | 30 Denier Sparkly Party-Perfect Hosiery",
-    "description": "Add some serious sparkle to your outfit with the Falke All Over Glitter Tights! ✨ These gorgeous 30 denier semi-sheer tights feature premium Lurex yarn for an all-over radiant shimmer. With Falke's signature soft-touch knitting and Perfect Fit technology, they combine glamorous sparkle with…",
+    "description": "Мелкие блёстки на основе 30 DEN. В движении легче оценить, насколько заметны отдельные искры по всей длине ноги.",
     "topics": [
       "making",
       "choice",
@@ -618,14 +1248,18 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-08",
     "embedCheckedAt": "2026-12-08T18:41:03Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/WLef3Qqn_KA.jpg"
+    "thumbnail": "assets/videos-new/WLef3Qqn_KA.jpg",
+    "shelves": [
+      "tights",
+      "shine"
+    ]
   },
   {
     "id": "RFA_CCprHag",
     "provider": "youtube",
-    "title": "The Chicest Brown Luxury Tights! 🤎✨ Satin Touch 20 Wolford Tights (Soft Cacao) #shorts #wolford",
+    "title": "Оттенок Soft Cacao у Wolford Satin Touch 20",
     "originalTitle": "The Chicest Brown Luxury Tights! 🤎✨ Satin Touch 20 Wolford Tights (Soft Cacao) #shorts #wolford",
-    "description": "Experience the world-famous silky shimmer of the Satin Touch 20 Wolford Tights in Soft Cacao! 🤎✨ Featuring a rich espresso-brown 20 denier sheer finish with a refined satin sheen—the ultimate luxury hosiery upgrade for December outfits, party dresses, and effortless winter elegance. 🥂 🛍️ Shop at…",
+    "description": "Короткий обзор тёплого коричневого цвета. Понаблюдайте, как сатиновая поверхность выглядит на свету и в тени.",
     "topics": [
       "making",
       "choice",
@@ -648,14 +1282,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-07",
     "embedCheckedAt": "2026-12-07T19:49:20Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/RFA_CCprHag.jpg"
+    "thumbnail": "assets/videos-new/RFA_CCprHag.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "zgm5Usf3iD4",
     "provider": "youtube",
-    "title": "Cecilia de Rafael Cristal Shiny Tights | Honest Review & Try On",
+    "title": "Примерка Cecilia de Rafael Cristal",
     "originalTitle": "Cecilia de Rafael Cristal Shiny Tights | Honest Review & Try On",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Dasha Daiz. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "Обзор блестящей модели и впечатления от посадки. Обратите внимание, непрерывна ли линия отражения, когда нога согнута.",
     "topics": [
       "choice",
       "reviews",
@@ -678,14 +1315,18 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-07",
     "embedCheckedAt": "2026-12-07T00:49:56Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/zgm5Usf3iD4.jpg"
+    "thumbnail": "assets/videos-new/zgm5Usf3iD4.jpg",
+    "shelves": [
+      "tights",
+      "shine"
+    ]
   },
   {
     "id": "MdZ0NHvC5Yo",
     "provider": "youtube",
-    "title": "How to Wear Sheer Tights in Freezing Weather! ❄️✨ Couture Sheer Effect Thermal Opaque Tights",
+    "title": "Тонкий вид зимой. Пример Couture",
     "originalTitle": "How to Wear Sheer Tights in Freezing Weather! ❄️✨ Couture Sheer Effect Thermal Opaque Tights",
-    "description": "Stay warm all winter without giving up the classic sheer-black tights look! ❄️✨ The Couture Sheer Effect Thermal Opaque Tights feature a cozy, skin-tone thermal inner layer with a chic translucent black outer finish—the ultimate December wardrobe hack for dresses, skirts, and oversized knitwear. 🧣…",
+    "description": "Как подобрать утеплённые колготки для образа, рассчитанного на полупрозрачную пару. Сравните границу материала у обуви.",
     "topics": [
       "choice",
       "styling"
@@ -707,14 +1348,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-06",
     "embedCheckedAt": "2026-12-06T18:21:13Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/MdZ0NHvC5Yo.jpg"
+    "thumbnail": "assets/videos-new/MdZ0NHvC5Yo.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "_cPSNhHNbfk",
     "provider": "youtube",
-    "title": "Subtle Sparkle for Party Season! ✨ Oroblu Chevron Sparkle Tights (40 Denier)",
+    "title": "Деликатный блеск Oroblù Chevron Sparkle",
     "originalTitle": "Subtle Sparkle for Party Season! ✨ Oroblu Chevron Sparkle Tights (40 Denier)",
-    "description": "Add a touch of understated glamour to your evening look with the Oroblu Chevron Sparkle Tights (40 Denier)! ✨ Featuring a delicate shimmering lamé chevron pattern on a sleek black semi-sheer base—perfect for Christmas dinners, cocktail parties, and NYE celebrations. 🛍️ Shop the Oroblu Chevron…",
+    "description": "Модель 40 DEN с шевронным узором. Посмотрите, как диагональные линии меняют направление на колене.",
     "topics": [
       "making",
       "choice",
@@ -737,14 +1381,18 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-06",
     "embedCheckedAt": "2026-12-06T18:21:13Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/_cPSNhHNbfk.jpg"
+    "thumbnail": "assets/videos-new/_cPSNhHNbfk.jpg",
+    "shelves": [
+      "tights",
+      "shine"
+    ]
   },
   {
     "id": "rqZMcTIfXi0",
     "provider": "youtube",
-    "title": "Styling Glossy Black Leggings with a Pink Blouse",
+    "title": "Розовая блузка и чёрные легинсы с глянцем",
     "originalTitle": "Styling Glossy Black Leggings with a Pink Blouse",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Peyton Kinsly. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "Дневное сочетание мягкого цвета и блестящей поверхности. Обратите внимание, как длина блузки определяет, сколько глянца видно в кадре.",
     "topics": [
       "choice",
       "reviews",
@@ -767,14 +1415,18 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-06",
     "embedCheckedAt": "2026-12-06T18:21:13Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/rqZMcTIfXi0.jpg"
+    "thumbnail": "assets/videos-new/rqZMcTIfXi0.jpg",
+    "shelves": [
+      "leggings",
+      "shine"
+    ]
   },
   {
     "id": "gPwazqbdPeY",
     "provider": "youtube",
-    "title": "Fiore Be Merry Christmas Tights",
+    "title": "Праздничная пара Fiore Be Merry",
     "originalTitle": "Fiore Be Merry Christmas Tights",
-    "description": "Step into Christmas party season with the Fiore Be Merry Christmas Tights! 🎄✨ Delicate green Christmas trees & tiny snow dots on a sheer black base—the cutest festive upgrade for any holiday outfit. 🎁 🛍️ Shop at The Tight Spot these perfect December tights featuring festive Christmas tree…",
+    "description": "Крупный рисунок легко перегрузить соседством с другой графикой. Сравните, как он выглядит на расстоянии и вблизи.",
     "topics": [
       "choice",
       "styling"
@@ -796,14 +1448,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-05",
     "embedCheckedAt": "2026-12-05T15:44:19Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/gPwazqbdPeY.jpg"
+    "thumbnail": "assets/videos-new/gPwazqbdPeY.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "NjosGV09rbM",
     "provider": "youtube",
-    "title": "Gabriella Puntina Black Polka Dot Sheer Pantyhose Review | Bonnie Bellotti",
+    "title": "Чёрный горошек Gabriella Puntina",
     "originalTitle": "Gabriella Puntina Black Polka Dot Sheer Pantyhose Review | Bonnie Bellotti",
-    "description": "Bonnie ci propone una recensione dei collant Puntina di Gabriella, un velato nero con piccoli pois in taglia 3, che mette alla prova indossandoli in due outfit diversi. Leggi l'articolo completo, guarda la galleria fotografica esclusiva e accedi alla versione integrale della recensione su…",
+    "description": "Бонни Беллотти рассматривает рисунок на полупрозрачной основе. Присмотритесь к расстоянию между точками на разных участках ноги.",
     "topics": [
       "choice",
       "reviews",
@@ -826,14 +1481,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-05",
     "embedCheckedAt": "2026-12-05T11:22:38Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/NjosGV09rbM.jpg"
+    "thumbnail": "assets/videos-new/NjosGV09rbM.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "4P7x-R0pAFc",
     "provider": "youtube",
-    "title": "The History of Taupe Hosiery | Vintage 1960s Style vs Modern Layering Idea",
+    "title": "Серо-коричневый оттенок от 1960-х до наших дней",
     "originalTitle": "The History of Taupe Hosiery | Vintage 1960s Style vs Modern Layering Idea",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Poppy Attic. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "История цвета taupe в чулочной моде и современный приём с двумя слоями. Сравните винтажный оттенок с тем, что получается при наложении тканей.",
     "topics": [
       "choice",
       "styling"
@@ -855,14 +1513,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-04",
     "embedCheckedAt": "2026-12-04T20:00:57Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/4P7x-R0pAFc.jpg"
+    "thumbnail": "assets/videos-new/4P7x-R0pAFc.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "1xWnhoPhwZw",
     "provider": "youtube",
-    "title": "Beige vs White Pantyhose — Which Outfit Looks Better?",
+    "title": "Бежевая или белая пара",
     "originalTitle": "Beige vs White Pantyhose — Which Outfit Looks Better?",
-    "description": "Hi guys! Welcome back to Layla Fashion! Today I'm showing you how changing something as simple as your pantyhose can completely transform an outfit! We're starting with a cute, cozy thrifted dress that I absolutely adore. It's so soft and fluffy, and the best part? I only paid $15 for it! For the…",
+    "description": "Сопоставление двух светлых пар в готовых образах. Оцените, с какой из них взгляд первым делом останавливается на обуви.",
     "topics": [
       "choice",
       "tryon",
@@ -885,14 +1546,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-04",
     "embedCheckedAt": "2026-12-04T16:24:46Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/1xWnhoPhwZw.jpg"
+    "thumbnail": "assets/videos-new/1xWnhoPhwZw.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "WpYQBllJajk",
     "provider": "youtube",
-    "title": "The #1 December Outfit Upgrade! 🎄✨ Fiore Be Merry Christmas Tights (Green) #shorts #christmasstyle",
+    "title": "Зелёные колготки Fiore Be Merry",
     "originalTitle": "The #1 December Outfit Upgrade! 🎄✨ Fiore Be Merry Christmas Tights (Green) #shorts #christmasstyle",
-    "description": "Make a subtle yet unforgettable festive statement this December with the Fiore Be Merry Christmas Tights in Green! 🎄✨ Featuring scattered evergreen Christmas trees and delicate snowfall dots woven onto a sheer base in a rich festive green shade, these tights effortlessly transform any simple…",
+    "description": "Короткая праздничная примерка. Проверьте, хочется ли повторить оттенок в аксессуарах или достаточно одной цветной детали.",
     "topics": [
       "choice",
       "styling"
@@ -914,14 +1578,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-04",
     "embedCheckedAt": "2026-12-04T16:24:46Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/WpYQBllJajk.jpg"
+    "thumbnail": "assets/videos-new/WpYQBllJajk.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "ebfDF4szDYY",
     "provider": "youtube",
-    "title": "The tightspot.com Crotchless pantyhose try on haul! 😍",
+    "title": "Модели с открытой ластовицей из The Tight Spot",
     "originalTitle": "The tightspot.com Crotchless pantyhose try on haul! 😍",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Legs by Layla. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "Примерка колготок особого кроя. При сравнении моделей смотрите на обработку края и расположение конструктивных швов.",
     "topics": [
       "tryon"
     ],
@@ -942,14 +1609,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-03",
     "embedCheckedAt": "2026-12-03T22:11:34Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/ebfDF4szDYY.jpg"
+    "thumbnail": "assets/videos-new/ebfDF4szDYY.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "DfIrS4ff540",
     "provider": "youtube",
-    "title": "Hosiery This or That! Two of my party season sparkly faves - Champagne vs Deep Tan Melton",
+    "title": "Два оттенка с блеском. Champagne и Deep Tan",
     "originalTitle": "Hosiery This or That! Two of my party season sparkly faves - Champagne vs Deep Tan Melton",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Poppy Attic. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "Светлый и более тёмный варианты для вечернего комплекта. Сравните их при одинаковом освещении и решите, какой лучше поддерживает цвет обуви.",
     "topics": [
       "styling"
     ],
@@ -970,14 +1640,18 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-03",
     "embedCheckedAt": "2026-12-03T22:11:34Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/DfIrS4ff540.jpg"
+    "thumbnail": "assets/videos-new/DfIrS4ff540.jpg",
+    "shelves": [
+      "tights",
+      "shine"
+    ]
   },
   {
     "id": "Z80s7bPNvx4",
     "provider": "youtube",
-    "title": "Wolford Neon 40 Super Shiny Tights - The Tight Spot",
+    "title": "Wolford Neon 40 крупным планом",
     "originalTitle": "Wolford Neon 40 Super Shiny Tights - The Tight Spot",
-    "description": "✨ Serious shine, effortless glamour. ✨ Meet the Wolford Neon 40 Shiny Tights - premium 40 denier semi-sheer tights with an ultra-smooth, glossy finish. Perfect for elevating everyday outfits, party looks and evening styling. 🖤 Shop Wolford Neon 40 at The Tight Spot -…",
+    "description": "Демонстрация глянцевой модели от The Tight Spot. Оцените ширину блика и то, насколько хорошо через полотно виден оттенок кожи.",
     "topics": [
       "choice",
       "styling"
@@ -999,14 +1673,18 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-02",
     "embedCheckedAt": "2026-12-02T22:17:23Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/Z80s7bPNvx4.jpg"
+    "thumbnail": "assets/videos-new/Z80s7bPNvx4.jpg",
+    "shelves": [
+      "tights",
+      "shine"
+    ]
   },
   {
     "id": "pNafavgQG-I",
     "provider": "youtube",
-    "title": "The Ultimate Party Tights for Christmas & NYE! ✨ Oroblu Diamonds Glittery Tights (40 Denier)",
+    "title": "Бриллиантовый рисунок Oroblù Diamonds",
     "originalTitle": "The Ultimate Party Tights for Christmas & NYE! ✨ Oroblu Diamonds Glittery Tights (40 Denier)",
-    "description": "Shine bright like a diamond this party season with the Oroblu Diamonds Glittery Tights (40 Denier) in Bronze Glitter! ✨ The ultimate sparkly hosiery for Christmas parties, NYE, and special nights out. 🛍️ Shop the Oroblu Diamonds Glittery Tights here…",
+    "description": "Праздничная модель 40 DEN с блестящими деталями. Издали отдельные точки света складываются в общий рисунок.",
     "topics": [
       "choice"
     ],
@@ -1027,14 +1705,18 @@ window.TONKO_VIDEOS = [
     "checked": "2026-12-02",
     "embedCheckedAt": "2026-12-02T22:17:23Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/pNafavgQG-I.jpg"
+    "thumbnail": "assets/videos-new/pNafavgQG-I.jpg",
+    "shelves": [
+      "tights",
+      "shine"
+    ]
   },
   {
     "id": "h_2DT-JfmWw",
     "provider": "youtube",
-    "title": "Falke Invisible 8 Denier Tights Review | Fede",
+    "title": "Тонкие FALKE Invisible, 8 DEN",
     "originalTitle": "Falke Invisible 8 Denier Tights Review | Fede",
-    "description": "Fede prova i collant Falke Invisible da 8 denari, un velato ultra trasparente pensato per sembrare a gamba nuda, ideale quando l'abbronzatura non c'è ancora o quando non si vuole far vedere di indossare un collant. Leggi l'articolo completo qui…",
+    "description": "Обзор лёгкой пары. У настолько тонкого полотна особенно интересно посмотреть на мысок и на то, как он выглядит с открытой обувью.",
     "topics": [
       "choice",
       "reviews",
@@ -1057,14 +1739,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-30",
     "embedCheckedAt": "2026-11-30T14:31:55Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/h_2DT-JfmWw.jpg"
+    "thumbnail": "assets/videos-new/h_2DT-JfmWw.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "SJ9T59HQ6Fc",
     "provider": "youtube",
-    "title": "This is how I style my favorite leather leggings…",
+    "title": "Как носить легинсы с кожаной фактурой",
     "originalTitle": "This is how I style my favorite leather leggings…",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео OonaLinna. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "Авторский вариант повседневного комплекта. Сравните блеск легинсов с фактурой верха и обуви.",
     "topics": [
       "styling"
     ],
@@ -1085,14 +1770,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-30",
     "embedCheckedAt": "2026-11-30T08:59:07Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/SJ9T59HQ6Fc.jpg"
+    "thumbnail": "assets/videos-new/SJ9T59HQ6Fc.jpg",
+    "shelves": [
+      "leggings"
+    ]
   },
   {
     "id": "Hjnlog9qxsQ",
     "provider": "youtube",
-    "title": "FASHION HACK: The ULTIMATE nylon layering formula - you didn’t know you needed!",
+    "title": "Формула многослойного нейлона",
     "originalTitle": "FASHION HACK: The ULTIMATE nylon layering formula - you didn’t know you needed!",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Poppy Attic. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "Автор показывает свой способ сочетать несколько полотен. Примерьте сначала каждую пару отдельно и посмотрите, что меняется при наложении.",
     "topics": [
       "choice",
       "styling"
@@ -1114,14 +1802,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-30",
     "embedCheckedAt": "2026-11-30T08:59:07Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/Hjnlog9qxsQ.jpg"
+    "thumbnail": "assets/videos-new/Hjnlog9qxsQ.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "OKk7-e4IPLo",
     "provider": "youtube",
-    "title": "Date Night Outfit Try On | Black vs White Satin Dress & Shiny Pantyhose",
+    "title": "Чёрное и белое атласные платья с глянцевыми колготками",
     "originalTitle": "Date Night Outfit Try On | Black vs White Satin Dress & Shiny Pantyhose",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Dasha Daiz. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "Две примерки для вечера. Посмотрите, как отражения на атласе и на ногах меняются при переходе от чёрного к белому.",
     "topics": [
       "tryon",
       "styling"
@@ -1143,14 +1834,18 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-27",
     "embedCheckedAt": "2026-11-27T21:56:16Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/OKk7-e4IPLo.jpg"
+    "thumbnail": "assets/videos-new/OKk7-e4IPLo.jpg",
+    "shelves": [
+      "tights",
+      "shine"
+    ]
   },
   {
     "id": "sTy70OiNbY0",
     "provider": "youtube",
-    "title": "Unwrapping a Piece of Hosiery History – Vintage 1970's Fogal Stockings Try On",
+    "title": "Чулки Fogal из 1970-х. Распаковка и примерка",
     "originalTitle": "Unwrapping a Piece of Hosiery History – Vintage 1970's Fogal Stockings Try On",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Poppy Attic. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "Винтажная находка в движении. До примерки обратите внимание на форму мыска, маркировку и оформление конверта.",
     "topics": [
       "choice",
       "tryon",
@@ -1173,14 +1868,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-27",
     "embedCheckedAt": "2026-11-27T16:47:17Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/sTy70OiNbY0.jpg"
+    "thumbnail": "assets/videos-new/sTy70OiNbY0.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "QxcWSkrZt1I",
     "provider": "youtube",
-    "title": "These Wolford Floral Tights Are SO Pretty! Try-On & Review",
+    "title": "Цветочный узор Wolford",
     "originalTitle": "These Wolford Floral Tights Are SO Pretty! Try-On & Review",
-    "description": "Hi guys! Welcome back to Layla Fashion! Today we're styling one of my favorite little black dresses for the holiday season, but this time I'm trying something a little different! Instead of pairing it with classic black pantyhose, I'm trying on the beautiful Wolford Blossom Net Tights in black…",
+    "description": "В обзоре можно сравнить плотные мотивы и прозрачный фон. Проверьте, как изменится масштаб цветов при натяжении.",
     "topics": [
       "making",
       "choice",
@@ -1203,14 +1901,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-27",
     "embedCheckedAt": "2026-11-27T16:47:17Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/QxcWSkrZt1I.jpg"
+    "thumbnail": "assets/videos-new/QxcWSkrZt1I.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "buBVA_Q-ZEE",
     "provider": "youtube",
-    "title": "Sheer Look, Opaque Warmth! ❄️ Charnos Tights Try-On #winterfashion #tightsfashion #thetightspot",
+    "title": "Зимние Charnos на ноге",
     "originalTitle": "Sheer Look, Opaque Warmth! ❄️ Charnos Tights Try-On #winterfashion #tightsfashion #thetightspot",
-    "description": "Nylon try-on featuring @missgiamadison in the Charnos Sheer Look Opaque Tights! ✨ Get the illusion of sheer black tights with the cozy warmth and durability of opaque hosiery, the ultimate winter wardrobe hack. ❄️ 🛍️ Shop the Charnos Sheer Look Opaque Tights at The Tight Spot…",
+    "description": "Короткая примерка плотной пары с эффектом прозрачности. Обратите внимание на переход от колена к голени.",
     "topics": [
       "choice",
       "tryon",
@@ -1233,14 +1934,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-27",
     "embedCheckedAt": "2026-11-27T14:24:49Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/buBVA_Q-ZEE.jpg"
+    "thumbnail": "assets/videos-new/buBVA_Q-ZEE.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "Mb6hT7ez47M",
     "provider": "youtube",
-    "title": "How to Wear Sheer Tights in Winter! ❄️ Charnos Sheer Look Opaque Tights",
+    "title": "Как носить Charnos Sheer Look Opaque зимой",
     "originalTitle": "How to Wear Sheer Tights in Winter! ❄️ Charnos Sheer Look Opaque Tights",
-    "description": "Get the classic look of sheer black tights with the cozy warmth and durability of opaque hosiery! ✨ The Charnos Sheer Look Opaque Tights ✨ The ultimate winter wardrobe hack. 🛍️ Shop the Charnos Sheer Look Opaque Tights here: https://www.thetightspot.com/charnos-sheer-look-opaque-tights 🌐 Explore…",
+    "description": "Разбор модели, имитирующей тонкие колготки. Смотрите, при каком освещении особенно заметен внутренний слой.",
     "topics": [
       "choice",
       "styling"
@@ -1262,14 +1966,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-27",
     "embedCheckedAt": "2026-11-27T12:56:47Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/Mb6hT7ez47M.jpg"
+    "thumbnail": "assets/videos-new/Mb6hT7ez47M.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "Zlpoopl4ugw",
     "provider": "youtube",
-    "title": "Asos Ladder Proof Tights Review | Roxy",
+    "title": "ASOS Ladder Proof. Что видно на примерке",
     "originalTitle": "Asos Ladder Proof Tights Review | Roxy",
-    "description": "Roxy ci propone una recensione dei collant antismagliatura di ASOS, un modello a marchio proprio da circa 12 sterline che promette di resistere alle smagliature, provato in due outfit completi. Leggi l'articolo completo, guarda la galleria fotografica esclusiva e accedi alla versione integrale…",
+    "description": "Обзор Рокси о модели с заявленной устойчивостью к стрелкам. Долговечность конкретной пары лучше оценивать после нескольких носок.",
     "topics": [
       "reviews",
       "styling"
@@ -1291,14 +1998,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-27",
     "embedCheckedAt": "2026-11-27T12:56:47Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/Zlpoopl4ugw.jpg"
+    "thumbnail": "assets/videos-new/Zlpoopl4ugw.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "2h0M8k9zCFU",
     "provider": "youtube",
-    "title": "FASHION HACK: Nylon Layering with Stockings!",
+    "title": "Чулки как второй слой",
     "originalTitle": "FASHION HACK: Nylon Layering with Stockings!",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Poppy Attic. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "Способ добавить в комплект ещё одну фактуру. Проверьте, где проходит верхняя полоса, когда вы садитесь и подол поднимается.",
     "topics": [
       "choice",
       "styling"
@@ -1320,14 +2030,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-26",
     "embedCheckedAt": "2026-11-26T22:46:02Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/2h0M8k9zCFU.jpg"
+    "thumbnail": "assets/videos-new/2h0M8k9zCFU.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "S3TKZ6B6d0s",
     "provider": "youtube",
-    "title": "The Hidden History of 1960s Nylon and How to Wear It Now",
+    "title": "Нейлон 1960-х в современном гардеробе",
     "originalTitle": "The Hidden History of 1960s Nylon and How to Wear It Now",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Poppy Attic. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "Выпуск об истории нейлоновых изделий и о том, какие детали винтажного образа можно повторить с современной парой.",
     "topics": [
       "choice",
       "styling"
@@ -1349,14 +2062,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-25",
     "embedCheckedAt": "2026-11-25T21:21:28Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/S3TKZ6B6d0s.jpg"
+    "thumbnail": "assets/videos-new/S3TKZ6B6d0s.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "vD_0CXVk814",
     "provider": "youtube",
-    "title": "FASHION HACK: The PERFECT bare leg | Double layer natural nylons",
+    "title": "Два тонких слоя натурального оттенка",
     "originalTitle": "FASHION HACK: The PERFECT bare leg | Double layer natural nylons",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Poppy Attic. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "Автор добивается визуально ровного тона с помощью двух пар. Обратите внимание на цвет у щиколотки, где ткань натянута меньше.",
     "topics": [
       "styling"
     ],
@@ -1377,14 +2093,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-25",
     "embedCheckedAt": "2026-11-25T21:21:28Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/vD_0CXVk814.jpg"
+    "thumbnail": "assets/videos-new/vD_0CXVk814.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "ydFzmLTkPl4",
     "provider": "youtube",
-    "title": "High Street Gloss Pantyhose Try On & Review",
+    "title": "Глянцевые колготки из массовых коллекций",
     "originalTitle": "High Street Gloss Pantyhose Try On & Review",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Dasha Daiz. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "Примерка и сравнение доступных пар. Смотрите, насколько резким получается блик и как он перемещается при шаге.",
     "topics": [
       "reviews",
       "tryon"
@@ -1406,14 +2125,18 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-23",
     "embedCheckedAt": "2026-11-23T21:49:51Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/ydFzmLTkPl4.jpg"
+    "thumbnail": "assets/videos-new/ydFzmLTkPl4.jpg",
+    "shelves": [
+      "tights",
+      "shine"
+    ]
   },
   {
     "id": "7Rdm3rcerjo",
     "provider": "youtube",
-    "title": "Calzedonia Pink 30 Denier Tights Review | Sara",
+    "title": "Розовые Calzedonia, 30 DEN",
     "originalTitle": "Calzedonia Pink 30 Denier Tights Review | Sara",
-    "description": "In questo video Sara presenta i collant Calzedonia 30 denari in rosa shocking, una scelta di colore volutamente diversa dai soliti nero, bianco e color carne, provata in due outfit completi. Potete leggere l'articolo completo qui: Dopo l'apertura della confezione, Sara mostra subito i punti di…",
+    "description": "Сара рассматривает яркую модель. Сопоставьте насыщенность розового в упаковке и на ноге.",
     "topics": [
       "choice",
       "reviews",
@@ -1436,14 +2159,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-23",
     "embedCheckedAt": "2026-11-23T21:49:51Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/7Rdm3rcerjo.jpg"
+    "thumbnail": "assets/videos-new/7Rdm3rcerjo.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "iC42XU35Rq0",
     "provider": "youtube",
-    "title": "The History of Patterned Sheer Black Hosiery | Layering and Damaged Nylons",
+    "title": "Узорчатый чёрный нейлон. История и сочетания",
     "originalTitle": "The History of Patterned Sheer Black Hosiery | Layering and Damaged Nylons",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Poppy Attic. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "Автор связывает историю рисунка с приёмами многослойности и идеей использовать повреждённые пары в новом комплекте.",
     "topics": [
       "choice",
       "styling"
@@ -1465,14 +2191,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-23",
     "embedCheckedAt": "2026-11-23T01:38:20Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/iC42XU35Rq0.jpg"
+    "thumbnail": "assets/videos-new/iC42XU35Rq0.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "xLS2rOIXEuk",
     "provider": "youtube",
-    "title": "30 denier black Primark pantyhose try on",
+    "title": "Чёрная пара Primark, 30 DEN",
     "originalTitle": "30 denier black Primark pantyhose try on",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Funhose Studios. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "Примерка классических колготок. Сравните, насколько прозрачны лодыжка и колено при одной заявленной плотности.",
     "topics": [
       "choice",
       "reviews",
@@ -1495,14 +2224,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-22",
     "embedCheckedAt": "2026-11-22T00:06:36Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/xLS2rOIXEuk.jpg"
+    "thumbnail": "assets/videos-new/xLS2rOIXEuk.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "vPqlKIa7DJs",
     "provider": "youtube",
-    "title": "FASHION HACK: The secrets out - nylon layering is the ULTIMATE glow up!",
+    "title": "Как усилить блеск вторым слоем",
     "originalTitle": "FASHION HACK: The secrets out - nylon layering is the ULTIMATE glow up!",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Poppy Attic. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "Пример сочетания нейлоновых поверхностей. Оцените, в каком положении виден второй слой, а где полотна зрительно сливаются.",
     "topics": [
       "choice",
       "styling"
@@ -1524,19 +2256,23 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-20",
     "embedCheckedAt": "2026-11-20T23:21:23Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/vPqlKIa7DJs.jpg"
+    "thumbnail": "assets/videos-new/vPqlKIa7DJs.jpg",
+    "shelves": [
+      "tights",
+      "shine"
+    ]
   },
   {
     "id": "2T-mnkrMYgU",
     "provider": "youtube",
-    "title": "40% OFF YOUR Cecilia de Rafael FAVES at The Tight Spot!",
+    "title": "Из архива The Tight Spot. Cecilia de Rafael",
     "originalTitle": "40% OFF YOUR Cecilia de Rafael FAVES at The Tight Spot!",
-    "description": "🔥 40% OFF YOUR CdeR FAVES! Your chance to shop 4 best-selling Cecilia de Rafael styles for 40% less - and you won't find this exclusive deal anywhere else! 🚚 FREE global delivery available 🎁 FREE hosiery wash bag with every order Hurry - this Black Friday offer won't be around for long! SHOP NOW -…",
+    "description": "Проморолик с моделями Cecilia de Rafael. Сохранён как пример витрины того периода. Упомянутая в нём скидка могла закончиться.",
     "topics": [
       "styling"
     ],
     "language": "en",
-    "kind": "Видео канала",
+    "kind": "Витрина прошлых сезонов",
     "author": "TightsTV",
     "authorUrl": "https://www.youtube.com/@TightsTV",
     "url": "https://www.youtube.com/watch?v=2T-mnkrMYgU",
@@ -1552,14 +2288,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-20",
     "embedCheckedAt": "2026-11-20T23:21:23Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/2T-mnkrMYgU.jpg"
+    "thumbnail": "assets/videos-new/2T-mnkrMYgU.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "HTr2RRnp7Nc",
     "provider": "youtube",
-    "title": "The History of Brown Hosiery + How To Wear Them",
+    "title": "Коричневые чулочные изделия. История оттенка",
     "originalTitle": "The History of Brown Hosiery + How To Wear Them",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Poppy Attic. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "Автор прослеживает, как менялось отношение к коричневому, и предлагает способы сочетать такие пары с одеждой.",
     "topics": [
       "choice",
       "styling"
@@ -1581,19 +2320,22 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-20",
     "embedCheckedAt": "2026-11-20T23:21:23Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/HTr2RRnp7Nc.jpg"
+    "thumbnail": "assets/videos-new/HTr2RRnp7Nc.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "pcgvmoMDoBE",
     "provider": "youtube",
-    "title": "18% OFF WOLFORD - THE TIGHT SPOT BLACK FRIDAY DEAL!",
+    "title": "Архивная витрина Wolford к чёрной пятнице",
     "originalTitle": "18% OFF WOLFORD - THE TIGHT SPOT BLACK FRIDAY DEAL!",
-    "description": "🚨 LAST CHANCE: 18% OFF WOLFORD! Use code W18 for 18% OFF your Wolford favourites — ends at midnight! 🖤 FREE hosiery wash bag 🚚 FREE shipping available 🛍️ Shop via the link in bio! #Wolford #BlackFriday #18Off #TheTightSpot #Tights",
+    "description": "Рекламный выпуск магазина The Tight Spot. Можно рассмотреть подборку моделей. Условия прошлой акции могли измениться.",
     "topics": [
       "choice"
     ],
     "language": "en",
-    "kind": "Видео канала",
+    "kind": "Витрина прошлых сезонов",
     "author": "TightsTV",
     "authorUrl": "https://www.youtube.com/@TightsTV",
     "url": "https://www.youtube.com/watch?v=pcgvmoMDoBE",
@@ -1609,14 +2351,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-19",
     "embedCheckedAt": "2026-11-19T19:09:48Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/pcgvmoMDoBE.jpg"
+    "thumbnail": "assets/videos-new/pcgvmoMDoBE.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "0QA2LAUewnw",
     "provider": "youtube",
-    "title": "Leg Avenue Bicolor Tights and Annes Seamed Hold-ups Review | Fede and Honey",
+    "title": "Два цвета Leg Avenue и чулки со швом",
     "originalTitle": "Leg Avenue Bicolor Tights and Annes Seamed Hold-ups Review | Fede and Honey",
-    "description": "Honey e Fede tornano insieme con una nuova recensione in coppia: i collant bicolore Leg Avenue con effetto parigina e le autoreggenti con riga Annes, entrambi da 20 denari, provati con quattro outfit diversi, dall'ufficio alla sera. Leggi l'articolo completo qui…",
+    "description": "В одном обзоре собраны двухцветные колготки и чулки на резинке. Сравните, как вертикальная граница цвета и тонкий шов влияют на силуэт.",
     "topics": [
       "reviews",
       "styling"
@@ -1638,14 +2383,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-16",
     "embedCheckedAt": "2026-11-16T13:08:12Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/0QA2LAUewnw.jpg"
+    "thumbnail": "assets/videos-new/0QA2LAUewnw.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "1ZahZGSaP0Q",
     "provider": "youtube",
-    "title": "These Tights Feel Like a Fluffy Blanket!",
+    "title": "Колготки с мягкой фактурой",
     "originalTitle": "These Tights Feel Like a Fluffy Blanket!",
-    "description": "Hi guys! Welcome back to Layla Fashion! Today we're trying something a little different because, as you probably know if you follow me on Instagram, I am ALWAYS cold! I've been layering pantyhose lately to stay warm, but I decided it was finally time to give fleece-lined tights another chance. I…",
+    "description": "Автор делится тактильными впечатлениями от пары. Сравните толщину материала на голени и там, где он собирается в складку.",
     "topics": [
       "choice",
       "reviews",
@@ -1668,14 +2416,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-16",
     "embedCheckedAt": "2026-11-16T13:08:12Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/1ZahZGSaP0Q.jpg"
+    "thumbnail": "assets/videos-new/1ZahZGSaP0Q.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "UqqfxflUeKw",
     "provider": "youtube",
-    "title": "FASHION HACK: Are you putting your nylons on correctly? Let me teach you how to…",
+    "title": "Как аккуратно надевать нейлон",
     "originalTitle": "FASHION HACK: Are you putting your nylons on correctly? Let me teach you how to…",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Poppy Attic. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "Короткая демонстрация. Понаблюдайте за тем, как распределяется ткань от мыска к колену и в какой момент поправляют посадку.",
     "topics": [
       "choice",
       "styling"
@@ -1697,14 +2448,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-17",
     "embedCheckedAt": "2026-11-17T10:43:50Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/UqqfxflUeKw.jpg"
+    "thumbnail": "assets/videos-new/UqqfxflUeKw.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "aXD2pTFjuQM",
     "provider": "youtube",
-    "title": "Leg Avenue Black Floral Fishnet Tights Review | Honey",
+    "title": "Цветочная сетка Leg Avenue",
     "originalTitle": "Leg Avenue Black Floral Fishnet Tights Review | Honey",
-    "description": "Honey ci propone una recensione del collant a rete nero di Leg Avenue con motivo floreale, un modello in taglia unica di un brand che conosce bene e che mette alla prova indossandolo in due outfit completi. Leggi l'articolo completo, guarda la galleria fotografica esclusiva e accedi alla versione…",
+    "description": "В чёрной сетке орнамент виден за счёт разной величины ячеек. Проследите за тем, что происходит с формой цветка при растяжении.",
     "topics": [
       "reviews",
       "styling"
@@ -1726,14 +2480,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-16",
     "embedCheckedAt": "2026-11-16T13:08:12Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/aXD2pTFjuQM.jpg"
+    "thumbnail": "assets/videos-new/aXD2pTFjuQM.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "zGJ9utIwP64",
     "provider": "youtube",
-    "title": "FASHION HACK: Fun sheer black layering with fishnets! Diamonds are a legs best friend :)",
+    "title": "Чёрная вуаль под сеткой с ромбами",
     "originalTitle": "FASHION HACK: Fun sheer black layering with fishnets! Diamonds are a legs best friend :)",
-    "description": "Обзор, примерка или сочетания чулочных изделий в видео Poppy Attic. Характеристики и впечатления относятся к показанным моделям.",
+    "description": "Сочетание тонкой тёмной основы с крупной сеткой. Можно попробовать такой же приём с подложкой другого цвета.",
     "topics": [
       "choice",
       "styling"
@@ -1755,14 +2512,17 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-17",
     "embedCheckedAt": "2026-11-17T10:43:50Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/zGJ9utIwP64.jpg"
+    "thumbnail": "assets/videos-new/zGJ9utIwP64.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "ou-hoNoom_4",
     "provider": "youtube",
-    "title": "Calzedonia Strong Sculpt Modelling Tights Review | VideoGirlAry",
+    "title": "Calzedonia Strong Sculpt в примерке",
     "originalTitle": "Calzedonia Strong Sculpt Modelling Tights Review | VideoGirlAry",
-    "description": "In questo video VideoGirlAry presenta i collant Calzedonia Strong Sculpt, un modello modellante velato 30 denari pensato per valorizzare la silhouette, provato in due outfit completi. Potete leggere l'articolo completo qui…",
+    "description": "Обзор модели с заявленным моделирующим эффектом. Присмотритесь к высоте плотной части и её границе под одеждой.",
     "topics": [
       "reviews",
       "styling"
@@ -1784,7 +2544,44 @@ window.TONKO_VIDEOS = [
     "checked": "2026-11-16",
     "embedCheckedAt": "2026-11-16T13:08:12Z",
     "embedStatus": "oembed",
-    "thumbnail": "assets/videos-new/ou-hoNoom_4.jpg"
+    "thumbnail": "assets/videos-new/ou-hoNoom_4.jpg",
+    "shelves": [
+      "tights"
+    ]
+  },
+  {
+    "id": "vimeo-1224898418",
+    "provider": "vimeo",
+    "title": "Вторая жизнь колготок в мастерской XV Production",
+    "originalTitle": "Meet The Changemakers: XV Production",
+    "description": "Команда Swedish Stockings знакомит с мастерской XV Production. В центре совместного проекта топ из чулочного полотна и работа людей, которые его собрали.",
+    "topics": [
+      "making",
+      "styling"
+    ],
+    "language": "original",
+    "kind": "Видео издателя",
+    "author": "Swedish Stockings",
+    "authorUrl": "https://vimeo.com/user177971415",
+    "url": "https://vimeo.com/1224898418",
+    "thumbnailSource": "https://i.vimeocdn.com/video/2198469296-ec18d0b348b81ed5df57cd9928231a75d56528e23d66662ae4722b25b92f2e7a-d_960?region=us",
+    "thumbnailWidth": 960,
+    "thumbnailHeight": 1200,
+    "publishedAt": "2026-09-08",
+    "dateSource": "vimeo:oembed.upload_date (date only)",
+    "sourceId": "swedish-journal",
+    "sourceUrl": "https://swedishstockings.com/blogs/journal/meet-the-changemakers-xv-production",
+    "addedBy": "feed",
+    "discoveredAt": "2026-12-28T04:40:08Z",
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T04:40:08Z",
+    "embedStatus": "oembed",
+    "providerId": "1224898418",
+    "duration": 23,
+    "thumbnail": "assets/videos-new/vimeo-1224898418.jpg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "vimeo-1100274499",
@@ -1806,7 +2603,14 @@ window.TONKO_VIDEOS = [
     "thumbnailWidth": 960,
     "thumbnailHeight": 1707,
     "duration": 56,
-    "checked": "2026-11-16"
+    "checked": "2026-11-16",
+    "publishedAt": "2025-07-10",
+    "dateStatus": "verified",
+    "dateSource": "vimeo:oembed.upload_date (date only)",
+    "dateVerificationUrl": "https://vimeo.com/1100274499",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "vimeo-1102160026",
@@ -1828,7 +2632,14 @@ window.TONKO_VIDEOS = [
     "thumbnailWidth": 960,
     "thumbnailHeight": 1707,
     "duration": 70,
-    "checked": "2026-11-16"
+    "checked": "2026-11-16",
+    "shelves": [
+      "tights"
+    ],
+    "publishedAt": "2025-07-17",
+    "dateStatus": "verified",
+    "dateSource": "vimeo:oembed.upload_date (date only)",
+    "dateVerificationUrl": "https://vimeo.com/1102160026"
   },
   {
     "id": "vimeo-1104089394",
@@ -1850,7 +2661,14 @@ window.TONKO_VIDEOS = [
     "thumbnailWidth": 960,
     "thumbnailHeight": 1707,
     "duration": 69,
-    "checked": "2026-11-16"
+    "checked": "2026-11-16",
+    "publishedAt": "2025-07-24",
+    "dateStatus": "verified",
+    "dateSource": "vimeo:oembed.upload_date (date only)",
+    "dateVerificationUrl": "https://vimeo.com/1104089394",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "vimeo-1225879573",
@@ -1873,7 +2691,14 @@ window.TONKO_VIDEOS = [
     "thumbnailWidth": 960,
     "thumbnailHeight": 1200,
     "duration": 4,
-    "checked": "2026-11-16"
+    "checked": "2026-11-16",
+    "publishedAt": "2026-09-11",
+    "dateStatus": "verified",
+    "dateSource": "vimeo:oembed.upload_date (date only)",
+    "dateVerificationUrl": "https://vimeo.com/1225879573",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "vimeo-1241278134",
@@ -1896,7 +2721,14 @@ window.TONKO_VIDEOS = [
     "thumbnailWidth": 960,
     "thumbnailHeight": 1680,
     "duration": 4,
-    "checked": "2026-11-16"
+    "checked": "2026-11-16",
+    "publishedAt": "2026-10-30",
+    "dateStatus": "verified",
+    "dateSource": "vimeo:oembed.upload_date (date only)",
+    "dateVerificationUrl": "https://vimeo.com/1241278134",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "8ruf9D3Cu4c",
@@ -1913,7 +2745,14 @@ window.TONKO_VIDEOS = [
     "url": "https://www.youtube.com/watch?v=8ruf9D3Cu4c",
     "thumbnail": "assets/video/8ruf9D3Cu4c.jpg",
     "thumbnailSource": "https://i.ytimg.com/vi/8ruf9D3Cu4c/hqdefault.jpg",
-    "checked": "2026-11-16"
+    "checked": "2026-11-16",
+    "publishedAt": "2025-11-26T11:22:34Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=8ruf9D3Cu4c",
+    "dateStatus": "verified",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "gkbMiMVNwyg",
@@ -1931,7 +2770,14 @@ window.TONKO_VIDEOS = [
     "url": "https://www.youtube.com/watch?v=gkbMiMVNwyg",
     "thumbnail": "assets/video/gkbMiMVNwyg.jpg",
     "thumbnailSource": "https://i.ytimg.com/vi/gkbMiMVNwyg/hqdefault.jpg",
-    "checked": "2026-11-16"
+    "checked": "2026-11-16",
+    "publishedAt": "2024-02-03T10:14:57Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=gkbMiMVNwyg",
+    "dateStatus": "verified",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "fW5YzXtsF-A",
@@ -1948,7 +2794,14 @@ window.TONKO_VIDEOS = [
     "url": "https://www.youtube.com/watch?v=fW5YzXtsF-A",
     "thumbnail": "assets/video/fW5YzXtsF-A.jpg",
     "thumbnailSource": "https://i.ytimg.com/vi/fW5YzXtsF-A/hqdefault.jpg",
-    "checked": "2026-11-16"
+    "checked": "2026-11-16",
+    "publishedAt": "2021-02-14T16:00:10Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=fW5YzXtsF-A",
+    "dateStatus": "verified",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "xws7aTD4kPU",
@@ -1966,7 +2819,14 @@ window.TONKO_VIDEOS = [
     "url": "https://www.youtube.com/watch?v=xws7aTD4kPU",
     "thumbnail": "assets/video/xws7aTD4kPU.jpg",
     "thumbnailSource": "https://i.ytimg.com/vi/xws7aTD4kPU/hqdefault.jpg",
-    "checked": "2026-11-16"
+    "checked": "2026-11-16",
+    "publishedAt": "2022-11-12T20:07:31Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=xws7aTD4kPU",
+    "dateStatus": "verified",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "eqnpEWFyvHY",
@@ -1983,7 +2843,14 @@ window.TONKO_VIDEOS = [
     "url": "https://www.youtube.com/watch?v=eqnpEWFyvHY",
     "thumbnail": "assets/video/eqnpEWFyvHY.jpg",
     "thumbnailSource": "https://i.ytimg.com/vi/eqnpEWFyvHY/hqdefault.jpg",
-    "checked": "2026-11-16"
+    "checked": "2026-11-16",
+    "shelves": [
+      "tights"
+    ],
+    "publishedAt": "2025-11-21T08:01:02Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=eqnpEWFyvHY",
+    "dateStatus": "verified"
   },
   {
     "id": "pHSBU0U3940",
@@ -2001,7 +2868,14 @@ window.TONKO_VIDEOS = [
     "url": "https://www.youtube.com/watch?v=pHSBU0U3940",
     "thumbnail": "assets/video/pHSBU0U3940.jpg",
     "thumbnailSource": "https://i.ytimg.com/vi/pHSBU0U3940/hqdefault.jpg",
-    "checked": "2026-11-16"
+    "checked": "2026-11-16",
+    "publishedAt": "2025-10-14T13:04:31Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=pHSBU0U3940",
+    "dateStatus": "verified",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "efrrmzoIA2E",
@@ -2019,7 +2893,14 @@ window.TONKO_VIDEOS = [
     "url": "https://www.youtube.com/watch?v=efrrmzoIA2E",
     "thumbnail": "assets/video/efrrmzoIA2E.jpg",
     "thumbnailSource": "https://i.ytimg.com/vi/efrrmzoIA2E/hqdefault.jpg",
-    "checked": "2026-11-16"
+    "checked": "2026-11-16",
+    "publishedAt": "2026-10-12T13:26:29Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=efrrmzoIA2E",
+    "dateStatus": "verified",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "d2aX0wwfPJM",
@@ -2037,7 +2918,14 @@ window.TONKO_VIDEOS = [
     "url": "https://www.youtube.com/watch?v=d2aX0wwfPJM",
     "thumbnail": "assets/video/d2aX0wwfPJM.jpg",
     "thumbnailSource": "https://i.ytimg.com/vi/d2aX0wwfPJM/hqdefault.jpg",
-    "checked": "2026-11-16"
+    "checked": "2026-11-16",
+    "publishedAt": "2023-01-13T21:01:53Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=d2aX0wwfPJM",
+    "dateStatus": "verified",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "LdfM-MckAf4",
@@ -2054,7 +2942,14 @@ window.TONKO_VIDEOS = [
     "url": "https://www.youtube.com/watch?v=LdfM-MckAf4",
     "thumbnail": "assets/video/LdfM-MckAf4.jpg",
     "thumbnailSource": "https://i.ytimg.com/vi/LdfM-MckAf4/hqdefault.jpg",
-    "checked": "2026-11-16"
+    "checked": "2026-11-16",
+    "shelves": [
+      "tights"
+    ],
+    "publishedAt": "2014-02-07T09:56:59Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=LdfM-MckAf4",
+    "dateStatus": "verified"
   },
   {
     "id": "QpApOq2Q0l8",
@@ -2071,7 +2966,14 @@ window.TONKO_VIDEOS = [
     "url": "https://www.youtube.com/watch?v=QpApOq2Q0l8",
     "thumbnail": "assets/video/QpApOq2Q0l8.jpg",
     "thumbnailSource": "https://i.ytimg.com/vi/QpApOq2Q0l8/hqdefault.jpg",
-    "checked": "2026-11-16"
+    "checked": "2026-11-16",
+    "publishedAt": "2018-06-05T00:30:02Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=QpApOq2Q0l8",
+    "dateStatus": "verified",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "tSa26mVW5gM",
@@ -2088,7 +2990,14 @@ window.TONKO_VIDEOS = [
     "url": "https://www.youtube.com/watch?v=tSa26mVW5gM",
     "thumbnail": "assets/video/tSa26mVW5gM.jpg",
     "thumbnailSource": "https://i.ytimg.com/vi/tSa26mVW5gM/hqdefault.jpg",
-    "checked": "2026-11-16"
+    "checked": "2026-11-16",
+    "publishedAt": "2023-12-02T16:30:49Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=tSa26mVW5gM",
+    "dateStatus": "verified",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "G6m9vzvaGoc",
@@ -2119,7 +3028,10 @@ window.TONKO_VIDEOS = [
     "sourceId": "svetlana-makarova-youtube",
     "publishedAt": "2024-08-24",
     "dateSource": "youtube:public-index.published (date only)",
-    "dateVerificationUrl": "https://www.youtube.com/watch?v=G6m9vzvaGoc"
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=G6m9vzvaGoc",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "yqTK5Gs0qmA",
@@ -2146,8 +3058,14 @@ window.TONKO_VIDEOS = [
     "embedCheckedAt": "2026-11-16T13:05:37Z",
     "embedStatus": "oembed",
     "sourceUrl": "https://www.youtube.com/watch?v=yqTK5Gs0qmA",
-    "dateStatus": "unconfirmed",
-    "sourceId": "anastasia-odels-youtube"
+    "dateStatus": "verified",
+    "sourceId": "anastasia-odels-youtube",
+    "publishedAt": "2021-12-02T15:00:34Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=yqTK5Gs0qmA",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "qlPJ4PhnNWo",
@@ -2178,7 +3096,10 @@ window.TONKO_VIDEOS = [
     "sourceId": "liria-kholdina-youtube",
     "publishedAt": "2021-09-24",
     "dateSource": "youtube:public-index.published (date only)",
-    "dateVerificationUrl": "https://www.youtube.com/watch?v=qlPJ4PhnNWo"
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=qlPJ4PhnNWo",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "yJ_D-39z7eg",
@@ -2209,7 +3130,10 @@ window.TONKO_VIDEOS = [
     "sourceId": "olga-delevsky-youtube",
     "publishedAt": "2021-02-25",
     "dateSource": "youtube:public-index.published (date only)",
-    "dateVerificationUrl": "https://www.youtube.com/watch?v=yJ_D-39z7eg"
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=yJ_D-39z7eg",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "24E0r4MRLuI",
@@ -2240,7 +3164,10 @@ window.TONKO_VIDEOS = [
     "sourceId": "kseniya-shirshova-youtube",
     "publishedAt": "2015-10-30",
     "dateSource": "youtube:public-index.published (date only)",
-    "dateVerificationUrl": "https://www.youtube.com/watch?v=24E0r4MRLuI"
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=24E0r4MRLuI",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "I85twyDA_-g",
@@ -2267,8 +3194,14 @@ window.TONKO_VIDEOS = [
     "embedCheckedAt": "2026-11-16T13:05:37Z",
     "embedStatus": "oembed",
     "sourceUrl": "https://www.youtube.com/watch?v=I85twyDA_-g",
-    "dateStatus": "unconfirmed",
-    "sourceId": "kerina-wang-youtube"
+    "dateStatus": "verified",
+    "sourceId": "kerina-wang-youtube",
+    "publishedAt": "2021-11-06T16:00:16Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=I85twyDA_-g",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "TVDNAIs4N7Q",
@@ -2297,7 +3230,10 @@ window.TONKO_VIDEOS = [
     "dateStatus": "verified",
     "publishedAt": "2024-11-12",
     "dateSource": "youtube:public-index.published (date only)",
-    "dateVerificationUrl": "https://www.youtube.com/watch?v=TVDNAIs4N7Q"
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=TVDNAIs4N7Q",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "zu8UTjg3E4U",
@@ -2323,8 +3259,14 @@ window.TONKO_VIDEOS = [
     "embedCheckedAt": "2026-11-16T13:05:37Z",
     "embedStatus": "oembed",
     "sourceUrl": "https://www.youtube.com/watch?v=zu8UTjg3E4U",
-    "dateStatus": "unconfirmed",
-    "sourceId": "asmr-cheeks-youtube"
+    "dateStatus": "verified",
+    "sourceId": "asmr-cheeks-youtube",
+    "publishedAt": "2026-06-03T16:00:01Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=zu8UTjg3E4U",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "adj7nIdbrXc",
@@ -2355,7 +3297,10 @@ window.TONKO_VIDEOS = [
     "sourceId": "bolshe-chem-stil-youtube",
     "publishedAt": "2017-12-14",
     "dateSource": "youtube:public-index.published (date only)",
-    "dateVerificationUrl": "https://www.youtube.com/watch?v=adj7nIdbrXc"
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=adj7nIdbrXc",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "jAovDlIn6CA",
@@ -2386,7 +3331,10 @@ window.TONKO_VIDEOS = [
     "sourceId": "annika-victoria-youtube",
     "publishedAt": "2017-08-15",
     "dateSource": "youtube:public-index.published (date only)",
-    "dateVerificationUrl": "https://www.youtube.com/watch?v=jAovDlIn6CA"
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=jAovDlIn6CA",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "vbIbX589Idc",
@@ -2413,8 +3361,14 @@ window.TONKO_VIDEOS = [
     "embedCheckedAt": "2026-11-16T13:05:37Z",
     "embedStatus": "oembed",
     "sourceUrl": "https://www.youtube.com/watch?v=vbIbX589Idc",
-    "dateStatus": "unconfirmed",
-    "sourceId": "tinkerbell-youtube"
+    "dateStatus": "verified",
+    "sourceId": "tinkerbell-youtube",
+    "publishedAt": "2025-02-01T01:21:36Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=vbIbX589Idc",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "Lhb91O9w5wk",
@@ -2444,7 +3398,10 @@ window.TONKO_VIDEOS = [
     "sourceId": "401-money-gang-youtube",
     "publishedAt": "2026-01-19T16:56:50Z",
     "dateSource": "youtube:atom.published",
-    "dateVerificationUrl": "https://www.youtube.com/watch?v=Lhb91O9w5wk"
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=Lhb91O9w5wk",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "s5RVt62Scgc",
@@ -2471,8 +3428,14 @@ window.TONKO_VIDEOS = [
     "embedCheckedAt": "2026-11-16T13:05:37Z",
     "embedStatus": "oembed",
     "sourceUrl": "https://www.youtube.com/watch?v=s5RVt62Scgc",
-    "dateStatus": "unconfirmed",
-    "sourceId": "samantha-yonge-youtube"
+    "dateStatus": "verified",
+    "sourceId": "samantha-yonge-youtube",
+    "publishedAt": "2020-12-16T18:00:26Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=s5RVt62Scgc",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "599LMnGLC9k",
@@ -2502,7 +3465,8 @@ window.TONKO_VIDEOS = [
     "sourceId": "gentle-whispering-youtube",
     "publishedAt": "2021-06-14",
     "dateSource": "youtube:public-index.published (date only)",
-    "dateVerificationUrl": "https://www.youtube.com/watch?v=599LMnGLC9k"
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=599LMnGLC9k",
+    "shelves": []
   },
   {
     "id": "fVRy95vrAZ4",
@@ -2533,7 +3497,10 @@ window.TONKO_VIDEOS = [
     "sourceId": "kerina-wang-youtube",
     "publishedAt": "2020-02-08",
     "dateSource": "youtube:public-index.published (date only)",
-    "dateVerificationUrl": "https://www.youtube.com/watch?v=fVRy95vrAZ4"
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=fVRy95vrAZ4",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "l790AoYh1HE",
@@ -2563,7 +3530,8 @@ window.TONKO_VIDEOS = [
     "sourceId": "whispersred-asmr-youtube",
     "publishedAt": "2026-08-02",
     "dateSource": "youtube:public-index.published (date only)",
-    "dateVerificationUrl": "https://www.youtube.com/watch?v=l790AoYh1HE"
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=l790AoYh1HE",
+    "shelves": []
   },
   {
     "id": "iayHHSfIiKg",
@@ -2594,7 +3562,10 @@ window.TONKO_VIDEOS = [
     "dateStatus": "verified",
     "dateSource": "youtube:atom.published",
     "dateVerificationUrl": "https://www.youtube.com/watch?v=iayHHSfIiKg",
-    "archive": true
+    "archive": true,
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "5Z_E3EFnEUM",
@@ -2625,7 +3596,10 @@ window.TONKO_VIDEOS = [
     "dateStatus": "verified",
     "dateSource": "youtube:atom.published",
     "dateVerificationUrl": "https://www.youtube.com/watch?v=5Z_E3EFnEUM",
-    "sourceId": "poppy-attic-youtube"
+    "sourceId": "poppy-attic-youtube",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "If8WhJwiYsM",
@@ -2655,7 +3629,10 @@ window.TONKO_VIDEOS = [
     "dateStatus": "verified",
     "dateSource": "youtube:atom.published",
     "dateVerificationUrl": "https://www.youtube.com/watch?v=If8WhJwiYsM",
-    "sourceId": "poppy-attic-youtube"
+    "sourceId": "poppy-attic-youtube",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "RtnZIiNb7mo",
@@ -2686,7 +3663,10 @@ window.TONKO_VIDEOS = [
     "dateStatus": "verified",
     "dateSource": "youtube:atom.published",
     "dateVerificationUrl": "https://www.youtube.com/watch?v=RtnZIiNb7mo",
-    "sourceId": "poppy-attic-youtube"
+    "sourceId": "poppy-attic-youtube",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "O3-nEUl9bFs",
@@ -2718,7 +3698,10 @@ window.TONKO_VIDEOS = [
     "dateStatus": "verified",
     "dateSource": "youtube:atom.published",
     "dateVerificationUrl": "https://www.youtube.com/watch?v=O3-nEUl9bFs",
-    "sourceId": "dasha-daiz-youtube"
+    "sourceId": "dasha-daiz-youtube",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "eR21-yHN7cA",
@@ -2750,7 +3733,10 @@ window.TONKO_VIDEOS = [
     "dateStatus": "verified",
     "dateSource": "youtube:atom.published",
     "dateVerificationUrl": "https://www.youtube.com/watch?v=eR21-yHN7cA",
-    "sourceId": "dasha-daiz-youtube"
+    "sourceId": "dasha-daiz-youtube",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "N4gBqi18clk",
@@ -2782,7 +3768,10 @@ window.TONKO_VIDEOS = [
     "dateStatus": "verified",
     "dateSource": "youtube:atom.published",
     "dateVerificationUrl": "https://www.youtube.com/watch?v=N4gBqi18clk",
-    "sourceId": "dasha-daiz-youtube"
+    "sourceId": "dasha-daiz-youtube",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "0JYamXw7jiQ",
@@ -2814,7 +3803,10 @@ window.TONKO_VIDEOS = [
     "dateStatus": "verified",
     "dateSource": "youtube:atom.published",
     "dateVerificationUrl": "https://www.youtube.com/watch?v=0JYamXw7jiQ",
-    "sourceId": "dasha-daiz-youtube"
+    "sourceId": "dasha-daiz-youtube",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "AY72V-uDWnI",
@@ -2845,7 +3837,10 @@ window.TONKO_VIDEOS = [
     "dateStatus": "verified",
     "dateSource": "youtube:atom.published",
     "dateVerificationUrl": "https://www.youtube.com/watch?v=AY72V-uDWnI",
-    "sourceId": "funkyredfox-youtube"
+    "sourceId": "funkyredfox-youtube",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "CZYpf9iATaw",
@@ -2876,7 +3871,10 @@ window.TONKO_VIDEOS = [
     "dateStatus": "verified",
     "dateSource": "youtube:atom.published",
     "dateVerificationUrl": "https://www.youtube.com/watch?v=CZYpf9iATaw",
-    "sourceId": "funkyredfox-youtube"
+    "sourceId": "funkyredfox-youtube",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "wx3TPfV7mGI",
@@ -2907,7 +3905,10 @@ window.TONKO_VIDEOS = [
     "dateStatus": "verified",
     "dateSource": "youtube:atom.published",
     "dateVerificationUrl": "https://www.youtube.com/watch?v=wx3TPfV7mGI",
-    "sourceId": "funkyredfox-youtube"
+    "sourceId": "funkyredfox-youtube",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "7aAdEV-V2yc",
@@ -2938,7 +3939,10 @@ window.TONKO_VIDEOS = [
     "dateStatus": "verified",
     "dateSource": "youtube:atom.published",
     "dateVerificationUrl": "https://www.youtube.com/watch?v=7aAdEV-V2yc",
-    "sourceId": "funhose-studios-youtube"
+    "sourceId": "funhose-studios-youtube",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "XcOu7MbJpwA",
@@ -2969,7 +3973,10 @@ window.TONKO_VIDEOS = [
     "dateStatus": "verified",
     "dateSource": "youtube:atom.published",
     "dateVerificationUrl": "https://www.youtube.com/watch?v=XcOu7MbJpwA",
-    "sourceId": "funhose-studios-youtube"
+    "sourceId": "funhose-studios-youtube",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "V--1r2RysSc",
@@ -3000,7 +4007,10 @@ window.TONKO_VIDEOS = [
     "dateStatus": "verified",
     "dateSource": "youtube:atom.published",
     "dateVerificationUrl": "https://www.youtube.com/watch?v=V--1r2RysSc",
-    "sourceId": "funhose-studios-youtube"
+    "sourceId": "funhose-studios-youtube",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "pSNv4IEC1zc",
@@ -3030,7 +4040,10 @@ window.TONKO_VIDEOS = [
     "dateStatus": "verified",
     "dateSource": "youtube:atom.published",
     "dateVerificationUrl": "https://www.youtube.com/watch?v=pSNv4IEC1zc",
-    "sourceId": "legs-by-layla-youtube"
+    "sourceId": "legs-by-layla-youtube",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "tYoCQxDY0lI",
@@ -3061,7 +4074,11 @@ window.TONKO_VIDEOS = [
     "dateStatus": "verified",
     "dateSource": "youtube:atom.published",
     "dateVerificationUrl": "https://www.youtube.com/watch?v=tYoCQxDY0lI",
-    "sourceId": "legs-by-layla-youtube"
+    "sourceId": "legs-by-layla-youtube",
+    "shelves": [
+      "tights",
+      "shine"
+    ]
   },
   {
     "id": "b9X7XiQoZ44",
@@ -3092,7 +4109,10 @@ window.TONKO_VIDEOS = [
     "dateStatus": "verified",
     "dateSource": "youtube:atom.published",
     "dateVerificationUrl": "https://www.youtube.com/watch?v=b9X7XiQoZ44",
-    "sourceId": "legs-by-layla-youtube"
+    "sourceId": "legs-by-layla-youtube",
+    "shelves": [
+      "tights"
+    ]
   },
   {
     "id": "Y-S28ALI3ZE",
@@ -3123,6 +4143,1542 @@ window.TONKO_VIDEOS = [
     "dateStatus": "verified",
     "dateSource": "youtube:atom.published",
     "dateVerificationUrl": "https://www.youtube.com/watch?v=Y-S28ALI3ZE",
-    "sourceId": "peyton-kinsly-youtube"
+    "sourceId": "peyton-kinsly-youtube",
+    "shelves": [
+      "leggings",
+      "shine"
+    ]
+  },
+  {
+    "id": "Dn01kk5ENfM",
+    "provider": "youtube",
+    "title": "Легинсы и длина верха",
+    "originalTitle": "Как Правильно Носить Леггинсы в 2022?",
+    "description": "Разбор сочетаний 2022 года. Сравните, где заканчиваются футболка и жакет и как меняются пропорции ног, когда верх закрывает пояс.",
+    "topics": [
+      "styling"
+    ],
+    "shelves": [
+      "leggings"
+    ],
+    "language": "ru",
+    "kind": "Архив · выбор редакции",
+    "author": "La Dilara",
+    "authorUrl": "https://www.youtube.com/@ladilara",
+    "url": "https://www.youtube.com/watch?v=Dn01kk5ENfM",
+    "thumbnail": "assets/video/Dn01kk5ENfM.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/Dn01kk5ENfM/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "archive": true,
+    "dateStatus": "verified",
+    "addedBy": "curated",
+    "publishedAt": "2022-02-23T14:00:05Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=Dn01kk5ENfM"
+  },
+  {
+    "id": "Tm95X_nOGKA",
+    "provider": "youtube",
+    "title": "Лосины, легинсы, джеггинсы",
+    "originalTitle": "Лосины или леггинсы? Что такое джеггинсы и треггинсы и с чем их носить?",
+    "description": "Четыре названия и разные ткани. Присмотритесь к имитации карманов и швам, по которым джеггинсы напоминают джинсы.",
+    "topics": [
+      "choice",
+      "styling"
+    ],
+    "shelves": [
+      "leggings"
+    ],
+    "language": "ru",
+    "kind": "Архив · выбор редакции",
+    "author": "KOLGOT.NET",
+    "authorUrl": "https://www.youtube.com/@KOLGOTnet",
+    "url": "https://www.youtube.com/watch?v=Tm95X_nOGKA",
+    "thumbnail": "assets/video/Tm95X_nOGKA.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/Tm95X_nOGKA/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "archive": true,
+    "dateStatus": "verified",
+    "addedBy": "curated",
+    "publishedAt": "2016-07-22T16:52:24Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=Tm95X_nOGKA"
+  },
+  {
+    "id": "WGHLIo5sFvo",
+    "provider": "youtube",
+    "title": "Первый комплект с легинсами",
+    "originalTitle": "How to Wear Leggings",
+    "description": "Короткое руководство по выбору верха и обуви. Для своей пары повторите перед зеркалом два варианта длины.",
+    "topics": [
+      "choice",
+      "styling"
+    ],
+    "shelves": [
+      "leggings"
+    ],
+    "language": "en",
+    "kind": "Архив · выбор редакции",
+    "author": "Howcast",
+    "authorUrl": "https://www.youtube.com/@howcast",
+    "url": "https://www.youtube.com/watch?v=WGHLIo5sFvo",
+    "thumbnail": "assets/video/WGHLIo5sFvo.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/WGHLIo5sFvo/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "archive": true,
+    "dateStatus": "verified",
+    "addedBy": "curated",
+    "publishedAt": "2010-07-21T15:56:43Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=WGHLIo5sFvo"
+  },
+  {
+    "id": "MvpSget6frA",
+    "provider": "youtube",
+    "title": "Одна основа и три выхода",
+    "originalTitle": "How to Style Leggings 3 Ways and still look Chic",
+    "description": "Посмотрите, как работает многослойность. Оставьте легинсы и меняйте по одной вещи, начиная с верхней.",
+    "topics": [
+      "styling"
+    ],
+    "shelves": [
+      "leggings"
+    ],
+    "language": "en",
+    "kind": "Архив · выбор редакции",
+    "author": "Angela Mashelle",
+    "authorUrl": "https://www.youtube.com/@AngelaMashelle",
+    "url": "https://www.youtube.com/watch?v=MvpSget6frA",
+    "thumbnail": "assets/video/MvpSget6frA.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/MvpSget6frA/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "archive": true,
+    "dateStatus": "verified",
+    "addedBy": "curated",
+    "publishedAt": "2026-03-15T18:45:01Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=MvpSget6frA"
+  },
+  {
+    "id": "3Dy0QK1PbYM",
+    "provider": "youtube",
+    "title": "Как выбрать посадку мужских легинсов",
+    "originalTitle": "How To Wear Men's Leggings: Get The Perfect Fit! (2025)",
+    "description": "Гид Kapow. Сравните посадку по талии и бёдрам и проверьте, легко ли поднять колено, когда пояс уже на месте.",
+    "topics": [
+      "choice"
+    ],
+    "shelves": [
+      "leggings",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Архив · выбор редакции",
+    "author": "Kapow Meggings",
+    "authorUrl": "https://www.youtube.com/@KapowMeggings",
+    "url": "https://www.youtube.com/watch?v=3Dy0QK1PbYM",
+    "thumbnail": "assets/video/3Dy0QK1PbYM.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/3Dy0QK1PbYM/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "archive": true,
+    "dateStatus": "verified",
+    "addedBy": "curated",
+    "publishedAt": "2023-09-07T23:00:04Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=3Dy0QK1PbYM"
+  },
+  {
+    "id": "3zNjiMgwIDg",
+    "provider": "youtube",
+    "title": "Почему мужские легинсы собираются в складки",
+    "originalTitle": "Guide To Wearing Men's Leggings: The Most Common Fit Mistakes and How to Fix Them",
+    "description": "Марка разбирает ошибки посадки. Примеряя свою пару, сначала распределите ткань от щиколотки и только затем поправьте пояс.",
+    "topics": [
+      "choice"
+    ],
+    "shelves": [
+      "leggings",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Архив · выбор редакции",
+    "author": "Kapow Meggings",
+    "authorUrl": "https://www.youtube.com/@KapowMeggings",
+    "url": "https://www.youtube.com/watch?v=3zNjiMgwIDg",
+    "thumbnail": "assets/video/3zNjiMgwIDg.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/3zNjiMgwIDg/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "archive": true,
+    "dateStatus": "verified",
+    "addedBy": "curated",
+    "publishedAt": "2023-09-06T23:00:02Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=3zNjiMgwIDg"
+  },
+  {
+    "id": "zStc6RFpPi0",
+    "provider": "youtube",
+    "title": "Мужские легинсы с разными поясами",
+    "originalTitle": "The Different Types Of Mens Leggings Waistbands And How To Style Them For A Perfect Fit",
+    "description": "Узкий пояс под футболкой и широкая полоса на виду дают разные силуэты. Сравните варианты Kapow и выберите длину верха.",
+    "topics": [
+      "choice",
+      "styling"
+    ],
+    "shelves": [
+      "leggings",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Архив · выбор редакции",
+    "author": "Kapow Meggings",
+    "authorUrl": "https://www.youtube.com/@KapowMeggings",
+    "url": "https://www.youtube.com/watch?v=zStc6RFpPi0",
+    "thumbnail": "assets/video/zStc6RFpPi0.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/zStc6RFpPi0/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "archive": true,
+    "dateStatus": "verified",
+    "addedBy": "curated",
+    "publishedAt": "2023-09-14T23:00:29Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=zStc6RFpPi0"
+  },
+  {
+    "id": "opsv7uXPCuc",
+    "provider": "youtube",
+    "title": "Что видно за обещанием моделирующего эффекта",
+    "originalTitle": "I Tried Leggings That Claim to Sculpt EVERYTHING",
+    "description": "Примерка с Кэтрин Мюллер. Обратите внимание на натяжение по бокам и на то, как ведёт себя верхняя кромка при наклоне.",
+    "topics": [
+      "reviews",
+      "tryon"
+    ],
+    "shelves": [
+      "leggings"
+    ],
+    "language": "en",
+    "kind": "Архив · выбор редакции",
+    "author": "Kathryn Mueller",
+    "authorUrl": "https://www.youtube.com/@KathrynMueller",
+    "url": "https://www.youtube.com/watch?v=opsv7uXPCuc",
+    "thumbnail": "assets/video/opsv7uXPCuc.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/opsv7uXPCuc/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "archive": true,
+    "dateStatus": "verified",
+    "addedBy": "curated",
+    "publishedAt": "2026-07-01T19:27:50Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=opsv7uXPCuc"
+  },
+  {
+    "id": "levws4QvHjY",
+    "provider": "youtube",
+    "title": "Тест легинсов в движении",
+    "originalTitle": "NAJWIĘKSZY TEST LEGINSÓW na trening *NIESPONSOROWANY*",
+    "description": "Анна Карч сравнивает спортивные пары. В кадре удобно следить за поясом и тем, как меняется оттенок ткани при растяжении. На польском языке.",
+    "topics": [
+      "reviews",
+      "tryon"
+    ],
+    "shelves": [
+      "leggings"
+    ],
+    "language": "original",
+    "kind": "Архив · выбор редакции",
+    "author": "Anna Karcz",
+    "authorUrl": "https://www.youtube.com/@annakarcz",
+    "url": "https://www.youtube.com/watch?v=levws4QvHjY",
+    "thumbnail": "assets/video/levws4QvHjY.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/levws4QvHjY/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "archive": true,
+    "dateStatus": "verified",
+    "addedBy": "curated",
+    "publishedAt": "2021-12-05T17:22:18Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=levws4QvHjY"
+  },
+  {
+    "id": "ChhPJQWqtt4",
+    "provider": "youtube",
+    "title": "Легинсы разных марок на одной фигуре",
+    "originalTitle": "NAJWIĘKSZY TEST LEGINSÓW popularnych marek *NIESPONSOROWANY*",
+    "description": "Сравните расположение швов и длину штанин на одной модели. Примерка на польском языке.",
+    "topics": [
+      "reviews",
+      "tryon"
+    ],
+    "shelves": [
+      "leggings"
+    ],
+    "language": "original",
+    "kind": "Архив · выбор редакции",
+    "author": "Anna Karcz",
+    "authorUrl": "https://www.youtube.com/@annakarcz",
+    "url": "https://www.youtube.com/watch?v=ChhPJQWqtt4",
+    "thumbnail": "assets/video/ChhPJQWqtt4.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/ChhPJQWqtt4/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "archive": true,
+    "dateStatus": "verified",
+    "addedBy": "curated",
+    "publishedAt": "2024-03-11T17:00:18Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=ChhPJQWqtt4"
+  },
+  {
+    "id": "BuXmtTydhnY",
+    "provider": "youtube",
+    "title": "Велосипедки за пределами зала",
+    "originalTitle": "HOW TO STYLE BIKER SHORTS (& WHERE TO BUY THEM)| CA$$IE THORPE",
+    "description": "Как превратить спортивный низ в городской комплект. Повторите сочетание с объёмным верхом и сравните с короткой футболкой.",
+    "topics": [
+      "styling"
+    ],
+    "shelves": [
+      "leggings",
+      "cycling"
+    ],
+    "language": "en",
+    "kind": "Архив · выбор редакции",
+    "author": "Cassie Thorpe",
+    "authorUrl": "https://www.youtube.com/@CassieThorpe",
+    "url": "https://www.youtube.com/watch?v=BuXmtTydhnY",
+    "thumbnail": "assets/video/BuXmtTydhnY.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/BuXmtTydhnY/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "archive": true,
+    "dateStatus": "verified",
+    "addedBy": "curated",
+    "publishedAt": "2018-08-03T16:30:01Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=BuXmtTydhnY"
+  },
+  {
+    "id": "NO1zeJc-sfg",
+    "provider": "youtube",
+    "title": "Пять летних образов с велосипедками",
+    "originalTitle": "HOW TO STYLE: Biker Shorts! 5 Casual 2021 Summer Outfit Ideas | Christine Le",
+    "description": "В подборке 2021 года Кристин Ли показывает пять вариантов. Следите за расстоянием между краем шорт и подолом рубашки.",
+    "topics": [
+      "styling"
+    ],
+    "shelves": [
+      "leggings",
+      "cycling"
+    ],
+    "language": "en",
+    "kind": "Архив · выбор редакции",
+    "author": "Christine Le",
+    "authorUrl": "https://www.youtube.com/@christineleeee",
+    "url": "https://www.youtube.com/watch?v=NO1zeJc-sfg",
+    "thumbnail": "assets/video/NO1zeJc-sfg.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/NO1zeJc-sfg/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "archive": true,
+    "dateStatus": "verified",
+    "addedBy": "curated",
+    "publishedAt": "2021-06-03T17:00:18Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=NO1zeJc-sfg"
+  },
+  {
+    "id": "-IoPRG7E58g",
+    "provider": "youtube",
+    "title": "Короткие мужские тайтсы Nike для бега",
+    "originalTitle": "Men's Nike Dri-FIT Trail 1/2-Length Running Tights",
+    "description": "Версия Dri-FIT Trail длиной до середины бедра. При выборе сравните длину внутреннего шва и положение карманов.",
+    "topics": [
+      "reviews",
+      "choice"
+    ],
+    "shelves": [
+      "leggings",
+      "cycling",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Архив · выбор редакции",
+    "author": "The Running Company Australia",
+    "authorUrl": "https://www.youtube.com/@therunningcompanyaustralia4006",
+    "url": "https://www.youtube.com/watch?v=-IoPRG7E58g",
+    "thumbnail": "assets/video/-IoPRG7E58g.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/-IoPRG7E58g/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "archive": true,
+    "dateStatus": "verified",
+    "addedBy": "curated",
+    "publishedAt": "2022-05-03T10:41:56Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=-IoPRG7E58g"
+  },
+  {
+    "id": "4SrVAaxW-ZM",
+    "provider": "youtube",
+    "title": "Беговые тайтсы Nike Power",
+    "originalTitle": "NIKE POWER TIGHTS REVIEW",
+    "description": "Обзор беговой модели. Оцените, остаётся ли свободным сгиб колена, и посмотрите, как нижний край встречается с кроссовком.",
+    "topics": [
+      "reviews"
+    ],
+    "shelves": [
+      "leggings",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Архив · выбор редакции",
+    "author": "RunWithJ",
+    "authorUrl": "https://www.youtube.com/@RunWithJ",
+    "url": "https://www.youtube.com/watch?v=4SrVAaxW-ZM",
+    "thumbnail": "assets/video/4SrVAaxW-ZM.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/4SrVAaxW-ZM/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "archive": true,
+    "dateStatus": "verified",
+    "addedBy": "curated",
+    "publishedAt": "2020-12-03T13:00:00Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=4SrVAaxW-ZM"
+  },
+  {
+    "id": "USRcxRcnfWY",
+    "provider": "youtube",
+    "title": "Мужчины в колготках. Вопросы к Threads",
+    "originalTitle": "The Men's Episode: All About Our Male Community | Office Hours Ep. 5",
+    "description": "Редакция Threads посвящает выпуск Office Hours мужчинам, которые носят колготки. В центре разговора — вопросы покупателей марки и их повседневный опыт.",
+    "topics": [
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Архив · выбор редакции",
+    "author": "Threads Tights, Hosiery & Intimates",
+    "authorUrl": "https://www.youtube.com/@yourthreads",
+    "url": "https://www.youtube.com/watch?v=USRcxRcnfWY",
+    "thumbnail": "assets/video/USRcxRcnfWY.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/USRcxRcnfWY/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "archive": true,
+    "dateStatus": "verified",
+    "addedBy": "curated",
+    "publishedAt": "2025-06-30T16:00:52Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=USRcxRcnfWY"
+  },
+  {
+    "id": "PR3CHKULO4c",
+    "provider": "youtube",
+    "title": "Какие колготки выбрать в 2026 году",
+    "originalTitle": "Какие колготки купить в 2026? #мода #стиль #колготки",
+    "description": "Короткий ответ Александра Богданова. Сверьте совет с обувью и вещами, которые чаще всего носите.",
+    "topics": [
+      "choice"
+    ],
+    "shelves": [
+      "tights"
+    ],
+    "language": "ru",
+    "kind": "Архив · выбор редакции",
+    "author": "ALEXANDER BOGDANOV | женская дизайнерская одежда",
+    "authorUrl": "https://www.youtube.com/@alexanderbogdanov_",
+    "url": "https://www.youtube.com/watch?v=PR3CHKULO4c",
+    "thumbnail": "assets/video/PR3CHKULO4c.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/PR3CHKULO4c/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "archive": true,
+    "dateStatus": "verified",
+    "addedBy": "curated",
+    "publishedAt": "2026-01-25T09:08:17Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=PR3CHKULO4c"
+  },
+  {
+    "id": "p8YKrISH5co",
+    "provider": "youtube",
+    "title": "Cecilia de Rafael Crystal, блеск 20 DEN",
+    "originalTitle": "20 Denier Glossy Sheer Tights! | Cecilia de Rafael Crystal | Try On & Review",
+    "description": "На примере прозрачной пары можно проследить, как полоска отражённого света движется по голени при повороте ноги.",
+    "topics": [
+      "reviews",
+      "tryon"
+    ],
+    "shelves": [
+      "tights",
+      "shine"
+    ],
+    "language": "en",
+    "kind": "Архив · выбор редакции",
+    "author": "Nylon Bea",
+    "authorUrl": "https://www.youtube.com/@Nylonbea",
+    "url": "https://www.youtube.com/watch?v=p8YKrISH5co",
+    "thumbnail": "assets/video/p8YKrISH5co.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/p8YKrISH5co/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "archive": true,
+    "dateStatus": "verified",
+    "addedBy": "curated",
+    "publishedAt": "2024-09-13T16:51:17Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=p8YKrISH5co"
+  },
+  {
+    "id": "n-hXnIRF8wk",
+    "provider": "youtube",
+    "title": "Лаковый блик Eterno Super Lucido",
+    "originalTitle": "Styling The Cecilia de Rafael Eterno Super Lucido 20 Shiny Tights | The Tight Spot",
+    "description": "Образ с колготками Cecilia de Rafael 20 DEN. Сравните яркость блика на изгибе колена и на прямом участке голени.",
+    "topics": [
+      "styling"
+    ],
+    "shelves": [
+      "tights",
+      "shine"
+    ],
+    "language": "en",
+    "kind": "Архив · выбор редакции",
+    "author": "TightsTV",
+    "authorUrl": "https://www.youtube.com/@TightsTV",
+    "url": "https://www.youtube.com/watch?v=n-hXnIRF8wk",
+    "thumbnail": "assets/video/n-hXnIRF8wk.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/n-hXnIRF8wk/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "archive": true,
+    "dateStatus": "verified",
+    "addedBy": "curated",
+    "publishedAt": "2026-02-05T13:17:53Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=n-hXnIRF8wk"
+  },
+  {
+    "id": "bYGs6UExN9w",
+    "provider": "youtube",
+    "title": "Ультратонкие колготки, платья и каблуки",
+    "originalTitle": "Ultra Sheer Black Tights with Dresses & Heels | Styling with Irena",
+    "description": "Чёрный полупрозрачный слой соединяет край платья с туфлями. Обратите внимание, где ткань кажется темнее при смене позы.",
+    "topics": [
+      "styling"
+    ],
+    "shelves": [
+      "tights"
+    ],
+    "language": "en",
+    "kind": "Архив · выбор редакции",
+    "author": "Aksenova Tights",
+    "authorUrl": "https://www.youtube.com/@AksenovaTights",
+    "url": "https://www.youtube.com/watch?v=bYGs6UExN9w",
+    "thumbnail": "assets/video/bYGs6UExN9w.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/bYGs6UExN9w/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "archive": true,
+    "dateStatus": "verified",
+    "addedBy": "curated",
+    "publishedAt": "2026-02-18T14:07:59Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=bYGs6UExN9w"
+  },
+  {
+    "id": "XET5dmhhWp8",
+    "provider": "youtube",
+    "title": "Как носить колготки осенью",
+    "originalTitle": "Jak stylizować rajstopy jesienią 2026? | DDTVN",
+    "description": "Студийный разговор о сочетаниях осени 2026 года. Сопоставьте длину подола и цвет обуви в разных комплектах. На польском языке.",
+    "topics": [
+      "styling"
+    ],
+    "shelves": [
+      "tights"
+    ],
+    "language": "original",
+    "kind": "Архив · выбор редакции",
+    "author": "Dzien Dobry TVN",
+    "authorUrl": "https://www.youtube.com/@DzienDobry_TVN",
+    "url": "https://www.youtube.com/watch?v=XET5dmhhWp8",
+    "thumbnail": "assets/video/XET5dmhhWp8.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/XET5dmhhWp8/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedStatus": "oembed",
+    "archive": true,
+    "dateStatus": "verified",
+    "addedBy": "curated",
+    "publishedAt": "2026-10-14T18:00:13Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=XET5dmhhWp8"
+  },
+  {
+    "id": "wG85-0TxMLE",
+    "provider": "youtube",
+    "title": "Синие легинсы в движении",
+    "originalTitle": "Kapow Meggings Will Make You Dance!",
+    "description": "Уличная съёмка Kapow. У свободной рубашки и узких легинсов разный ритм движения. Обратите внимание на натяжение у колена.",
+    "topics": [
+      "choice"
+    ],
+    "language": "en",
+    "kind": "Выбор редакции",
+    "author": "Kapow Meggings",
+    "authorUrl": "https://www.youtube.com/@KapowMeggings",
+    "url": "https://www.youtube.com/watch?v=wG85-0TxMLE",
+    "thumbnailSource": "https://i.ytimg.com/vi/wG85-0TxMLE/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "publishedAt": "2026-12-24T21:34:50Z",
+    "dateSource": "youtube:atom.published",
+    "sourceId": "kapow-youtube",
+    "sourceUrl": "https://www.youtube.com/shorts/wG85-0TxMLE",
+    "addedBy": "curated",
+    "discoveredAt": "2026-12-28T04:40:59Z",
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T04:40:59Z",
+    "embedStatus": "oembed",
+    "thumbnail": "assets/video/wG85-0TxMLE.jpg",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/shorts/wG85-0TxMLE",
+    "shelves": [
+      "leggings",
+      "men"
+    ]
+  },
+  {
+    "id": "uGdpgltoocA",
+    "provider": "youtube",
+    "title": "С чем носить мужские легинсы",
+    "originalTitle": "How do you style your meggings?",
+    "description": "Яркий верх, рельефный фон и тонкий спортивный трикотаж. Короткий пример от Kapow для прогулки на открытом воздухе.",
+    "topics": [
+      "styling"
+    ],
+    "language": "en",
+    "kind": "Выбор редакции",
+    "author": "Kapow Meggings",
+    "authorUrl": "https://www.youtube.com/@KapowMeggings",
+    "url": "https://www.youtube.com/watch?v=uGdpgltoocA",
+    "thumbnailSource": "https://i.ytimg.com/vi/uGdpgltoocA/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "publishedAt": "2026-12-19T06:23:16Z",
+    "dateSource": "youtube:atom.published",
+    "sourceId": "kapow-youtube",
+    "sourceUrl": "https://www.youtube.com/shorts/uGdpgltoocA",
+    "addedBy": "curated",
+    "discoveredAt": "2026-12-28T04:40:59Z",
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T04:40:59Z",
+    "embedStatus": "oembed",
+    "thumbnail": "assets/video/uGdpgltoocA.jpg",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/shorts/uGdpgltoocA",
+    "shelves": [
+      "leggings",
+      "men"
+    ]
+  },
+  {
+    "id": "QczjGByOA6s",
+    "provider": "youtube",
+    "title": "Велосипедки с рисунком под деним",
+    "originalTitle": "Denim Adventure with Blue Compression Shorts",
+    "description": "Короткая спортивная модель Kapow с имитацией джинсовой ткани. На общем плане видна посадка по бедру.",
+    "topics": [
+      "choice",
+      "styling"
+    ],
+    "language": "en",
+    "kind": "Выбор редакции",
+    "author": "Kapow Meggings",
+    "authorUrl": "https://www.youtube.com/@KapowMeggings",
+    "url": "https://www.youtube.com/watch?v=QczjGByOA6s",
+    "thumbnailSource": "https://i.ytimg.com/vi/QczjGByOA6s/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "publishedAt": "2026-12-02T17:56:41Z",
+    "dateSource": "youtube:atom.published",
+    "sourceId": "kapow-youtube",
+    "sourceUrl": "https://www.youtube.com/shorts/QczjGByOA6s",
+    "addedBy": "curated",
+    "discoveredAt": "2026-12-28T04:40:59Z",
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T04:40:59Z",
+    "embedStatus": "oembed",
+    "thumbnail": "assets/video/QczjGByOA6s.jpg",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/shorts/QczjGByOA6s",
+    "shelves": [
+      "leggings",
+      "cycling",
+      "men"
+    ]
+  },
+  {
+    "id": "7Bllaeald1E",
+    "provider": "youtube",
+    "title": "Серебристые легинсы на улице",
+    "originalTitle": "Silver, but make it rockstar | Silver Faux Leather Men's Leggings",
+    "description": "Блик на металлизированной поверхности в естественном свете. Сравните с матовой фактурой удлинённого верха.",
+    "topics": [
+      "styling"
+    ],
+    "language": "en",
+    "kind": "Выбор редакции",
+    "author": "Kapow Meggings",
+    "authorUrl": "https://www.youtube.com/@KapowMeggings",
+    "url": "https://www.youtube.com/watch?v=7Bllaeald1E",
+    "thumbnailSource": "https://i.ytimg.com/vi/7Bllaeald1E/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "publishedAt": "2026-11-20T06:50:43Z",
+    "dateSource": "youtube:atom.published",
+    "sourceId": "kapow-youtube",
+    "sourceUrl": "https://www.youtube.com/shorts/7Bllaeald1E",
+    "addedBy": "curated",
+    "discoveredAt": "2026-12-28T04:40:59Z",
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T04:40:59Z",
+    "embedStatus": "oembed",
+    "thumbnail": "assets/video/7Bllaeald1E.jpg",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/shorts/7Bllaeald1E",
+    "shelves": [
+      "leggings",
+      "men"
+    ]
+  },
+  {
+    "id": "UPYa0xADmPU",
+    "provider": "youtube",
+    "title": "Праздничный цвет от Threads",
+    "originalTitle": "The it-girl tights this holidays szn❤️✨ #holidayoutfit #holidaystyle #christmasoutfits #fashiontrend",
+    "description": "Красные колготки крупным планом. Обратите внимание на плотность оттенка на колене и в тени.",
+    "topics": [
+      "styling"
+    ],
+    "language": "en",
+    "kind": "Выбор редакции",
+    "author": "Threads Tights, Hosiery & Intimates",
+    "authorUrl": "https://www.youtube.com/@yourthreads",
+    "url": "https://www.youtube.com/watch?v=UPYa0xADmPU",
+    "thumbnailSource": "https://i.ytimg.com/vi/UPYa0xADmPU/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "publishedAt": "2026-12-16T00:39:00Z",
+    "dateSource": "youtube:atom.published",
+    "sourceId": "threads-youtube",
+    "sourceUrl": "https://www.youtube.com/shorts/UPYa0xADmPU",
+    "addedBy": "curated",
+    "discoveredAt": "2026-12-28T04:40:59Z",
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T04:40:59Z",
+    "embedStatus": "oembed",
+    "thumbnail": "assets/video/UPYa0xADmPU.jpg",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/shorts/UPYa0xADmPU",
+    "shelves": [
+      "tights"
+    ]
+  },
+  {
+    "id": "OQjEcjTo_H0",
+    "provider": "youtube",
+    "title": "Юбка зимой и плотные колготки",
+    "originalTitle": "If you want to wear skirts in the winter, just add opaque tights 🖤 #stylehack #winterstyle",
+    "description": "Как собрать зимний образ из юбки в клетку, непрозрачных колготок и светлой куртки.",
+    "topics": [
+      "choice",
+      "styling"
+    ],
+    "language": "en",
+    "kind": "Выбор редакции",
+    "author": "Threads Tights, Hosiery & Intimates",
+    "authorUrl": "https://www.youtube.com/@yourthreads",
+    "url": "https://www.youtube.com/watch?v=OQjEcjTo_H0",
+    "thumbnailSource": "https://i.ytimg.com/vi/OQjEcjTo_H0/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "publishedAt": "2026-12-06T16:00:04Z",
+    "dateSource": "youtube:atom.published",
+    "sourceId": "threads-youtube",
+    "sourceUrl": "https://www.youtube.com/shorts/OQjEcjTo_H0",
+    "addedBy": "curated",
+    "discoveredAt": "2026-12-28T04:40:59Z",
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T04:40:59Z",
+    "embedStatus": "oembed",
+    "thumbnail": "assets/video/OQjEcjTo_H0.jpg",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/shorts/OQjEcjTo_H0",
+    "shelves": [
+      "tights"
+    ]
+  },
+  {
+    "id": "B0xbifj_AVE",
+    "provider": "youtube",
+    "title": "Hedoine The Bump, 40 DEN",
+    "originalTitle": "The Bump | Seamless Maternity Tights | Hedoine | 40 Denier Opaque Black Tights Review",
+    "description": "Обзор бесшовной модели для беременных. Примерка показывает, где заканчивается плотная часть и как выглядит пояс.",
+    "topics": [
+      "choice",
+      "reviews"
+    ],
+    "language": "en",
+    "kind": "Выбор редакции",
+    "author": "Nylon Bea",
+    "authorUrl": "https://www.youtube.com/@Nylonbea",
+    "url": "https://www.youtube.com/watch?v=B0xbifj_AVE",
+    "thumbnailSource": "https://i.ytimg.com/vi/B0xbifj_AVE/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "publishedAt": "2026-10-30T14:29:10Z",
+    "dateSource": "youtube:atom.published",
+    "sourceId": "nylon-bea-youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=B0xbifj_AVE",
+    "addedBy": "curated",
+    "discoveredAt": "2026-12-28T04:40:59Z",
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T04:40:59Z",
+    "embedStatus": "oembed",
+    "thumbnail": "assets/video/B0xbifj_AVE.jpg",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=B0xbifj_AVE",
+    "shelves": [
+      "tights"
+    ]
+  },
+  {
+    "id": "Cwyb4pJ66fg",
+    "provider": "youtube",
+    "title": "Noppies для беременных, 15 DEN",
+    "originalTitle": "Maternity Tights Review! Noppies 15 Denier Sheer Black Control Top Tights | Try On",
+    "description": "Обзор тонких чёрных колготок. Сравните верх изделия и прозрачность на ноге с плотной парой из другого обзора Nylon Bea.",
+    "topics": [
+      "choice",
+      "reviews",
+      "tryon"
+    ],
+    "language": "en",
+    "kind": "Выбор редакции",
+    "author": "Nylon Bea",
+    "authorUrl": "https://www.youtube.com/@Nylonbea",
+    "url": "https://www.youtube.com/watch?v=Cwyb4pJ66fg",
+    "thumbnailSource": "https://i.ytimg.com/vi/Cwyb4pJ66fg/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "publishedAt": "2026-10-16T17:00:33Z",
+    "dateSource": "youtube:atom.published",
+    "sourceId": "nylon-bea-youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=Cwyb4pJ66fg",
+    "addedBy": "curated",
+    "discoveredAt": "2026-12-28T04:40:59Z",
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T04:40:59Z",
+    "embedStatus": "oembed",
+    "thumbnail": "assets/video/Cwyb4pJ66fg.jpg",
+    "dateStatus": "verified",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=Cwyb4pJ66fg",
+    "shelves": [
+      "tights"
+    ]
+  },
+  {
+    "id": "ZVPs9VM8VZ0",
+    "provider": "youtube",
+    "title": "Спортивная форма после первых тренировок",
+    "originalTitle": "Love it or Leave it Activewear Finds | December 2026",
+    "description": "В декабрьском выпуске Кэтрин Мюллер возвращается к вещам из недавних примерок. Для сравнения легинсов обратите внимание на пояс, фактуру и то, как ткань выглядит при растяжении.",
+    "topics": [
+      "reviews",
+      "tryon"
+    ],
+    "shelves": [
+      "leggings"
+    ],
+    "language": "en",
+    "kind": "Выбор редакции",
+    "author": "Kathryn Mueller",
+    "authorUrl": "https://www.youtube.com/@KathrynMueller",
+    "url": "https://www.youtube.com/watch?v=ZVPs9VM8VZ0",
+    "thumbnail": "assets/video/ZVPs9VM8VZ0.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/ZVPs9VM8VZ0/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:13:57Z",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2026-12-16T19:40:43Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=ZVPs9VM8VZ0",
+    "dateStatus": "verified"
+  },
+  {
+    "id": "chLXiJRTJYw",
+    "provider": "youtube",
+    "title": "Oner Active. Цветовые сочетания и примерка",
+    "originalTitle": "12 gifts of oner 2026 detailed try on + review | color comparisons, product updates, squat tests!!",
+    "description": "Сравнение оттенков из декабрьской коллекции и примерка с приседаниями. Посмотрите на один цвет в двух положениях, особенно на бёдрах и в местах швов.",
+    "topics": [
+      "tryon",
+      "reviews"
+    ],
+    "shelves": [
+      "leggings"
+    ],
+    "language": "en",
+    "kind": "Выбор редакции",
+    "author": "Tracy Bui Alvarado",
+    "authorUrl": "https://www.youtube.com/@Tracybfit",
+    "url": "https://www.youtube.com/watch?v=chLXiJRTJYw",
+    "thumbnail": "assets/video/chLXiJRTJYw.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/chLXiJRTJYw/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:13:57Z",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2026-12-06T19:00:17Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=chLXiJRTJYw",
+    "dateStatus": "verified"
+  },
+  {
+    "id": "a1Yy5NIzAMY",
+    "provider": "youtube",
+    "title": "Короткие тайтсы для бега. От Decathlon до Janji",
+    "originalTitle": "Best Running Half Tights 2026: Top picks from Decathlon, Janji and more",
+    "description": "Команда The Run Testers сравнивает короткие беговые тайтсы. Оценивайте не только длину штанины. Посмотрите, где окажется край кармана, если положить туда телефон.",
+    "topics": [
+      "reviews",
+      "choice"
+    ],
+    "shelves": [
+      "leggings",
+      "cycling",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Выбор редакции",
+    "author": "The Run Testers",
+    "authorUrl": "https://www.youtube.com/@TheRunTesters",
+    "url": "https://www.youtube.com/watch?v=a1Yy5NIzAMY",
+    "thumbnail": "assets/video/a1Yy5NIzAMY.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/a1Yy5NIzAMY/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:13:57Z",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2026-07-25T13:17:31Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=a1Yy5NIzAMY",
+    "dateStatus": "verified"
+  },
+  {
+    "id": "ZfVhoefS3-k",
+    "provider": "youtube",
+    "title": "Бег в холод. Длинные тайтсы Tracksmith NDO",
+    "originalTitle": "Tracksmith NDO Full Tights & Gloves Review | What’s New vs Last Year?",
+    "description": "К длинным тайтсам автор добавляет перчатки из той же зимней линии. Сравните, как закрыты щиколотки и где заканчивается верхний слой одежды.",
+    "topics": [
+      "reviews",
+      "choice"
+    ],
+    "shelves": [
+      "leggings",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Выбор редакции",
+    "author": "The Shoe In With Cody",
+    "authorUrl": "https://www.youtube.com/@The_Shoe_In_With_Cody",
+    "url": "https://www.youtube.com/watch?v=ZfVhoefS3-k",
+    "thumbnail": "assets/video/ZfVhoefS3-k.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/ZfVhoefS3-k/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:13:57Z",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2026-02-10T21:30:06Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=ZfVhoefS3-k",
+    "dateStatus": "verified"
+  },
+  {
+    "id": "GMGxySev76M",
+    "provider": "youtube",
+    "title": "Осень с легинсами. Приёмы стилиста",
+    "originalTitle": "МОДНЫЕ ОБРАЗЫ С ЛЕГГИНСАМИ | НОСИМ ЛЕГГИНСЫ СТИЛЬНО | ОСЕННИЙ ГАРДЕРОБ",
+    "description": "Разбор из осенней подборки «Школы стиля Зеркало». Отмечайте, где заканчивается верх. Эту пропорцию легко проверить со своим пальто перед зеркалом.",
+    "topics": [
+      "styling"
+    ],
+    "shelves": [
+      "leggings"
+    ],
+    "language": "ru",
+    "kind": "Архив · выбор редакции",
+    "author": "Школа стиля Зеркало",
+    "authorUrl": "https://www.youtube.com/@zerkalomoda",
+    "url": "https://www.youtube.com/watch?v=GMGxySev76M",
+    "thumbnail": "assets/video/GMGxySev76M.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/GMGxySev76M/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:13:57Z",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2024-09-11T16:20:17Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=GMGxySev76M",
+    "dateStatus": "verified",
+    "archive": true
+  },
+  {
+    "id": "gO9PQNw2ZBc",
+    "provider": "youtube",
+    "title": "Лак и экокожа в одном гардеробе",
+    "originalTitle": "HOW TO STYLE VINYL & FAUX LEATHER LEGGINGS // PLUS Mini Zara, ASOS & PLT Haul // Chani Lillian",
+    "description": "Два вида блеска на чёрных легинсах. У винила световая полоса резче. Посмотрите, как матовый верх или светлая рубашка меняют впечатление от глянца.",
+    "topics": [
+      "styling",
+      "tryon"
+    ],
+    "shelves": [
+      "leggings",
+      "shine"
+    ],
+    "language": "en",
+    "kind": "Архив · выбор редакции",
+    "author": "Chani Lillian",
+    "authorUrl": "https://www.youtube.com/@Chani_Lillian",
+    "url": "https://www.youtube.com/watch?v=gO9PQNw2ZBc",
+    "thumbnail": "assets/video/gO9PQNw2ZBc.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/gO9PQNw2ZBc/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:13:57Z",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2020-05-01T19:44:56Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=gO9PQNw2ZBc",
+    "dateStatus": "verified",
+    "archive": true
+  },
+  {
+    "id": "Aujr4Q_9AG8",
+    "provider": "youtube",
+    "title": "Влажный блеск. Из дневного образа в вечерний",
+    "originalTitle": "HOW TO STYLE WET LOOK LEGGINGS - DAY TO NIGHT STYLING | Blaise Dyer",
+    "description": "Дневные и вечерние комплекты с глянцевыми легинсами. Выберите один верх, который уже есть в шкафу, и попробуйте изменить только обувь.",
+    "topics": [
+      "styling"
+    ],
+    "shelves": [
+      "leggings",
+      "shine"
+    ],
+    "language": "en",
+    "kind": "Архив · выбор редакции",
+    "author": "Blaise D",
+    "authorUrl": "https://www.youtube.com/@777BLAZIN",
+    "url": "https://www.youtube.com/watch?v=Aujr4Q_9AG8",
+    "thumbnail": "assets/video/Aujr4Q_9AG8.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/Aujr4Q_9AG8/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:13:57Z",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2019-02-27T16:30:00Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=Aujr4Q_9AG8",
+    "dateStatus": "verified",
+    "archive": true
+  },
+  {
+    "id": "quwTGUzhl0M",
+    "provider": "youtube",
+    "title": "Двадцать один образ с велосипедками",
+    "originalTitle": "HOW TO: Style Bike Shorts | 21 Outfit Ideas",
+    "description": "Серия коротких переодеваний. Сравните длину рукавов и край шорт. Если в одном образе заменить свободную футболку на заправленный топ, открывается линия пояса.",
+    "topics": [
+      "styling",
+      "tryon"
+    ],
+    "shelves": [
+      "leggings",
+      "cycling"
+    ],
+    "language": "en",
+    "kind": "Архив · выбор редакции",
+    "author": "Jess Sguigna",
+    "authorUrl": "https://www.youtube.com/@JessUndecided",
+    "url": "https://www.youtube.com/watch?v=quwTGUzhl0M",
+    "thumbnail": "assets/video/quwTGUzhl0M.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/quwTGUzhl0M/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:13:57Z",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2020-05-30T16:17:20Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=quwTGUzhl0M",
+    "dateStatus": "verified",
+    "archive": true
+  },
+  {
+    "id": "kJMNOrGyBJg",
+    "provider": "youtube",
+    "title": "Пять способов носить мужские легинсы",
+    "originalTitle": "5 Simple Ways to Style Men's Leggings",
+    "description": "Стилизация от Kapow Meggings. Проследите за тем, как одна и та же узкая линия ног смотрится со слоями разной длины и с массивной обувью.",
+    "topics": [
+      "styling"
+    ],
+    "shelves": [
+      "leggings",
+      "men",
+      "shine"
+    ],
+    "language": "en",
+    "kind": "Архив · выбор редакции",
+    "author": "Kapow Meggings",
+    "authorUrl": "https://www.youtube.com/@KapowMeggings",
+    "url": "https://www.youtube.com/watch?v=kJMNOrGyBJg",
+    "thumbnail": "assets/video/kJMNOrGyBJg.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/kJMNOrGyBJg/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:13:57Z",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2023-07-31T20:12:21Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=kJMNOrGyBJg",
+    "dateStatus": "verified",
+    "archive": true
+  },
+  {
+    "id": "gRA6_MG6r0g",
+    "provider": "youtube",
+    "title": "Мужские легинсы в репортаже 2013 года",
+    "originalTitle": "\"Meggings\" Make Way Into Men's Fashion World | FASHION & BEAUTY (Episode 1)",
+    "description": "Архив ABC News о появлении слова meggings в массовой моде. Интересно сопоставить уличные комплекты того времени с сегодняшними предложениями спортивных марок.",
+    "topics": [
+      "styling"
+    ],
+    "shelves": [
+      "leggings",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Архив · выбор редакции",
+    "author": "ABC News",
+    "authorUrl": "https://www.youtube.com/@ABCNews",
+    "url": "https://www.youtube.com/watch?v=gRA6_MG6r0g",
+    "thumbnail": "assets/video/gRA6_MG6r0g.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/gRA6_MG6r0g/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:13:57Z",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2013-01-04T15:16:28Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=gRA6_MG6r0g",
+    "dateStatus": "verified",
+    "archive": true
+  },
+  {
+    "id": "j7QTyma73-g",
+    "provider": "youtube",
+    "title": "Wolford Neon 40 вблизи",
+    "originalTitle": "Wolford Neon 40 Tights Review: Worth The Luxury Price Tag?",
+    "description": "Лора примеряет заметно блестящую пару и обсуждает цену. Сравните свет на прямой ноге и на сгибе колена. Так легче увидеть, насколько равномерным кажется полотно.",
+    "topics": [
+      "reviews",
+      "tryon"
+    ],
+    "shelves": [
+      "tights",
+      "shine"
+    ],
+    "language": "en",
+    "kind": "Выбор редакции",
+    "author": "Laura | What Laura Wears",
+    "authorUrl": "https://www.youtube.com/@whatlaurawears",
+    "url": "https://www.youtube.com/watch?v=j7QTyma73-g",
+    "thumbnail": "assets/video/j7QTyma73-g.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/j7QTyma73-g/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:13:57Z",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2026-06-27T17:00:04Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=j7QTyma73-g",
+    "dateStatus": "verified"
+  },
+  {
+    "id": "7Rm0QWnQ21k",
+    "provider": "youtube",
+    "title": "Чёрный сатин Wolford со швом сзади",
+    "originalTitle": "The Shiniest Tights Ever? Wolford Luxury Black Back Seamed Tights | Satin Deluxe | Try On & Review",
+    "description": "Гладкая поверхность и тонкая линия на задней части ноги. Для такой пары полезны два ракурса. В профиль заметен блеск, со спины легче проверить шов.",
+    "topics": [
+      "tryon",
+      "reviews"
+    ],
+    "shelves": [
+      "tights",
+      "shine"
+    ],
+    "language": "en",
+    "kind": "Выбор редакции",
+    "author": "Nylon Bea",
+    "authorUrl": "https://www.youtube.com/@Nylonbea",
+    "url": "https://www.youtube.com/watch?v=7Rm0QWnQ21k",
+    "thumbnail": "assets/video/7Rm0QWnQ21k.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/7Rm0QWnQ21k/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:13:57Z",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2026-03-06T19:23:58Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=7Rm0QWnQ21k",
+    "dateStatus": "verified"
+  },
+  {
+    "id": "g1RZfaATWO0",
+    "provider": "youtube",
+    "title": "Цветные колготки и чёрная обувь",
+    "originalTitle": "The secret to wearing bright tights (Rule 9/10) #colouredtights #styletips #ootd",
+    "description": "Короткий стилистический пример с розовым цветом. Следите за границей между туфлями и колготками. Высокий вырез и открытый подъём по-разному делят цветовую полосу.",
+    "topics": [
+      "styling"
+    ],
+    "shelves": [
+      "tights"
+    ],
+    "language": "en",
+    "kind": "Выбор редакции",
+    "author": "Heels. Hosiery. No compromise.",
+    "authorUrl": "https://www.youtube.com/@NylonWife6",
+    "url": "https://www.youtube.com/watch?v=g1RZfaATWO0",
+    "thumbnail": "assets/video/g1RZfaATWO0.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/g1RZfaATWO0/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:13:57Z",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2026-12-13T12:30:13Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=g1RZfaATWO0",
+    "dateStatus": "verified"
+  },
+  {
+    "id": "ZMQztF23My8",
+    "provider": "youtube",
+    "title": "Какие оттенки колготок проще сочетать",
+    "originalTitle": "самые практичные цвета колготок / как подбирать колготки к образу / как подбирать колготки к обуви",
+    "description": "Советы по подбору пары к вещам, которые уже есть дома. Во время просмотра выберите один комплект и сравните два варианта в тон обуви и в тон подола.",
+    "topics": [
+      "styling",
+      "choice"
+    ],
+    "shelves": [
+      "tights"
+    ],
+    "language": "ru",
+    "kind": "Архив · выбор редакции",
+    "author": "Julia Pelar",
+    "authorUrl": "https://www.youtube.com/@JuliaPelar",
+    "url": "https://www.youtube.com/watch?v=ZMQztF23My8",
+    "thumbnail": "assets/video/ZMQztF23My8.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/ZMQztF23My8/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:13:57Z",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2025-12-09T11:32:00Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=ZMQztF23My8",
+    "dateStatus": "verified",
+    "archive": true
+  },
+  {
+    "id": "L5qlnHvyJjk",
+    "provider": "youtube",
+    "title": "Мужская примерка. Лёгкий блеск MeMoi",
+    "originalTitle": "I Wore Pantyhose as a Guy… 😳",
+    "description": "Автор MenStyle World рассказывает, как ощущается тонкая блестящая пара под одеждой. Это личный опыт. При примерке проверьте высоту пояса и свободу шага.",
+    "topics": [
+      "tryon",
+      "choice"
+    ],
+    "shelves": [
+      "tights",
+      "men",
+      "shine"
+    ],
+    "language": "en",
+    "kind": "Выбор редакции",
+    "author": "MenStyle World",
+    "authorUrl": "https://www.youtube.com/@menstyleworld",
+    "url": "https://www.youtube.com/watch?v=L5qlnHvyJjk",
+    "thumbnail": "assets/video/L5qlnHvyJjk.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/L5qlnHvyJjk/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:13:57Z",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2026-05-07T06:33:36Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=L5qlnHvyJjk",
+    "dateStatus": "verified"
+  },
+  {
+    "id": "Zb1dYeU1pwU",
+    "provider": "youtube",
+    "title": "Мужские колготки в повседневной одежде",
+    "originalTitle": "Pantyhose for Men Compilation | Comfort Hack or Fashion Trend?",
+    "description": "В подборке MenStyle World разные мужчины пробуют колготки, в том числе под джинсами. Сравните способы носить два слоя и то, как сидит пояс при движении.",
+    "topics": [
+      "tryon",
+      "styling"
+    ],
+    "shelves": [
+      "tights",
+      "men"
+    ],
+    "language": "en",
+    "kind": "Выбор редакции",
+    "author": "MenStyle World",
+    "authorUrl": "https://www.youtube.com/@menstyleworld",
+    "url": "https://www.youtube.com/watch?v=Zb1dYeU1pwU",
+    "thumbnail": "assets/video/Zb1dYeU1pwU.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/Zb1dYeU1pwU/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:13:57Z",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2026-04-18T13:58:56Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=Zb1dYeU1pwU",
+    "dateStatus": "verified"
+  },
+  {
+    "id": "iKSEIvSPWoM",
+    "provider": "youtube",
+    "title": "Шорты и велосипедки. Крой и принты",
+    "originalTitle": "Спортивная одежда. Обзор моделей шорт и велосипедок. Варианты расцветок, принтов и моделирования.",
+    "description": "Русскоязычный разбор моделей спортивной одежды. Обратите внимание на расположение боковых вставок и то, как рисунок проходит через линии кроя.",
+    "topics": [
+      "choice",
+      "reviews"
+    ],
+    "shelves": [
+      "leggings",
+      "cycling"
+    ],
+    "language": "ru",
+    "kind": "Архив · выбор редакции",
+    "author": "Ближе к телу",
+    "authorUrl": "https://www.youtube.com/@Blizhe_k_telu",
+    "url": "https://www.youtube.com/watch?v=iKSEIvSPWoM",
+    "thumbnail": "assets/video/iKSEIvSPWoM.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/iKSEIvSPWoM/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:13:57Z",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2020-08-01T18:00:09Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=iKSEIvSPWoM",
+    "dateStatus": "verified",
+    "archive": true
+  },
+  {
+    "id": "dJUwXHPMmRY",
+    "provider": "youtube",
+    "title": "Четыре осенних комплекта с велосипедками",
+    "originalTitle": "HOW I STYLE CYCLING SHORTS 4 WAYS | Kardashian inspired bike shorts outfits for autumn/fall",
+    "description": "Осенняя подборка Шарлотты Баттрик. Сравните узкую линию шорт и объём верхней одежды. Для прохладного дня попробуйте добавить тонкие матовые колготки.",
+    "topics": [
+      "styling"
+    ],
+    "shelves": [
+      "leggings",
+      "cycling"
+    ],
+    "language": "en",
+    "kind": "Архив · выбор редакции",
+    "author": "CHARLOTTE BUTTRICK",
+    "authorUrl": "https://www.youtube.com/@charlottebuttrick",
+    "url": "https://www.youtube.com/watch?v=dJUwXHPMmRY",
+    "thumbnail": "assets/video/dJUwXHPMmRY.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/dJUwXHPMmRY/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:13:57Z",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2018-10-11T20:23:20Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=dJUwXHPMmRY",
+    "dateStatus": "verified",
+    "archive": true
+  },
+  {
+    "id": "X9WlI96YoyQ",
+    "provider": "youtube",
+    "title": "Высокая посадка. Как проверить мягкие легинсы",
+    "originalTitle": "Budget High Waisted Leggings Review | Buttery Soft, Tummy Control & Squat Test",
+    "description": "Тест недорогой пары с высоким поясом. Сначала посмотрите на ткань в спокойной стойке, затем на тот же участок в приседе. Освещение критично для такого сравнения.",
+    "topics": [
+      "reviews",
+      "tryon"
+    ],
+    "shelves": [
+      "leggings"
+    ],
+    "language": "en",
+    "kind": "Выбор редакции",
+    "author": "Allena Rissa | TheBetterFit",
+    "authorUrl": "https://www.youtube.com/@thebetterfit",
+    "url": "https://www.youtube.com/watch?v=X9WlI96YoyQ",
+    "thumbnail": "assets/video/X9WlI96YoyQ.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/X9WlI96YoyQ/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:13:57Z",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2026-01-22T18:00:38Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=X9WlI96YoyQ",
+    "dateStatus": "verified"
+  },
+  {
+    "id": "eMW-yeAf1So",
+    "provider": "youtube",
+    "title": "Сравнение спортивных легинсов Oner Active",
+    "originalTitle": "What are the Best Oner Active Leggings? Full Review, Try-On & Performance Test (Squat Proof?)",
+    "description": "Эмили Адис сравнивает несколько линеек в примерке и на тренировке. Проследите, как меняется натяжение поперёк бедра и что происходит с поясом в наклоне.",
+    "topics": [
+      "reviews",
+      "tryon"
+    ],
+    "shelves": [
+      "leggings"
+    ],
+    "language": "en",
+    "kind": "Выбор редакции",
+    "author": "Emily Adis",
+    "authorUrl": "https://www.youtube.com/@emilyadis",
+    "url": "https://www.youtube.com/watch?v=eMW-yeAf1So",
+    "thumbnail": "assets/video/eMW-yeAf1So.jpg",
+    "thumbnailSource": "https://i.ytimg.com/vi/eMW-yeAf1So/hqdefault.jpg",
+    "thumbnailWidth": 480,
+    "thumbnailHeight": 360,
+    "checked": "2026-12-28",
+    "embedCheckedAt": "2026-12-28T05:13:57Z",
+    "embedStatus": "oembed",
+    "addedBy": "curated",
+    "publishedAt": "2026-04-09T16:40:10Z",
+    "dateSource": "youtube:datePublished",
+    "dateVerificationUrl": "https://www.youtube.com/watch?v=eMW-yeAf1So",
+    "dateStatus": "verified"
   }
 ];

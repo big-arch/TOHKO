@@ -103,7 +103,12 @@ class StaticBuildTests(unittest.TestCase):
         videos = json.loads((ROOT / "tights-guide/data/videos.json").read_text("utf-8"))
         self.assertEqual(re.findall(r'data-video-card="([^"]+)"', text), [v["id"] for v in builder.sorted_videos(videos)])
         self.assertEqual(len(re.findall(r'data-video-channel="([^"]+)"', text)), len(videos))
-        self.assertIn('id="video-screen"><img src="assets/video/snag-motion.jpg"', text)
+        first = next(v for v in videos if v["id"] == "tonko-light")
+        self.assertEqual(first["provider"], "native")
+        self.assertEqual(first["streamUrl"], "assets/video/tonko-light.mp4")
+        self.assertTrue((ROOT / "tights-guide" / first["streamUrl"]).is_file())
+        self.assertIn('id="video-screen"><img src="assets/video/tonko-light.jpg"', text)
+        self.assertIn('data-video-card="snag-motion"', text)
         for item in videos:
             card = re.search(r'<article[^>]+data-video-card="' + re.escape(item["id"]) + r'".*?</article>', text).group()
             if builder.publication_time(item.get("publishedAt")):

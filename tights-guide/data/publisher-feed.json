@@ -495,5 +495,89 @@
       "lastChangedAt": "2026-11-25T21:12:20Z",
       "checkedAt": "2026-12-27T22:55:31Z"
     }
-  ]
+  ],
+  "labelArrivals": {
+    "checkedAt": "2026-12-28T05:05:03Z",
+    "sources": [
+      {
+        "id": "kapow",
+        "status": "ok",
+        "added": 0,
+        "photoErrors": 0
+      },
+      {
+        "id": "matador",
+        "status": "ok",
+        "added": 0,
+        "photoErrors": 0
+      },
+      {
+        "id": "snag",
+        "status": "ok",
+        "added": 0,
+        "photoErrors": 0
+      },
+      {
+        "id": "swedish",
+        "status": "ok",
+        "added": 0,
+        "photoErrors": 0
+      },
+      {
+        "id": "les",
+        "status": "ok",
+        "added": 0,
+        "photoErrors": 0
+      },
+      {
+        "id": "sweet",
+        "status": "ok",
+        "added": 0,
+        "photoErrors": 0
+      },
+      {
+        "id": "better",
+        "status": "ok",
+        "added": 0,
+        "photoErrors": 0
+      },
+      {
+        "id": "sheer",
+        "status": "ok",
+        "added": 0,
+        "photoErrors": 0
+      },
+      {
+        "id": "threads",
+        "status": "ok",
+        "added": 0,
+        "photoErrors": 0
+      },
+      {
+        "id": "hose",
+        "status": "ok",
+        "added": 0,
+        "photoErrors": 0
+      },
+      {
+        "id": "commando",
+        "status": "ok",
+        "added": 0,
+        "photoErrors": 0
+      },
+      {
+        "id": "wearetala",
+        "status": "ok",
+        "added": 0,
+        "photoErrors": 0
+      },
+      {
+        "id": "fleecy",
+        "status": "ok",
+        "added": 0,
+        "photoErrors": 0
+      }
+    ],
+    "items": []
+  }
 }

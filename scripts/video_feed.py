@@ -18,12 +18,41 @@ NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/sche
       "m": "http://search.yahoo.com/mrss/"}
 YT_ID = re.compile(r"[A-Za-z0-9_-]{11}\Z")
 VIMEO_ID = re.compile(r"\d{6,12}\Z")
-SUBJECT = re.compile(r"\b(?:tights?|hosiery|pantyhose|stockings?|leggings?)\b|колгот|чулк|легинс", re.I)
-REVIEW_SUBJECT = re.compile(r"\b(?:tights?|hosiery|pantyhose|stockings?|leggings?|nylons?|fishnets?)\b|колгот|чулк|легинс", re.I)
+# Running tights are sold with sportswear. Keep hosiery, cycling and
+# layering distinct, and never infer an item from a channel footer.
+CYCLE = r"\b(?:(?:bik(?:e|er|ing)|cycl(?:e|ing)|compression)[ -]shorts?|(?:short|half)[ -]tights?)\b|велосипедк|велошорт"
+LEGS = r"\b(?:[ml]eggings?|legg?ins(?:y|ów)?|jeggings?|(?:running|trail|sports?|training|workout|gym|power|fitness|compression|yoga)[ -]tights?)\b|легг?инс|тайтс|меггинс|\bлосин(?:ы|а|ам|ах|ами)?\b|" + CYCLE
+HOSE = r"\b(?:tights?|hosiery|pantyhose|stockings?|rajstop\w*|collants?|strumpfhose\w*|medias[ -]de[ -]nylon|pantys)\b|колгот|чулк"
+SUBJECT = re.compile(HOSE + "|" + LEGS, re.I)
+REVIEW_SUBJECT = re.compile(SUBJECT.pattern + r"|\b(?:nylons?|fishnets?)\b", re.I)
+MEN = re.compile(r"\b(?:mens?|male|guys?|gentlemen|meggings?)\b|мужск|мужчин|для парн", re.I)
+SHEEN = re.compile(r"\b(?:gloss\w*|shine|shiny|glowing|sparkle\w*|shimmer\w*|metallic|glitter\w*|lurex|wet[ -]?look|vinyl)\b|блеск|глянц|блест|люрекс|сатинов", re.I)
+KIDS = re.compile(r"\b(?:kids?|toddlers?|child(?:ren)?|teens?|junior|baby|schoolgirl)\b|детск|для детей|ребён|подрост|школьниц", re.I)
+
+
+def shelves(item):
+    if item.get("addedBy") != "feed" and item.get("shelves"):
+        return item["shelves"]
+    title = item["title"] + " " + item.get("originalTitle", "")
+    sport = re.search(LEGS, title, re.I)
+    result = []
+    if re.search(HOSE + r"|\b(?:nylons?|fishnets?)\b", re.sub(LEGS, "", title, flags=re.I), re.I) or item["id"].startswith("snag-"):
+        result.append("tights")
+    if sport:
+        result.append("leggings")
+    if re.search(CYCLE, title, re.I):
+        result.append("cycling")
+    if MEN.search(title) or item.get("sourceId") == "kapow-youtube":
+        result.append("men")
+    if SHEEN.search(title):
+        result.append("shine")
+    return result
+
+
 REVIEW_CUE = re.compile(r"\b(?:reviews?|try[ -]?on|styl(?:e|ing)|layer(?:ing)?|how to|tips?|tricks?|haul|compar(?:e|ing|ison)|versus|vs|guide|unboxing)\b|обзор|примерк|стилиз|сочетан|наслоен|лайфхак|как (?:выбрать|носить)", re.I)
 NUDE_COLOUR = re.compile(r"\bnude(?:[ -](?:tone|colou?red))?[ -]+(?=tights?\b|pantyhose\b|stockings?\b|nylons?\b)", re.I)
-EXCLUDED = re.compile(r"\b(?:nude|naked|fetish|onlyfans|porn|nsfw|lingerie|bikini|swimwear)\b|обнаж|эрот|фетиш|нижнее бель|купальник", re.I)
-ADULT_CONTEXT = re.compile(r"\b(?:onlyfans|fansly|fetish|porn|nsfw|erotic|sexy|sensual|seduc\w*|siren)\b|эрот|фетиш|соблазн", re.I)
+EXCLUDED = re.compile(r"\b(?:nude|naked|fetish|onlyfans|porn|nsfw|lingerie|bikini|swimwear)\b|обнаж|эрот|еротич|фетиш|нижнее бель|купальник", re.I)
+ADULT_CONTEXT = re.compile(r"\b(?:onlyfans|fansly|fetish|porn|nsfw|erotic|sexy|sensual|seduc\w*|siren)\b|эрот|еротич|фетиш|соблазн", re.I)
 ASMR = re.compile(r"\basmr\b|асмр", re.I)
 TEXTILE = re.compile(r"\b(?:tights?|hosiery|pantyhose|stockings?|nylons?|fabrics?|textiles?|velvet|silk|satin|knitwear|sewing)\b|колгот|чулк|ткан|текстил|шелк|шёлк|бархат|шить", re.I)
 TEXTILE_SOUND = re.compile(r"\b(?:fabrics?|textiles?|sounds?|scratch\w*|rub\w*|rustl\w*|crinkl\w*|fold\w*|unbox\w*|mic|microphone|sewing)\b|ткан|текстил|звук|шорох|шелест|скретч|распаков|шить", re.I)
@@ -137,13 +166,15 @@ def classify(title, description="", publisher=False, profile="fashion"):
     # "Nude stockings" names a colour. Permit only that exact garment context
     # in the reviewed fashion profile; naked/nude people remain excluded.
     exclusion_title = NUDE_COLOUR.sub("beige ", title) if review_profile else title
-    if EXCLUDED.search(exclusion_title) or ADULT_CONTEXT.search(text):
+    if re.search(r"\b(?:black friday|coupon code|cyber monday|flash sale)\b|\d+\s*%\s*(?:off|скидк)|промокод", title, re.I):
+        return []
+    if KIDS.search(title) or EXCLUDED.search(exclusion_title) or ADULT_CONTEXT.search(text):
         return []
     # Textile ASMR is a separate, opt-in source profile. The subject and the
     # sound/handling cue must be in the video title, never a channel footer.
     # Fashion channels also cannot admit unrelated ASMR on a generic keyword.
     if profile == "textile-asmr" or ASMR.search(title):
-        if not (ASMR.search(title) and TEXTILE.search(title) and TEXTILE_SOUND.search(title)):
+        if not (ASMR.search(title) and (TEXTILE.search(title) or re.search(LEGS, title, re.I)) and TEXTILE_SOUND.search(title)):
             return []
         return ["asmr"]
     if not (REVIEW_SUBJECT if review_profile else SUBJECT).search(evidence):
@@ -181,7 +212,7 @@ def validate_config(config):
             raise ValueError("Unsupported video source")
         if not source.get("authorUrls") or any(not https_url(u, {"www.youtube.com", "vimeo.com"}) for u in source["authorUrls"]):
             raise ValueError("Each publisher needs verified platform author URLs")
-    for name, low, high in (("maxAutoVideos", 1, 100), ("maxNewPerRun", 1, 20),
+    for name, low, high in (("maxAutoVideos", 1, 400), ("maxNewPerRun", 1, 20),
                             ("maxCandidatesPerSource", 1, 30), ("maxAgeDays", 1, 730)):
         if type(config.get(name)) is not int or not low <= config[name] <= high:
             raise ValueError("Invalid bound: " + name)
@@ -292,10 +323,19 @@ def verify(candidate, source, raw, now, max_age):
     description = plain(data.get("description") or candidate["description"], 300)
     if candidate["topics"] == ["asmr"]:
         description = f"Звуки и фактура ткани в видео {plain(data.get('author_name'), 100)}. Начните с комфортной громкости."
+    elif re.search(LEGS, display_title, re.I):
+        focus = "Велосипедки" if re.search(CYCLE, display_title, re.I) else "Легинсы"
+        detail = ("Обратите внимание на длину верха и линию обуви." if "styling" in candidate["topics"]
+                  else "Сравните высоту пояса, длину и поведение ткани в движении.")
+        description = f"{focus} в видео {plain(data.get('author_name'), 100)}. {detail}"
     elif source.get("profile") == "fashion-review":
         # Do not copy channel promotion, shopping URLs or discount codes into
         # the public catalogue. Keep the original title and author's link.
         description = f"Обзор, примерка или сочетания чулочных изделий в видео {plain(data.get('author_name'), 100)}. Характеристики и впечатления относятся к показанным моделям."
+    elif candidate["provider"] == "youtube":
+        description = ("Посмотрите, как меняется рисунок на сгибе колена и при другом свете." if "tryon" in candidate["topics"]
+                       else "Сравните оттенок колготок с цветом обуви и подола." if "styling" in candidate["topics"]
+                       else "Оригинальный выпуск канала " + plain(data.get("author_name"), 100) + ".")
     if not description:
         description = f"Видео {plain(data.get('author_name'), 100)}: {display_title}."
     provider, video_id = expected
@@ -332,53 +372,80 @@ def collect(config, previous, state, fetch, store_thumbnail, now, force=False):
               not video.get("sourceId") or video["sourceId"] in active_sources]
     existing = {v["id"] for v in output}
     keys = {dedup_key(v) for v in output}
+    # Old feed entries can still appear on quiet channels after they age out
+    # of the bounded catalogue. Avoid repeatedly fetching the same discarded covers.
+    retained = sorted(((v.get("publishedAt", ""), v["id"]) for v in output
+                       if v.get("addedBy") == "feed"), reverse=True)[:config["maxAutoVideos"]]
+
+    def fits(instant, ident):
+        return len(retained) < config["maxAutoVideos"] or (instant, ident) > retained[-1]
     report, total_added, total_success = [], 0, 0
+    queue = []
+    active, errors = {}, {}
+
+    def fail(status, error):
+        failures = min(int(status.get("failures", 0)) + 1, 8)
+        code = getattr(error, "status", None)
+        status.update(status="error", failures=failures,
+                      error="HTTP " + str(code) if code else "feed or metadata unavailable",
+                      nextRetryAt=stamp(now + timedelta(hours=min(2 ** failures, 48))))
+
     for source in config["sources"]:
-        old = old_states.get(source["id"], {})
-        status = {**old, "id": source["id"], "name": source["name"], "url": source["url"]}
+        sid = source["id"]
+        old = old_states.get(sid, {})
+        status = {**old, "id": sid, "name": source["name"], "url": source["url"]}
+        report.append(status)
         retry = date(old.get("nextRetryAt"), now + timedelta(days=8))
         if retry and retry > now and not force:
-            report.append({**status, "status": "backoff", "added": 0})
+            status.update(status="backoff", added=0, candidates=0, rejected=0)
             continue
         status.update(lastAttemptAt=stamp(now), added=0, candidates=0, rejected=0)
         try:
             found = candidates(fetch(source["url"]), source, now, config["maxAgeDays"])
             status["candidates"] = len(found)
-            transient = None
-            for candidate in found[:config["maxCandidatesPerSource"]]:
-                ident = ("vimeo-" if candidate["provider"] == "vimeo" else "") + candidate["providerId"]
-                if ident in existing or total_added >= config["maxNewPerRun"] or status["added"] >= config.get("maxNewPerSource", 3):
-                    continue
-                try:
-                    video = verify(candidate, source, fetch(oembed_url(candidate)), now, config["maxAgeDays"])
-                    if dedup_key(video) in keys:
-                        continue
-                    video["thumbnail"] = store_thumbnail(video)
-                except FetchError as error:
-                    status["rejected"] += 1
-                    if error.status in {0, 429} or error.status >= 500:
-                        transient = error
-                        break  # Respect upstream throttling; do not hammer the rest.
-                    continue
-                except (ValueError, KeyError, TypeError):
-                    status["rejected"] += 1
-                    continue
-                output.append(video)
-                existing.add(video["id"])
-                keys.add(dedup_key(video))
-                total_added += 1
-                status["added"] += 1
-            if transient:
-                raise transient
+            active[sid] = status
+            queue.extend((entry, source) for entry in found[:config["maxCandidatesPerSource"]])
+        except (OSError, ValueError, KeyError, TypeError, ET.ParseError) as error:
+            fail(status, error)
+
+    # Spend the limited verification budget on the newest publications across
+    # all feeds. Config order only breaks ties, per-channel limits still apply.
+    queue.sort(key=lambda row: row[0]["publishedAt"], reverse=True)
+    for candidate, source in queue:
+        if total_added >= config["maxNewPerRun"]:
+            break
+        sid = source["id"]
+        status = active[sid]
+        if sid in errors or status["added"] >= config.get("maxNewPerSource", 3):
+            continue
+        ident = ("vimeo-" if candidate["provider"] == "vimeo" else "") + candidate["providerId"]
+        if ident in existing or (candidate["provider"] == "youtube" and not fits(candidate["publishedAt"], ident)):
+            continue
+        try:
+            video = verify(candidate, source, fetch(oembed_url(candidate)), now, config["maxAgeDays"])
+            if dedup_key(video) in keys or not fits(video["publishedAt"], ident):
+                continue
+            video["thumbnail"] = store_thumbnail(video)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            status["rejected"] += 1
+            code = getattr(error, "status", 0)
+            if isinstance(error, OSError) and (code in {0, 429} or code >= 500):
+                errors[sid] = error
+            continue
+        output.append(video)
+        retained.append((video["publishedAt"], ident))
+        retained.sort(reverse=True)
+        del retained[config["maxAutoVideos"]:]
+        existing.add(video["id"])
+        keys.add(dedup_key(video))
+        total_added += 1
+        status["added"] += 1
+    for sid, status in active.items():
+        if sid in errors:
+            fail(status, errors[sid])
+        else:
             status.update(status="ok", failures=0, lastSuccessfulAt=stamp(now), nextRetryAt=None, error=None)
             total_success += 1
-        except (OSError, ValueError, KeyError, TypeError, ET.ParseError) as error:
-            failures = min(int(old.get("failures", 0)) + 1, 8)
-            code = getattr(error, "status", None)
-            status.update(status="error", failures=failures,
-                          error="HTTP " + str(code) if code else "feed or metadata unavailable",
-                          nextRetryAt=stamp(now + timedelta(hours=min(2 ** failures, 48))))
-        report.append(status)
     fixed = [v for v in output if v.get("addedBy") != "feed"]
     automatic = sorted((v for v in output if v.get("addedBy") == "feed"),
                        key=lambda v: (v.get("publishedAt", ""), v["id"]), reverse=True)[:config["maxAutoVideos"]]

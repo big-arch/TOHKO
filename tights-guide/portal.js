@@ -175,10 +175,21 @@ function initBrandCatalog() {
   const comparison = portal$('#brand-comparison');
   const compare = new Set();
 
+  const directory = portal$('#labels-list');
+  const labels = portal$$('[data-label-name]');
+  const foldName = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  portal$('[data-all-labels]')?.addEventListener('click', () => {
+    if (!directory) return;
+    search.value = '';
+    segment.value = den.value = status.value = 'all';
+    render();
+    directory.open = true;
+    directory.querySelector('summary').focus({ preventScroll:true });
+  });
   const filtered = () => brands.filter((item) => {
-    const needle = search.value.trim().toLowerCase();
+    const needle = foldName(search.value);
     const searchable = `${item.name} ${item.country} ${item.summary} ${item.tags.join(' ')} ${item.models.map((entry) => entry.name).join(' ')}`.toLowerCase();
-    if (needle && !searchable.includes(needle)) return false;
+    if (needle && !foldName(searchable).includes(needle)) return false;
     if (segment.value !== 'all' && item.segment !== segment.value) return false;
     if (status.value !== 'all' && item.status !== status.value) return false;
     if (den.value !== 'all') {
@@ -209,8 +220,21 @@ function initBrandCatalog() {
 
   const render = () => {
     const list = filtered().sort((a, b) => sort.value === 'models' ? b.models.length - a.models.length : a.name.localeCompare(b.name));
-    count.textContent = `Показано ${list.length} из ${brands.length} брендов · ${list.reduce((sum, item) => sum + item.models.length, 0)} моделей`;
-    empty.hidden = list.length > 0;
+    const needle = foldName(search.value);
+    const profilesOnly = segment.value !== 'all' || den.value !== 'all' || status.value !== 'all';
+    let matches = 0;
+    if (directory) {
+      for (const label of labels) {
+        label.hidden = !foldName(label.dataset.labelName).includes(needle);
+        if (!label.hidden) matches++;
+      }
+      portal$('#labels-count').textContent = matches;
+      directory.hidden = profilesOnly || !matches;
+      directory.open = Boolean(needle && matches) || (!needle && location.hash === '#labels-list');
+    }
+    count.textContent = 'Досье · ' + list.length + ' из ' + brands.length
+      + (!profilesOnly && needle ? ' / Марки в каталоге · ' + matches : '');
+    empty.hidden = Boolean(list.length || (matches && !profilesOnly));
     grid.innerHTML = list.map((item) => `
       <article class="portal-catalog-card">
         <div class="portal-card-top"><span class="portal-chip">${item.country} · ${item.segment}</span><span class="portal-status ${item.status}">${statusLabel[item.status]}</span></div>

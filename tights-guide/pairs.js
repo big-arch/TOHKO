@@ -154,7 +154,7 @@
     const {days, draft, verdict} = summary(localStorage, pair.id);
     const card = el('article', '', 'pair-entry');
     const portrait = el('div', '', 'pair-picture');
-    if (/^assets\/catalog\/[\w-]+\.(webp|jpg|png)$/.test(pair.thumbnail)) {
+    if (/^assets\/(?:catalog|updates|packaging|packaging18-special|editorial|responsive)\/[\w-]+\.(webp|jpg|png)$/.test(pair.thumbnail)) {
       const photo = el('img');
       photo.alt = ''; photo.loading = 'lazy'; photo.src = pair.thumbnail;
       photo.onerror = () => photo.remove();

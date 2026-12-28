@@ -45,7 +45,7 @@ def https_url(value: object) -> str:
 
 
 def image_path(value: object) -> str:
-    return value if isinstance(value, str) and re.fullmatch(r"assets/catalog/[a-zA-Z0-9_./%\-]+", value) and ".." not in value else ""
+    return value if isinstance(value, str) and re.fullmatch(r"assets/(?:catalog|updates|packaging|packaging18-special|editorial|responsive)/[a-zA-Z0-9_./%\-]+", value) and ".." not in value else ""
 
 
 def timestamp(value: object) -> datetime | None:
@@ -92,6 +92,10 @@ def rub_text(value: float, decimals: int = 2) -> str:
 
 
 def checked_text(item: dict, now: datetime) -> str:
+    if item.get("origin") == "archive":
+        return "Из архива упаковок"
+    if item.get("origin") == "label":
+        return ("На витрине с " + ".".join(reversed(item["listedAt"].split("-")))) if item.get("listedAt") else item["brand"]
     checked = timestamp(item.get("checkedAt"))
     if checked is None or checked > now + timedelta(minutes=5):
         return "Дата проверки не указана"
@@ -108,12 +112,12 @@ def card(item: dict, rate: dict | None, now: datetime) -> str:
     price = item.get("priceRub")
     known = price_known(price)
     prefix = "от " if item.get("priceFrom") else ""
-    rub = prefix + rub_text(price) + " ₽" if known else "Цена не указана"
+    rub = prefix + rub_text(price) + " ₽" if known else {"label": "Коллекция бренда", "archive": "Архивный выпуск"}.get(item.get("origin"), "Цена не указана")
     usd = f'<span>≈ {prefix}${price / rate["rubPerUsd"]:,.2f}</span>' if known and rate_valid(rate, now) else ""
     facts = [item.get("productKind"), str(item["den"]) + " DEN" if item.get("den") is not None else ""]
     source = https_url(item.get("source"))
     query = "?" + urlencode({"product": item["id"]})
-    return f'''<article class="catalog-card" data-id="{esc(item['id'])}"><a class="catalog-open" data-product="{esc(item['id'])}" href="{esc(query)}" aria-label="Подробнее: {title}"><span class="catalog-image">{image}<span class="catalog-image-open" aria-hidden="true">↗</span></span><span class="catalog-brand">{esc(item['brand'])}</span><h3>{esc(item.get('model') or item['title'])}</h3></a><p class="catalog-card-facts">{esc(' · '.join(f for f in facts if f))}</p><p class="catalog-price{'' if known else ' is-unknown'}"><strong>{esc(rub)}</strong>{usd}</p><p class="catalog-checked{' is-stale' if stale(item.get('checkedAt'), now) else ''}">{esc(checked_text(item, now))}</p>{'<p class="catalog-availability">Нет в наличии</p>' if item.get('availability') == 'out_of_stock' else ''}{f'<a class="catalog-seller" href="{esc(source)}" target="_blank" rel="noopener noreferrer">У продавца <span aria-hidden="true">↗</span><span class="catalog-sr-only"> — {title}</span></a>' if source else ''}</article>'''
+    return f'''<article class="catalog-card" data-id="{esc(item['id'])}"><a class="catalog-open" data-product="{esc(item['id'])}" href="{esc(query)}" aria-label="Подробнее: {title}"><span class="catalog-image">{image}<span class="catalog-image-open" aria-hidden="true">↗</span></span><span class="catalog-brand">{esc(item['brand'])}</span><h3>{esc(item.get('model') or item['title'])}</h3></a><p class="catalog-card-facts">{esc(' · '.join(f for f in facts if f))}</p><p class="catalog-price{'' if known else ' is-unknown'}"><strong>{esc(rub)}</strong>{usd}</p><p class="catalog-checked{' is-stale' if not item.get('origin') and stale(item.get('checkedAt'), now) else ''}">{esc(checked_text(item, now))}</p>{'<p class="catalog-availability">Нет в наличии</p>' if item.get('availability') == 'out_of_stock' else ''}{f'<a class="catalog-seller" href="{esc(source)}" target="_blank" rel="noopener noreferrer">{"Источник" if item.get("origin") else "У продавца"} <span aria-hidden="true">↗</span><span class="catalog-sr-only"> — {title}</span></a>' if source else ''}</article>'''
 
 
 def rate_markup(rate: dict | None, now: datetime) -> str:
@@ -146,8 +150,8 @@ def body_markup(data: dict, rate: dict | None, now: datetime) -> str:
     checked = date_text(data.get("checkedAt"))
     cards = "".join(card(item, rate, now) for item in rows[:PAGE_SIZE])
     return f'''
-<section class="portal-container catalog-intro"><p class="portal-eyebrow">Модели и цены</p><h1>Колготки и чулки</h1><div class="catalog-intro-bottom"><p>Ищите по марке, названию или плотности. Цены в рублях даёт продавец, сумму в долларах мы рассчитываем по курсу Банка России.</p><div class="catalog-summary"><p><strong>{len(rows)}</strong> моделей · <strong>{len(brands)}</strong> брендов</p><small>{priced} моделей с ценой · {source_link} · проверено {esc(checked)}</small></div></div></section>
-<div class="portal-container catalog-browser"><details class="catalog-directory" id="catalog-directory"><summary><span>Бренды</span><span aria-hidden="true">+</span></summary><p>По алфавиту. Число рядом — модели из каталога «Лоретты».</p><nav id="catalog-brand-links" aria-label="Выбрать бренд каталога">{links}</nav></details>
+<section class="portal-container catalog-intro"><p class="portal-eyebrow">Модели и цены</p><h1>Каталог моделей</h1><div class="catalog-intro-bottom"><p>Колготки, чулки, легинсы и велосипедки. Смотрите коллекции марок, сравнивайте цены и ищите знакомые коробки в <a href="packaging.html">архиве упаковок</a>.</p><div class="catalog-summary"><p><strong>{len(rows)}</strong> моделей · <strong>{len(brands)}</strong> брендов</p><small>{priced} моделей с ценой · {source_link} · проверено {esc(checked)}</small></div></div></section>
+<div class="portal-container catalog-browser"><details class="catalog-directory" id="catalog-directory"><summary><span>Бренды</span><span aria-hidden="true">+</span></summary><p>По алфавиту. Число рядом — число моделей в ТОНКО.</p><nav id="catalog-brand-links" aria-label="Выбрать бренд каталога">{links}</nav></details>
 <section class="catalog-collection" id="catalog-collection" aria-labelledby="catalog-collection-title"><form class="catalog-tools" id="catalog-tools" role="search" aria-label="Фильтры каталога" hidden>
 <label class="catalog-search">Найти модель<input type="search" id="catalog-query" placeholder="Бренд, артикул, DEN" autocomplete="off" maxlength="200"></label>
 <button type="button" id="catalog-toggle" aria-expanded="false" aria-controls="catalog-options">Фильтры <span aria-hidden="true">+</span></button>
@@ -157,7 +161,8 @@ def body_markup(data: dict, rate: dict | None, now: datetime) -> str:
 <label>Плотность<select id="catalog-den">{options([("all", "Любая плотность")] + [(str(n), f"{n} DEN") for n in sorted({item["den"] for item in rows if item.get("den") is not None})])}</select></label>
 <label>Категория<select id="catalog-gender">{options([('all', 'Все категории')] + [(key, label) for key, label in GENDERS.items() if key in genders])}</select></label>
 <label>Цена в рублях<select id="catalog-price">{options([('all', 'Любая цена')] + PRICE_BANDS)}</select></label>
-<label class="catalog-sort-field">Порядок<select id="catalog-sort"><option value="brand">По бренду и названию</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option></select></label>
+<label>Коллекция<select id="catalog-origin"><option value="all">Все источники</option><option value="retail">Розничный каталог</option><option value="label">Витрины брендов</option><option value="archive">Архивные выпуски</option></select></label>
+<label class="catalog-sort-field">Порядок<select id="catalog-sort"><option value="brand">По бренду и названию</option><option value="listed">Новые на витринах марок</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option></select></label>
 </div>
 <div class="catalog-fast" role="group" aria-label="Быстрый выбор"></div>
 <div class="catalog-selected" role="group" aria-label="Выбранные фильтры"></div>
@@ -167,8 +172,8 @@ def body_markup(data: dict, rate: dict | None, now: datetime) -> str:
 <p class="catalog-runtime-note" id="catalog-runtime-note" hidden></p><div class="catalog-grid" id="catalog-grid">{cards}</div>
 <div class="catalog-empty" id="catalog-empty" hidden><h3>В этой подборке пока пусто</h3><p>Попробуйте другой диапазон цены или уберите один из фильтров.</p><button type="button" id="catalog-empty-reset">Сбросить фильтры</button></div>
 <button type="button" class="catalog-more" id="catalog-more" hidden>Показать ещё</button><p class="catalog-visible-note" id="catalog-visible-note"></p><noscript><p class="catalog-runtime-note">Показаны первые {min(PAGE_SIZE, len(rows))} из {len(rows)} моделей по алфавиту брендов. Для полного каталога, поиска и фильтров включите JavaScript. Ссылки «У продавца» доступны.</p></noscript></section></div>
-<section class="portal-container catalog-about" aria-labelledby="catalog-about-title"><h2 id="catalog-about-title">О ценах и фотографиях</h2><div><p>Источник моделей и рублёвых цен — {source_link}. У каждой модели указана дата проверки. Мы отмечаем цены старше 48 часов. Точную цену, размер, цвет и наличие уточняйте у продавца.</p><p id="catalog-rate">{rate_markup(rate, now)}</p><p>Сумму в долларах округляем до двух знаков. Оформить покупку можно на сайте продавца.</p><p>Здесь показаны каталожные изображения изделий. Отдельные фотографии упаковок собраны в <a href="packaging.html">архиве упаковок</a>. Изображения и товарные знаки принадлежат их правообладателям.</p></div></section>
-<dialog class="catalog-dialog" id="catalog-dialog" aria-labelledby="catalog-title"><div class="catalog-dialog-bar"><span>Каталожное изображение</span><button type="button" id="catalog-close" autofocus>Закрыть ×</button></div><div class="catalog-dialog-layout"><div class="catalog-photo-column"><div class="catalog-image-stage"><img id="catalog-full" alt=""><p id="catalog-photo-empty" hidden>Фото пока недоступно</p></div><div class="catalog-photos" id="catalog-photos" hidden></div><p class="catalog-photo-caption">Изображение изделия из каталога продавца. Цвет и вариант могут отличаться.</p></div><div class="catalog-detail"><p class="portal-eyebrow" id="catalog-dialog-brand"></p><h2 id="catalog-title"></h2><p class="catalog-price" id="catalog-detail-price"></p><p class="catalog-detail-checked" id="catalog-detail-checked"></p><div id="catalog-pair" hidden></div><p class="catalog-detail-description" id="catalog-description" hidden></p><dl class="catalog-facts" id="catalog-facts"></dl><p class="catalog-detail-rate" id="catalog-detail-rate"></p><div class="catalog-detail-actions"><a id="catalog-source" target="_blank" rel="noopener noreferrer">У продавца ↗</a><a id="catalog-package" hidden>Упаковка в архиве →</a></div><p class="catalog-source-note">Источник: <span id="catalog-source-name"></span>. Размер, цвет и итоговая цена — в карточке продавца.</p></div></div></dialog>'''
+<section class="portal-container catalog-about" aria-labelledby="catalog-about-title"><h2 id="catalog-about-title">О ценах и фотографиях</h2><div><p>Рублёвые цены сообщает {source_link}. У архивных выпусков и моделей с сайтов марок цену не указываем. Дата на витрине означает публикацию карточки на сайте марки. Фактический выпуск мог состояться раньше. Мы отмечаем цены старше 48 часов. Точную цену, размер, цвет и наличие уточняйте у продавца.</p><p id="catalog-rate">{rate_markup(rate, now)}</p><p>Сумму в долларах округляем до двух знаков. Оформить покупку можно на сайте продавца.</p><p>Здесь показаны каталожные изображения изделий. Отдельные фотографии упаковок собраны в <a href="packaging.html">архиве упаковок</a>. Изображения и товарные знаки принадлежат их правообладателям.</p></div></section>
+<dialog class="catalog-dialog" id="catalog-dialog" aria-labelledby="catalog-title"><div class="catalog-dialog-bar"><span>Каталожное изображение</span><button type="button" id="catalog-close" autofocus>Закрыть ×</button></div><div class="catalog-dialog-layout"><div class="catalog-photo-column"><div class="catalog-image-stage"><img id="catalog-full" alt=""><p id="catalog-photo-empty" hidden>Фото пока недоступно</p></div><div class="catalog-photos" id="catalog-photos" hidden></div><p class="catalog-photo-caption">Изображение изделия из каталога продавца. Цвет и вариант могут отличаться.</p></div><div class="catalog-detail"><p class="portal-eyebrow" id="catalog-dialog-brand"></p><h2 id="catalog-title"></h2><p class="catalog-price" id="catalog-detail-price"></p><p class="catalog-detail-checked" id="catalog-detail-checked"></p><div id="catalog-pair" hidden></div><p class="catalog-detail-description" id="catalog-description" hidden></p><dl class="catalog-facts" id="catalog-facts"></dl><p class="catalog-detail-rate" id="catalog-detail-rate"></p><div class="catalog-detail-actions"><a id="catalog-source" target="_blank" rel="noopener noreferrer">У продавца ↗</a><a id="catalog-package" hidden>Упаковка в архиве →</a></div><p class="catalog-source-note">Источник: <span id="catalog-source-name"></span>. <span id="catalog-source-details">Размер, цвет и итоговая цена — в карточке продавца.</span></p></div></div></dialog>'''
 
 
 def validate(data: dict) -> None:
@@ -203,8 +208,8 @@ def render_page(data: dict, rate: dict | None, shell: str, version: str, now: da
     result, replaced = re.subn(r'<main\b[^>]*>.*?</main>', lambda _: '<main id="content">' + body + '</main>', shell, count=1, flags=re.S)
     if replaced != 1:
         raise ValueError("index.html must contain one main element")
-    result = re.sub(r'<title>.*?</title>', '<title>Колготки и чулки — модели и цены по брендам · ТОНКО</title>', result, count=1)
-    description = f'Каталог ТОНКО: {len(data["items"])} моделей колготок и чулок. Бренды, цены в рублях и приблизительно в USD, поиск и фильтры.'
+    result = re.sub(r'<title>.*?</title>', '<title>Колготки, чулки и легинсы — модели и цены по брендам · ТОНКО</title>', result, count=1)
+    description = f'Каталог ТОНКО: {len(data["items"])} моделей колготок, чулок, легинсов и велосипедок. Бренды, цены в рублях и приблизительно в USD, поиск и фильтры.'
     result = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(description)}">', result, count=1)
     result = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="Колготки и чулки — модели и цены · ТОНКО">', result, count=1)
     # Mark only this page's nav link; integration of the rest of the site belongs to the release builder.
@@ -226,6 +231,10 @@ def build(catalog_path: Path, exchange_path: Path, output_dir: Path, *, site: Pa
         links = json.loads(links_path.read_text(encoding="utf-8"))
         packages = links.get('packageByCatalog', {})
         data = {**data, 'items': [{**item, 'packageId': packages.get(item['id']) or item.get('packageId')} for item in data['items']]}
+    if catalog_path.resolve() == (site / 'data/catalog.json').resolve():
+        from collections_index import combined
+        data = combined(site, data)
+        validate(data)
     rate = None
     if exchange_path.is_file():
         try:

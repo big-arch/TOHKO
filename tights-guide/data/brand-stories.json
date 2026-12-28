@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-17",
+  "updatedAt": "2026-12-28",
   "items": [
     {
       "brand": "Conte",
@@ -1176,6 +1176,292 @@
         "license": "Каталожная фотография из указанного источника. Свободная лицензия не заявлена; права принадлежат правообладателю.",
         "alt": "Тёмные полупрозрачные колготки Aristoc ASL8 и туфли на каблуках на тёплом коричневом фоне.",
         "caption": "Aristoc · ASL8, 30 den. Каталожная фотография."
+      }
+    },
+    {
+      "brand": "Adrian",
+      "slug": "adrian",
+      "country": "Польша",
+      "founded": "1984",
+      "title": "От повседневной пары до отдельной мужской линии",
+      "paragraphs": [
+        "Фабрика Adrian ведёт историю с 1984 года. В её каталоге есть женские и мужские колготки. На примере Jasmine видно, как марка оформляет размерную линейку. На лицевую сторону вынесены и силуэт, и название коллекции, а рисунок показан на ноге. При поиске старого выпуска удобно сверять обе надписи."
+      ],
+      "sources": [
+        {
+          "title": "Adrian · фабрика и коллекции",
+          "url": "https://adrian-rajstopy.pl/pl/"
+        }
+      ],
+      "photo": {
+        "src": "assets/catalog/loretta-54115.webp",
+        "thumb": "assets/catalog/loretta-54115-320.webp",
+        "width": 350,
+        "height": 562,
+        "source": "https://xn--80ajrmkna.xn--p1ai/catalog/kolgotki-klassika/dlya-beremennyh/adrian_jasmine",
+        "imageSource": "https://xn--80ajrmkna.xn--p1ai/pics/cache/985_v_40051.jpg",
+        "credit": "Adrian · Лоретта",
+        "license": "Каталожная фотография Adrian из розничного каталога «Лоретта». Свободная лицензия не заявлена. Права на изображение и товарные знаки принадлежат правообладателям.",
+        "alt": "Фирменная упаковка Adrian Jasmine",
+        "caption": "Архив упаковок · Adrian Jasmine"
+      }
+    },
+    {
+      "brand": "Cecilia de Rafael",
+      "slug": "cecilia-de-rafael",
+      "country": "Испания",
+      "founded": "1976",
+      "title": "Барселона и итальянские станки",
+      "paragraphs": [
+        "Супруги, создавшие Cecilia de Rafael в Барселоне, соединили опыт в устройстве ткацких станков с дизайном. Имя марке дала жена основателя. Сейчас компания описывает разделение работы между Барселоной, где создают модели, и Италией, где их производят.",
+        "На вкладышах Eterno Super Lucido обратите внимание на две соседние плотности, 10 и 20 DEN. Обе пары блестящие. Узкая полоса света на ноге помогает увидеть характер отделки, а цифра отличает две версии."
+      ],
+      "sources": [
+        {
+          "title": "Cecilia de Rafael · о марке",
+          "url": "https://ceciliaderafael.com/en/about"
+        }
+      ],
+      "photo": {
+        "src": "assets/catalog/loretta-246573.webp",
+        "thumb": "assets/catalog/loretta-246573-320.webp",
+        "width": 600,
+        "height": 777,
+        "source": "https://xn--80ajrmkna.xn--p1ai/catalog/kolgotki-klassika/blestyaschie/cecilia-de-rafael_2846-eterno-super-lucido-10",
+        "imageSource": "https://xn--80ajrmkna.xn--p1ai/pics/cache/985_v_1229949.jpg",
+        "credit": "Cecilia de Rafael · Лоретта",
+        "license": "Каталожная фотография Cecilia de Rafael из розничного каталога «Лоретта». Свободная лицензия не заявлена. Права на изображение и товарные знаки принадлежат правообладателям.",
+        "alt": "Фирменная упаковка Cecilia de Rafael Eterno Super Lucido 10",
+        "caption": "Архив упаковок · Cecilia de Rafael Eterno Super Lucido 10"
+      }
+    },
+    {
+      "brand": "Doyeah",
+      "slug": "doyeah",
+      "country": "Китай",
+      "founded": null,
+      "title": "Две мужские пары на одной полке",
+      "paragraphs": [
+        "В архиве Doyeah рядом стоят тонкие 0158 Seamless и плотные 0898 MenTights. Четырёхзначный код пригодится при поиске старой упаковки. Сравните, что вынесено на лицевую сторону. Для первой пары важна бесшовная конструкция, у второй уже в названии указана мужская линия. Форму пояса и передней вставки проверяйте для своего артикула."
+      ],
+      "sources": [
+        {
+          "title": "Legwear4Men · архив публикаций о Doyeah",
+          "url": "https://legwear4men.blogspot.com/2010/"
+        }
+      ],
+      "photo": {
+        "src": "assets/catalog/loretta-284153.webp",
+        "thumb": "assets/catalog/loretta-284153-320.webp",
+        "width": 600,
+        "height": 829,
+        "source": "https://xn--80ajrmkna.xn--p1ai/catalog/kolgotki-klassika/muzhskie-kolgotki/doyeah_0158",
+        "imageSource": "https://xn--80ajrmkna.xn--p1ai/pics/cache/985_v_1267507.jpg",
+        "credit": "Doyeah · Лоретта",
+        "license": "Каталожная фотография Doyeah из розничного каталога «Лоретта». Свободная лицензия не заявлена. Права на изображение и товарные знаки принадлежат правообладателям.",
+        "alt": "Фирменная упаковка Doyeah 0158 Seamless 20",
+        "caption": "Архив упаковок · Doyeah 0158 Seamless 20"
+      }
+    },
+    {
+      "brand": "Hudson",
+      "slug": "hudson",
+      "country": "Германия",
+      "founded": "1949",
+      "title": "Почему у немецкой марки американское имя",
+      "paragraphs": [
+        "В 1926 году Фриц Зайфарт открыл чулочную фабрику у реки Гудзон в Нью-Джерси. Немецкая история Hudson началась в Штутгарте в 1949 году. Упаковки из нашей подборки легко узнать по вертикальной розовой полосе. Посмотрите, как графика меняет масштаб для сетки Mini Net и гладких Glamour."
+      ],
+      "sources": [
+        {
+          "title": "KUNERT · хроника Hudson",
+          "url": "https://corporate.kunert.de/en/about-us/our-history/"
+        }
+      ],
+      "photo": {
+        "src": "assets/catalog/loretta-256529.webp",
+        "thumb": "assets/catalog/loretta-256529-320.webp",
+        "width": 600,
+        "height": 793,
+        "source": "https://xn--80ajrmkna.xn--p1ai/catalog/kolgotki-klassika/blestyaschie/hudson_h1154-glamour-20",
+        "imageSource": "https://xn--80ajrmkna.xn--p1ai/pics/cache/985_v_1239897.jpg",
+        "credit": "Hudson · Лоретта",
+        "license": "Каталожная фотография Hudson из розничного каталога «Лоретта». Свободная лицензия не заявлена. Права на изображение и товарные знаки принадлежат правообладателям.",
+        "alt": "Фирменная упаковка Hudson Glamour 20",
+        "caption": "Архив упаковок · Hudson Glamour 20"
+      }
+    },
+    {
+      "brand": "Kunert",
+      "slug": "kunert",
+      "country": "Германия",
+      "founded": "1907",
+      "title": "От семейной мастерской до банта на логотипе",
+      "paragraphs": [
+        "В 1907 году Мария Кунерт основала трикотажную мастерскую. В семейное дело вошли муж и двое сыновей. В 1937 году предприятие выпустило чулки из тонкого натурального шёлка, а в 1950-м в знаке марки появился бант. У более поздних коробок полезно сравнить два выпуска Leg Control. Крупные цифры помогают отличить их даже на полке."
+      ],
+      "sources": [
+        {
+          "title": "KUNERT · история компании",
+          "url": "https://corporate.kunert.de/en/about-us/our-history/"
+        }
+      ],
+      "photo": {
+        "src": "assets/catalog/loretta-256526-f7d05d2e5a3f.webp",
+        "thumb": "assets/catalog/loretta-256526-f7d05d2e5a3f-320.webp",
+        "width": 600,
+        "height": 736,
+        "source": "https://xn--80ajrmkna.xn--p1ai/catalog/kolgotki-klassika/blestyaschie/kunert_satin-look-20",
+        "imageSource": "https://xn--80ajrmkna.xn--p1ai/pics/cache/985_v_1239894.jpg",
+        "credit": "Kunert · Лоретта",
+        "license": "Каталожная фотография Kunert из розничного каталога «Лоретта». Свободная лицензия не заявлена. Права на изображение и товарные знаки принадлежат правообладателям.",
+        "alt": "Фирменная упаковка Kunert Satin Look 20",
+        "caption": "Архив упаковок · Kunert Satin Look 20"
+      }
+    },
+    {
+      "brand": "Pierre Mantoux",
+      "slug": "pierre-mantoux",
+      "country": "Италия",
+      "founded": "1932 · ILCAT",
+      "title": "Как миланский импортёр стал производителем",
+      "paragraphs": [
+        "Отторино Джангросси привозил чулки из Германии, а в 1932 году основал в Милане собственное производство ILCAT. После войны дело продолжили его сын Ремо и невестка Велия. В истории Pierre Mantoux переход к розничным продажам особенно интересен для архива. Покупательнице теперь нужно было узнавать имя марки прямо на упаковке."
+      ],
+      "sources": [
+        {
+          "title": "Pierre Mantoux · семейная история",
+          "url": "https://www.pierremantoux.com/en/about/"
+        }
+      ],
+      "photo": {
+        "src": "assets/catalog/loretta-290134-8d0e45f2be4f.webp",
+        "thumb": "assets/catalog/loretta-290134-8d0e45f2be4f-320.webp",
+        "width": 600,
+        "height": 795,
+        "source": "https://xn--80ajrmkna.xn--p1ai/catalog/kolgotki-klassika/klassika-13-40-den/pierre-mantoux_libera-30-collant",
+        "imageSource": "https://xn--80ajrmkna.xn--p1ai/pics/cache/985_v_1273481.jpg",
+        "credit": "Pierre Mantoux · Лоретта",
+        "license": "Каталожная фотография Pierre Mantoux из розничного каталога «Лоретта». Свободная лицензия не заявлена. Права на изображение и товарные знаки принадлежат правообладателям.",
+        "alt": "Фирменная упаковка Pierre Mantoux Libera 30 collant",
+        "caption": "Архив упаковок · Pierre Mantoux Libera 30 collant"
+      }
+    },
+    {
+      "brand": "Pretty Polly",
+      "slug": "pretty-polly",
+      "country": "Великобритания",
+      "founded": "1919",
+      "title": "Как менялась британская витрина",
+      "paragraphs": [
+        "В 1919 году Гарри Хибберт и Освальд Бакленд начали в Саттон-ин-Ашфилде выпуск женских чулок. У Pretty Polly менялись материалы и способ показа изделия. Сравните лаконичный силуэт на коробке Nylons с яркими фотографиями узорных пар. Буквы PP связывают разные серии.",
+        "На официальном сайте Pretty Polly опубликовано уведомление о прекращении торговли и начале ликвидации 14 мая 2026 года. Здесь собраны архивные выпуски. Их присутствие у отдельных продавцов не означает выхода новой коллекции."
+      ],
+      "sources": [
+        {
+          "title": "History of Advertising Trust · история рекламы Pretty Polly",
+          "url": "https://www.hatads.org.uk/news/185/Looks-like-jeans-are-on-their-last-legs-CDP--Pretty-Polly"
+        },
+        {
+          "title": "Pretty Polly · уведомление компании",
+          "url": "https://www.prettypolly.co.uk/"
+        }
+      ],
+      "photo": {
+        "src": "assets/catalog/loretta-111891-96587a70b556.webp",
+        "thumb": "assets/catalog/loretta-111891-96587a70b556-320.webp",
+        "width": 490,
+        "height": 700,
+        "source": "https://xn--80ajrmkna.xn--p1ai/catalog/kolgotki-klassika/korrektiruyuschie/pretty-polly_apa9",
+        "imageSource": "https://xn--80ajrmkna.xn--p1ai/pics/cache/985_v_1095979.jpg",
+        "credit": "Pretty Polly · Лоретта",
+        "license": "Каталожная фотография Pretty Polly из розничного каталога «Лоретта». Свободная лицензия не заявлена. Права на изображение и товарные знаки принадлежат правообладателям.",
+        "alt": "Фирменная упаковка Pretty Polly Apa9",
+        "caption": "Архив упаковок · Pretty Polly Apa9"
+      }
+    },
+    {
+      "brand": "Relaxsan",
+      "slug": "relaxsan",
+      "country": "Италия",
+      "founded": "1984 · Calze G.T.",
+      "title": "По каким надписям отличить одну линию от другой",
+      "paragraphs": [
+        "Компания Calze G.T. ведёт отсчёт с 1984 года. На основе опыта в чулочном производстве появилась марка RelaxSan. На коробке рядом с рисунком изделия ищите название серии, артикул и размерную сетку. Цифра DEN относится к нити. По ней одной нельзя определить давление изделия."
+      ],
+      "sources": [
+        {
+          "title": "RelaxSan · история Calze G.T.",
+          "url": "https://www.relaxsan.it/"
+        }
+      ],
+      "photo": {
+        "src": "assets/catalog/loretta-147753-0be09ac23615.webp",
+        "thumb": "assets/catalog/loretta-147753-0be09ac23615-320.webp",
+        "width": 600,
+        "height": 811,
+        "source": "https://xn--80ajrmkna.xn--p1ai/catalog/kolgotki-klassika/lechebnye/relaxsan_collant-140",
+        "imageSource": "https://xn--80ajrmkna.xn--p1ai/pics/cache/985_v_1131362.jpg",
+        "credit": "Relaxsan · Лоретта",
+        "license": "Каталожная фотография Relaxsan из розничного каталога «Лоретта». Свободная лицензия не заявлена. Права на изображение и товарные знаки принадлежат правообладателям.",
+        "alt": "Фирменная упаковка Relaxsan Collant 140",
+        "caption": "Архив упаковок · Relaxsan Collant 140"
+      }
+    },
+    {
+      "brand": "Silky",
+      "slug": "silky",
+      "country": "Великобритания",
+      "founded": null,
+      "title": "Что видно в движении танцовщицы",
+      "paragraphs": [
+        "Silky Dance выпускает сценические колготки, от классических балетных до блестящих и сетчатых. На вкладышах Full Foot и Stirrup важно разглядеть нижнюю часть ноги. У первой модели стопа закрыта полностью, у второй под сводом проходит перемычка, а пятка и пальцы остаются открытыми."
+      ],
+      "sources": [
+        {
+          "title": "Silky Dance · коллекция для танца",
+          "url": "https://www.silkydance.com/about"
+        }
+      ],
+      "photo": {
+        "src": "assets/catalog/loretta-48550-1929fa0319dd.webp",
+        "thumb": "assets/catalog/loretta-48550-1929fa0319dd-320.webp",
+        "width": 365,
+        "height": 480,
+        "source": "https://xn--80ajrmkna.xn--p1ai/catalog/kolgotki-klassika/blestyaschie/silky_full-foot-dance",
+        "imageSource": "https://xn--80ajrmkna.xn--p1ai/pics/cache/985_v_34616.jpg",
+        "credit": "Silky · Лоретта",
+        "license": "Каталожная фотография Silky из розничного каталога «Лоретта». Свободная лицензия не заявлена. Права на изображение и товарные знаки принадлежат правообладателям.",
+        "alt": "Фирменная упаковка Silky Full Foot Dance",
+        "caption": "Архив упаковок · Silky Full Foot Dance"
+      }
+    },
+    {
+      "brand": "Vogue",
+      "slug": "vogue",
+      "country": "Швеция · основание марки",
+      "founded": "1934",
+      "title": "Шёлк из Мальмё и первая нейлоновая серия",
+      "paragraphs": [
+        "27 августа 1934 года фабрика Malmö Strumpfabrik зарегистрировала имя Vogue для женских чулочных изделий. В первой коллекции преобладал натуральный шёлк. Уже следующей осенью изделия продавали в семи магазинах Осло, а в 1948 году появилась первая нейлоновая линия. В архиве можно сравнить графику белых упаковок с тёмными обложками Pleasure."
+      ],
+      "sources": [
+        {
+          "title": "Vogue Hosiery · летопись марки",
+          "url": "https://vogueshop.com/pages/voguehistory"
+        }
+      ],
+      "photo": {
+        "src": "assets/catalog/loretta-12021-16af9223ccb4.webp",
+        "thumb": "assets/catalog/loretta-12021-16af9223ccb4-320.webp",
+        "width": 600,
+        "height": 738,
+        "source": "https://xn--80ajrmkna.xn--p1ai/catalog/kolgotki-klassika/klassika-13-40-den/vogue_pleasure-15",
+        "imageSource": "https://xn--80ajrmkna.xn--p1ai/pics/cache/985_v_1685.jpg",
+        "credit": "Vogue · Лоретта",
+        "license": "Каталожная фотография Vogue из розничного каталога «Лоретта». Свободная лицензия не заявлена. Права на изображение и товарные знаки принадлежат правообладателям.",
+        "alt": "Фирменная упаковка Vogue Pleasure 15",
+        "caption": "Архив упаковок · Vogue Pleasure 15"
       }
     }
   ]

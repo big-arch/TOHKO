@@ -66,7 +66,7 @@ men+=reading(body,'<h2>Смотреть целиком</h2><p>Пропорции
 page('men.html','Мужчины в колготках: образы, сочетания и посадка','Мужской гардероб: колготки с пиджаком, рубашкой и шортами. Фотографии комплектов, выбор размера и примерка.',men)
 
 # Keep old bookmarks usable without retaining the withdrawn article or indexing its URL.
-page('fetish.html','Материал обновлён','Практические материалы о гардеробе, посадке и выборе колготок.',intro('ТОНКО','Материал обновлён.','Продолжить чтение можно в разделе о мужском гардеробе или в мастерской выбора.')+'<div class="portal-container retired-links"><a href="men.html">Мужской гардероб →</a><a href="guide.html">Как выбрать →</a><a href="videos.html">Видеотека →</a></div>')
+page('fetish.html','Притяжение ткани','Притяжение ткани. Как воспринимаются блеск, фактура и прикосновение.',"<section class=\"editorial-intro portal-container\"><p class=\"portal-eyebrow\">ТОНКО</p><h1>Притяжение ткани</h1><p class=\"editorial-lead\">О блеске, шорохе и прикосновении к нейлону. Колонка о личных ощущениях и о том, как говорить о них с партнёром, теперь в «Образах».</p></section><div class=\"portal-container retired-links\"><a href=\"style.html#touch\">Читать колонку →</a><a href=\"style.html#gleam\">Фактуры крупно →</a><a href=\"guide.html\">Как выбрать →</a><a href=\"videos.html\">Видеотека →</a></div>")
 retired=S/'fetish.html';retired.write_text(retired.read_text(encoding='utf-8').replace('</head>','<meta name="robots" content="noindex,follow"></head>'),encoding='utf-8')
 
 # Business cases: source facts are separated from editorial interpretation.

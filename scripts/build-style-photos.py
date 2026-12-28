@@ -24,6 +24,18 @@ def main():
             den=p.get('den'),denVerified=p['denVerified'],brand=p.get('brand',''),model=p.get('model',''),
             srcset=f"{p['thumb']} {p.get('thumbWidth',min(480,p['width'],int(p['width']*650/p['height'])))}w, {p['src']} {p['width']}w"))
     path=SITE/'data/editorial-media.json';old=json.loads(path.read_text(encoding='utf-8'))
+    # The daily image job may already have built a complete responsive set.
+    # Keep it when the registered original is unchanged and every file still exists.
+    previous = {p['id']: p for p in old}
+    for entry in new:
+        prior = previous.get(entry['id'], {})
+        variants = prior.get('responsive') or []
+        if not variants or any(entry[key] != prior.get(key) for key in ('image','width','height','source')):
+            continue
+        if all(v.get('src') == f"assets/responsive/{entry['id']}-{v.get('width')}.webp"
+               and type(v.get('width')) is int and (SITE/v['src']).is_file() for v in variants):
+            entry['responsive'] = variants
+            entry['srcset'] = ', '.join(f"{v['src']} {v['width']}w" for v in variants)
     merged=new+[p for p in old if not p['id'].startswith('style-')]
     series = Path(__file__).parent / "series"
     translated = json.loads((series/"gallery-ru.json").read_text("utf-8"))

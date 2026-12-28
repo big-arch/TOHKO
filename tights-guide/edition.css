@@ -257,7 +257,7 @@ html {scroll-padding-top:calc(var(--issue-bar) + 14px)}
 /* Editorial features */
 .issue-shelf,.issue-index,.tonko-home #fashion-news {padding-block:clamp(42px,4.6vw,86px) clamp(60px,6vw,112px)}
 .issue-shelf-head,.looks-head {display:flex;align-items:center;gap:4.3vw;margin-bottom:clamp(22px,2.4vw,46px)}
-.issue-shelf-head h2,.looks-head h1,.look-others h2,.tonko-home :is(.news-heading h2,.home-video h2) {
+.issue-shelf-head h2,.looks-head #looks-heading,.look-others h2,.tonko-home :is(.news-heading h2,.home-video h2) {
   font:500 clamp(44px,4.1vw,76px)/1 var(--issue-serif);letter-spacing:-.05em;margin:0;
 }
 .issue-shelf-head .issue-all,.looks-head .issue-all {margin-left:auto}
@@ -462,7 +462,7 @@ main .journal-cover .editorial-lead {margin-bottom:28px}
   .issue-tools .issue-try {font-size:0;gap:0;margin-right:0;width:42px;justify-content:center}
   .issue-shelf-head,.looks-head {gap:18px 3.5vw;flex-wrap:wrap}
   .issue-switch {gap:18px}
-  .issue-shelf-head h2,.looks-head h1 {font-size:41px}
+  .issue-shelf-head h2,.looks-head #looks-heading {font-size:41px}
   .issue-cover {--height:510px}
   .issue-report h2,.issue-find h2,.men-feature h1 {font-size:5.5vw}
   .men-feature .issue-cta {padding-inline:17px;gap:14px}
@@ -545,7 +545,7 @@ main .journal-cover .editorial-lead {margin-bottom:28px}
   .issue-photo .is-detail + .fit-crops button {padding:6px 11px;font-size:12px}
   .issue-photo .fit-crops button::before {width:29px;height:29px;font-size:20px}
   .issue-shelf-head,.looks-head {gap:10px 16px;flex-wrap:wrap;justify-content:space-between;margin-bottom:20px}
-  .issue-shelf-head h2,.looks-head h1,.tonko-home main :is(.news-heading,.home-video) h2 {font-size:clamp(36px,8.8vw,54px)}
+  .issue-shelf-head h2,.looks-head #looks-heading,.tonko-home main :is(.news-heading,.home-video) h2 {font-size:clamp(36px,8.8vw,54px)}
   .issue-all {gap:8px;font-size:13px}
   .issue-all svg {width:20px}
   .issue-shelf-head .issue-switch,.looks-head .issue-switch {order:3;flex-basis:100%;gap:12px 20px;flex-wrap:wrap;justify-content:flex-start}
@@ -649,3 +649,33 @@ main .live-section .live-item > img:is([src$="/golden-lady-studio.jpg"],[src$="/
 .ph-arrow-right::before {content:"→"}
 .ph-arrow-square-out::before,.ph-arrow-up-right::before {content:"↗"}
 .live-section :is(button,a),.news-index :is(summary,button,a) {scroll-margin-block:12px}
+
+/* Primary wardrobe and video destinations. Keep the home shortcuts visible on phones. */
+@media(min-width:781px) {
+ .issue-bar .issue-links {gap:clamp(13px,1.45vw,30px)}
+ .issue-bar .issue-links a {font-size:clamp(13px,1vw,15px)}
+}
+@media(min-width:781px) and (max-width:1300px) {
+ .issue-bar .portal-logo {font-size:36px}
+ .issue-tools .issue-try {font-size:0;gap:0;margin-right:0;width:42px;justify-content:center}
+}
+@media(min-width:781px) and (max-width:1080px) {
+ .issue-links a:is([href="history.html"],[href="business.html"]) {display:none}
+ .issue-bar .issue-links {gap:14px}
+}
+@media(min-width:781px) and (max-width:920px) {
+ .issue-links a[href="guide.html"] {display:none}
+ .issue-bar .portal-logo {font-size:32px}
+}
+@media(min-width:781px) and (max-width:838px) {
+ .issue-links a[href="journal.html"] {display:none}
+}
+@media(max-width:780px) {
+ .tonko-home .issue-bar.portal-nav-shell {height:auto;grid-template-rows:var(--issue-bar) 42px}
+ .tonko-home .issue-links {display:flex;grid-column:1/-1;grid-row:2;border-top:1px solid #251f1c20;width:100%;justify-content:space-between;gap:0}
+ .tonko-home .issue-links a {min-height:40px;font-size:13px}
+ .tonko-home .issue-links a:is([href="guide.html"],[href="history.html"],[href="business.html"]) {display:none}
+ .tonko-home main [id] {scroll-margin-top:calc(var(--issue-bar) + 56px)}
+}
+@media(max-width:520px) {.tonko-home .issue-links a[href="journal.html"] {display:none}}
+@media(max-width:380px) {.tonko-home .issue-links a[href="catalog.html"] {display:none}}

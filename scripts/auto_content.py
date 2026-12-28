@@ -357,15 +357,29 @@ def refresh():
     destination = SITE / 'data/publisher-feed.json'
     previous = json.loads(destination.read_text(encoding='utf-8')) if destination.exists() else {}
     now = datetime.now(timezone.utc)
-    data = collect(sources, previous, now)
+    from label_arrivals import refresh_labels
+    arrivals = refresh_labels(SITE, previous.get('labelArrivals', {}), now, fetch)
     media_path = SITE / 'data/editorial-media.json'
-    media = add_images(data, json.loads(media_path.read_text(encoding='utf-8')), sources)
-    if any(x['lastChangedAt'] == data['checkedAt'] for x in data['items']):
-        data['lastChangedAt'] = data['checkedAt']
-    write_json(media_path, media)
+    media = json.loads(media_path.read_text(encoding='utf-8'))
+    try:
+        data = collect(sources, previous, now)
+    except RuntimeError:
+        # A photo journal outage must not discard new storefronts. Preserve its
+        # last successful check and original media verbatim, never re-date them.
+        if not previous.get('items') or not any(s['status'] == 'ok' for s in arrivals['sources']):
+            raise
+        print('::warning::Publisher journals unavailable, retaining the previous editorial snapshot')
+        data = previous.copy()
+    else:
+        media = add_images(data, media, sources)
+        if any(x['lastChangedAt'] == data['checkedAt'] for x in data['items']):
+            data['lastChangedAt'] = data['checkedAt']
+        write_json(media_path, media)
+    data['labelArrivals'] = arrivals
     write_json(destination, data)
     print(json.dumps({'items': len(data['items']), 'photos': sum(x.get('origin') == 'feed' for x in media),
-                      'sources': [{k: x[k] for k in ('id', 'status', 'newCount')} for x in data['sources']]}, ensure_ascii=False))
+                      'sources': [{k: x[k] for k in ('id', 'status', 'newCount')} for x in data['sources']],
+                      'shops': data['labelArrivals']['sources']}, ensure_ascii=False))
 
 
 if __name__ == '__main__':
