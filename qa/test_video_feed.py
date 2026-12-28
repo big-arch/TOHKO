@@ -108,25 +108,25 @@ class FeedTests(unittest.TestCase):
         self.assertEqual(video["title"], "Opaque tights")
         self.assertNotIn("html", video)
         self.assertEqual(video["language"], "original")
-
-    def test_publisher_vimeo_date_and_author(self):
-        source = CONFIG["sources"][1]
-        raw = b'''<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Meet the makers</title><published>2026-09-07T12:00:00Z</published><link href="https://swedishstockings.com/blogs/journal/makers"/><content type="html">&lt;p&gt;Tights production and recycling&lt;/p&gt;&lt;iframe src="https://player.vimeo.com/video/1224898418"&gt;&lt;/iframe&gt;</content></entry></feed>'''
-        candidate = candidates(raw, source, NOW, 540)[0]
-        metadata = dict(type="video", title="split-banner-makers", author_name="Swedish Stockings",
-                        author_url=source["authorUrls"][0], html='<iframe src="https://player.vimeo.com/video/1224898418"></iframe>',
-                        thumbnail_url="https://i.vimeocdn.com/video/test.jpg", video_id=1224898418,
-                        upload_date="2026-09-08 07:51:55", duration=23)
-        video = verify(candidate, source, json.dumps(metadata), NOW, 540)
-        self.assertEqual(video["publishedAt"], "2026-09-08")
-        self.assertEqual(video["title"], "Meet the makers")
-        self.assertEqual(video["originalTitle"], "split-banner-makers")
-        metadata.pop("upload_date")
+    def test_only_youtube_sources_and_restored_clips(self):
+        settings = config()
+        settings["sources"][0]["kind"] = "publisher-atom"
         with self.assertRaises(ValueError):
-            verify(candidate, source, json.dumps(metadata), NOW, 540)
+            collect(settings, [], {}, self.fail, store, NOW)
+        legacy = [{"id": "snag-motion", "provider": "native"}, {"id": "vimeo-1100274499", "provider": "vimeo"}]
+        valid = dict(id=ID, provider="youtube", title="Tights", url="https://www.youtube.com/watch?v=" + ID)
+        def fetch(url):
+            if url.endswith("video-feed-state.json"):
+                return b'{"version":1,"sources":[]}'
+            return json.dumps(legacy + [valid]).encode()
+        restored, _ = updater.restore_previous([], fetch)
+        self.assertEqual(restored, [valid])
+        self.assertIsNone(identity("https://vimeo.com/1100274499"))
+        final, _ = collect(config(), legacy + [valid], {}, lambda u: feed(), store, NOW)
+        self.assertEqual(final, [valid])
 
     def test_outage_preserves_catalog_and_backoff_then_recovers(self):
-        original = [{"id": "snag-motion", "provider": "native", "title": "Existing", "originalTitle": "Existing", "author": "Snag"}]
+        original = [{"id": "defghijklmn", "provider": "youtube", "title": "Existing", "originalTitle": "Existing", "author": "Author"}]
         def fail(url):
             raise FetchError(429)
         first, state = collect(config(), original, {}, fail, store, NOW)
@@ -142,8 +142,8 @@ class FeedTests(unittest.TestCase):
         def success(url):
             return feed() if "feeds/" in url else embed()
         third, recovered = collect(config(), second, later, success, store, NOW + timedelta(hours=3))
-        self.assertEqual(third[0], original[0])
-        self.assertEqual(third[1]["id"], ID)
+        self.assertIn(original[0], third)
+        self.assertIn(ID, [r["id"] for r in third])
         self.assertEqual(recovered["sources"][0]["failures"], 0)
         self.assertEqual(recovered["sources"][0]["status"], "ok")
 
@@ -292,6 +292,131 @@ class FeedTests(unittest.TestCase):
         self.assertEqual(len(calls),2)
         self.assertEqual(stored,[ID])
         self.assertEqual(state['sources'][0]['candidates'],3)
+
+
+class PublicListingTests(unittest.TestCase):
+    """No connection to YouTube. Only known upload and Schema.org fields."""
+    def setUp(self):
+        self.channel = copy.deepcopy(next(s for s in CONFIG['sources'] if s['id'] == 'sirusly-nylons-youtube'))
+        self.setting = {**CONFIG, 'sources':[self.channel]}
+        self.video = 'https://www.youtube.com/watch?v=' + ID
+        self.author = self.channel['authorUrls'][0]
+        self.calls = []
+        self.outage = FetchError(503)
+        self.public = f'''<link rel="canonical" href="{self.video}">
+          <link itemprop="embedUrl" href="https://www.youtube.com/embed/{ID}">
+          <link itemprop="url" href="{self.author}">
+          <meta itemprop="datePublished" content="2026-11-15T10:00:00+02:00">
+          <meta itemprop="name" content="Sofsy tights review">
+          <meta itemprop="description" content="How the back seam looks.">'''.encode()
+        self.oembed = embed(title='Sofsy tights review', author_url=self.author, author_name='Emma S')
+
+    def listing(self):
+        view = dict(videoId=ID, title=dict(runs=[dict(text='Sofsy tights review')]))
+        item = dict(richItemRenderer=dict(content=dict(videoRenderer=view)))
+        grid = dict(richGridRenderer=dict(contents=[item, item]))
+        url = '/@SiruslyNylons/videos'
+        endpoint = dict(commandMetadata=dict(webCommandMetadata=dict(url=url)))
+        tab = dict(tabRenderer=dict(selected=True, content=grid, endpoint=endpoint))
+        root = dict(metadata=dict(channelMetadataRenderer=dict(externalId=self.channel['channelId'])),
+                    contents=dict(twoColumnBrowseResultsRenderer=dict(tabs=[tab])))
+        return ('<script>var ytInitialData = '+json.dumps(root)+';</script>').encode()
+
+    def fetch(self, url):
+        self.calls.append(url)
+        if url == self.channel['url']:
+            raise self.outage
+        if url == self.channel['uploadsPage']:
+            return self.listing()
+        if url == self.video:
+            return self.public
+        if url.startswith('https://www.youtube.com/oembed?'):
+            return self.oembed
+        self.fail('Unexpected network destination')
+
+    def test_listing_preserves_real_publish_date_and_prevents_duplicate(self):
+        out, state = collect(self.setting, [], {}, self.fetch, store, NOW)
+        self.assertEqual([v['id'] for v in out], [ID])
+        self.assertEqual(out[0]['publishedAt'], '2026-11-15T08:00:00Z')
+        self.assertEqual(out[0]['dateSource'], 'youtube:datePublished')
+        self.assertEqual(state['sources'][0]['checkedVia'], 'uploadsPage')
+        self.assertEqual(len(self.calls), 4)
+        self.calls.clear()
+        kept, _ = collect(self.setting, out, state, self.fetch, store, NOW + timedelta(minutes=15))
+        self.assertEqual(kept, out)
+        self.assertEqual(self.calls, [self.channel['url']])
+
+    def test_fallback_never_on_denial_or_requested_pause(self):
+        for issue in [FetchError(403), FetchError(429), FetchError(503, NOW + timedelta(hours=1))]:
+            self.calls.clear()
+            self.outage = issue
+            out, state = collect(self.setting, [], {}, self.fetch, store, NOW)
+            self.assertFalse(out)
+            self.assertEqual(state['sources'][0]['status'], 'error')
+            self.assertEqual(self.calls, [self.channel['url']])
+
+    def test_do_not_replace_unknown_date_or_foreign_author(self):
+        original = self.public
+        for bad in [original.replace(b'datePublished', b'uploadDate'),
+                    original.replace(b'SiruslyNylons', b'unrelated'),
+                    original.replace(b'embed/', b'playlist/'),
+                    original.replace(b'watch?v=', b'results?q='),
+                    original.replace(b'Sofsy tights review', b'A different topic')]:
+            self.public = bad
+            out, _ = collect(self.setting, [], {}, self.fetch, store, NOW)
+            self.assertFalse(out)
+        self.public = original
+        self.oembed = embed(title='Sofsy tights review', author_url='https://www.youtube.com/@someone')
+        out, _ = collect(self.setting, [], {}, self.fetch, store, NOW)
+        self.assertFalse(out)
+
+    def test_official_thumbnail_prefers_hd_and_handles_missing_large_files(self):
+        from PIL import Image
+        from io import BytesIO
+        hd = 'https://i.ytimg.com/vi/'+ID+'/maxresdefault.jpg'
+        sd = hd.replace('maxresdefault','hqdefault')
+        def poster(w,h):
+            out=BytesIO()
+            Image.new('RGB',(w,h)).save(out,'JPEG')
+            return out.getvalue()
+        for source in [poster(1280,720), poster(120,90), FetchError(404)]:
+            data={'id':ID,'thumbnailSource':sd}
+            def get(url,limit):
+                if url==sd:
+                    return poster(480,360)
+                if isinstance(source,FetchError):
+                    raise source
+                return source
+            updater.official_poster(data,get)
+            self.assertEqual(data['thumbnailSource'],hd if data['thumbnailWidth']==1280 else sd)
+        with self.assertRaises(FetchError):
+            source = FetchError(429)
+            updater.official_poster({'id':ID,'thumbnailSource':sd},get)
+
+    def test_sofa_talk_needs_a_concrete_topic_outside_the_series_name(self):
+        profile = "fashion-review"
+        self.assertTrue(classify("Are Thermal Tights Worn All Year? | Nylon Sofa Talk w/ Emma Sirus", profile=profile))
+        self.assertFalse(classify("Do I need another jacket? | Nylon Sofa Talk w/ Emma Sirus", profile=profile))
+        self.assertFalse(classify("Jacket review | Nylon Sofa Talk w/ Emma Sirus", profile=profile))
+
+    def test_review_copy_is_based_on_the_specific_title(self):
+        from video_feed import review_copy
+        title, intro = review_copy("Sofsy Back Seam Tights | Review and Try On | Emma Sirus", "Emma S")
+        self.assertEqual(title, "Sofsy Back Seam · обзор и примерка")
+        self.assertIn("пяткой", intro)
+        self.assertIn("Emma S", intro)
+        self.assertIn("пояс", review_copy("Seamless Wolford Fatal 15 Tights Review", "Emma S")[1])
+        self.assertNotIn("пяткой", review_copy("Thermal pantyhose review", "Emma S")[1])
+
+    def test_channel_tab_and_identity_are_pinned(self):
+        from youtube_listing import public_uploads, validate_listing
+        for bad in ['https://www.youtube.com/@another/videos', 'https://example.org/', self.author+'/videos?q=a']:
+            with self.assertRaises(ValueError):
+                validate_listing({**self.channel,'uploadsPage':bad})
+        for body in [b'', self.listing().replace(self.channel['channelId'].encode(), b'x'),
+                     self.listing().replace(b'/videos', b'/shorts')]:
+            with self.assertRaises(ValueError):
+                public_uploads(body, self.channel)
 
 
 if __name__ == "__main__":

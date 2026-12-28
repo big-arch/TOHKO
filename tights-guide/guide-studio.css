@@ -252,18 +252,6 @@ html:has(#studio-zoom[open]) {overflow:hidden}
 .studio-sources {padding-block:36px 54px;font-size:12px;line-height:1.8;color:#59524e}
 .studio-sources a,#anatomy figcaption a,.studio-result figcaption a {text-decoration:underline;text-underline-offset:3px}
 
-.studio-clips{display:grid;grid-template-columns:1fr 1fr;gap:50px}
-.studio-clip{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
-.studio-video-frame{position:relative;aspect-ratio:9/16;background:#ddd4ca}
-.studio-video-frame video{width:100%;height:100%;display:block;object-fit:contain}
-.studio-video-start{position:absolute;inset:0;border:0;font:inherit;color:white;background:linear-gradient(transparent 60%,#0008);display:flex;align-items:end;justify-content:center;padding:30px 12px;cursor:pointer;font-size:13px;text-shadow:0 1px 5px #000}
-.studio-video-start[hidden]{display:none}
-.studio-clip h3{font-size:24px;font-weight:400;line-height:1.3;letter-spacing:-.025em}
-.studio-clip p:not(.portal-eyebrow),.studio-loop{font-size:12px;line-height:1.8}
-.studio-clip a{font-size:11px}
-.studio-loop{display:flex;align-items:center;gap:9px;margin-top:20px;min-height:44px}
-.studio-loop input{accent-color:#743d48;width:17px;height:17px}
-.studio-video-status{color:#76675e;min-height:2em}
 .studio-more{display:inline-block;margin-top:35px;font-size:13px}
 
 @media (prefers-reduced-motion:no-preference) {
@@ -293,9 +281,6 @@ html:has(#studio-zoom[open]) {overflow:hidden}
   .studio-links {gap:14px;font-size:13px}
   .studio-cover figcaption,.studio-cover figcaption button {font-size:12px}
   #content .studio-nav {font-size:13px;gap:0 14px}
-  .studio-clips {gap:28px}
-  .studio-clip {grid-template-columns:1fr}
-  .studio-video-frame {max-width:280px;width:100%}
 }
 @media (max-width:880px) {
   #content .studio-hero h1 {font-size:5.9vw;margin:18px 0}
@@ -377,12 +362,6 @@ html:has(#studio-zoom[open]) {overflow:hidden}
   #anatomy .editorial-filters {gap:5px;margin-bottom:14px}
   #anatomy .editorial-filters button {font-size:12px;min-height:44px;padding:7px 10px}
   #anatomy .choice-result {min-height:auto}
-  .studio-clips {grid-template-columns:1fr;gap:32px}
-  .studio-clip {grid-template-columns:42% 1fr;gap:14px;align-items:start}
-  .studio-clip h3 {font-size:20px;margin:10px 0}
-  .studio-clip .portal-eyebrow {font-size:10px;line-height:1.6}
-  .studio-clip .studio-loop {margin-top:10px}
-  .studio-video-start {font-size:12px;padding:12px 6px}
 }
 @media(max-width:360px){
   .studio-options span {font-size:11px}
@@ -390,8 +369,6 @@ html:has(#studio-zoom[open]) {overflow:hidden}
   #anatomy figcaption {font-size:11px}
   .studio-cover figcaption button {font-size:13px}
   .studio-cover figcaption a {font-size:12px}
-  .studio-clip {grid-template-columns:1fr}
-  .studio-video-frame {width:75%;margin-inline:auto}
 }
 
 .studio-small {margin-top:10px}

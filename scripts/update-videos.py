@@ -49,8 +49,7 @@ class Fetcher:
         self.calls = 0
         self.restore_budget = config["maxAutoVideos"]
         self.deadline = time.monotonic() + 8 * 60
-        self.hosts = {"www.youtube.com", "vimeo.com", "i.ytimg.com", "i.vimeocdn.com", "big-arch.github.io"}
-        self.hosts.update(s["publisherHost"] for s in config["sources"] if s.get("publisherHost"))
+        self.hosts = {"www.youtube.com", "i.ytimg.com", "big-arch.github.io"}
         self.curl = shutil.which("curl.exe") or shutil.which("curl")
         if not self.curl:
             raise RuntimeError("curl is required (bundled with Windows / available on the CI runner)")
@@ -99,22 +98,29 @@ def validate_catalog(videos):
     for video in videos:
         if not isinstance(video, dict) or video.get("id") in seen:
             raise ValueError("Invalid or duplicate video in snapshot")
+        if video.get("provider", "youtube") != "youtube" or "streamUrl" in video:
+            raise ValueError("Unsupported video provider")
         seen.add(video["id"])
         if video.get("addedBy") == "feed":
             parsed = identity(video.get("url", ""))
-            expected = ("vimeo-" if parsed and parsed[0] == "vimeo" else "") + (parsed[1] if parsed else "")
-            if not parsed or video["id"] != expected or video.get("provider") != parsed[0]:
+            if not parsed or parsed[:2] != ("youtube", video["id"]):
                 raise ValueError("Invalid automatic video identity")
             if not re.fullmatch(r"assets/videos-new/" + re.escape(video["id"]) + r"\.(?:jpg|png|webp)", video.get("thumbnail", "")):
                 raise ValueError("Invalid automatic thumbnail path")
-            if not https_url(video.get("thumbnailSource", ""), {"i.ytimg.com", "i.vimeocdn.com"}):
+            if not https_url(video.get("thumbnailSource", ""), {"i.ytimg.com"}):
                 raise ValueError("Invalid thumbnail CDN")
     return videos
 
 
 def restore_previous(seed, fetch):
     try:
-        deployed = validate_catalog(json.loads(fetch(PUBLIC + "data/videos.json")))
+        deployed = json.loads(fetch(PUBLIC + "data/videos.json"))
+        # Migrate older Pages snapshots before restoring thumbnails. No other
+        # providers or their direct media files should come back on a rebuild.
+        if isinstance(deployed, list):
+            deployed = [v for v in deployed if not isinstance(v, dict)
+                        or v.get("provider") not in {"native", "vimeo"}]
+        validate_catalog(deployed)
     except FetchError as error:
         if error.status == 404:
             return seed, {}
@@ -140,6 +146,37 @@ def image_extension(raw):
     if raw.startswith(b"RIFF") and raw[8:12] == b"WEBP":
         return ".webp"
     raise ValueError("Expected an image from the official thumbnail CDN")
+
+
+def official_poster(video, fetch):
+    """Prefer the exact HD cover. Keep YouTube's oEmbed poster as fallback."""
+    from io import BytesIO
+    from PIL import Image
+    key = video["id"]
+    if not re.fullmatch(r"[A-Za-z0-9_-]{11}", key):
+        raise ValueError("Expected an official video ID")
+    url = "https://i.ytimg.com/vi/" + key + "/maxresdefault.jpg"
+    default = video["thumbnailSource"]
+    if not https_url(default, {"i.ytimg.com"}):
+        raise ValueError("Unexpected thumbnail origin")
+    for src in dict.fromkeys([url, default]):
+        try:
+            raw = fetch(src, limit=2_000_000)
+        except FetchError as error:
+            if src != default and error.status in {404, 410} and not error.retry_at:
+                continue
+            raise
+        try:
+            with Image.open(BytesIO(raw)) as picture:
+                w, h = picture.size
+                if w*h > 12_000_000 or w < (480 if src == default else 1200) or h < 270:
+                    continue
+                picture.verify()
+        except (OSError, Image.DecompressionBombError, SyntaxError, ValueError):
+            continue
+        video.update(thumbnailSource=src, thumbnailWidth=w, thumbnailHeight=h)
+        return raw
+    raise ValueError("No usable official preview")
 
 
 def atomic_write(path, raw):
@@ -173,7 +210,7 @@ def main():
             atomic_write(SITE / video["thumbnail"], raw)
 
     def thumbnail(video):
-        raw = fetch(video["thumbnailSource"], limit=8_000_000)
+        raw = official_poster(video, fetch)
         relative = "assets/videos-new/" + video["id"] + image_extension(raw)
         atomic_write(SITE / relative, raw)
         return relative

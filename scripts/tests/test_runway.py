@@ -85,14 +85,14 @@ class WardrobeTests(unittest.TestCase):
                     self.assertTrue((SITE / path).is_file(), path)
         self.assertFalse(any(item.get('origin') in ('label', 'archive') for item in retail['items']))
 
-    def test_shelves_and_direct_playable_guides(self):
+    def test_shelves_and_official_youtube_only(self):
         validate_config(runway.read(SITE / 'data/video-sources.json'))
-        for guide, section in (('tonko-men','men'), ('tonko-layers','cycling'), ('tonko-light','shine')):
-            row = self.clips[guide]
-            self.assertIn(section, shelves(row))
-            self.assertEqual(row['provider'], 'native')
-            self.assertEqual(row['streamUrl'], f'assets/video/{guide}.mp4')
-            self.assertIn(b'ftyp', (SITE / row['streamUrl']).read_bytes()[:24])
+        for row in self.clips.values():
+            self.assertEqual(row['provider'], 'youtube')
+            self.assertEqual(row['url'], 'https://www.youtube.com/watch?v=' + row['id'])
+            self.assertNotIn('streamUrl', row)
+        for guide, section in (('F3wGbRa1WzM','men'), ('jawXMtgiJao','cycling'), ('Pq2a9lr_CDc','shine')):
+            self.assertIn(section, shelves(self.clips[guide]))
         cases = {
             'Мужские велосипедки в зале': {'leggings','men','cycling'},
             'Men’s running half tights': {'leggings','cycling','men'},

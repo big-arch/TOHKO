@@ -19,18 +19,6 @@
       "verificationUrl": "https://www.youtube.com/@CalzedoniaOfficial"
     },
     {
-      "id": "swedish-journal",
-      "name": "Swedish Stockings",
-      "kind": "publisher-atom",
-      "url": "https://swedishstockings.com/blogs/journal.atom",
-      "publisherHost": "swedishstockings.com",
-      "authorUrls": [
-        "https://vimeo.com/user177971415"
-      ],
-      "verifiedAt": "2026-11-16",
-      "verificationUrl": "https://swedishstockings.com/blogs/journal"
-    },
-    {
       "id": "alena-youtube",
       "name": "Alena Vorontsova",
       "kind": "youtube-atom",
@@ -416,7 +404,8 @@
       "language": "en",
       "verifiedAt": "2026-11-17",
       "verificationUrl": "https://www.youtube.com/@FunhoseStudios",
-      "verificationVideo": "https://www.youtube.com/watch?v=7aAdEV-V2yc"
+      "verificationVideo": "https://www.youtube.com/watch?v=7aAdEV-V2yc",
+      "uploadsPage": "https://www.youtube.com/@FunhoseStudios/videos"
     },
     {
       "id": "legs-by-layla-youtube",
@@ -633,7 +622,8 @@
       "verifiedAt": "2026-12-28",
       "verificationUrl": "https://www.youtube.com/@Nylonbea",
       "language": "en",
-      "profile": "fashion-review"
+      "profile": "fashion-review",
+      "uploadsPage": "https://www.youtube.com/@Nylonbea/videos"
     },
     {
       "id": "aksenova-youtube",
@@ -739,6 +729,150 @@
       "verificationUrl": "https://www.youtube.com/watch?v=ZMQztF23My8",
       "language": "ru",
       "profile": "fashion"
+    },
+    {
+      "id": "tights-triple-youtube",
+      "name": "Tights Tights Tights",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZ2e-o3ILSn39ZSI2bq-DRQ",
+      "channelId": "UCZ2e-o3ILSn39ZSI2bq-DRQ",
+      "authorUrls": [
+        "https://www.youtube.com/@tightstightstights",
+        "https://www.youtube.com/channel/UCZ2e-o3ILSn39ZSI2bq-DRQ"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/@tightstightstights",
+      "language": "original"
+    },
+    {
+      "id": "stilon-youtube",
+      "name": "стильON",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXAawBQohxRJzXBIU_Fv7JQ",
+      "channelId": "UCXAawBQohxRJzXBIU_Fv7JQ",
+      "authorUrls": [
+        "https://www.youtube.com/@stilnostilno",
+        "https://www.youtube.com/channel/UCXAawBQohxRJzXBIU_Fv7JQ"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/@stilnostilno",
+      "language": "ru"
+    },
+    {
+      "id": "uk-tights-youtube",
+      "name": "UK Tights",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCW_gq4OF_7njWR38gFoukZA",
+      "channelId": "UCW_gq4OF_7njWR38gFoukZA",
+      "authorUrls": [
+        "https://www.youtube.com/@uktights",
+        "https://www.youtube.com/channel/UCW_gq4OF_7njWR38gFoukZA"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/@uktights",
+      "language": "en"
+    },
+    {
+      "id": "sirusly-nylons-youtube",
+      "name": "Emma S · SiruslyNylons",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCC6uyH48JZOtF6Arb4bLLaA",
+      "channelId": "UCC6uyH48JZOtF6Arb4bLLaA",
+      "authorUrls": [
+        "https://www.youtube.com/@SiruslyNylons",
+        "https://www.youtube.com/channel/UCC6uyH48JZOtF6Arb4bLLaA"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/@SiruslyNylons",
+      "verificationVideo": "https://www.youtube.com/watch?v=zeWAPE2rf5I",
+      "language": "en",
+      "profile": "fashion-review",
+      "uploadsPage": "https://www.youtube.com/@SiruslyNylons/videos"
+    },
+    {
+      "id": "nubia-sweet-youtube",
+      "name": "Nubia Sweet",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCyJuD4_fv5uXKfe-1X276_w",
+      "channelId": "UCyJuD4_fv5uXKfe-1X276_w",
+      "authorUrls": [
+        "https://www.youtube.com/@NubiaSweet",
+        "https://www.youtube.com/channel/UCyJuD4_fv5uXKfe-1X276_w"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/@NubiaSweet",
+      "verificationVideo": "https://www.youtube.com/watch?v=RRuD3O1p_cA",
+      "language": "en",
+      "profile": "fashion-review",
+      "uploadsPage": "https://www.youtube.com/@NubiaSweet/videos"
+    },
+    {
+      "id": "pantyhose-studios-youtube",
+      "name": "PantyHose Studios",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0Nq4s3Y6_Z8bZI-0dk8OnA",
+      "channelId": "UC0Nq4s3Y6_Z8bZI-0dk8OnA",
+      "authorUrls": [
+        "https://www.youtube.com/@pantyhosestudios",
+        "https://www.youtube.com/channel/UC0Nq4s3Y6_Z8bZI-0dk8OnA"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/@pantyhosestudios",
+      "verificationVideo": "https://www.youtube.com/watch?v=HLP1wL7S-fM",
+      "language": "en",
+      "profile": "fashion-review",
+      "uploadsPage": "https://www.youtube.com/@pantyhosestudios/videos"
+    },
+    {
+      "id": "blossom-mayy-youtube",
+      "name": "Blossom Mayy",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCfImfNix9Vk3Y6paiNQetig",
+      "channelId": "UCfImfNix9Vk3Y6paiNQetig",
+      "authorUrls": [
+        "https://www.youtube.com/@blossommayytv",
+        "https://www.youtube.com/channel/UCfImfNix9Vk3Y6paiNQetig"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/@blossommayytv",
+      "verificationVideo": "https://www.youtube.com/watch?v=S4a3sf_h5pQ",
+      "language": "en",
+      "profile": "fashion-review",
+      "uploadsPage": "https://www.youtube.com/@blossommayytv/videos"
+    },
+    {
+      "id": "cute-kr-youtube",
+      "name": "Cute KR",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCFE3JBjfUZcTAqG14roaAFw",
+      "channelId": "UCFE3JBjfUZcTAqG14roaAFw",
+      "authorUrls": [
+        "https://www.youtube.com/@CuteKR",
+        "https://www.youtube.com/channel/UCFE3JBjfUZcTAqG14roaAFw"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/@CuteKR",
+      "verificationVideo": "https://www.youtube.com/watch?v=mH_qSUJC_uo",
+      "language": "en",
+      "profile": "fashion-review",
+      "uploadsPage": "https://www.youtube.com/@CuteKR/videos"
+    },
+    {
+      "id": "chic-feminine-youtube",
+      "name": "Chic Feminine",
+      "kind": "youtube-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiqwkID4eNheNML49gE1CXA",
+      "channelId": "UCiqwkID4eNheNML49gE1CXA",
+      "authorUrls": [
+        "https://www.youtube.com/@ChicFeminine",
+        "https://www.youtube.com/channel/UCiqwkID4eNheNML49gE1CXA"
+      ],
+      "verifiedAt": "2026-12-28",
+      "verificationUrl": "https://www.youtube.com/@ChicFeminine",
+      "verificationVideo": "https://www.youtube.com/watch?v=636LUTUX2bg",
+      "language": "en",
+      "profile": "fashion-review",
+      "uploadsPage": "https://www.youtube.com/@ChicFeminine/videos"
     }
   ],
   "maxNewPerSource": 3

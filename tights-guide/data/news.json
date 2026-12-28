@@ -6271,15 +6271,7 @@
         "caption": "В мастерской XV Production. Фотография из интервью Swedish Stockings о повторном использовании колготок.",
         "source": "https://swedishstockings.com/blogs/journal/meet-the-changemakers-xv-production",
         "imageSource": "https://cdn.shopify.com/s/files/1/0078/3128/9969/files/split-banner-xv-production-journal-22.jpg?v=1788788597"
-      },
-      "relatedFilms": [
-        {
-          "id": "vimeo-1224898418",
-          "title": "Вторая жизнь колготок в мастерской XV Production",
-          "thumbnail": "assets/videos-new/vimeo-1224898418.jpg",
-          "duration": "0:23"
-        }
-      ]
+      }
     },
     {
       "id": "ec69a51c86814bde",
@@ -7869,27 +7861,7 @@
       },
       "publication": {
         "status": "ready"
-      },
-      "relatedFilms": [
-        {
-          "id": "vimeo-1100274499",
-          "title": "Люди, которые создают колготки",
-          "thumbnail": "assets/video/vimeo-1100274499.jpg",
-          "duration": "0:56"
-        },
-        {
-          "id": "vimeo-1102160026",
-          "title": "От нити к готовой форме",
-          "thumbnail": "assets/video/vimeo-1102160026.jpg",
-          "duration": "1:10"
-        },
-        {
-          "id": "vimeo-1104089394",
-          "title": "Как колготки получают цвет",
-          "thumbnail": "assets/video/vimeo-1104089394.jpg",
-          "duration": "1:09"
-        }
-      ]
+      }
     }
   ],
   "aiUsage": {

@@ -3,8 +3,8 @@
   "checkedAt": "2026-12-28T05:15:33Z",
   "lastSuccessfulAt": "2026-12-28T05:15:33Z",
   "added": 5,
-  "autoVideos": 74,
-  "totalVideos": 177,
+  "autoVideos": 73,
+  "totalVideos": 240,
   "sources": [
     {
       "id": "calzedonia-youtube",
@@ -19,20 +19,6 @@
       "lastSuccessfulAt": "2026-12-28T00:09:12Z",
       "nextRetryAt": "2026-12-28T05:26:51Z",
       "error": "HTTP 503"
-    },
-    {
-      "id": "swedish-journal",
-      "name": "Swedish Stockings",
-      "url": "https://swedishstockings.com/blogs/journal.atom",
-      "lastAttemptAt": "2026-12-28T05:15:33Z",
-      "added": 0,
-      "candidates": 4,
-      "rejected": 0,
-      "status": "ok",
-      "failures": 0,
-      "lastSuccessfulAt": "2026-12-28T05:15:33Z",
-      "nextRetryAt": null,
-      "error": null
     },
     {
       "id": "alena-youtube",

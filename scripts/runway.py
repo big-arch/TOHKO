@@ -104,10 +104,8 @@ def homepage(videos):
 
 
 def movies(videos, section):
-    guide = {'men':'tonko-men','leggings':'tonko-layers','tights':'tonko-light'}[section]
-    eligible = [v for v in videos if section in shelves(v)]
-    first = next(v for v in eligible if v['id']==guide)
-    chosen, seen = [first], {first['author']}
+    eligible = [v for v in videos if v.get('provider')=='youtube' and section in shelves(v)]
+    chosen, seen = [], set()
     for video in sorted(eligible, key=clip_order, reverse=True):
         if video['author'] in seen or not video.get('publishedAt'):
             continue
@@ -116,8 +114,8 @@ def movies(videos, section):
         if len(chosen) == 4:
             break
     cards = []
-    for i,v in enumerate(chosen):
-        label = 'Видео ТОНКО · 24 с' if not i else h(v['author'])
+    for v in chosen:
+        label = h(v['author'])
         title = re.sub(r'\s*#\S+','',v['title']).strip() or v['title']
         cards.append(f'''<a href="{movie_link(v['id'],section)}"><div>
         <img width="{v.get("thumbnailWidth",480)}" height="{v.get("thumbnailHeight",360)}" src="{h(v['thumbnail'])}" alt="" loading="lazy" decoding="async">

@@ -5,13 +5,18 @@ from html import escape as H
 import json
 import re
 
-SITE=Path(__file__).resolve().parents[1]/'tights-guide'
+from guide_photos import albums, cover, cinema, examples, COVERS
+
+SITE = Path(__file__).resolve().parents[1] / 'tights-guide'
+
 
 
 def build():
     path=SITE/'guide.html';text=path.read_text(encoding='utf-8')
     media={p['id']:p for p in json.loads((SITE/'data/editorial-media.json').read_text(encoding='utf-8'))}
     videos={p['id']:p for p in json.loads((SITE/'data/videos.json').read_text(encoding='utf-8'))}
+    collection,stories=albums(SITE)
+    media.update(collection)
     def image(key, eager=False, attrs='', sizes='(max-width: 700px) 92vw, 48vw'):
         p=media[key]
         return (f'<img {attrs} src="{H(p["image"])}" srcset="{H(p["srcset"])}" sizes="{sizes}" '
@@ -28,18 +33,16 @@ def build():
     form+=choices('look','Какой эффект нравится?',[('sheer','Прозрачность'),('opaque','Плотная фактура'),('pattern','Рисунок')])
     form+=choices('weather','Где будете носить?',[('inside','В помещении'),('mild','В тёплую погоду'),('cold','В прохладу')])
     form+=choices('priority','Что важнее при примерке?',[('waist','Удобный пояс'),('seams','Плоские швы'),('wear','Долгая носка')])
-    hero=f'''
-    <section class="portal-container studio-hero">
-      <div class="studio-intro">
-        <p class="portal-eyebrow">Мастерская ТОНКО</p>
-        <h1>Как выбрать<br><em>колготки</em></h1>
-        <p>Подберите пару к одежде и погоде. Сравните на фото блеск, прозрачность и рисунок.</p>
-        <div class="studio-links"><a class="studio-primary" href="#picker">Подобрать пару ↓</a><a href="#photo-lab">Сравнить фото</a></div>
-      </div>
+    hero=cover(image,media)
+    library=examples(image,media,stories)
+    lens=f'''<section class="portal-container choice-loupe">
+      <div><p class="issue-kicker">Лупа</p><h2>Три узора на одном фото</h2>
+        <p>Переключайте мотивы и сравнивайте, сколько места они занимают над плотной частью колготок. Откройте тот же рисунок в примерочной.</p>
+        <a class="choice-source" href="sources.html#photography">Снимок из подборки ТОНКО ↗</a></div>
       <figure class="studio-cover">
         <div class="studio-glass">
-          {image('campaign-red',True,'fetchpriority="high"',sizes='(max-width: 700px) 190vw, 95vw')}
-          <div class="studio-lens" aria-hidden="true">{image('campaign-red',True,sizes='(max-width: 700px) 190vw, 95vw')}</div>
+          {image('campaign-red',False,'',sizes='(max-width: 700px) 190vw, 95vw')}
+          <div class="studio-lens" aria-hidden="true">{image('campaign-red',False,sizes='(max-width: 700px) 190vw, 95vw')}</div>
           <button id="pattern-tour" type="button" hidden>Показать узоры</button>
         </div>
         <figcaption>
@@ -52,7 +55,7 @@ def build():
         </figcaption>
       </figure>
     </section>'''
-    chapters=[('picker','Подбор'),('photo-lab','Сравнение'),('den-lab','Ткань в 3D'),('motion-room','Видео'),('anatomy','Посадка'),('care','Уход и цена'),('quiz','Тест')]
+    chapters=[('examples','Фотогид'),('picker','Подбор'),('photo-lab','Сравнение'),('den-lab','Ткань в 3D'),('motion-room','Видео'),('anatomy','Посадка'),('care','Уход и цена'),('quiz','Тест')]
     nav='<nav class="chapter-nav studio-nav" aria-label="Содержание мастерской">'+''.join(f'<a href="#{key}">{label}</a>' for key,label in chapters)+'<a href="fitting.html">Примерочная →</a><span id="tonko-help-slot"></span></nav>'
     picker=f'''
     <section class="portal-container studio-section" id="picker">
@@ -62,7 +65,7 @@ def build():
       <div class="studio-picker">
         <form id="studio-picker">
           <a class="studio-result-jump" href="#studio-choice-preview">
-            {image("outfit-soft-knit",sizes="76px")}{image("conte-waist",sizes="36px",attrs='class="jump-detail"')}<span><strong></strong><small></small><b>Смотреть образ ↓</b></span>
+            {image("t48_6",sizes="76px")}{image("l80_0",sizes="36px",attrs='class="jump-detail"')}<span><strong></strong><small></small><b>Смотреть образ ↓</b></span>
           </a>
           {form}
           <div class="studio-form-actions"><button type="button" id="studio-save">Сохранить выбор</button><button type="reset">Сбросить</button></div>
@@ -70,7 +73,7 @@ def build():
         </form>
         <aside id="studio-choice-preview" class="studio-result" aria-label="Ваш ориентир" tabindex="-1">
           <figure id="studio-choice-photo">
-            <a href="lookbook.html#photo-outfit-soft-knit">{image('outfit-soft-knit',sizes='(max-width:700px) 90vw, 30vw')}<span>Увеличить ＋</span></a>
+            <a href="{media["t48_6"]["image"]}">{image('t48_6',sizes='(max-width:700px) 90vw, 30vw')}<span>Увеличить ＋</span></a>
             <figcaption>Пример образа</figcaption>
           </figure>
           <div id="studio-result" aria-live="polite" aria-atomic="true">
@@ -78,7 +81,7 @@ def build():
             <h3>Прозрачная пара</h3>
             <p id="choice-style">Сравните оттенок на голени и на согнутом колене при дневном свете.</p>
             <p id="choice-weather"></p>
-            <div id="choice-detail">{image("conte-waist",sizes="78px")}<p><strong></strong><span></span></p></div>
+            <div id="choice-detail"><a href="{media['l80_0']['image']}" aria-label="Увеличить деталь">{image("l80_0",sizes="140px")}</a><p><strong></strong><span></span></p></div>
             <a class="studio-primary" href="read-product-card.html">Как прочитать карточку модели →</a>
             <a id="choice-fit" href="fitting.html?den=20&amp;print=plain">Примерить →</a>
           </div>
@@ -88,8 +91,12 @@ def build():
       <dialog id="studio-zoom" aria-labelledby="zoom-caption">
         <header><p id="zoom-caption"></p><button type="button" autofocus>Закрыть ×</button></header>
         <div tabindex="0" role="region" aria-label="Фотография с прокруткой"></div>
-        <footer><button type="button" aria-pressed="false">Крупнее ×2</button><a>Оригинал ↗</a></footer>
+        <footer><button type="button" aria-pressed="false">Крупнее ×2</button><button type="button" id="choice-switch" hidden>Другой ракурс</button><a target="_blank" rel="noopener">Оригинал ↗</a></footer>
       </dialog>
+      <section id="choice-also" aria-labelledby="more-choices-title" hidden>
+        <h3 id="more-choices-title">Ещё три примера</h3>
+        <div></div>
+      </section>
       <details class="studio-size">
         <summary>Как проверить размер перед покупкой</summary>
         <ol>
@@ -103,26 +110,29 @@ def build():
     compare=f'''
     <section class="studio-band" id="photo-lab">
       <div class="portal-container studio-section">
-        <div class="studio-heading"><p class="portal-eyebrow">02 / Сравнение на фото</p><h2>В чём разница?</h2>
-          <p>Нажмите на снимок, чтобы рассмотреть детали.</p>
+        <div class="studio-heading"><p class="portal-eyebrow">02 / Сравнение на фото</p><h2>Какую пару выбрать?</h2>
+          <p>Выберите, что важно для вашего комплекта. Нажмите на снимок, чтобы рассмотреть детали.</p>
         </div>
         <div class="studio-compare-options" role="group" aria-label="Что сравнить">
-          <button type="button" data-compare="den" aria-pressed="true">10 или 20 DEN</button>
+          <button type="button" data-compare="den" aria-pressed="true">20 или 60 DEN</button>
+          <button type="button" data-compare="hem" aria-pressed="false">Под мини</button>
           <button type="button" data-compare="surface" aria-pressed="false">Матовые или с блеском</button>
-          <button type="button" data-compare="pattern" aria-pressed="false">Кружево или ромбы</button>
+          <button type="button" data-compare="pattern" aria-pressed="false">Горошек или сетка</button>
+          <button type="button" data-compare="tone" aria-pressed="false">Два оттенка 15 DEN</button>
+          <button type="button" data-compare="men" aria-pressed="false">Под мужские шорты</button>
         </div>
         <div class="studio-photo-lab">
           <div class="compare-photos">
             <div class="studio-compare-stage is-pair" id="studio-compare-stage" data-pair="den">
-              <div id="compare-front">{image('wolford-1')}</div>
-              <div id="compare-back">{image('tummy')}</div>
+              <div id="compare-front">{image('t48_3')}</div>
+              <div id="compare-back">{image('t49_6')}</div>
               <div id="compare-line" aria-hidden="true"><span>↔</span></div>
             </div>
             <div id="compare-zoom">
-              <a href="lookbook.html#photo-wolford-1">10 DEN</a><a href="lookbook.html#photo-tummy">20 DEN</a>
+              <a href="{media['t48_3']['image']}">20 DEN</a><a href="{media['t49_6']['image']}">60 DEN</a>
             </div>
             <div id="photo-control" hidden>
-              <label for="photo-boundary" class="studio-range">Доля кадра с 10 DEN <output id="photo-boundary-value" for="photo-boundary">50%</output></label>
+              <label for="photo-boundary" class="studio-range">Доля кадра первого оттенка <output id="photo-boundary-value" for="photo-boundary">50%</output></label>
               <input id="photo-boundary" type="range" min="0" max="100" value="50">
             </div>
             <div class="studio-form-actions">
@@ -131,22 +141,16 @@ def build():
             </div>
           </div>
           <div class="studio-compare-copy" aria-live="polite">
-            <h3 id="compare-title">Как выбрать под короткую юбку?</h3>
+            <h3 id="compare-title">Сколько видно кожи в чёрных колготках?</h3>
             <div id="compare-verdict"></div>
-            <p id="compare-note">У этих моделей отличается и верхняя часть. Посмотрите, где проходит её край.</p>
+            <p id="compare-note">Сравните цвет на голени и на сгибе колена у двух чёрных пар Threads.</p>
             <a id="compare-read" href="read-product-card.html">Как читать карточку модели →</a>
-            <div id="compare-credits">{credit('wolford-1')}{credit('tummy')}</div>
+            <div id="compare-credits">{credit('t48_3')}{credit('t49_6')}</div>
           </div>
         </div>
       </div>
     </section>'''
-    clips=''
-    for key,caption in [('snag-motion','Рассмотрите, как меняются петли и прозрачность при движении.'),('snag-details','Посмотрите, как цвет колготок работает вместе с обувью и одеждой.')]:
-        v=videos[key]
-        if v.get('provider')!='native' or not v.get('streamUrl','').startswith('https://snagtights.com/cdn/shop/videos/'):
-            raise ValueError('Unverified native clip')
-        clips+=f'''<article class="studio-clip"><div class="studio-video-frame"><video playsinline muted controls preload="none" poster="{H(v['thumbnail'])}" data-stream="{H(v['streamUrl'],quote=True)}" aria-label="{H(v['title'],quote=True)}"></video><button class="studio-video-start" type="button">▶ Смотреть</button></div><div><p class="portal-eyebrow">Видеопетля · {round(v['duration'])} секунд · Snag</p><h3>{H(v['title'])}</h3><p>{caption}</p><label class="studio-loop"><input type="checkbox" data-loop> Повторять как GIF</label><p class="studio-video-status" role="status">Запускается по нажатию, без звука.</p><a href="{H(v['url'],quote=True)}" target="_blank" rel="noopener noreferrer">Оригинал на Snag ↗</a></div></article>'''
-    motion=f'''<section class="portal-container studio-section" id="motion-room"><div class="studio-heading"><p class="portal-eyebrow">03 / Живые детали</p><h2>Ткань в движении</h2><p>Запустите ролик и поставьте на паузу в момент шага. Обратите внимание на участки натяжения.</p></div><div class="studio-clips">{clips}</div><a class="studio-more" href="videos.html">Больше обзоров и примерок в видеотеке →</a></section>'''
+    motion=cinema(videos)
     den=Path(__file__).with_name('guide-fabric.html').read_text('utf-8')
     anatomy=f'''
     <section class="portal-container studio-section" id="anatomy">
@@ -167,28 +171,32 @@ def build():
             {''.join(f'<button type="button" data-part="{key}" aria-pressed="{str(key=="waist").lower()}">{label}</button>' for key,label in [('waist','Пояс'),('seam','Швы'),('gusset','Ластовица'),('toe','Мысок'),('leg','Длина')])}
           </div>
           <div aria-live="polite" class="choice-result" id="part-detail"></div>
+          <a id="choice-inspect" class="choice-shot" href="{media['l80_0']['image']}" data-choice-shot="l80_0">{image('l80_0',sizes='260px')}<span aria-hidden="true">＋</span></a>
           <a class="editorial-link" href="atlas.html">Разобрать проблему посадки →</a>
         </div>
       </div>
     </section>'''
     practice=Path(__file__).with_name('guide-practice.html').read_text('utf-8')
-    sources='''<div class="portal-container studio-sources"><p><a href="sources.html#photography">Фото на обложке из подборки владельца ТОНКО</a>. Описание моделей <a href="https://www.wolford.com/en-ie/tights-and-hosiery/shop-by-category/tights/individual-10-tights-183827005.html" target="_blank" rel="noopener noreferrer">Wolford Individual 10</a> и <a href="https://wolford.ru/catalog/tights/kolgotki62/tummy-20-korrektiruyushchie-kolgotki/" target="_blank" rel="noopener noreferrer">Tummy Control Top 20</a>. Советы по уходу от <a href="https://snagtights.eu/blogs/snag-it-yourself/how-to-care-for-your-tights-to-help-them-last-longer" target="_blank" rel="noopener noreferrer">Snag</a>. Указания на ярлыке конкретной пары имеют приоритет. Посадка зависит от модели и размера. Медицинские компрессионные изделия требуют отдельного подбора.</p></div>'''
-    body=hero+nav+picker+compare+den+motion+anatomy+practice+sources
+    sources='''<div class="portal-container studio-sources"><p>Фото обложки — <a href="https://lesbelles.co/products/semi-gloss" target="_blank" rel="noopener noreferrer">Les Belles</a>. В фотогиде каждая пара связана с карточкой и источником. Сведения о конструкции и плотности —  <a href="https://www.wolford.com/en-ie/tights-and-hosiery/shop-by-category/tights/individual-10-tights-183827005.html" target="_blank" rel="noopener noreferrer">Wolford Individual 10</a> и <a href="https://swedishstockings.com/products/tuva-sculpting-tights-black" target="_blank" rel="noopener noreferrer">Swedish Stockings Tuva 20</a>. Советы по уходу от <a href="https://snagtights.eu/blogs/snag-it-yourself/how-to-care-for-your-tights-to-help-them-last-longer" target="_blank" rel="noopener noreferrer">Snag</a>. Указания на ярлыке конкретной пары имеют приоритет. Посадка зависит от модели и размера. Медицинские компрессионные изделия требуют отдельного подбора.</p></div>'''
+    body=hero+nav+library+picker+compare+lens+den+motion+anatomy+practice+sources
+    text=re.sub(r'<title>.*?</title>', '<title>Как выбрать колготки — фотогид по плотности, цвету и посадке · ТОНКО</title>',text,count=1)
+    description="Сравните колготки на фото в двух ракурсах. Подберите плотность, оттенок, рисунок и посадку. Видео YouTube о выборе, сочетаниях и уходе."
+    for key, value in [('og:title','Как выбрать колготки · Фотогид ТОНКО'),('description',description),
+                       ('og:description',description),('og:image','https://big-arch.github.io/TOHKO/'+media[COVERS[0][0]]['image']),
+                       ('og:image:alt',media[COVERS[0][0]]['alt'])]:
+        text=re.sub(r'(<meta (?:name|property)="'+key+r'" content=")[^"]*"', lambda m:m[1]+H(value)+'"', text)
     text=re.sub(r'<main\b[^>]*>.*?</main>','<main id="content">'+body+'</main>',text,flags=re.S)
-    photo_ids=set('''wolford-1 wolford-2 wolford-3 wolford-5 tummy cdr-gloss noq-lace adrian-pattern
-        swedish-rib nike-leggings campaign-red conte-waist toe wolford-leggings-detail wolford-leggings
-        outfit-soft-knit outfit-street-leather outfit-city-heels outfit-lace-lakeside outfit-pattern-walk
-        gabriella-arctic golden-lady-studio swedish-lace calzedonia-glitter noq-cocoa tezenis ss-clara ss-argyle
-        cdr-gemini'''.split())
+    photo_ids=set('wolford-1 wolford-2 wolford-3 wolford-4 wolford-5 campaign-red tezenis nike-leggings'.split())
     config={'photos':{k:{field:p[field] for field in ('image','alt','width','height','source','author','srcset')} for k,p in media.items() if k in photo_ids}}
-    config['photos']['cdr-gloss']['source']='https://www.ceciliaderafael.com/en/tights/eterno-super-lucido-10/'
+    config['photos'].update(collection)
+    config['covers']=COVERS
     config['fabricVersion']=sha256((SITE/'guide-fabric.mjs').read_bytes()).hexdigest()[:12]
     version=sha256((SITE/'editorial.js').read_bytes()).hexdigest()[:12]
     text=re.sub(r'src="editorial\.js(?:\?v=[^"]*)?"',f'src="editorial.js?v={version}"',text)
     text=text.replace('assistant.css?v=2','assistant.css?v=3').replace('assistant.js?v=2','assistant.js?v=3')
     text=re.sub(r'<!-- guide-studio:.*?<!-- /guide-studio -->','',text,flags=re.S)
     seed=json.dumps(config,ensure_ascii=False).replace('<','\\u003c')
-    for name,tag in [('guide-studio.css','style'),('guide-practice.css','style'),('guide-studio.js','script'),('guide-depth.js','script')]:
+    for name,tag in [('guide-studio.css','style'),('guide-practice.css','style'),('choice.css','style'),('guide-studio.js','script'),('choice.js','script'),('guide-depth.js','script')]:
         version=sha256((SITE/name).read_bytes()).hexdigest()[:12]
         if tag=='style':text=text.replace('</head>',f'<!-- guide-studio:style --><link rel="stylesheet" href="{name}?v={version}"><!-- /guide-studio --></head>')
         else:

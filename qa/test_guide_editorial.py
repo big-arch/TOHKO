@@ -87,16 +87,107 @@ class PublishedGuide(unittest.TestCase):
         text = (ROOT/'tights-guide/guide.html').read_text(encoding='utf-8')
         import re
         data = json.loads(re.search(r'id="guide-studio-data">(.*?)</script>', text).group(1))
-        self.assertTrue({'wolford-1','tummy','noq-lace','adrian-pattern','cdr-gloss'} <= data['photos'].keys())
+        self.assertTrue({'wolford-1','sw54_2','l34_2','t48_3','t49_6','t11_4'} <= data['photos'].keys())
         media = {p['id']:p for p in json.loads((ROOT/'tights-guide/data/editorial-media.json').read_text('utf-8'))}
+        from guide_photos import albums
+        photos, stories = albums(ROOT / 'tights-guide')
+        self.assertGreaterEqual(len(photos), 120)
+        self.assertGreaterEqual(len(stories), 11)
+        for story in stories:
+            self.assertGreaterEqual(len(story['items']), 4)
+            for choice in story['items']:
+                left, right = [photos[k] for k in choice['shots']]
+                self.assertEqual(left['product'], right['product'])
+                self.assertNotEqual(left['image'], right['image'])
+        media.update(photos)
         for key, photo in data['photos'].items():
             with self.subTest(photo=key):
                 self.assertTrue((ROOT/'tights-guide'/photo['image']).is_file())
                 self.assertEqual(photo['image'],media[key]['image'])
+                self.assertGreaterEqual(photo['width'], 1200)
+                self.assertTrue(photo['alt'].strip())
+                if key in photos:
+                    self.assertGreaterEqual(photo['height'], 1440)
+                    self.assertEqual(len(photo['srcset'].split(', ')), 3)
                 if photo['source']=='sources.html#photography':
                     self.assertEqual(media[key].get('origin'),'user')
                 else:
                     self.assertTrue(photo['source'].startswith('https://'))
+
+    def test_new_guide_photos_are_unique_and_responsive(self):
+        from PIL import Image
+        from hashlib import sha256
+        from guide_photos import albums, COVERS
+        site = ROOT/'tights-guide'
+        photos, stories = albums(site)
+        seen = set()
+        for name, meta in photos.items():
+            files = meta['srcset'].split(', ')
+            for link, size in (piece.split() for piece in files):
+                file = site/link
+                with Image.open(file) as img:
+                    self.assertEqual(img.format,'WEBP')
+                    self.assertEqual(img.width,int(size[:-1]))
+                    self.assertLessEqual(abs(img.height-img.width*meta['height']/meta['width']), 2)
+                    if link == meta['image']:
+                        self.assertEqual(img.size,(meta['width'],meta['height']))
+                        img.verify()
+                        seen.add(sha256(file.read_bytes()).digest())
+        self.assertEqual(len(seen),len(photos))
+        for left, right, _ in COVERS:
+            self.assertEqual(photos[left]['product'],photos[right]['product'])
+        angles = [key for row in stories for pair in row['items'] for key in pair['shots']]
+        self.assertEqual(len(angles),len(set(angles)))
+        self.assertGreaterEqual(len(angles),88)
+
+    def test_every_answer_can_open_its_photos(self):
+        import re, subprocess
+        site = ROOT/'tights-guide'
+        js = (site/'guide-studio.js').read_text('utf-8')
+        seed = re.search(r'id="guide-studio-data">(.*?)</script>', (site/'guide.html').read_text('utf-8')).group(1)
+        photos = json.loads(seed)['photos']
+        references = set(re.findall(r"'((?:[a-z-]+\d+_\d+|wolford-\d+))'", js))
+        self.assertFalse(references - set(photos))
+        code = """
+        const {options:o,recommend:r}=require('./tights-guide/guide-studio.js');
+        const rows=[];
+        for (const occasion of o.occasion) for (const look of o.look)
+          for (const weather of o.weather) for (const priority of o.priority)
+            rows.push(r({occasion,look,weather,priority}));
+        console.log(JSON.stringify(rows));
+        """
+        runs = json.loads(subprocess.check_output(['node','-e',code],cwd=ROOT,encoding='utf8'))
+        self.assertEqual(len(runs),108)
+        for result in runs:
+            self.assertIn(result['photo'],photos)
+            self.assertIn(result['detailPhoto'],photos)
+            self.assertNotEqual(result['photo'],result['detailPhoto'])
+
+    def test_notes_and_featured_channel_reach_the_matching_video(self):
+        import re
+        from film_notes import notes_by_id, SIRUS
+        site = ROOT/'tights-guide'
+        videos = {v['id']:v for v in json.loads((site/'data/videos.json').read_text('utf-8'))}
+        products = {v['id'] for v in json.loads((site/'data/catalog.json').read_text('utf-8'))['items']}
+        notes = notes_by_id(videos)
+        page = (site/'videos.html').read_text('utf-8')
+        guide = (site/'guide.html').read_text('utf-8')
+        self.assertEqual(set(re.findall(r'data-film-note="([^"]+)"',page)),set(notes))
+        self.assertEqual(set(re.findall(r'data-read-film="([^"]+)"',page)),set(notes))
+        self.assertGreaterEqual(len(notes),22)
+        films = set(re.findall(r'data-film="([^"]+)"',guide))
+        self.assertEqual(set(re.findall(r'data-film-note="([^"]+)"',guide)),films.intersection(notes))
+        self.assertIn('videos.html?channel='+SIRUS,guide)
+        self.assertIn('data-video-section="notes"',page)
+        author = [k for k,v in videos.items() if v.get('sourceId')==SIRUS]
+        self.assertGreaterEqual(len(set(author).intersection(notes)),15)
+        for key in author:
+            self.assertIn('data-video-card="'+key+'" data-video-channel="'+SIRUS+'"',page)
+            self.assertEqual(videos[key]['authorUrl'].casefold(),'https://www.youtube.com/@siruslynylons')
+        for entry in notes.values():
+            if entry.get('catalog'):
+                self.assertIn(entry['catalog'],products)
+            self.assertGreater(len(entry['observation'])+len(entry['tryon']),240)
 
     def test_authored_chapters_have_navigation_sources_and_no_duplicates(self):
         self.assertEqual(set(updates.CHAPTERS), set(updates.TOPICS))
@@ -115,20 +206,22 @@ class PublishedGuide(unittest.TestCase):
                     self.assertTrue(url.startswith('https://'))
                     self.assertIn(updates.H(url), text)
 
-    def test_loops_load_only_on_request_and_have_offline_posters(self):
-        from html.parser import HTMLParser
-        class Videos(HTMLParser):
-            def __init__(self): super().__init__(); self.items = []
-            def handle_starttag(self, tag, attrs):
-                if tag == 'video': self.items.append(dict(attrs))
-        parser = Videos(); parser.feed((ROOT/'tights-guide/guide.html').read_text(encoding='utf-8'))
-        self.assertEqual(len(parser.items), 2)
-        for v in parser.items:
-            self.assertNotIn('src', v)
-            self.assertNotIn('autoplay', v)
-            self.assertIn('controls', v)
-            self.assertEqual(v['preload'], 'none')
-            self.assertTrue((ROOT/'tights-guide'/v['poster']).is_file())
+    def test_guide_uses_youtube_with_local_high_resolution_posters(self):
+        import re
+        page = (ROOT / 'tights-guide/guide.html').read_text('utf-8')
+        videos = {v['id']: v for v in json.loads((ROOT/'tights-guide/data/videos.json').read_text('utf-8'))}
+        self.assertNotRegex(page, r'<(?:iframe|video)\b')
+        slots = re.findall(r'data-film="([\w-]{11})"', page)
+        self.assertGreaterEqual(len(slots), 14)
+        for key in slots:
+            v = videos[key]
+            self.assertEqual(v['provider'], 'youtube')
+            self.assertEqual(v['url'], 'https://www.youtube.com/watch?v=' + key)
+            self.assertTrue((ROOT / 'tights-guide' / v['thumbnail']).is_file())
+            self.assertGreaterEqual(v['thumbnailWidth'], 1200)
+        self.assertIn('https://www.youtube.com/embed/', (ROOT/'tights-guide/choice.js').read_text('utf-8'))
+        htmlids = re.findall(r'\sid="([^"]+)"', page)
+        self.assertEqual(len(htmlids), len(set(htmlids)))
 
 
 if __name__ == '__main__': unittest.main()

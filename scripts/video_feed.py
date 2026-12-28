@@ -1,8 +1,8 @@
 """Conservative, keyless discovery from an explicit publisher allowlist.
 
-Only public Atom + official oEmbed endpoints are used. oEmbed confirms an
-available embed, not playback in every visitor's region/network. Never scrape
-watch-page internals, follow arbitrary feed links or work around authentication.
+Use YouTube Atom, selected public channel listings and official oEmbed.
+Confirmation of an available embed cannot establish every viewer's access.
+Never follow arbitrary feed links, inspect streams or bypass authentication.
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ import xml.etree.ElementTree as ET
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
       "m": "http://search.yahoo.com/mrss/"}
 YT_ID = re.compile(r"[A-Za-z0-9_-]{11}\Z")
-VIMEO_ID = re.compile(r"\d{6,12}\Z")
+
 # Running tights are sold with sportswear. Keep hosiery, cycling and
 # layering distinct, and never infer an item from a channel footer.
 CYCLE = r"\b(?:(?:bik(?:e|er|ing)|cycl(?:e|ing)|compression)[ -]shorts?|(?:short|half)[ -]tights?)\b|велосипедк|велошорт"
@@ -37,7 +37,7 @@ def shelves(item):
     title = item["title"] + " " + item.get("originalTitle", "")
     sport = re.search(LEGS, title, re.I)
     result = []
-    if re.search(HOSE + r"|\b(?:nylons?|fishnets?)\b", re.sub(LEGS, "", title, flags=re.I), re.I) or item["id"].startswith("snag-"):
+    if re.search(HOSE + r"|\b(?:nylons?|fishnets?)\b", re.sub(LEGS, "", title, flags=re.I), re.I):
         result.append("tights")
     if sport:
         result.append("leggings")
@@ -154,7 +154,7 @@ def https_url(value, hosts):
 
 def identity(url):
     """Canonical provider identity, with exact hosts (never suffix matching)."""
-    if not https_url(url, {"www.youtube.com", "youtube.com", "www.youtube-nocookie.com", "youtu.be", "vimeo.com", "player.vimeo.com"}):
+    if not https_url(url, {"www.youtube.com", "youtube.com", "www.youtube-nocookie.com", "youtu.be"}):
         return None
     p = urlsplit(url)
     ident = None
@@ -167,11 +167,6 @@ def identity(url):
             ident = p.path.split("/")[-1]
         if ident and YT_ID.fullmatch(ident):
             return "youtube", ident, "https://www.youtube.com/watch?v=" + ident
-    elif p.hostname in {"vimeo.com", "player.vimeo.com"}:
-        ident = p.path.removeprefix("/video/") if p.hostname == "player.vimeo.com" else p.path.removeprefix("/")
-        # Private/unlisted hash URLs are deliberately excluded from this public feed.
-        if VIMEO_ID.fullmatch(ident) and not parse_qs(p.query).get("h"):
-            return "vimeo", ident, "https://vimeo.com/" + ident
     return None
 
 
@@ -185,8 +180,11 @@ def classify(title, description="", publisher=False, profile="fashion"):
     # A channel footer or hashtag-only short is not evidence of a review.
     review_profile = profile == "fashion-review"
     review_title = re.sub(r"(?<!\w)#[\w-]+", " ", title) if review_profile else title
-    if review_profile and not (REVIEW_SUBJECT.search(review_title) and REVIEW_CUE.search(review_title)):
-        return []
+    if review_profile:
+        # A series name alone (Nylon Sofa Talk) is not evidence of the topic.
+        subject, *talk = re.split(r"\|\s*Nylon Sofa Talk\b", review_title, maxsplit=1, flags=re.I)
+        if not (REVIEW_SUBJECT.search(subject) and (talk or REVIEW_CUE.search(subject))):
+            return []
     # "Nude stockings" names a colour. Permit only that exact garment context
     # in the reviewed fashion profile; naked/nude people remain excluded.
     exclusion_title = NUDE_COLOUR.sub("beige ", title) if review_profile else title
@@ -210,10 +208,14 @@ def classify(title, description="", publisher=False, profile="fashion"):
 def validate_config(config):
     if config.get("version") != 1 or not isinstance(config.get("sources"), list):
         raise ValueError("Invalid video source configuration")
+    from youtube_listing import validate_listing
+    if sum(bool(source.get("uploadsPage")) for source in config["sources"]) > 8:
+        raise ValueError("Public channel fallback exceeds its request budget")
     ids, channels = set(), set()
-    if not 1 <= len(config["sources"]) <= 50:
+    if not 1 <= len(config["sources"]) <= 60:
         raise ValueError("Invalid number of video sources")
     for source in config["sources"]:
+        validate_listing(source)
         if source["id"] in ids or not re.fullmatch(r"[a-z0-9-]+", source["id"]):
             raise ValueError("Duplicate/invalid source ID")
         ids.add(source["id"])
@@ -229,12 +231,9 @@ def validate_config(config):
             if channel in channels:
                 raise ValueError("Duplicate YouTube channel")
             channels.add(channel)
-        elif source["kind"] == "publisher-atom":
-            if not https_url(source["url"], {source["publisherHost"]}):
-                raise ValueError("Publisher feed must stay on its verified domain")
         else:
             raise ValueError("Unsupported video source")
-        if not source.get("authorUrls") or any(not https_url(u, {"www.youtube.com", "vimeo.com"}) for u in source["authorUrls"]):
+        if not source.get("authorUrls") or any(not https_url(u, {"www.youtube.com"}) for u in source["authorUrls"]):
             raise ValueError("Each publisher needs verified platform author URLs")
     for name, low, high in (("maxAutoVideos", 1, 400), ("maxNewPerRun", 1, 20),
                             ("maxCandidatesPerSource", 1, 30), ("maxAgeDays", 1, 730)):
@@ -264,40 +263,82 @@ def candidates(raw, source, now, max_age):
             continue
         alternate = next((el.attrib.get("href", "") for el in entry.findall("a:link", NS)
                           if el.attrib.get("rel", "alternate") == "alternate"), "")
-        is_publisher = source["kind"] == "publisher-atom"
-        if is_publisher:
-            if not https_url(alternate, {source["publisherHost"]}):
-                continue
-            content = entry.findtext("a:content", "", NS)
-            parser = TextParser()
-            parser.feed(content)
-            links, description = parser.embeds, plain(content, 4000)
-        else:
-            if entry.findtext("yt:channelId", "", NS) != source["channelId"]:
-                continue
-            links = [alternate]
-            description = plain(entry.findtext("m:group/m:description", "", NS), 4000)
-        topics = classify(title, description, is_publisher, source.get("profile", "fashion"))
-        if not topics:
+        if entry.findtext("yt:channelId", "", NS) != source["channelId"]:
             continue
-        for link in links:
-            parsed = identity(link)
-            if not parsed or parsed[:2] in seen:
-                continue
-            provider, video_id, canonical = parsed
-            if not is_publisher and (provider != "youtube" or video_id != entry.findtext("yt:videoId", "", NS)):
-                continue
-            seen.add(parsed[:2])
-            result.append(dict(provider=provider, providerId=video_id, url=canonical,
-                               title=title, description=description, topics=topics,
-                               publishedAt=stamp(published), sourceUrl=alternate,
-                               publisherArticle=is_publisher))
+        description = plain(entry.findtext("m:group/m:description", "", NS), 4000)
+        topics = classify(title, description, profile=source.get("profile", "fashion"))
+        parsed = identity(alternate)
+        if not topics or not parsed or parsed[:2] in seen:
+            continue
+        provider, video_id, canonical = parsed
+        if provider != "youtube" or video_id != entry.findtext("yt:videoId", "", NS):
+            continue
+        seen.add(parsed[:2])
+        result.append(dict(provider=provider, providerId=video_id, url=canonical,
+                           title=title, description=description, topics=topics,
+                           publishedAt=stamp(published), sourceUrl=alternate))
     return sorted(result, key=lambda c: c["publishedAt"], reverse=True)
 
 
+def listing_candidates(fetch, source, now, max_age, existing):
+    """Use official public metadata only when Atom is temporarily unavailable."""
+    from youtube_listing import public_uploads, PublicVideo
+    rows = public_uploads(fetch(source["uploadsPage"]), source)
+    found = []
+    checks = 0
+    profile = source.get("profile", "fashion")
+    for ident, headline in rows:
+        if checks >= 2:
+            break
+        if ident in existing or not classify(plain(headline, 200), profile=profile):
+            continue
+        # Build the canonical URL from a validated ID. Never follow links
+        # supplied by an index, a video description or an untrusted page.
+        url = "https://www.youtube.com/watch?v=" + ident
+        checks += 1
+        page = PublicVideo(fetch(url))
+        if not page.matches(ident, source):
+            raise ValueError("Missing public video or channel identity")
+        pub = date(page.values.get("datePublished"), now, max_age)
+        title = plain(page.values.get("name"), 200)
+        intro = plain(page.values.get("description"), 1500)
+        topics = classify(title, intro, profile=profile)
+        if pub and title and topics:
+            found.append(dict(provider="youtube", providerId=ident, url=url,
+                              title=title, description=intro, topics=topics,
+                              publishedAt=stamp(pub), sourceUrl=url,
+                              dateSource="youtube:datePublished"))
+    return sorted(found, key=lambda x: x["publishedAt"], reverse=True)
+
+
 def oembed_url(candidate):
-    endpoint = "https://www.youtube.com/oembed" if candidate["provider"] == "youtube" else "https://vimeo.com/api/oembed.json"
+    if candidate.get("provider") != "youtube":
+        raise ValueError("Only YouTube embeds are accepted")
+    endpoint = "https://www.youtube.com/oembed"
     return endpoint + "?" + urlencode({"url": candidate["url"], "format": "json", "maxwidth": 960})
+
+
+def review_copy(title, author):
+    """Localize a known title pattern; the advice is not a claimed verdict."""
+    display = title
+    paired = re.fullmatch(r"([^|]{2,90}?)\s*\|\s*(?:review\s*(?:&|and)\s*try[ -]?on|try[ -]?on\s*(?:&|and)\s*review)(?:\s*\|.*)?", title, re.I)
+    if paired:
+        model = re.sub(r"\s+(?:tights|pantyhose|stockings)\s*$", "", paired[1].strip(), flags=re.I)
+        if model:
+            display = model + " · обзор и примерка"
+    advice = [
+        (r"seamless|бесшов", "Проверьте, заметен ли пояс под гладкой тканью и где он оказывается, когда вы садитесь."),
+        (r"back\s*seam|задн\w* шов", "Смотрите на линию над пяткой и в сгибе колена. Оцените её положение до и после нескольких шагов."),
+        (r"layer|сло[яй]", "Сравните цвет каждого слоя и их сочетание. Проверьте, не собираются ли два мыска в складки."),
+        (r"thermal|winter|fleece|утепл|зимн", "Осмотрите изнанку и проверьте толщину у стопы с той обувью, которую будете носить зимой."),
+        (SHEEN, "Сравните цвет рядом с бликом и в тени. Рассмотрите, как меняется ширина светлой полосы при повороте."),
+        (r"dots|fishnet|lace|pattern|print|net tights|горош|ажур|сетк|узор", "Оцените, сколько раз повторяется мотив между подолом и обувью и как он растягивается на колене."),
+        (r"opaque|матов|плотн", "Сравните просвет на прямой ноге и согнутом колене. Для ровного цвета важны и вязка, и посадка."),
+        (r"sheer|transparent|прозрач", "Сверьте оттенок у щиколотки и переход к обуви. При дневном свете тонкую пару легче сравнить с цветом кожи."),
+    ]
+    tip = next((tip for cue, tip in advice if re.search(cue, title.casefold())),
+               "Сопоставьте цвет с обувью, затем оцените посадку на колене и высоту пояса.")
+    return display, f"Видео {author}. {tip}"
 
 
 def verify(candidate, source, raw, now, max_age):
@@ -312,38 +353,23 @@ def verify(candidate, source, raw, now, max_age):
     expected = (candidate["provider"], candidate["providerId"])
     def official_embed(url):
         parsed = urlsplit(url)
-        if candidate["provider"] == "youtube":
-            return (parsed.hostname in {"www.youtube.com", "www.youtube-nocookie.com"} and
-                    parsed.path == "/embed/" + candidate["providerId"])
-        return parsed.hostname == "player.vimeo.com" and parsed.path == "/video/" + candidate["providerId"]
+        return (candidate["provider"] == "youtube"
+                and parsed.hostname in {"www.youtube.com", "www.youtube-nocookie.com"}
+                and parsed.path == "/embed/" + candidate["providerId"])
     if not any(identity(url) and identity(url)[:2] == expected and official_embed(url) for url in parser.embeds):
         raise ValueError("oEmbed has no matching official iframe")
     thumb = data.get("thumbnail_url", "")
-    if not https_url(thumb, {"i.ytimg.com", "i.vimeocdn.com"}):
+    if not https_url(thumb, {"i.ytimg.com"}):
         raise ValueError("Thumbnail is outside the official CDN allowlist")
     title = plain(data.get("title"), 200)
     exclusion_title = NUDE_COLOUR.sub("beige ", title) if source.get("profile") == "fashion-review" else title
     if not title or EXCLUDED.search(exclusion_title):
         raise ValueError("Invalid or excluded video title")
     published = candidate["publishedAt"]
-    date_source = "youtube:atom.published"
-    if candidate["provider"] == "vimeo":
-        # Vimeo oEmbed's upload_date has no time-zone suffix: publish only its
-        # calendar date rather than inventing a timezone/precise timestamp.
-        uploaded = data.get("upload_date", "")
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}", uploaded):
-            raise ValueError("Vimeo upload date missing")
-        if not date(uploaded[:10] + "T00:00:00Z", now, max_age):
-            raise ValueError("Vimeo upload date outside the allowed interval")
-        published, date_source = uploaded[:10], "vimeo:oembed.upload_date (date only)"
-        if str(data.get("video_id")) != candidate["providerId"]:
-            raise ValueError("Vimeo video ID mismatch")
-    elif not classify(title, candidate["description"], profile=source.get("profile", "fashion")):
+    date_source = candidate.get("dateSource", "youtube:atom.published")
+    if not classify(title, candidate["description"], profile=source.get("profile", "fashion")):
         raise ValueError("oEmbed title no longer matches the topic")
-    is_article = candidate["publisherArticle"]
-    # A journal title is more readable than a CMS filename, but keep the
-    # original provider title and article URL alongside it.
-    display_title = candidate["title"] if is_article else title
+    display_title = title
     description = plain(data.get("description") or candidate["description"], 300)
     if candidate["topics"] == ["asmr"]:
         description = f"Звуки и фактура ткани в видео {plain(data.get('author_name'), 100)}. Начните с комфортной громкости."
@@ -355,7 +381,7 @@ def verify(candidate, source, raw, now, max_age):
     elif source.get("profile") == "fashion-review":
         # Do not copy channel promotion, shopping URLs or discount codes into
         # the public catalogue. Keep the original title and author's link.
-        description = f"Обзор, примерка или сочетания чулочных изделий в видео {plain(data.get('author_name'), 100)}. Характеристики и впечатления относятся к показанным моделям."
+        display_title, description = review_copy(title, plain(data.get('author_name'), 100))
     elif candidate["provider"] == "youtube":
         description = ("Посмотрите, как меняется рисунок на сгибе колена и при другом свете." if "tryon" in candidate["topics"]
                        else "Сравните оттенок колготок с цветом обуви и подола." if "styling" in candidate["topics"]
@@ -363,10 +389,10 @@ def verify(candidate, source, raw, now, max_age):
     if not description:
         description = f"Видео {plain(data.get('author_name'), 100)}: {display_title}."
     provider, video_id = expected
-    ident = "vimeo-" + video_id if provider == "vimeo" else video_id
+    ident = video_id
     result = dict(id=ident, provider=provider, title=display_title, originalTitle=title,
                   description=description, topics=candidate["topics"], language=source.get("language", "original"),
-                  kind="Видео издателя" if is_article else "Видео канала",
+                  kind="Видео канала",
                   author=plain(data.get("author_name"), 100), authorUrl=data["author_url"],
                   url=candidate["url"], thumbnailSource=thumb,
                   thumbnailWidth=int(data.get("thumbnail_width", 480)),
@@ -374,10 +400,6 @@ def verify(candidate, source, raw, now, max_age):
                   publishedAt=published, dateSource=date_source, sourceId=source["id"],
                   sourceUrl=candidate["sourceUrl"], addedBy="feed", discoveredAt=stamp(now),
                   checked=now.date().isoformat(), embedCheckedAt=stamp(now), embedStatus="oembed")
-    if provider == "vimeo":
-        result["providerId"] = video_id
-        if isinstance(data.get("duration"), (int, float)) and 0 < data["duration"] < 86400:
-            result["duration"] = data["duration"]
     return result
 
 
@@ -392,8 +414,9 @@ def collect(config, previous, state, fetch, store_thumbnail, now, force=False):
     active_sources = {source["id"] for source in config["sources"]}
     # A source removed after editorial review must not return from an older
     # deployed snapshot. Legacy records without a source ID remain compatible.
-    output = [video for video in previous if video.get("addedBy") != "feed" or
-              not video.get("sourceId") or video["sourceId"] in active_sources]
+    output = [video for video in previous if video.get("provider", "youtube") == "youtube"
+              and (video.get("addedBy") != "feed" or not video.get("sourceId")
+                   or video["sourceId"] in active_sources)]
     existing = {v["id"] for v in output}
     keys = {dedup_key(v) for v in output}
     # Old feed entries can still appear on quiet channels after they age out
@@ -431,7 +454,22 @@ def collect(config, previous, state, fetch, store_thumbnail, now, force=False):
         status.pop("serverRetryAt", None)
         status.update(lastAttemptAt=stamp(now), added=0, candidates=0, rejected=0)
         try:
-            found = candidates(fetch(source["url"]), source, now, config["maxAgeDays"])
+            status.pop("atomError", None)
+            status.pop("checkedVia", None)
+            try:
+                found = candidates(fetch(source["url"]), source, now, config["maxAgeDays"])
+                status["checkedVia"] = "atom"
+            except FetchError as outage:
+                # A 429, access denial or explicit Retry-After always ends this
+                # channel's attempt. Avoid checking a large uploads page often.
+                last = date(old.get("uploadsCheckedAt"), now)
+                if (outage.status != 503 or outage.retry_at or not source.get("uploadsPage")
+                        or last and now - last < timedelta(minutes=90)):
+                    raise
+                status["uploadsCheckedAt"] = stamp(now)
+                status["atomError"] = "HTTP 503"
+                found = listing_candidates(fetch, source, now, config["maxAgeDays"], existing)
+                status["checkedVia"] = "uploadsPage"
             status["candidates"] = len(found)
             active[sid] = status
             queue.extend((entry, source) for entry in found[:config["maxCandidatesPerSource"]])
@@ -448,8 +486,8 @@ def collect(config, previous, state, fetch, store_thumbnail, now, force=False):
         status = active[sid]
         if sid in errors or status["added"] >= config.get("maxNewPerSource", 3):
             continue
-        ident = ("vimeo-" if candidate["provider"] == "vimeo" else "") + candidate["providerId"]
-        if ident in existing or (candidate["provider"] == "youtube" and not fits(candidate["publishedAt"], ident)):
+        ident = candidate["providerId"]
+        if ident in existing or not fits(candidate["publishedAt"], ident):
             continue
         try:
             video = verify(candidate, source, fetch(oembed_url(candidate)), now, config["maxAgeDays"])
@@ -479,9 +517,7 @@ def collect(config, previous, state, fetch, store_thumbnail, now, force=False):
     fixed = [v for v in output if v.get("addedBy") != "feed"]
     automatic = sorted((v for v in output if v.get("addedBy") == "feed"),
                        key=lambda v: (v.get("publishedAt", ""), v["id"]), reverse=True)[:config["maxAutoVideos"]]
-    # Keep direct public brand videos first; show fresh additions ahead of the
-    # older selection without rewriting or deleting any curated record.
-    catalog = [v for v in fixed if v.get("provider") == "native"] + automatic + [v for v in fixed if v.get("provider") != "native"]
+    catalog = automatic + fixed
     next_state = dict(version=1, checkedAt=stamp(now),
                       lastSuccessfulAt=stamp(now) if total_success else state.get("lastSuccessfulAt"),
                       added=total_added, autoVideos=len(automatic), totalVideos=len(catalog), sources=report)
