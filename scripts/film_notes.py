@@ -20,10 +20,24 @@ def read(filename):
     return json.loads((SERIES / filename).read_text("utf-8"))
 
 
+def check_chapters(chapters, duration):
+    """Only accept ordered seconds inside a known length, supplied by the author."""
+    minutes, seconds = map(int, duration.split(":"))
+    limit = minutes * 60 + seconds
+    prior = 0
+    if not chapters or not 0 <= seconds < 60:
+        raise ValueError("Invalid chapter list or duration")
+    for pos, title in chapters:
+        if type(pos) is not int or not prior < pos < limit or not isinstance(title, str) or not title.strip():
+            raise ValueError("Invalid author chapter")
+        prior = pos
+
+
 def notes_by_id(videos):
     rows = read("film-notes.json")
     groups = {row["slug"] for row in read("choice-stories.json")}
     notes = {}
+    linked = set()
     for row in rows:
         key = row["id"]
         if key in notes or key == row["link"] or row["group"] not in groups:
@@ -33,6 +47,16 @@ def notes_by_id(videos):
                     or entry["url"] != "https://www.youtube.com/watch?v=" + entry["id"]
                     or entry.get("embedStatus") != "oembed"):
                 raise ValueError(f"Expected a verified permanent YouTube video: {key}")
+        if "chapters" in row:
+            check_chapters(row["chapters"], videos[key]["duration"])
+        if "talk" in row:
+            talk = videos[row["talk"]]
+            if (talk["id"] in linked or videos[key].get("sourceId") != SIRUS
+                    or talk.get("sourceId") != SIRUS or talk["kind"] != "Разговор"
+                    or videos[key]["kind"] != "Обзор" or talk["addedBy"] != "curated"
+                    or talk.get("embedStatus") != "oembed" or talk.get("provider") != "youtube"):
+                raise ValueError(f"Invalid companion for {key}")
+            linked.add(talk["id"])
         notes[key] = row
     return notes
 
@@ -49,15 +73,25 @@ def note_markup(note, videos, compact=False):
         name, url = BRANDS[key]
         extra.append(f'<a href="{url}" target="_blank" rel="noopener noreferrer">{escape(name)} у марки ↗</a>')
     title = escape(note["headline"])
+    # A guide note sits next to its own player. The library also has a
+    # direct route back to the player after opening a review from the grid.
+    transport = '<div class="film-transport"><a href="#video-player" data-film-back>↑ К плееру</a>'
+    if note.get("chapters"):
+        marks = ''.join(
+            f'<button type="button" data-film-seek="{secs}"><span>{secs//60}:{secs%60:02d}</span> {escape(name)}</button>'
+            for secs, name in note["chapters"])
+        transport += f'<div class="film-chapters" role="group" aria-label="Главы по описанию автора">{marks}</div>'
+    transport += '</div>'
     text = f'''<p class="film-nameplate">{escape(note["label"])}</p>
-      <div class="film-notes-body"><div><h4>На что смотреть</h4><p>{escape(note["observation"])}</p></div>
+      {"" if compact else transport}<div class="film-notes-body"><div><h4>На что смотреть</h4><p>{escape(note["observation"])}</p></div>
       <div><h4>Попробуйте при примерке</h4><p>{escape(note["tryon"])}</p></div></div>
-      <p class="film-provenance">Модель и цвет указаны по материалам {author}. Разбор и советы подготовлены ТОНКО.</p>
+      <p class="film-provenance">Сведения о модели{(" и главы" if note.get("chapters") else "")} взяты из публикации {author}. Разбор и советы подготовлены ТОНКО.</p>
       <div class="film-compare">{''.join(extra)}</div>'''
     if compact:
         return f'''<details class="film-notes compact" data-film-note="{key}" hidden>
           <summary>Разбор ТОНКО · {title}</summary>{text}</details>'''
-    return f'''<article class="film-notes" data-film-note="{key}" hidden>
+    pair = f' data-film-talk="{note["talk"]}"' if note.get("talk") else ''
+    return f'''<article class="film-notes" data-film-note="{key}"{pair} hidden>
       <p class="portal-eyebrow">Разбор ТОНКО · {author}</p>
       <h3>{title}</h3>{text}</article>'''
 

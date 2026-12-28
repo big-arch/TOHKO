@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -345,6 +346,62 @@ class PublicListingTests(unittest.TestCase):
         kept, _ = collect(self.setting, out, state, self.fetch, store, NOW + timedelta(minutes=15))
         self.assertEqual(kept, out)
         self.assertEqual(self.calls, [self.channel['url']])
+
+    def test_missing_sibling_does_not_hide_a_valid_upload(self):
+        other = 'missing1234'
+        entries = [(other, 'First tights review'), (ID, 'Sofsy tights review')]
+        for unavailable in (b'<html></html>', FetchError(404), FetchError(410)):
+            def get(url):
+                if url.endswith(other):
+                    if isinstance(unavailable, FetchError):
+                        raise unavailable
+                    return unavailable
+                return self.fetch(url)
+            with patch('youtube_listing.public_uploads', return_value=entries):
+                out, state = collect(self.setting, [], {}, get, store, NOW)
+            result = state['sources'][0]
+            self.assertEqual([v['id'] for v in out], [ID])
+            self.assertEqual(result['incompleteUploads'], 1)
+            self.assertNotIn(other, json.dumps(result))
+            self.assertEqual(result['status'], 'ok')
+
+    def test_listing_rotates_without_skipping_unseen_uploads(self):
+        entries = [('missing1234', 'First tights review'), ('missing5678', 'Other tights review'),
+                   (ID, 'Sofsy tights review')]
+        def get(url):
+            if 'watch?v=missing' in url:
+                self.calls.append(url)
+                return b'<html></html>'
+            return self.fetch(url)
+        with patch('youtube_listing.public_uploads', return_value=entries):
+            out, state = collect(self.setting, [], {}, get, store, NOW)
+            self.assertFalse(out)
+            report = state['sources'][0]
+            self.assertEqual(report['incompleteUploads'], 2)
+            self.assertEqual(report['status'], 'error')
+            self.assertNotIn('lastSuccessfulAt',report)
+            self.assertNotIn(self.video, self.calls)
+            self.assertEqual(sum('watch?v=' in link for link in self.calls), 2)
+            self.calls.clear()
+            out, state = collect(self.setting, out, state, get, store, NOW + timedelta(hours=3))
+            self.assertEqual([v['id'] for v in out], [ID])
+            self.assertEqual([u for u in self.calls if 'watch?v=' in u][0], self.video)
+            self.assertEqual(state['sources'][0]['incompleteUploads'], 1)
+            self.assertEqual(len(state['sources'][0]['listingVisited']), 3)
+
+    def test_watch_denial_prevents_second_request_and_respects_retry_after(self):
+        entries = [('missing1234', 'First tights review'), (ID, 'Sofsy tights review')]
+        for code in (403, 404, 429, 503):
+            def get(url):
+                if url.endswith('missing1234'):
+                    raise FetchError(code, NOW + timedelta(hours=6))
+                return self.fetch(url)
+            self.calls.clear()
+            with patch('youtube_listing.public_uploads', return_value=entries):
+                out, state = collect(self.setting, [], {}, get, store, NOW)
+            self.assertFalse(out)
+            self.assertNotIn(self.video, self.calls)
+            self.assertEqual(state['sources'][0]['nextRetryAt'], '2026-11-16T18:00:00Z')
 
     def test_fallback_never_on_denial_or_requested_pause(self):
         for issue in [FetchError(403), FetchError(429), FetchError(503, NOW + timedelta(hours=1))]:

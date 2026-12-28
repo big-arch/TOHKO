@@ -64,7 +64,7 @@ def local_type(text):
     return re.sub(r'(?m)^[ \t]+$', '', text)
 
 
-def mount(site=SITE):
+def mount(site=SITE, *, only_page=None):
     import runway
     guide = runway.load(site)
     media_path = site / "data/editorial-media.json"
@@ -82,6 +82,8 @@ def mount(site=SITE):
     if (site / 'tools.js').exists():
         versions['tools.js'] = hashlib.sha256((site / 'tools.js').read_bytes()).hexdigest()[:12]
     for page in site.glob('*.html'):
+        if only_page is not None and page.name != only_page:
+            continue
         old = page.read_text('utf-8')
         if page.stem in {"404", "terms", "privacy"}:
             text = local_type(old)
@@ -131,7 +133,8 @@ def mount(site=SITE):
         text = local_type(sharing_meta(text, page, images))
         if old != text:
             page.write_text(text, 'utf-8')
-    sitemap(site)
+    if only_page is None:
+        sitemap(site)
 
 
 if __name__ == '__main__':

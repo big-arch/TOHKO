@@ -124,6 +124,7 @@ def main(argv=None):
  body=f'''<section class="portal-container video-intro"><p class="portal-eyebrow">Видеотека ТОНКО · {len(videos)} видео</p><div class="video-heading-row"><h1 id="video-heading" tabindex="-1">В движении</h1><button id="video-all-authors" hidden type="button">Все авторы ×</button></div><div class="video-rails" role="group" aria-label="Подборка видео" hidden>{rails}<button id="video-fresh" type="button" aria-pressed="false">За 7 дней <span></span></button></div>{authors(channels)}<div class="video-links"><a href="#video-library" id="video-browse">К списку видео ↓</a><a href="guide.html#motion-room">Как выбрать по видео →</a></div></section>
  <section class="portal-container video-feature" id="video-player" aria-labelledby="video-current-title" tabindex="-1"><div class="video-screen" id="video-screen">{image(first,True)}<button class="video-start" type="button" data-video-play="{first['id']}" hidden><span aria-hidden="true">▶</span><span>Смотреть на сайте</span></button></div><div class="video-feature-copy"><p class="portal-eyebrow" id="video-current-kind">{H(first['kind'])} · {languages[first['language']]}</p><h2 id="video-current-title">{H(first['title'])}</h2><p id="video-current-description">{H(first['description'])}</p><div class="video-publication" id="video-current-publication">{published(first)}</div><p class="video-viewing-note" id="video-viewing-note">YouTube · Просмотр на ТОНКО</p>
  <div class="video-reading"><a href="#video-breakdown" id="video-note-link" hidden>Читать разбор ТОНКО ↓</a>
+ <a id="video-companion" hidden></a>
  <a id="video-by-author" href="videos.html?channel={channel_by_video[first['id']]}">{H(first['author'])} →</a></div><p id="video-playback-status" class="video-playback-status" role="status" hidden></p><div class="video-player-actions" hidden><button id="video-alternative" type="button" hidden>К другим видео</button><button id="video-retry" type="button" hidden>Повторить запуск</button><button id="video-stop" type="button" hidden>Закрыть плеер</button><button id="video-copy" type="button">Ссылка на видео</button><button id="video-next" type="button">Следующее →</button></div><input id="video-share-link" class="video-share-link" aria-label="Ссылка на выбранное видео" readonly hidden><p id="video-status" role="status"></p><details class="video-source"><summary>Об источнике</summary><p id="video-original-title" dir="auto" hidden></p><a id="video-current-author" class="video-author" href="{H(first['authorUrl'])}" target="_blank" rel="noopener">{H(first['author'])} ↗</a><a id="video-original" href="{H(first['url'])}" target="_blank" rel="noopener">Оригинал на {provider(first)} ↗</a><p class="video-connection-note" id="video-connection-note">Плеер YouTube загружается по нажатию.</p></details></div></section>
  <section class="portal-container" id="video-breakdown" aria-label="Разбор видео на русском" tabindex="-1" hidden>{notes_html}</section>
  <section class="portal-container video-library" id="video-library" aria-labelledby="video-library-title"><div class="video-section-heading"><div><p class="portal-eyebrow">Найдите свой ракурс</p><h2 id="video-library-title">Что посмотрим?</h2></div><p>Сохраните интересное, чтобы вернуться позже.<br>Ваша подборка останется в этом браузере.</p></div>
@@ -180,6 +181,11 @@ def main(argv=None):
   for asset in ('videos.css','videos.js','data/videos.js'):
    t=t.replace('="'+asset+'"','="'+asset+'?v='+version+'"')
   path.write_text(t,encoding='utf-8')
+ if args.videos_only:
+  # This entry point starts from the homepage too. Restore the inner page
+  # header and its inline assistant without rebuilding any other document.
+  import edition
+  edition.mount(S, only_page='videos.html')
  print(f'Built video library: {len(videos)} videos; '+('video page only.' if args.videos_only else 'navigation, search, shelf and privacy linked.'))
 
 

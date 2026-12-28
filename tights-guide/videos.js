@@ -22,6 +22,14 @@
   const featured = [...document.querySelectorAll('[data-featured-channel]')];
   const onShelf = (v, name) => name === 'all' || (name === 'notes' ? notes.has(v.id) : v.shelves?.includes(name));
   const byId = new Map(videos.map(v=>[v.id,v]));
+  const companion = new Map();
+  for (const [review, article] of notes) {
+    const talk = article.dataset.filmTalk;
+    if (talk && byId.has(talk)) {
+      companion.set(review, talk);
+      companion.set(talk, review);
+    }
+  }
   const searchText = v => [v.title, v.originalTitle, v.description, v.author, v.authorUrl.split('/').pop(),
     channels.get(channelByVideo.get(v.id))?.dataset.channelName, notes.get(v.id)?.querySelector('.film-nameplate')?.textContent];
   const cards = [...document.querySelectorAll('[data-video-card]')];
@@ -233,7 +241,7 @@
     return apiPromise;
   }
 
-  function observePlayer(frame, session) {
+  function observePlayer(frame, session, start) {
     const active = () => playing && session === playerSession;
     let hasProblem = false;
     playerTimer = setTimeout(() => {
@@ -248,7 +256,9 @@
           if (!active()) return;
           clearTimeout(playerTimer);
           const videoId=current.id;
-          const resume=memory.get(videoId);if(resume>0)event.target.seekTo(resume,true);
+          // A chapter chosen by the viewer takes precedence over saved progress.
+          const resume = start || memory.get(videoId);
+          if (resume > 0) event.target.seekTo(resume, true);
           progressTimer=setInterval(()=>{if(active()){try{memory.save(videoId,event.target.getCurrentTime(),event.target.getDuration());}catch{}}},2000);
           $('video-screen').setAttribute('aria-busy', 'false');
           if (!hasProblem) playbackStatus();
@@ -319,13 +329,32 @@
     $('video-stop').hidden = true;
   }
 
-  function selectVideo(video, play = false, scroll = false) {
+  function focusPlayer() {
+    $('video-player').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+    $('video-player').focus({ preventScroll: true });
+  }
+
+  function selectVideo(video, play = false, scroll = false, start = 0) {
     current = video;
     const channelId = channelByVideo.get(video.id);
     const authorLink = $('video-by-author');
     authorLink.href = 'videos.html?channel=' + encodeURIComponent(channelId);
     const author = channels.get(channelId)?.dataset.channelName || video.author;
     authorLink.textContent = author + ' →';
+    const other = byId.get(companion.get(video.id));
+    const pair = $('video-companion');
+    pair.hidden = !other;
+    if (other) {
+      const action = notes.has(other.id) ? 'Примерка этой пары' : 'Беседа об образе';
+      pair.href = 'videos.html?channel=' + encodeURIComponent(channelId) + '&video=' + other.id + '#video-player';
+      pair.textContent = action + ' →';
+      pair.setAttribute('aria-label', action + ' · ' + other.title);
+      pair.title = other.title;
+    } else {
+      pair.removeAttribute('href');
+      pair.removeAttribute('aria-label');
+      pair.textContent = pair.title = '';
+    }
     authorLink.setAttribute('aria-label', 'Все выпуски автора · ' + author);
     for (const [id, article] of notes) article.hidden = id !== video.id;
     $('video-note-link').hidden = !notes.has(video.id);
@@ -347,6 +376,7 @@
       const frame = document.createElement('iframe');
       const embed = new URL(`https://www.youtube.com/embed/${video.id}`);
       embed.searchParams.set('autoplay', '1');
+      if (start) embed.searchParams.set('start', String(start));
       embed.searchParams.set('playsinline', '1');
       embed.searchParams.set('rel', '0');
       embed.searchParams.set('enablejsapi', '1');
@@ -362,19 +392,51 @@
       playing = true;
       $('video-screen').setAttribute('aria-busy', 'true');
       playbackStatus('Загружаем плеер…');
-      observePlayer(frame, playerSession);
+      observePlayer(frame, playerSession, start);
       if (!scroll) frame.focus({ preventScroll: true });
       const url = new URL(location.href); url.searchParams.set('video', video.id); url.hash='video-player';
       history.replaceState(null, '', url);
     }
     $('video-next').disabled = shown.length === 0 || (shown.length === 1 && shown[0].id === current.id);
-    if (scroll) {
-      $('video-player').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
-      $('video-player').focus({ preventScroll: true });
-    }
+    if (scroll) focusPlayer();
   }
 
   document.addEventListener('click', event => {
+    const partnerLink = event.target.closest('#video-companion');
+    if (partnerLink && !event.altKey && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
+      const next = byId.get(companion.get(current.id));
+      if (next) {
+        event.preventDefault();
+        // Switching between two versions of the same look should not reload
+        // the library. Leave compatible searches, sorting and filters intact.
+        if (!shown.includes(next)) {
+          shelf = 'all'; topic = 'all'; savedOnly = false; freshOnly = false;
+          $('video-search').value = '';
+          $('video-language').value = 'all';
+          $('video-channel').value = channelByVideo.get(next.id);
+          filter();
+        }
+        selectVideo(next, false, true);
+        const url = new URL(location.href);
+        url.searchParams.set('video', next.id);
+        url.hash = 'video-player';
+        history.replaceState(history.state, '', url);
+      }
+      return;
+    }
+    const jump = event.target.closest('[data-film-seek], [data-film-back]');
+    if (jump && jump.closest('[data-film-note]') === notes.get(current.id)) {
+      event.preventDefault();
+      const seconds = Number(jump.dataset.filmSeek);
+      if (Number.isSafeInteger(seconds) && seconds > 0) {
+        if (playing && player?.seekTo && player?.playVideo && !$('video-screen').matches('[aria-busy=true]')) {
+          player.seekTo(seconds, true);
+          player.playVideo();
+          focusPlayer();
+        } else selectVideo(current, true, true, seconds);
+      } else focusPlayer();
+      return;
+    }
     const readLink = event.target.closest('[data-read-film]');
     if (readLink && !event.altKey && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
       event.preventDefault();

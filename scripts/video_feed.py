@@ -280,34 +280,59 @@ def candidates(raw, source, now, max_age):
     return sorted(result, key=lambda c: c["publishedAt"], reverse=True)
 
 
-def listing_candidates(fetch, source, now, max_age, existing):
-    """Use official public metadata only when Atom is temporarily unavailable."""
+class IncompleteListing(ValueError):
+    """A valid uploads list contained no usable public metadata for this batch."""
+
+
+def listing_candidates(fetch, source, now, max_age, existing, status):
+    """Check at most two new public videos, independently of unavailable entries."""
     from youtube_listing import public_uploads, PublicVideo
     rows = public_uploads(fetch(source["uploadsPage"]), source)
-    found = []
-    checks = 0
     profile = source.get("profile", "fashion")
-    for ident, headline in rows:
-        if checks >= 2:
-            break
-        if ident in existing or not classify(plain(headline, 200), profile=profile):
-            continue
+    # A missing description or withdrawn upload should not stall the whole
+    # channel. Keep a short rotation of public list positions, with new entries
+    # first. Store only numeric scheduling hints, never unverified watch links.
+    eligible = [(code, crc32(code.encode("ascii"))) for code, headline in rows
+                if code not in existing and classify(plain(headline, 200), profile=profile)]
+    seen = status.get("listingVisited", [])
+    live = {tag for _, tag in eligible}
+    seen = [n for n in seen if type(n) is int and n in live][:15] if isinstance(seen, list) else []
+    eligible.sort(key=lambda pair: seen.index(pair[1]) if pair[1] in seen else -1)
+    found = []
+    missing = 0
+    status["listingVisited"] = seen
+    for ident, tag in eligible[:2]:
         # Build the canonical URL from a validated ID. Never follow links
         # supplied by an index, a video description or an untrusted page.
         url = "https://www.youtube.com/watch?v=" + ident
-        checks += 1
-        page = PublicVideo(fetch(url))
-        if not page.matches(ident, source):
-            raise ValueError("Missing public video or channel identity")
-        pub = date(page.values.get("datePublished"), now, max_age)
+        try:
+            raw = fetch(url)
+        except FetchError as exc:
+            # Only the individual upload is gone. Always propagate server
+            # pauses, access denials, rate limits and network failures.
+            if exc.status not in (404, 410) or exc.retry_at:
+                raise
+            raw = b""
+        if tag in seen:
+            seen.remove(tag)
+        seen.append(tag)
+        page = PublicVideo(raw)
+        publication = date(page.values.get("datePublished"), now)
         title = plain(page.values.get("name"), 200)
+        if not page.matches(ident, source) or not publication or not title:
+            missing += 1
+            continue
         intro = plain(page.values.get("description"), 1500)
         topics = classify(title, intro, profile=profile)
-        if pub and title and topics:
+        if publication >= now - timedelta(days=max_age) and topics:
             found.append(dict(provider="youtube", providerId=ident, url=url,
                               title=title, description=intro, topics=topics,
-                              publishedAt=stamp(pub), sourceUrl=url,
+                              publishedAt=stamp(publication), sourceUrl=url,
                               dateSource="youtube:datePublished"))
+    if missing:
+        status["incompleteUploads"] = missing
+        if missing == min(len(eligible), 2):
+            raise IncompleteListing()
     return sorted(found, key=lambda x: x["publishedAt"], reverse=True)
 
 
@@ -433,13 +458,16 @@ def collect(config, previous, state, fetch, store_thumbnail, now, force=False):
     def fail(status, error):
         failures = min(int(status.get("failures", 0)) + 1, 8)
         code = getattr(error, "status", None)
-        retry = now + retry_delay(status["id"], failures, code)
+        # Missing video metadata must not postpone a fresh Atom check for days.
+        partial = isinstance(error, IncompleteListing)
+        retry = now + retry_delay(status["id"], failures, 503 if partial else code)
         server_retry = getattr(error, "retry_at", None)
         if server_retry and server_retry > retry:
             retry = server_retry
             status["serverRetryAt"] = stamp(retry)
         status.update(status="error", failures=failures,
-                      error="HTTP " + str(code) if code else "feed or metadata unavailable",
+                      error="missing public video details" if partial else (
+                          "HTTP " + str(code) if code else "feed or metadata unavailable"),
                       nextRetryAt=stamp(retry))
 
     for source in config["sources"]:
@@ -455,10 +483,12 @@ def collect(config, previous, state, fetch, store_thumbnail, now, force=False):
         status.update(lastAttemptAt=stamp(now), added=0, candidates=0, rejected=0)
         try:
             status.pop("atomError", None)
+            status.pop("incompleteUploads", None)
             status.pop("checkedVia", None)
             try:
                 found = candidates(fetch(source["url"]), source, now, config["maxAgeDays"])
                 status["checkedVia"] = "atom"
+                status.pop("listingVisited", None)
             except FetchError as outage:
                 # A 429, access denial or explicit Retry-After always ends this
                 # channel's attempt. Avoid checking a large uploads page often.
@@ -468,7 +498,7 @@ def collect(config, previous, state, fetch, store_thumbnail, now, force=False):
                     raise
                 status["uploadsCheckedAt"] = stamp(now)
                 status["atomError"] = "HTTP 503"
-                found = listing_candidates(fetch, source, now, config["maxAgeDays"], existing)
+                found = listing_candidates(fetch, source, now, config["maxAgeDays"], existing, status)
                 status["checkedVia"] = "uploadsPage"
             status["candidates"] = len(found)
             active[sid] = status

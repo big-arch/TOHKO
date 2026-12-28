@@ -123,6 +123,15 @@
 #content .film-notes {border-top:1px solid #cdc4bb;padding-top:26px}
 #content .film-notes h3 {font:500 clamp(31px,3.2vw,52px)/1.1 var(--issue-serif,Georgia,serif);letter-spacing:-.035em;margin:12px 0}
 #content .film-notes .film-nameplate {font-size:14px;line-height:1.55;color:#84233e;margin:14px 0 18px}
+.film-transport,.film-chapters {display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.film-transport {margin:-6px 0 16px;color:#77203c;font-size:14px;line-height:1.5}
+.film-transport a {padding:9px 0;text-decoration:underline;text-underline-offset:4px}
+.film-chapters {gap:7px}
+.film-chapters button {display:inline-flex;align-items:baseline;gap:7px;min-height:42px;border:1px solid #c8bab3;background:transparent;padding:9px 13px;color:#332c2b;font:inherit;cursor:pointer}
+.film-chapters button span {font-variant-numeric:tabular-nums;color:#79203a;font-weight:600}
+.film-chapters button:hover {background:#f1e9e5;border-color:#79203a}
+.film-transport :is(a,button):focus-visible {outline:2px solid #84233e;outline-offset:3px}
+#video-companion[hidden] {display:none!important}
 .film-notes-body {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 6%}
 #content .film-notes h4 {margin:0 0 7px;font-size:15px;font-weight:650;color:#27211f;letter-spacing:0}
 #content .film-notes-body p {margin:0;font-size:16px;line-height:1.74;color:#423a36}

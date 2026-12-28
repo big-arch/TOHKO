@@ -174,7 +174,7 @@ class PublishedGuide(unittest.TestCase):
         guide = (site/'guide.html').read_text('utf-8')
         self.assertEqual(set(re.findall(r'data-film-note="([^"]+)"',page)),set(notes))
         self.assertEqual(set(re.findall(r'data-read-film="([^"]+)"',page)),set(notes))
-        self.assertGreaterEqual(len(notes),22)
+        self.assertGreaterEqual(len(notes),32)
         films = set(re.findall(r'data-film="([^"]+)"',guide))
         self.assertEqual(set(re.findall(r'data-film-note="([^"]+)"',guide)),films.intersection(notes))
         self.assertIn('videos.html?channel='+SIRUS,guide)
@@ -188,6 +188,50 @@ class PublishedGuide(unittest.TestCase):
             if entry.get('catalog'):
                 self.assertIn(entry['catalog'],products)
             self.assertGreater(len(entry['observation'])+len(entry['tryon']),240)
+
+    def test_guide_talks_have_a_matching_review_and_their_own_author(self):
+        from film_notes import notes_by_id, SIRUS
+        site = ROOT/'tights-guide'
+        entries = json.loads((site/'data/videos.json').read_text('utf-8'))
+        videos = {v['id']: v for v in entries}
+        notes = notes_by_id(videos)
+        page = (site/'videos.html').read_text('utf-8')
+        paired = {key: n['talk'] for key,n in notes.items() if 'talk' in n}
+        self.assertGreaterEqual(len(paired), 8)
+        self.assertEqual(len(paired), len(set(paired.values())))
+        for review,talk in paired.items():
+            self.assertIn(f'data-film-note="{review}" data-film-talk="{talk}"',page)
+            self.assertEqual(videos[talk]['sourceId'], SIRUS)
+            self.assertNotIn(talk, notes)
+        self.assertEqual(paired['P7dGRVO50Ps'], 'vuSkdd-NzhQ')
+        videos['vuSkdd-NzhQ']['sourceId'] = 'other'
+        with self.assertRaises(ValueError):
+            notes_by_id(videos)
+
+    def test_verified_chapters_are_in_range_and_match_author_description(self):
+        from film_notes import notes_by_id, check_chapters
+        site = ROOT/'tights-guide'
+        videos = {v['id']:v for v in json.loads((site/'data/videos.json').read_text('utf-8'))}
+        notes = notes_by_id(videos)
+        page = (site/'videos.html').read_text('utf-8')
+        expected = {'REwCM0ebW44':[180,257,357], 'hl3wGhxh2m0':[30,64,97,123],
+                    '7b5w75QHcxY':[48,140,210,300,390]}
+        for key,positions in expected.items():
+            self.assertEqual([pos for pos,title in notes[key]['chapters']], positions)
+            section = page.split(f'data-film-note="{key}"')[1].split('</article>')[0]
+            for pos in positions:
+                self.assertIn(f'data-film-seek="{pos}"', section)
+        for rows in ([], [[-1,'X']], [[16,'X'],[8,'Y']], [[5,'X'],[5,'Y']], [[60,'End']], [[1,'']], [[True,'X']]):
+            with self.assertRaises(ValueError):
+                check_chapters(rows, '1:00')
+
+    def test_video_page_uses_inline_help_in_the_masthead(self):
+        page = (ROOT/'tights-guide/videos.html').read_text('utf-8')
+        self.assertEqual(page.count('id="tonko-help-slot"'), 1)
+        header = page.split('</header>')[0]
+        self.assertIn('id="tonko-help-slot"',header)
+        self.assertIn('href="videos.html" aria-current="page"',header)
+        self.assertNotIn('class="tonko-home"',header)
 
     def test_authored_chapters_have_navigation_sources_and_no_duplicates(self):
         self.assertEqual(set(updates.CHAPTERS), set(updates.TOPICS))
