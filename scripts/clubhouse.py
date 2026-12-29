@@ -93,7 +93,7 @@ def daily(rows):
     return day.isoformat(), pool[(day - day.fromisoformat('2026-12-29')).days % len(pool)]
 
 
-def metadata(site, rows, refresh):
+def metadata(site, rows, refresh, selected):
     media = read(site / 'data/videos.json')
     feed = read(site / 'data/live-feed.json')
     packs = read(site / 'data/packaging.json')
@@ -105,7 +105,7 @@ def metadata(site, rows, refresh):
     published = {film['id'] for film in films}
     products = {row['id'] for row in rows}
     matches = {k:[i for i in ids if i in published] for k, ids in MATCHES.items() if k in products}
-    day, pick = daily(rows)
+    day, pick = selected
     news = []
     for row in feed['items']:
         if not re.fullmatch(r'news\.html#story-[\w-]+', row['url']) or not row.get('ready'):
@@ -161,13 +161,41 @@ def exhibition(site):
     return ''.join(output)
 
 
-def render(site, key, shell, photos, rows):
+def daily_cover(body, selected):
+    """Render the real photograph and link before the interactive catalogue is downloaded."""
+    day, row = selected
+    name = escape(row['title'])
+    path = (row.get('photos') or [row])[0]['image']
+    if not re.fullmatch(r'assets/[\w./-]+',path) or '..' in path:
+        raise ValueError('Expected a local photograph')
+    href = 'passport.html?id=' + escape(row['id'], quote=True)
+    if row.get('pattern'):
+        prompt = 'Присмотритесь к рисунку на сгибе колена и у щиколотки. Как меняется его масштаб?'
+    elif row.get('finish'):
+        prompt = 'Сравните блик в разных ракурсах. В каком из них свет ложится на ткань ровнее?'
+    elif row.get('den') and row['den'] <= 25:
+        prompt = 'Посмотрите, как тонкое полотно пропускает свет на колене. В паспорте можно сопоставить эту пару с другими той же плотности.'
+    else:
+        prompt = 'Сравните, как ткань выглядит на голени и при сгибе колена. Посмотрите, где заметнее меняется оттенок.'
+    values = {
+        'today': href, 'today_title': name, 'today_image': path,
+        'today_date': '.'.join(reversed(day.split('-'))), 'day_iso': day,
+        'prompt': (str(row['den']) + ' DEN. ' if row.get('den') else '') + prompt,
+    }
+    for key, value in values.items():
+        body = body.replace('{{'+key+'}}',value)
+    return body
+
+
+def render(site, key, shell, photos, rows, selected):
     title, summary, cover = PAGES[key]
     header = re.search(r'<header class="portal-header">.*?</header>', shell, re.S)[0]
     footer = re.search(r'<footer\b[^>]*>.*?</footer>', shell, re.S)[0]
     nav = ''.join(f'<a href="{name}.html"'+(' aria-current="page"' if name == key else '')+'>'+label+'</a>' for name,label in NAV)
     body = (HERE/(key+'.html')).read_text('utf-8')
     body = re.sub(r'{{photo:([\w-]+)}}',lambda m:image(photos,m[1]),body)
+    if key == 'club':
+        body = daily_cover(body, selected)
     if key == 'men-stories':
         videos = {v['id']:v for v in read(site/'data/videos.json') if v.get('provider')=='youtube'}
         cards = []
@@ -213,7 +241,10 @@ def render(site, key, shell, photos, rows):
 <title>{title} — ТОНКО</title><meta name="description" content="{escape(summary,quote=True)}">
 <meta property="og:image" content="{PUBLIC}{photos[cover]['image']}"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">{css}</head>
 <body><a href="#content" class="portal-skip">Перейти к содержимому</a>{header}
-<main class="tk" id="content" data-reader="{key}"><nav aria-label="Разделы клуба" class="tk-sub">{nav}</nav>
+<main class="tk" id="content" data-reader="{key}">
+<nav aria-label="Разделы клуба" class="tk-sub">{nav}</nav>
+<details class="tk-toc"><summary><span>{'Клуб ТОНКО' if key=='club' else dict(NAV)[key]}</span><b>Все разделы</b></summary>
+<nav aria-label="Разделы клуба">{nav}</nav></details>
 {body}
 <div class="tk-wrap tk-section-nav"><a href="club.html">Клуб ТОНКО</a><a href="catalog.html?kind=колготки">Каталог колготок →</a></div>
 <dialog class="tk-lightbox" id="tk-lightbox" aria-label="Просмотр фотографии">
@@ -242,8 +273,8 @@ ROUTES = {
 }
 
 
-def promote(site, rows):
-    day, pick = daily(rows)
+def promote(site, selected):
+    day, pick = selected
     for stem in ['index','privacy',*ROUTES]:
         file = site / (stem+'.html')
         src = re.sub(r'<!-- reader-links -->.*?<!-- /reader-links -->','',file.read_text('utf-8'),flags=re.S)
@@ -277,14 +308,15 @@ def build(site=SITE, refresh=False):
     shell = (site/'index.html').read_text('utf-8')
     photos = {v['id']:v for v in read(site/'data/editorial-media.json')}
     rows = combined(site,read(site/'data/catalog.json'))['items']
-    metadata(site, rows, refresh)
+    selected = daily(rows)
+    metadata(site, rows, refresh, selected)
     for key in PAGES:
-        render(site, key, shell, photos, rows)
-    return rows
+        render(site, key, shell, photos, rows, selected)
+    return selected
 
 
 if __name__ == '__main__':
     import edition
-    records = build(refresh=os.environ.get('GITHUB_ACTIONS')=='true')
+    selected = build(refresh=os.environ.get('GITHUB_ACTIONS')=='true')
     edition.mount()
-    promote(SITE, records)
+    promote(SITE, selected)

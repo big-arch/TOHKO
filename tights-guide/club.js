@@ -2,18 +2,8 @@
   'use strict';
   const {$,$$,core,data,catalog,tights,board,ru,date,e,link,pair,picture,empty,card,videoCard,shots,read,edit,report,saveButton,revealHash,options}=window.TK;
   const today=catalog.get(data.pick);
-  if(today){
-    const shot=shots(today)[1]||shots(today)[0];
-    $('#today-image').innerHTML=picture(shot?.src,today.title,'',true);
-    $('#today-image').href=pair(today.id);
-    $('#today-date').textContent=' · '+date(data.day);
-    $('#pick-name').textContent=today.title;
-    const prompt=today.pattern?'Присмотритесь к рисунку на сгибе колена и у щиколотки. Как меняется его масштаб?':
-      today.finish?'Сравните блик в разных ракурсах. В каком из них свет ложится на ткань ровнее?':
-      today.den<=25?'Посмотрите, как тонкое полотно пропускает свет на колене. В паспорте можно сопоставить эту пару с другими той же плотности.':
-      'Сравните, как ткань выглядит на голени и при сгибе колена. Посмотрите, где заметнее меняется оттенок.';
-    $('#pick-caption').textContent=(today.den?today.den+' DEN. ':'')+prompt;
-    $('#today-actions').innerHTML=link(pair(today.id),'Открыть паспорт →','tk-btn tk-solid')+saveButton('wishes',today.id,'♡ Хочу такую','✓ В списке желаний','tk-text');
+  if(today && $('#today-image')?.getAttribute('href')===pair(today.id)){
+    $('#today-actions').insertAdjacentHTML('beforeend',saveButton('wishes',today.id,'♡ Хочу такую','✓ В списке желаний','tk-text'));
   }
   const videoRows=data.films.map(f=>({...f,kind:'video',topics:[...(f.topics||[]),...(/мужчин|мужск|парн/i.test(f.title)?['men']:[])]}));
   const articles=data.news.map(n=>({...n,topics:[...(n.topics||[]),...(n.men?['men']:[])],kind:'story'}));

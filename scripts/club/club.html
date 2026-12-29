@@ -1,11 +1,11 @@
 <div class="tk-wrap">
 <section id="pick" class="tk-cover">
-  <div class="tk-cover-photo"><a id="today-image" href="passport.html"></a></div>
+  <div class="tk-cover-photo"><a id="today-image" href="{{today}}"><img src="{{today_image}}" alt="{{today_title}}" fetchpriority="high" decoding="async"></a></div>
   <div class="tk-cover-copy">
-    <p class="tk-cap">Пара дня <span id="today-date"></span></p>
+    <p class="tk-cap">Пара дня · <time id="today-date" datetime="{{day_iso}}">{{today_date}}</time></p>
     <h1>Клуб <em>ТОНКО</em></h1>
-    <h2 id="pick-name"></h2><p id="pick-caption">Узнайте модель поближе по фотографиям и наблюдениям владельцев.</p>
-    <div class="tk-actions" id="today-actions"><a class="tk-btn tk-solid" href="passport.html">Паспорта моделей →</a></div>
+    <h2 id="pick-name">{{today_title}}</h2><p id="pick-caption">{{prompt}}</p>
+    <div class="tk-actions" id="today-actions"><a class="tk-btn tk-solid" href="{{today}}">Открыть паспорт →</a></div>
     <a class="tk-line" href="#feed">Настроить мою ленту ↓</a>
   </div>
 </section>

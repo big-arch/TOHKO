@@ -707,8 +707,15 @@ main .live-section .live-item > img:is([src$="/golden-lady-studio.jpg"],[src$="/
  .tk-home.portal-container{display:block;padding-bottom:10px}
  .tk-home .tk-daily{max-width:none;gap:17px;margin-bottom:8px}
  .tk-daily img{width:63px;height:74px}
- .tk-routes,.tk-routes.tk-entry{overflow-x:auto;flex-wrap:nowrap;gap:0 21px;scrollbar-width:thin;scrollbar-color:#c4b9b4 transparent}
- .tk-routes a{font-size:12px}
+ .tk-routes,.tk-routes.tk-entry{flex-wrap:wrap;gap:0 21px}
+ .tk-routes a{white-space:normal;font-size:12px;max-width:100%}
  .tk-routes a:focus-visible{outline-offset:-2px}
  .tk-routes.tk-entry{margin-block:14px 22px}
+}
+@media(max-width:530px){
+ .tk-home .tk-routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:15px;margin-top:14px}
+ .tk-home .tk-routes a{border-top:1px solid var(--portal-line);font-size:12.5px}
+ .tk-home .tk-routes a:nth-child(2n){justify-content:flex-end;text-align:right}
+ .tk-home .tk-daily strong{overflow-wrap:anywhere}
+ .tk-routes.tk-entry{gap:0 15px}
 }

@@ -87,14 +87,18 @@ class ReaderTest(unittest.TestCase):
             self.assertNotIn('{{',html)
             self.assertEqual(html.count('<main'),1)
             self.assertEqual(html.count('id="issue-menu"'),1)
+            mobile=re.search('<details class="tk-toc">(.*?)</details>',html,re.S)[1]
+            self.assertEqual(mobile.count('aria-current="page"'),1)
+            self.assertEqual(mobile.count('<a href='),len(clubhouse.NAV))
         with tempfile.TemporaryDirectory() as tmp:
             folder=Path(tmp)
             files=[SITE/(name+'.html') for name in [*clubhouse.ROUTES,'index','privacy']]+[SITE/'wear-link.js']
             for f in files:
                 shutil.copyfile(f,folder/f.name)
-            clubhouse.promote(folder,self.catalog)
+            selected=clubhouse.daily(self.catalog)
+            clubhouse.promote(folder,selected)
             once=[text(folder/f.name) for f in files]
-            clubhouse.promote(folder,self.catalog)
+            clubhouse.promote(folder,selected)
             self.assertEqual(once,[text(folder/f.name) for f in files])
             for html in once[:-1]:
                 self.assertEqual(html.count('<!-- reader-links -->'),1)
@@ -105,6 +109,10 @@ class ReaderTest(unittest.TestCase):
         self.assertTrue(day['photos'])
         self.assertEqual(day['productKind'],'колготки')
         self.assertIn('passport.html?id='+day['id'],text(SITE/'index.html'))
+        cover=text(SITE/'club.html')
+        self.assertIn('id="today-image" href="passport.html?id='+day['id']+'"',cover)
+        self.assertIn('datetime="'+self.edition['day']+'"',cover)
+        self.assertIn('src="'+day['photos'][0]['image']+'"',cover)
         for row in self.catalog:
             seen={row.get('image')}
             for shot in row.get('photos',[]):

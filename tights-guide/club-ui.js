@@ -1,8 +1,19 @@
 (() => {
   'use strict';
   const core=window.TonkoClub;
-  const bar=document.querySelector('.tk-sub'),chapter=bar?.querySelector('[aria-current]');
-  if(chapter)bar.scrollLeft=Math.max(0,chapter.offsetLeft-bar.offsetLeft-(bar.clientWidth-chapter.offsetWidth)*.5);
+  const directory=document.querySelector('.tk-toc');
+  if(directory){
+    directory.addEventListener('keydown',ev=>{
+      if(ev.key==='Escape'&&directory.open){
+        ev.preventDefault();
+        directory.open=false;
+        directory.querySelector('summary').focus();
+      }
+    });
+    directory.addEventListener('click',ev=>{
+      if(ev.target.closest('a'))directory.open=false;
+    });
+  }
   const $=(s,r=document)=>r.querySelector(s);
   const $$=(s,r=document)=>[...r.querySelectorAll(s)];
   const byId=id=>document.getElementById(id);
