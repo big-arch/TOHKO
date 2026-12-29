@@ -48,6 +48,16 @@ test('All fields, colours and camera settings round-trip without inheriting othe
   }
 });
 
+test('Each option is distinct and the black skirt has a different swatch from midnight blue',()=>{
+  for(const name of Object.keys(fields)){
+    const values=options(name).map(([key])=>String(key));
+    assert.equal(new Set(values).size,values.length,name);
+  }
+  const wool=Object.fromEntries(options('wool'));
+  assert.equal(wool[base.wool],'Чёрный');
+  assert.equal(wool['#262536'],'Ночной синий');
+});
+
 test('Unknown choices, prototype keys, out of bounds values and invalid colours are ignored', () => {
   const malicious='?sim=den~1_zoom~99_elastic~NaN_skin~red_foo~1_tint~00ff00xx_kit~test_yaw~-400_constructor~x_view~arbitrary';
   assert.deepEqual(decode(malicious),base);
