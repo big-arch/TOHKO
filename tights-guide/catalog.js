@@ -115,7 +115,7 @@
     try { const url = new URL(value); return url.protocol === 'https:' && url.hostname ? url.href : ''; } catch (_) { return ''; }
   }
   function imagePath(value) {
-    return typeof value === 'string' && /^assets\/(?:catalog|updates|packaging|packaging18-special|editorial|responsive)\/[a-zA-Z0-9_./%-]+$/.test(value) && !value.includes('..') ? value : '';
+    return typeof value === 'string' && /^assets\/(?:catalog|updates|packaging|packaging18-special|editorial|responsive|choice|angles|package-looks)\/[a-zA-Z0-9_./%-]+$/.test(value) && !value.includes('..') ? value : '';
   }
   function checkedText(item, now = Date.now()) {
     if (item.origin === 'archive') return 'Из архива упаковок';
@@ -249,7 +249,7 @@
       const photos = main ? [{src: main, thumb: imagePath(item.thumbnail) || main, alt: item.title}] : [];
       for (const photo of Array.isArray(item.photos) ? item.photos : []) {
         const src = imagePath(typeof photo === 'string' ? photo : photo.src || photo.image);
-        if (src && !photos.some(p => p.src === src)) photos.push({src, thumb: imagePath(photo.thumb || photo.thumbnail) || src, alt: photo.alt || item.title});
+        if (src && !photos.some(p => p.src === src)) photos.push({src, thumb: imagePath(photo.thumb || photo.thumbnail) || src, alt: photo.alt || item.title, source: httpsUrl(photo.source)});
       }
       return photos;
     }
@@ -259,6 +259,15 @@
       image.parentElement.classList.toggle('catalog-detail-photo', cropped);
       image.alt = photo.alt + (cropped ? ' — фрагмент фотографии' : ' — каталожное изображение');
       image.src = photo.src;
+      const caption = doc.querySelector('.catalog-photo-caption');
+      if (!caption.dataset.base) caption.dataset.base = caption.textContent;
+      caption.textContent = caption.dataset.base;
+      if (photo.source) {
+        const credit = doc.createElement('a');
+        credit.href = photo.source; credit.target = '_blank'; credit.rel = 'noopener noreferrer';
+        credit.textContent = 'Источник ракурса ↗';
+        caption.replaceChildren(credit);
+      }
       for (const button of $('catalog-photos').querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.image === photo.src));
     }
     function openProduct(id, trigger = null, updateUrl = true) {
@@ -268,6 +277,16 @@
       $('catalog-dialog-brand').textContent = item.brand;
       $('catalog-title').textContent = item.title;
       win.TonkoPairs?.product($('catalog-pair'), item);
+      let passport = $('catalog-passport');
+      if (!passport) {
+        passport = doc.createElement('a');
+        passport.id = 'catalog-passport';
+        passport.className = 'catalog-passport';
+        $('catalog-title').after(passport);
+      }
+      passport.href = 'passport.html?id=' + encodeURIComponent(id);
+      const views = photoList(item).length;
+      passport.textContent = 'Паспорт модели' + (views > 1 ? ' · ' + views + ' фото' : '') + ' →';
       const price = priceText(item, rate);
       $('catalog-detail-price').innerHTML = `<strong>${esc(price.rub)}</strong>${price.usd ? `<span>${esc(price.usd)}</span>` : ''}`;
       $('catalog-detail-price').classList.toggle('is-unknown', !validPrice(item.priceRub));
@@ -288,6 +307,7 @@
       $('catalog-source-name').textContent = item.sourceName || data.source?.name || 'Источник';
       $('catalog-package').hidden = !item.packageId;
       if (item.packageId) $('catalog-package').href = 'packaging.html?pack=' + encodeURIComponent(item.packageId);
+      delete doc.querySelector('.catalog-photo-caption').dataset.base;
       const photos = photoList(item);
       $('catalog-full').hidden = !photos.length;
       $('catalog-photo-empty').hidden = Boolean(photos.length);
@@ -336,7 +356,10 @@
       if (event.shiftKey && doc.activeElement === first) { event.preventDefault(); last?.focus(); }
       else if (!event.shiftKey && doc.activeElement === last) { event.preventDefault(); first?.focus(); }
     });
-    $('catalog-photos').addEventListener('click', event => { const button = event.target.closest('[data-image]'); if (button) displayPhoto({src: button.dataset.image, alt: byId.get(activeProduct)?.title || ''}); });
+    $('catalog-photos').addEventListener('click', event => { const button = event.target.closest('[data-image]'); if (button && byId.has(activeProduct)) {
+      const photo = photoList(byId.get(activeProduct)).find(p => p.src === button.dataset.image);
+      if (photo) displayPhoto(photo);
+    } });
     $('catalog-copy').addEventListener('click', async () => {
       try { await win.navigator.clipboard.writeText(win.location.href); $('catalog-share-status').textContent = 'Ссылка на подборку скопирована.'; }
       catch (_) { $('catalog-share-status').textContent = 'Ссылка на подборку находится в адресной строке.'; }

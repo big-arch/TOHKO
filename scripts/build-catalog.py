@@ -45,7 +45,7 @@ def https_url(value: object) -> str:
 
 
 def image_path(value: object) -> str:
-    return value if isinstance(value, str) and re.fullmatch(r"assets/(?:catalog|updates|packaging|packaging18-special|editorial|responsive)/[a-zA-Z0-9_./%\-]+", value) and ".." not in value else ""
+    return value if isinstance(value, str) and re.fullmatch(r"assets/(?:catalog|updates|packaging|packaging18-special|editorial|responsive|angles)/[a-zA-Z0-9_./%\-]+", value) and ".." not in value else ""
 
 
 def timestamp(value: object) -> datetime | None:

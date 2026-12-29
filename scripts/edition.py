@@ -79,8 +79,9 @@ def mount(site=SITE, *, only_page=None):
     if guide:
         for name in ('runway.css', 'runway.js'):
             versions[name] = hashlib.sha256((site / name).read_bytes()).hexdigest()[:12]
-    if (site / 'tools.js').exists():
-        versions['tools.js'] = hashlib.sha256((site / 'tools.js').read_bytes()).hexdigest()[:12]
+    for name in ('tools.js', 'pairs.js'):
+        if (site / name).exists():
+            versions[name] = hashlib.sha256((site / name).read_bytes()).hexdigest()[:12]
     for page in site.glob('*.html'):
         if only_page is not None and page.name != only_page:
             continue
@@ -126,7 +127,7 @@ def mount(site=SITE, *, only_page=None):
         if guide and page.stem in runway.CHAPTERS and not home:
             bundle += f'<script defer src="runway.js?v={versions["runway.js"]}"></script>'
         text = text.replace('</head>', '<!-- edition -->' + bundle + '<!-- /edition --></head>', 1)
-        text = re.sub(r'src="(portal\.js|fitting\.js|tools\.js)(?:\?v=[^"]+)?"',
+        text = re.sub(r'src="(portal\.js|fitting\.js|tools\.js|pairs\.js)(?:\?v=[^"]+)?"',
                       lambda m: f'src="{m[1]}?v={versions[m[1]]}"', text)
         text = re.sub(r'href="fitting\.css(?:\?v=[^"]+)?"',
                       f'href="fitting.css?v={versions["fitting.css"]}"', text)

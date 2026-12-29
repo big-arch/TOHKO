@@ -1,0 +1,51 @@
+<div class="tk-wrap">
+<section id="pick" class="tk-cover">
+  <div class="tk-cover-photo"><a id="today-image" href="passport.html"></a></div>
+  <div class="tk-cover-copy">
+    <p class="tk-cap">Пара дня <span id="today-date"></span></p>
+    <h1>Клуб <em>ТОНКО</em></h1>
+    <h2 id="pick-name"></h2><p id="pick-caption">Узнайте модель поближе по фотографиям и наблюдениям владельцев.</p>
+    <div class="tk-actions" id="today-actions"><a class="tk-btn tk-solid" href="passport.html">Паспорта моделей →</a></div>
+    <a class="tk-line" href="#feed">Настроить мою ленту ↓</a>
+  </div>
+</section>
+<nav class="tk-jumps" aria-label="Клуб"><a href="#week">За неделю</a><a href="#feed">Моя лента</a><a href="#battle">Битва брендов</a><a href="#readers">Отзывы</a><a href="#vote">Следующая проверка</a><a href="museum.html#calendar">Календарь ↗</a></nav>
+<section class="tk-section" id="week">
+  <p class="tk-cap">Последние семь дней</p><div class="tk-head"><h2>Что <em>нового</em></h2><p id="tk-date-note"></p></div>
+  <div class="tk-pills" id="recent-controls" role="group" aria-label="Новые материалы"><button data-type="all" aria-pressed="true">Всё</button><button data-type="story" aria-pressed="false">Журнал</button><button data-type="video" aria-pressed="false">Видео</button><button data-type="item" aria-pressed="false">Модели</button></div>
+  <div class="tk-grid" id="recent"></div><button type="button" class="tk-btn tk-more" id="week-more" hidden>Показать ещё ↓</button>
+</section>
+<section id="feed" class="tk-section">
+  <div class="tk-head"><div><p class="tk-cap">Личное</p><h2>Моя лента</h2></div>
+    <p>Выберите любимые марки, каналы и темы. При следующем визите здесь появятся новые совпадения. Выбор хранится только в этом браузере.</p></div>
+  <div class="tk-controls tk-prefs">
+    <label>Марка<select id="save-brand"></select></label>
+    <label>Автор видео<select id="save-author"></select></label>
+    <label>Тема<select id="save-topic"></select></label>
+  </div><div id="following" class="tk-pills" aria-label="Убрать подписку"></div>
+  <p id="feed-label" class="tk-small" role="status"></p>
+  <div class="tk-grid" id="feed-list"></div><button type="button" class="tk-btn tk-more" id="feed-more" hidden>Ещё в ленте ↓</button>
+</section>
+<section id="battle" class="tk-section">
+  <div class="tk-head"><div><p class="tk-cap" id="battle-date">Выбор недели</p><h2>Битва <em>брендов</em></h2></div>
+    <p>На что вы обратите внимание в первую очередь? Откройте обе модели и выберите ту, которую хотелось бы примерить.</p></div>
+  <div id="duo" class="tk-duo"></div>
+  <div id="battle-score" class="tk-votes"></div>
+</section>
+<section id="readers" class="tk-section">
+  <div class="tk-head"><div><p class="tk-cap">Опыт владельцев</p><h2>После примерки</h2></div>
+    <p>Выберите паспорт своей модели и поставьте оценку. Для общего обзора расскажите, как сидит пояс, что произошло после стирки и на какой носке появились затяжки.</p></div>
+  <div class="tk-actions"><a class="tk-btn tk-solid" href="passport.html#match">Найти мою модель →</a><a class="tk-line" href="lab.html">Начать тест на 10 носок</a></div>
+  <div id="reader-reviews"></div>
+</section>
+<section class="tk-section tk-columns" id="vote">
+  <div><p class="tk-cap">Опрос недели</p><h2>Что проверим дальше?</h2><p>Выберите тему следующего теста. Итоги подскажут редакции, какие образцы стоит сопоставить.</p></div>
+  <div><div id="questions" class="tk-form"></div><div id="question-score" class="tk-votes"></div></div>
+</section>
+<details class="tk-faq"><summary>Кто видит голоса и отзывы?</summary>
+  <p>Сначала ваш выбор виден только вам. Для общего зачёта откройте форму на GitHub, войдите в аккаунт и отправьте запись с готовым заголовком. Она будет публичной. Не указывайте личные данные и не добавляйте фото. В каждом опросе учитывается последняя открытая запись аккаунта. Отозвать голос можно, закрыв её.</p>
+  <p>Оценки суммируются при следующем успешном выпуске. На сайт попадают отобранные редакцией короткие отзывы без ссылок и контактов. Остальные записи доступны в обсуждении на GitHub.</p>
+  <a class="tk-line" href="https://github.com/big-arch/TOHKO/issues?q=is%3Aissue+is%3Aopen+TONKO+in%3Atitle" target="_blank" rel="noopener noreferrer">Обсуждение клуба ↗</a>
+</details>
+<noscript><p>Для хранения подписок, голосований и ленты требуется JavaScript. Доступны <a href="journal.html">журнал</a> и <a href="videos.html">видео</a>.</p></noscript>
+</div>

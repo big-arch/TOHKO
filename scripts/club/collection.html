@@ -1,0 +1,29 @@
+<div class="tk-wrap">
+  <section class="tk-split">
+    <div><p class="tk-cap">На этом устройстве</p><h1>Моя <em>коллекция</em></h1>
+      <p class="tk-lead">Здесь живут любимые пары, редкие находки и будущие покупки. Добавьте модель из паспорта или запишите её вручную.</p>
+      <div class="tk-actions"><a class="tk-btn tk-solid" href="passport.html">Выбрать модель →</a><a class="tk-line" href="wardrobe.html#pairs">Добавить вручную</a></div>
+    </div>
+    {{photo:ss-pack}}
+  </section>
+  <section class="tk-section" id="owned"><p class="tk-cap">Что уже есть</p><h2>История покупок</h2>
+    <dl id="totals" class="tk-metrics"></dl>
+    <div class="tk-controls"><label>Найти в коллекции<input type="search" id="my-query" maxlength="100" placeholder="Марка, модель, оттенок"></label>
+      <label>Сортировка<select id="my-order"><option value="date">Новые покупки</option><option value="price">По убыванию цены</option><option value="use">Чаще ношу</option><option value="brand">По алфавиту</option></select></label>
+      <label>Какие пары<select id="my-kind"><option value="">Все пары</option><option value="rare">Редкие</option><option value="used">С дневником</option></select></label>
+      <button class="tk-btn" type="button" id="export-mine">Скачать записи</button>
+    </div>
+    <div id="tk-owned" class="tk-list"></div>
+    <p class="tk-small">Файл JSON содержит покупки, подписки, желания, голоса, список снимков, личные оценки и текстовые наблюдения. Фотографии можно сохранить отдельно через дневник. Храните копию в надёжном месте.</p>
+    <details class="tk-faq" id="transfer">
+      <summary>Перенести коллекцию на другое устройство</summary>
+      <p>Скачайте записи на первом устройстве и перенесите файл удобным для вас способом. Затем откройте эту страницу на втором устройстве и выберите вашу копию. Личные фото из дневника остаются на первом устройстве.</p>
+      <p>Сначала покажем, что можно добавить. Пары, уже имеющиеся на этом устройстве, вместе с их дневниками останутся без изменений. Личные оценки и голоса на устройстве имеют приоритет. Содержимое файла не отправляется на сервер.</p>
+      <label class="tk-file">Выберите копию ТОНКО до 8 МБ<input id="restore-file" type="file" accept=".json,application/json"></label>
+      <p id="restore-result" role="status"></p><div class="tk-actions"><button type="button" id="restore-go" class="tk-btn tk-solid" hidden>Добавить записи</button><button type="button" class="tk-text" id="restore-cancel" hidden>Отмена</button></div>
+    </details>
+  </section>
+  <section class="tk-section" id="wishlist"><p class="tk-cap">Присмотреться</p><h2>Список желаний</h2><div class="tk-grid" id="tk-wishes"></div></section>
+  <section class="tk-section" id="notes"><p class="tk-cap">Личные оценки</p><h2>Что запомнилось</h2><div class="tk-grid" id="tk-notes"></div></section>
+  <p class="tk-small">Коллекция хранится в этом браузере. При очистке данных сайта записи удаляются. Чтобы изменить дату покупки, размер или отметку редкости, откройте <a class="tk-line" href="wardrobe.html#pairs">«Мои пары»</a>.</p>
+</div>

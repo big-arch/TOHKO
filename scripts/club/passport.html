@@ -1,0 +1,18 @@
+<div class="tk-wrap">
+<div id="tk-passport" hidden></div>
+<section class="tk-discovery" id="match" aria-labelledby="tk-find-title">
+  <div class="tk-head"><div><p class="tk-cap">Каталог · {{count}} карточек колготок</p>
+    <h1 id="tk-find-title">Паспорта <em>моделей</em></h1></div>
+    <p>Откройте модель, чтобы увидеть все её ракурсы и подобрать похожие пары. В карточке можно оставить личную оценку или поделиться отзывом.</p>
+  </div>
+  <form id="tk-find" class="tk-controls">
+    <label>Марка, артикул или свойство<input name="search" type="search" maxlength="120" placeholder="Например, 20 DEN или ластовица"></label>
+    <label>Эффект<select name="finish"><option value="">Все эффекты</option><option value="gloss">Глянец</option><option value="satin">Сатин</option><option value="sparkle">Мерцание</option><option value="matte">Матовые</option></select></label>
+    <label>Показать<select name="feature"><option value="">Все колготки</option><option value="angles">С несколькими фото</option><option value="spec">С составом</option><option value="pack">С упаковкой</option><option value="video">С видео о серии</option><option value="men">Мужские</option></select></label>
+    <button type="reset" class="tk-btn">Сбросить</button>
+  </form>
+  <div class="tk-between"><p class="tk-small" id="tk-total" role="status"></p><a class="tk-line" href="museum.html#scan">Узнать по упаковке ↗</a></div>
+  <div class="tk-grid" id="tk-index"></div><button type="button" class="tk-btn tk-more" id="tk-next" hidden>Ещё модели ↓</button>
+</section>
+<noscript><p>Включите JavaScript, чтобы искать по свойствам и выбирать ракурсы. <a href="catalog.html">Каталог →</a></p></noscript>
+</div>

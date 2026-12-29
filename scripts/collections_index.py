@@ -36,6 +36,9 @@ def label_items(site):
     data = site / 'data'
     labels = data / 'label-collection.json'
     rows = json.loads(labels.read_text('utf-8'))['items'] if labels.is_file() else []
+    from club_catalog import series_items
+    current = {row['id'] for row in rows}
+    rows.extend(item for item in series_items(site) if item.get('origin')=='label' and item['id'] not in current)
     feed = data / 'publisher-feed.json'
     if feed.is_file():
         arrivals = json.loads(feed.read_text('utf-8')).get('labelArrivals', {}).get('items', [])
@@ -75,4 +78,5 @@ def combined(site, retail):
                 continue
             items.append(entry)
             add(entry)
-    return {**retail, 'items': items}
+    from club_catalog import enrich
+    return {**retail, 'items': enrich(site, items)}

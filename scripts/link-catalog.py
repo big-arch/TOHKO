@@ -101,4 +101,8 @@ if __name__ == '__main__':
 
     main()
     stylebook.mount(edition.SITE)
+    import clubhouse
+    import os
+    records = clubhouse.build(edition.SITE, refresh=os.environ.get('GITHUB_ACTIONS')=='true')
     edition.mount()
+    clubhouse.promote(edition.SITE, records)

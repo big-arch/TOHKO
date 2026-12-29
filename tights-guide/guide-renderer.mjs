@@ -17,7 +17,7 @@ const studio=`
   varying vec3 P, N, R, D;
   varying vec2 st;
   uniform vec3 eye, key, fibre, wool, skin, patent;
-  uniform float den,shine,motif,knit,band,toe,sockTop,shoe,rise,hem,check,pleats,side,part;
+  uniform float den,shine,shineB,motif,knit,band,toe,sockTop,shoe,rise,hem,check,pleats,side,part;
   const float TAU=6.2831853;
   float sat(float x) {return clamp(x,0.,1.);}
   float bell(float x){return exp(-x*x);}
@@ -62,6 +62,8 @@ const skinShader=studio+`
 
 const fabricShader=studio+`
   void main(){
+    // Compare two finishes under one light. The main fitting room uses the same finish on both sides.
+    float surfaceShine = side < 0. ? shine : shineB;
     float head=sockTop-R.y;
     if(head<0.)discard;
     vec3 n=normalize(N);
@@ -124,20 +126,20 @@ const fabricShader=studio+`
     float stitch=toe*(1.-smoothstep(.001,.003,abs(1.-st.y-.875)));
     float accent=max(max(printTone,border),max(.61*tip,stitch));
     opacity=mix(opacity,1.,accent*.95);
-    float light=strip(n,key,2.7+shine*4.,1.48+.96*shine);
+    float light=strip(n,key,2.7+surfaceShine*4.,1.48+.96*surfaceShine);
     float soft=strip(n,normalize(vec3(.94,.58,.28)),5.3,1.48);
     float rim=strip(n,normalize(vec3(.62,.38,-.97)),7.,2.);
     vec3 c=fibre*fill(n);
     float sparkle=grain(floor(cm*36.));
     c+=vec3(1.,.96,.94)*(.16*lit(n)+.025+.06*(1.-edge))*(.43+.57*(1.-coverage));
     c*=(1.-weave)*(1.-.27*accent);
-    c+=vec3(1.,.966,.937)*((.012+.39*shine*shine)*light+(.016+.135*shine)*soft)
-       + vec3(.89,.915,1.)*(.055+.27*shine)*rim;
+    c+=vec3(1.,.966,.937)*((.012+.39*surfaceShine*surfaceShine)*light+(.016+.135*surfaceShine)*soft)
+       + vec3(.89,.915,1.)*(.055+.27*surfaceShine)*rim;
     float longGlow=strip(n,normalize(vec3(-.76,.13,.68)),5.9,1.35);
-    c+=vec3(.207,.197,.188)*longGlow*shine;
-    c+=sparkle*(.024+.018*shine+.055*light*shine);
+    c+=vec3(.207,.197,.188)*longGlow*surfaceShine;
+    c+=sparkle*(.024+.018*surfaceShine+.055*light*surfaceShine);
     float glimmer=strip(n,normalize(vec3(.97,.08,-.52)),10.5,1.9);
-    c+=shine*vec3(.15,.14,.15)*glimmer;
+    c+=surfaceShine*vec3(.15,.14,.15)*glimmer;
     c*=mix(.69,1.,sqrt(face));
     c*=ao();
     c+=.09*pull+.048*yarn*(.46+light);
@@ -342,7 +344,7 @@ export function createStudio(canvas,gl,model) {
   const scene=new Scene(), camera=new OrthographicCamera(-1,1,1,-1,1,650);
   const values={};
   for(const name of ['eye','key','fibre','wool','skin','patent','leftFoot','rightFoot'])values[name]={value:new Vector3()};
-  for(const name of ['den','shine','motif','knit','band','toe','sockTop','shoe','toeShift','rise','hem','check','pleats'])values[name]={value:0};
+  for(const name of ['den','shine','shineB','motif','knit','band','toe','sockTop','shoe','toeShift','rise','hem','check','pleats'])values[name]={value:0};
   const floor=new PlaneGeometry(510,510);
   floor.rotateX(-Math.PI/2);
   const shadow=new Mesh(floor,new ShaderMaterial({uniforms:values,transparent:true,depthWrite:false,
@@ -375,7 +377,7 @@ export function createStudio(canvas,gl,model) {
       values.rightFoot.value.fromArray(model.footprint(1,s.shoe,s.stance));
     }
     const rise=model.soleHeight(s.shoe,s.heel);
-    const data={den:s.den,shine:s.gloss/3,knit:s.knit,motif:fabrics[s.pattern],
+    const data={den:s.den,shine:s.gloss/3,shineB:(s.glossB??s.gloss)/3,knit:s.knit,motif:fabrics[s.pattern],
       band:ornaments[s.band],toe:Number(s.toe),sockTop:model.topEdge(s.kind,s.shoe,s.heel),
       shoe:{bare:0,flat:1,loafer:2,pump:3}[s.shoe],rise,toeShift:model.toeShift(s.heel),hem:102+rise-s.length+(s.cut==='shorts'?7:0),
       check:s.check,pleats:s.folds};

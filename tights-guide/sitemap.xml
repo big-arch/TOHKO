@@ -1,16 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://big-arch.github.io/TOHKO/album.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/archive-blue-silk.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/atlas.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/brands.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/business.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/catalog.html</loc></url>
+  <url><loc>https://big-arch.github.io/TOHKO/club.html</loc></url>
+  <url><loc>https://big-arch.github.io/TOHKO/collection.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/compare.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/fitting.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/five-wears.html</loc></url>
+  <url><loc>https://big-arch.github.io/TOHKO/gloss.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/guide.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/history.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/</loc></url>
+  <url><loc>https://big-arch.github.io/TOHKO/inside.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/inspire-donmez.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/inspire-falke.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/inspire-gant.html</loc></url>
@@ -18,14 +23,18 @@
   <url><loc>https://big-arch.github.io/TOHKO/inspire-snag.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/inspire-spanx.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/journal.html</loc></url>
+  <url><loc>https://big-arch.github.io/TOHKO/lab.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/leggings.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/lookbook.html</loc></url>
+  <url><loc>https://big-arch.github.io/TOHKO/men-stories.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/men-videos.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/men.html</loc></url>
+  <url><loc>https://big-arch.github.io/TOHKO/museum.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/news.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/nylon.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/one-from-the-archive.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/packaging.html</loc></url>
+  <url><loc>https://big-arch.github.io/TOHKO/passport.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/read-archive.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/read-construction.html</loc></url>
   <url><loc>https://big-arch.github.io/TOHKO/read-light.html</loc></url>

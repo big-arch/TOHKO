@@ -30,7 +30,7 @@
     if (!validId(id)) throw Error('Неверный номер пары');
     const read = key => (store.getItem(prefix(id) + key) || '').trim();
     let days = 0, draft = false;
-    for (let i = 1; i <= 5; i++) {
+    for (let i = 1; i <= 10; i++) {
       const date = read('date-' + i), note = read('note-' + i);
       if (date && note) days++;
       else if (date || note || read('wash-' + i) || read('shoes-' + i)) draft = true;
@@ -48,7 +48,7 @@
     store.removeItem(PAIR + id);
   }
 
-  const api = {get, list, summary, remove, prefix, details};
+  const api = {get, list, summary, remove, prefix, details, key:id=>validId(id)?PAIR+id:null};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (!root) return;
   root.TonkoPairs = api;
@@ -73,9 +73,12 @@
       '<label>Размер<input name="size" maxlength="24" placeholder="M"></label>' +
       '<label>Цвет<input name="color" maxlength="48" placeholder="Чернильный"></label>' +
       '<label class="pair-wide">За сколько купили, ₽<input name="price" type="number" inputmode="decimal" min="0.01" max="99999999" step="0.01" placeholder="По желанию"></label>' +
+      '<label>Дата покупки<input name="bought" type="date"></label><label class="pair-wide"><span><input name="rare" type="checkbox" style="width:auto;min-height:0;display:inline"> Редкий экземпляр в моей коллекции</span></label>' +
       '<button type="submit" class="pair-primary pair-wide">Сохранить пару</button><p class="pair-wide" role="status"></p>';
     const field = name => form.elements.namedItem(name);
-    for (const name of ['title','size','color','price']) field(name).value = current[name] || '';
+    field('bought').max = new Date().toLocaleDateString('sv-SE');
+    for (const name of ['title','size','color','price','bought']) field(name).value = current[name] || '';
+    field('rare').checked = current.rare === true;
     field('title').readOnly = Boolean(current.product);
     field('title').addEventListener('input', () => field('title').setCustomValidity(''));
     form.addEventListener('submit', event => {
@@ -94,6 +97,7 @@
         const id = current.id || Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2,'0')).join('');
         pair = {id, created:current.created || Date.now(), title, size:field('size').value.trim(),
           color:field('color').value.trim(), price:field('price').valueAsNumber || null,
+          bought:field('bought').value, rare:field('rare').checked,
           product:current.product, thumbnail:current.thumbnail};
         localStorage.setItem(PAIR + id, JSON.stringify(pair));
       } catch { status.textContent = errorText; return; }
@@ -154,7 +158,7 @@
     const {days, draft, verdict} = summary(localStorage, pair.id);
     const card = el('article', '', 'pair-entry');
     const portrait = el('div', '', 'pair-picture');
-    if (/^assets\/(?:catalog|updates|packaging|packaging18-special|editorial|responsive)\/[\w-]+\.(webp|jpg|png)$/.test(pair.thumbnail)) {
+    if (/^assets\/(?:catalog|updates|packaging|packaging18-special|editorial|responsive|angles|choice|package-looks)\/[\w-]+\.(webp|jpg|png)$/.test(pair.thumbnail)) {
       const photo = el('img');
       photo.alt = ''; photo.loading = 'lazy'; photo.src = pair.thumbnail;
       photo.onerror = () => photo.remove();
@@ -167,9 +171,9 @@
     if (details(pair)) info.append(el('p', details(pair)));
     const progress = el('div', '', 'pair-track');
     progress.setAttribute('aria-hidden','true');
-    for (let i = 0; i < 5; i++) progress.append(el('span', '', i < days ? 'recorded' : ''));
+    for (let i = 0; i < 10; i++) progress.append(el('span', '', i < days ? 'recorded' : ''));
     const cost = pair.price && days ? ' · ' + number.format(pair.price / days) + ' ₽ за носку' : '';
-    info.append(progress, el('p', 'Записей ' + days + ' из 5' + cost + (draft ? ' · Есть черновик' : '')));
+    info.append(progress, el('p', 'Записей ' + days + ' из 10' + cost + (draft ? ' · Есть черновик' : '')));
     if (verdict) info.append(el('strong', verdict));
     const actions = el('div', '', 'pair-links');
     const edit = el('button', 'Изменить');
@@ -183,8 +187,9 @@
       message.textContent = 'Пара удалена.';
       $('new-pair').focus({preventScroll:true});
     };
-    actions.append(link(days || draft || verdict ? 'Открыть дневник →' : 'Начать дневник →', diaryUrl(pair.id)));
-    if (pair.product) actions.append(link('К модели', 'catalog.html?product=' + encodeURIComponent(pair.product)));
+    actions.append(link(days || draft || verdict ? 'Дневник · первые 5 носок →' : 'Начать дневник →', diaryUrl(pair.id)));
+    actions.append(link('Лаборатория · 10 носок', 'lab.html?pair=' + pair.id + '#test'));
+    if (pair.product) actions.append(link('Паспорт модели', 'passport.html?id=' + encodeURIComponent(pair.product)));
     actions.append(edit, drop);
     card.append(portrait, info, actions);
     return card;

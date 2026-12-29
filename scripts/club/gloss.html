@@ -1,0 +1,56 @@
+<div id="tk-gloss" data-zoom="no" data-figure="{{figure}}" data-engine="{{engine}}">
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="movie" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor"/><path d="M8 5.8 14 10 8 14z" fill="currentColor"/></symbol>
+<symbol id="arr" viewBox="0 0 20 12"><path d="M1 6h17m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+</defs></svg>
+<div class="wrap">
+<section class="lab" aria-labelledby="headline">
+<div class="intro">
+<p class="cap" id="theme">Колготки &nbsp; / &nbsp; 20 DEN</p>
+<h1 id="headline">Атлас <em>блеска</em></h1>
+<p class="lead" id="intro">Как отличить сатин от глянца? Выберите эффект для каждой ноги и поверните модель. Следите за бликом на голени.</p>
+</div>
+<figure class="studio" aria-label="Сравнение вариантов блеска">
+<div class="space">
+<canvas id="model" role="img" aria-label="Модель в колготках на каблуках"></canvas>
+<div id="samples" aria-hidden="true" hidden><div></div><div></div></div>
+<div class="density" aria-hidden="true"><span>20</span><small>DEN</small></div>
+<button type="button" id="zoom" aria-label="Крупный план" aria-pressed="false" title="Крупный план">
+<svg width="17" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.8"/><path d="m12 12 4.2 4.2M4.5 7.5h6"/><path d="M7.5 4.5v6" id="plus"/></svg><span>Крупно</span>
+</button>
+<span class="pin left" aria-hidden="true"><i>А</i></span><span class="pin right" aria-hidden="true"><i>Б</i></span>
+</div>
+<div class="rotation">
+<label for="angle"><svg viewBox="0 0 26 17" width="24" height="19" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M7 3C-8 7 6 15 17 12C31 9 23 3 15 3M11 9l-3 3 3 4"/></svg><span id="turnLabel">Поворот</span></label>
+<input type="range" id="angle" min="-28" max="28" value="0" step="1" aria-label="Повернуть модель">
+<button type="button" id="reset" aria-label="Сбросить поворот" title="Сбросить поворот"><span id="degrees">0°</span>
+<svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 8a6 6 0 1 1 1.2 5M2.6 3v5h4.9"/></svg></button>
+</div>
+<p id="noGL" hidden>В этом браузере 3D недоступно. Здесь можно сравнить условные образцы ткани.</p>
+</figure>
+<div class="controls">
+<div id="compare">
+<div id="fields"></div>
+<div class="action">
+<button type="button" id="start" class="primary">Игра «На глаз» <svg width="21" height="14" aria-hidden="true"><use href="#arr"/></svg></button>
+<a href="#explain">9 видео о колготках ↓</a>
+</div>
+</div>
+<div id="play" hidden>
+<div class="row"><span id="round" class="cap"></span><button id="leave" class="back" type="button">К сравнению</button></div>
+<h2 id="question" tabindex="-1">Где блик ярче?</h2>
+<div aria-live="polite"><p id="result"></p></div>
+<div class="answers"><button type="button" data-answer="0">А · Слева</button><button type="button" data-answer="1">Б · Справа</button></div>
+<button type="button" class="primary" id="next" hidden>Дальше</button>
+</div>
+<p class="disc" id="disclosure">3D показывает принцип отражения света. Узнать, как ведёт себя конкретная пара, можно по видео с примеркой.</p>
+</div>
+</section>
+<section id="explain" aria-labelledby="actual">
+<p class="cap">Три серии &nbsp; / &nbsp; 9 видео на ТОНКО</p>
+<h2 id="actual">Три пары <em>по 20 DEN</em></h2>
+<p>Начните с первого видео в каждой серии. Затем посмотрите, как меняется блик с оттенком или плотностью колготок. На яркость блика влияют освещение и настройки камеры.</p>
+<div class="cards" id="cards"></div>
+</section>
+</div></div>
+<div class="tk-links"><a href="album.html?finish=gloss">Галерея глянца →</a><a href="album.html#guess">Угадать DEN по фотографии →</a><a href="guide.html#simulator">Примерить образ в 3D →</a></div>

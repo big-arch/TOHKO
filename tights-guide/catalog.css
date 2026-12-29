@@ -154,3 +154,7 @@
  .catalog-collection .catalog-tools .catalog-search,.catalog-collection .catalog-tools .catalog-sort-field {grid-column:auto}
  .catalog-collection .catalog-tools select {text-overflow:ellipsis}
 }
+
+.catalog-dialog .catalog-passport{display:inline-flex;align-items:center;font:600 14px/1.4 Manrope,Arial,sans-serif;color:var(--portal-wine,#731c32);min-height:44px;padding-block:8px;text-decoration:underline;text-underline-offset:4px;margin-bottom:8px}
+.catalog-photo-caption a{text-decoration:underline;text-underline-offset:3px}
+.catalog-dialog #catalog-photos {flex-wrap:wrap}

@@ -257,15 +257,18 @@
     }
     exportButton.addEventListener('click', () => exportDiary(form, photos, pairedTitle));
     document.getElementById('wear-clear').addEventListener('click', () => {
-      const populated = fields.some(field => field.value) || photoKeys.some(key => photos[key]) || pendingPhotos.size;
-      if (populated && !window.confirm('Очистить записи и фотографии этой пары? Перед этим можно скачать дневник.')) return;
+      const labKeys = Array.from({length: 5}, (_, i) =>
+        ['defect','belt','stretch','shade'].map(field => field + '-' + (i + 1))).flat();
+      const populated = fields.some(field => field.value) || photoKeys.some(key => photos[key]) || pendingPhotos.size || labKeys.some(key => read(key));
+      if (populated && !window.confirm('Удалить записи 1–5, их отметки в лаборатории и фотографии? Записи 6–10 сохранятся. Перед удалением можно скачать дневник.')) return;
+      labKeys.forEach(key => write(key, ''));
       fields.forEach(field => { field.value = ''; write(field.name, ''); });
       photoKeys.forEach(key => { revisions[key]++; finishPhoto(key); showPhoto(key, ''); write(key, ''); });
       form.reset();
       loadPair();
       form.querySelectorAll('.diary-day').forEach((item, index) => { item.open = index === 0; });
       updateProgress();
-      report('Записи и фотографии очищены.');
+      report('Записи 1–5 и фотографии очищены.');
       form.elements.namedItem('pair').focus();
     });
     window.addEventListener('pageshow', event => {

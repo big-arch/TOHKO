@@ -1,0 +1,43 @@
+<div class="tk-wrap">
+  <section class="tk-split"><div>
+    <p class="tk-cap">Лаборатория ТОНКО</p><h1>Десять <em>носок</em></h1>
+    <p class="tk-lead">На какой день съехал пояс? Вернулась ли форма после стирки? Ведите одинаковые наблюдения для разных пар и сравнивайте цену одной носки.</p>
+    <div class="tk-actions"><a href="#test" class="tk-btn tk-solid">Записать наблюдение ↓</a><a class="tk-line" href="#practice">Что проверять</a></div></div>
+    {{photo:wolford-3}}
+  </section>
+  <section class="tk-section tk-columns" id="practice"><div><p class="tk-cap">Протокол наблюдений</p><h2>Три простые проверки</h2></div>
+    <div>
+      <details class="tk-faq" open><summary>01 &nbsp; Растяжимость и восстановление</summary><p>До носки положите пару на ровную поверхность и отметьте длину полотна рядом с линейкой. После одинакового времени отдыха повторите замер. Косые складки под коленом вечером и утром — две разные точки наблюдения. Запишите оба результата.</p></details>
+      <details class="tk-faq"><summary>02 &nbsp; Прозрачность и оттенок</summary><p>Выберите один участок на голени, фон и освещение. Зафиксируйте расстояние до камеры. Сделайте снимки перед первой ноской и после пятой в дневнике. Сравните видимость деталей фона через ткань при одинаковом натяжении. Автоэкспозиция камеры может изменить яркость.</p></details>
+      <details class="tk-faq"><summary>03 &nbsp; Износ и стрелки</summary><p>Осмотрите мысок, пятку, внутреннюю сторону бедра и участок у молнии обуви. Отличайте затяжку отдельной нити от дорожки распустившихся петель. Запишите первую дату и обувь. Если пара вышла из строя, завершите наблюдения на этом дне.</p></details>
+      <p class="tk-small">Домашнее наблюдение зависит от посадки и обуви. Для сравнения прочности в одинаковых условиях <a class="tk-line" href="https://www.choice.com.au/shopping/everyday-shopping/clothing/articles/stockings-ladder-test" target="_blank" rel="noopener noreferrer">CHOICE проводила повторные испытания на образование стрелок ↗</a>.</p>
+    </div>
+  </section>
+  <section class="tk-section" id="test">
+    <p class="tk-cap">Дневник · только в вашем браузере</p><h2>Что изменилось?</h2>
+    <p class="tk-note" id="lab-message" role="status"></p>
+    <div class="tk-actions"><label class="tk-field">Пара<select id="lab-key"></select></label><a class="tk-line" href="wardrobe.html#pairs">Добавить пару →</a><a id="diary-link" class="tk-line" href="five-wears.html#wear-diary">Фотографии до и после →</a></div>
+    <div id="lab-area">
+      <dl class="tk-metrics" id="lab-stats"></dl>
+      <p class="tk-small">Дни 1–5 общие с дневником «После пяти носок». Для подсчёта заполните дату и наблюдение. Для первой затяжки отметьте вид повреждения.</p>
+      <div id="lab-days" class="tk-days" role="group" aria-label="Номер носки"></div>
+      <form class="tk-form" id="lab-entry">
+        <div class="tk-entry-grid">
+          <label>Дата носки<input name="date" type="date" required></label>
+          <label>Обувь<input name="shoes" maxlength="100" placeholder="Туфли, кеды, сапоги"></label>
+          <label>Стирка<select name="wash"><option value="">Не отмечено</option><option>Без стирки</option><option>Вручную</option><option>В машине</option></select></label>
+          <label>Самый заметный дефект<select name="defect"><option value="">Не проверялось</option><option value="none">Нет</option><option value="snag">Затяжка</option><option value="ladder">Стрелка</option><option value="hole">Дырка</option><option value="pills">Катышки</option></select></label>
+          <label>Пояс<select name="belt"><option value="">Не отмечено</option><option>На месте</option><option>Сползает</option><option>Скручивается</option><option>Давит</option></select></label>
+          <label>После отдыха<select name="stretch"><option value="">Не проверялось</option><option>Форма вернулась</option><option>Остались складки</option><option>Полотно вытянулось</option></select></label>
+          <label>Просвет на голени<select name="shade"><option value="">Не сравнивалось</option><option>Как в начале</option><option>Светлее</option><option>Темнее</option><option>Неравномерный</option></select></label>
+        </div>
+        <label>Наблюдение<textarea name="note" required maxlength="1000" placeholder="Где появился дефект, как села пара и сколько часов вы её носили"></textarea></label>
+        <div class="tk-actions"><button class="tk-btn tk-solid" type="submit">Сохранить наблюдение</button><button class="tk-text" type="button" id="lab-clear">Удалить эту запись</button></div>
+        <p role="status" class="tk-small" id="lab-status"></p>
+      </form>
+      <div id="lab-summary" class="tk-log-table"></div>
+    </div>
+  </section>
+  <section class="tk-section"><h2>Сравнение моих пар</h2><div id="lab-comparison" class="tk-log-table"></div>
+    <p class="tk-small">Показаны только внесённые носки. Итоговые суммы зависят от указанной цены покупки. Денежные значения округлены до копеек.</p></section>
+</div>
