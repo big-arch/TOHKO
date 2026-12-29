@@ -81,8 +81,11 @@ async function fixture(settings) {
 test('All angles and cuts are finite, supported and closed along the back seam', async () => {
   const {body,THREE,s,scene,model}=await fixture({});
   const {framing}=await import('../tights-guide/guide-renderer.mjs');
-  for(const [cut,shoe,length,folds] of [['skirt','loafer',32,32],['shorts','bare',50,24],['skirt','flat',42,12]]){
-    const look={...s,cut,shoe,length,folds};
+  for(const [cut,shoe,length,folds,heel=10] of [
+    ['skirt','loafer',32,32],['shorts','bare',50,24],['skirt','flat',42,12],
+    ['skirt','pump',32,20],['shorts','pump',50,24,7]
+  ]){
+    const look={...s,cut,shoe,length,folds,heel};
     body.cut(look);
     assert.equal(body.panels.filter(p=>p.kind==='skirt').length,cut==='skirt'?1:0);
     assert.equal(body.panels.filter(p=>p.kind==='leather').length,shoe==='bare'?0:2);
@@ -132,10 +135,16 @@ test('Grabbing cloth leaves skin and second leg stationary, then returns exactly
 
 test('The hem blocks hidden hosiery. Skin above an overknee cannot be grabbed as fabric',async () => {
   const {body,model,s,camera}=await fixture({kind:'overknee',cut:'skirt',length:32});
-  const at=y=>model.hitTest(body.panels,camera,-7/65,(y-55)/65,s)?.panel.kind;
-  assert.equal(at(83),'skirt');
-  assert.equal(at(63),'skin');
-  assert.equal(at(53),'nylon');
+  // Aim at the same anatomical points as the heel raises the whole figure.
+  for(const [shoe,heel] of [['loafer',10],['flat',10],['bare',10],['pump',7],['pump',10]]){
+    const look={...s,shoe,heel};
+    body.cut(look);
+    const rise=model.soleHeight(shoe,heel);
+    const at=y=>model.hitTest(body.panels,camera,-7/65,(y+rise-55)/65,look)?.panel.kind;
+    assert.equal(at(83),'skirt');
+    assert.equal(at(63),'skin');
+    assert.equal(at(53),'nylon');
+  }
   body.clear();
 });
 
@@ -147,4 +156,91 @@ test('The close-up of a concealed band never overwrites the selected outfit',()=
   assert.equal(back.cut,'skirt');
   assert.equal(back.length,50);
   assert.deepEqual(decode(new URL(encode(s,href)).search),s);
+});
+
+test('Black pumps open by default. A second height and custom colour travel in a shared link',()=>{
+  assert.equal(base.shoe,'pump');
+  assert.equal(base.heel,10);
+  assert.equal(base.patent,'#100e17');
+  assert.deepEqual(options('shoe').map(([value])=>value),['pump','loafer','flat','bare']);
+  const look={...base,patent:'#683442',heel:7,view:'foot',yaw:27,den:30};
+  assert.deepEqual(decode(new URL(encode(look,href)).search),look);
+  assert.deepEqual(decode('?sim=heel~0_patent~11223344_shoe~missing'),base);
+});
+
+test('Each pump rests on the forefoot and heel tip. The foot and stocking clear the underside of the arch',async()=>{
+  const {model,body,s}=await fixture({});
+  for(const [heel] of options('heel')){
+    body.cut({...s,heel});
+    for(const side of [-1,1]){
+      const [x,z,a]=model.footprint(side,s.shoe);
+      function points(kind){
+        const p=body.panels.find(p=>p.kind===kind&&p.side===side);
+        const pos=p.geo.attributes.position;
+        const local=i=>[(pos.getX(i)-x)*Math.sin(a)+(pos.getZ(i)-z)*Math.cos(a),pos.getY(i)];
+        return {p,pos,local};
+      }
+      const {p,local}=points('sole');
+      const sole=Array.from({length:p.ny+1},(_,i)=>local(i*(p.nx+1)));
+      const tip=points('heel').pos;
+      assert.ok(Math.min(...Array.from({length:tip.count},(_,i)=>tip.getY(i)))<.01);
+      assert.ok(sole.some(([z,y])=>z>=12&&y<.01));
+      assert.ok(sole.filter(([z])=>z>2&&z<7).every(([,y])=>y>1.8));
+      assert.ok(Math.abs(sole.find(([z])=>z>=-1.5)[1]-heel)<.12);
+      for(const kind of ['skin','nylon']){
+        const foot=points(kind);
+        let clearance=Infinity;
+        for(let i=0;i<foot.pos.count;i++){
+          const [at,y]=foot.local(i);
+          if(y>18)continue;
+          const j=sole.findIndex(([z])=>z>=at);
+          assert.ok(j>0,'foot fits within pump length');
+          const [z1,y1]=sole[j-1], [z2,y2]=sole[j];
+          const bottom=y1+(y2-y1)*(at-z1)/(z2-z1);
+          clearance=Math.min(clearance,y-bottom);
+        }
+        assert.ok(Number.isFinite(clearance)&&clearance>.55,kind+' above outsole, '+clearance);
+      }
+    }
+  }
+  body.clear();
+});
+
+test('The longer shorts cover the forward thigh at both heel heights',async()=>{
+  const {body,model,s,camera}=await fixture({cut:'shorts',length:50});
+  for(const [heel] of options('heel')){
+    const look={...s,heel};
+    body.cut(look);
+    const rise=model.soleHeight(look.shoe,heel);
+    for(const x of [-10,-7,-4]){
+      for(const y of [60,64,68]){
+        const hit=model.hitTest(body.panels,camera,x/65,(y+rise-55)/65,look);
+        assert.equal(hit?.panel.kind,'shorts');
+      }
+    }
+  }
+  body.clear();
+});
+
+test('At normal zoom the entire pump stays in frame for a full turn, also at the highest camera tilt',async()=>{
+  const {body,model,s}=await fixture({});
+  const {framing}=await import('../tights-guide/guide-renderer.mjs');
+  for(const [heel] of options('heel')){
+    body.cut({...s,heel});
+    for(const view of ['all','foot']){
+      const [x,y,z,field,minWidth]=framing({...s,heel,view},model);
+      for(const piece of body.panels.filter(p=>['heel','sole','leather','welt'].includes(p.kind))){
+        const pos=piece.geo.attributes.position;
+        for(let i=0;i<pos.count;i++){
+          // The swept radius bounds the projection onto either horizontal axis.
+          const radius=Math.hypot(pos.getX(i)-x,pos.getZ(i)-z);
+          assert.ok(radius<minWidth/2,view+' horizontal field');
+          const vertical=Math.abs(pos.getY(i)-y);
+          const pitch=Math.min(Math.atan2(radius,vertical),Math.PI*24/180);
+          assert.ok(vertical*Math.cos(pitch)+radius*Math.sin(pitch)<field/2,view+' vertical field');
+        }
+      }
+    }
+  }
+  body.clear();
 });

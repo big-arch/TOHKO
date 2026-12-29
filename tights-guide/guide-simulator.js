@@ -4,8 +4,8 @@
   'use strict';
   const base={
     kind:'tights',tint:'#16141c',skin:'#ecb797',pattern:'plain',den:20,gloss:2,knit:1,
-    band:'lace',toe:1,cut:'skirt',length:37,folds:20,check:0,wool:'#262536',shoe:'loafer',
-    light:'studio',tension:35,elastic:55,view:'all',wind:0,yaw:-14,pitch:9,zoom:1
+    band:'lace',toe:1,cut:'skirt',length:32,folds:20,check:0,wool:'#262536',shoe:'pump',heel:10,patent:'#100e17',
+    light:'studio',tension:35,elastic:55,view:'all',wind:0,yaw:-12,pitch:7,zoom:1
   };
   const presets=[
     ['Вуаль',15,'#c99265',1],['Классика',20,base.tint,2],
@@ -14,6 +14,8 @@
   const colours={
     tint:[[base.tint,'Чёрный'],['#353441','Графит'],['#593026','Кофе'],['#c99265','Бежевый'],
       ['#f7ecda','Молочный'],['#751838','Бордо'],['#193974','Синий']],
+    patent:[[base.patent,'Чёрный'],['#571024','Бордовый'],['#ab1825','Алый'],['#583225','Шоколадный'],
+      ['#bf8c74','Бежевый'],['#e6d7c0','Айвори'],['#162144','Синий']],
     wool:[[base.wool,'Ночной синий'],['#17161c','Чёрный'],['#686876','Дымчатый'],
       ['#71283b','Вишня'],['#305247','Хвоя'],['#b58e71','Кэмел'],['#dbcbb1','Песочный']],
     skin:[['#f7d6bd','Фарфор'],[base.skin,'Светлый'],['#d4956b','Золотистый'],
@@ -32,7 +34,9 @@
     folds:['Складки',[12,16,20,24,32]],
     wool:['Цвет одежды',colours.wool],
     check:['Клетка',[[0,'Без клетки'],[1,'Лесная'],[2,'Вишнёвая'],[3,'Песочная']]],
-    shoe:['Обувь',[['loafer','Лоферы'],['flat','Балетки'],['bare','Без обуви']]],
+    shoe:['Обувь',[['pump','Шпильки'],['loafer','Лоферы'],['flat','Балетки'],['bare','Без обуви']]],
+    heel:['Высота каблука',[[7,'7 см'],[10,'10 см']]],
+    patent:['Цвет лодочек',colours.patent],
     toe:['Мысок',[[0,'Прозрачный'],[1,'Усиленный']]],
     light:['Свет',[['studio','Студийный'],['window','Боковой'],['evening','Контровой']]],
     wind:['Ветер',[[0,'Штиль'],[1.6,'Лёгкий'],[3.6,'Порывы']]],
@@ -43,7 +47,7 @@
   const limits={elastic:[0,100],tension:[0,100],yaw:[-180,180],pitch:[2,24],zoom:[.82,3.2]};
   const tabs=[
     ['Ткань',['kind','den','tint','gloss','pattern','band']],
-    ['Образ',['cut','length','folds','wool','check','shoe','toe','skin']],
+    ['Образ',['shoe','heel','patent','toe','cut','length','folds','wool','check','skin']],
     ['Движение',['light','wind','knit','tension','elastic']]
   ];
   const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
@@ -94,6 +98,7 @@
   }
   function guidance(s) {
     if(shown(s)!==s)return 'Здесь верхний край показан с короткими шортами. Вернитесь к общему плану, чтобы увидеть выбранную одежду.';
+    if(s.view==='foot'&&s.shoe==='pump')return 'На вкладке «Образ» смените высоту каблука. Сравните изгиб стопы и посмотрите, где край лодочек встречается с колготками.';
     if(s.view==='foot'&&s.shoe==='bare')return s.toe?
       'Усиленный мысок виден по более плотной полосе. Сравните его с прозрачным на вкладке «Образ».':
       'Прозрачный мысок меньше выделяется в открытой обуви. Проверьте на фото, где заканчивается шов.';
@@ -261,6 +266,7 @@
     }
     groupNodes.band.hidden=state.kind==='tights';
     groupNodes.folds.hidden=state.cut!=='skirt';
+    groupNodes.heel.hidden=groupNodes.patent.hidden=state.shoe!=='pump';
     groupNodes.toe.hidden=state.shoe!=='bare';
     groupNodes.length.querySelector('legend').textContent=state.cut==='skirt'?'Длина юбки, см':'Длина шорт, см';
     groupNodes.length.querySelectorAll('label span').forEach((n,i)=>{
@@ -279,6 +285,7 @@
     });
     all('[data-tool]').forEach(b=>pressed(b,b.dataset.tool===mode));
     canvas.dataset.tool=mode;
+    one('.sim-stage').classList.toggle('sim-feet',state.view==='foot');
     const auto=one('.sim-turntable');
     auto.textContent=spin?'Остановить вращение':'Вращать автоматически';
     pressed(auto,spin);
@@ -288,8 +295,12 @@
     if(shown(state)!==state)$('sim-hint').textContent='Край показан с короткими шортами. «Весь образ» вернёт выбранную одежду.';
     $('sim-den').textContent=state.den;
     $('sim-advice').textContent=guidance(state);
-    const current=['kind','tint','pattern','gloss','view'].map(k=>options(k).find(([x])=>x===state[k])?.[1]||'Свой цвет');
+    const current=['kind','tint','pattern','gloss','view','shoe'].map(k=>options(k).find(([x])=>x===state[k])?.[1]||'Свой цвет');
     if(state.view==='hem'&&state.cut==='shorts')current[4]='Шорты';
+    if(state.shoe==='pump'){
+      const color=options('patent').find(([v])=>v===state.patent)?.[1]||'Свой цвет';
+      current[5]='Лодочки, каблук '+state.heel+' см, цвет — '+color.toLowerCase();
+    }
     canvas.setAttribute('aria-label','3D-модель. '+current[0]+', '+state.den+' DEN. '+current.slice(1).join(', '));
     const catalog=$('sim-catalog');
     if(state.kind==='tights'&&seed.catalogDen.includes(state.den)){
@@ -324,7 +335,7 @@
     state={...state,...changes};
     if(state.kind==='tights'&&state.view==='band')state.view='all';
     if(state.view!==old.view&&changes.zoom===undefined)state.zoom=1;
-    if(old.view!==state.view||old.zoom!==state.zoom||old.yaw!==state.yaw||old.shoe!==state.shoe||
+    if(old.view!==state.view||old.zoom!==state.zoom||old.yaw!==state.yaw||old.shoe!==state.shoe||old.heel!==state.heel||
        old.length!==state.length||old.folds!==state.folds||old.cut!==state.cut||old.kind!==state.kind||instant){
       clearTug();spin=false;
       if(studio){
