@@ -24,48 +24,44 @@ function section(rows,t) {
   });
 }
 
-// y, distance from centre, depth, transverse and sagittal radii, tilt.
-// Keep the calf apex higher on the outside and taper the Achilles separately
-// from the ankle bones. The same rows describe both the skin and the stocking.
+// Knee and calf radii measured in the local frame of each shin. Keep the
+// calf apex higher on the outside, and taper the Achilles separately.
+// y, depth, transverse and sagittal radii, tilt.
 const LEG = [
-  [90, 7.33,0, 7.55,9.04,0], [86, 8.1,0, 7.90,9.29,0],
-  [79, 8.2,.6, 7.39,8.84,0], [73, 7.6,1.2, 6.63,8.10,0],
-  [66, 6.8,1.9, 5.76,7.01,0], [59, 6.2,2.4, 4.91,5.94,0],
-  [54.5,5.84,2.7, 4.45,5.12,0], [51.7,5.7,2.94, 4.14,4.62,0],
-  [49.2,5.66,2.96, 4.08,4.56,0], [46.5,5.72,2.68, 3.86,4.25,0],
-  [44,5.96,1.92, 3.73,4.19,0], [40.7,6.38,1.08, 4.09,4.72,0],
-  [36.2,6.9,.26, 4.24,5.09,0], [32.2,7.23,-.46, 4.16,4.97,0],
-  [28.3,7.6,-.94, 3.78,4.57,0], [24.3,7.97,-1.19, 3.23,4.00,0],
-  [20,8.34,-1.35, 2.76,3.47,0], [15.7,8.65,-1.41, 2.41,3.08,0],
-  [12.2,8.88,-1.43, 2.29,2.96,.035], [9.4,9,-1.46, 2.60,3.44,.23],
-  [7.8,9.05,-1.37, 2.90,4.06,1.02], [5.52,9.1,-.94, 3.04,5.22,2.54],
-  [3.83,9.1,.52, 3.14,5.72,3.74], [3.59,9.1,3.47, 3.43,4.01,3.42],
-  [3.19,9.1,7.68, 3.91,2.48,2.95], [2.68,9.1,11.9, 4.50,.88,2.63],
-  [2.13,9.03,14.8, 4.55,.32,2.08], [1.78,8.92,17.56, 4.22,0,1.68],
-  [1.67,8.48,19.3, 3.38,0,1.51], [1.60,7.71,20.58, 2.02,0,1.21],
-  [1.56,7.17,21.12,.01,0,.01]
+  [90,0,7.55,9.04,0], [86,0,7.9,9.29,0], [79,.6,7.39,8.84,0],
+  [73,1.2,6.63,8.10,0], [66,1.9,5.76,7.01,0], [59,2.4,4.91,5.94,0],
+  [54.5,2.7,4.45,5.12,0], [51.7,2.94,4.14,4.62,0], [49.2,2.96,4.08,4.56,0],
+  [46.5,2.68,3.86,4.25,0], [44,1.92,3.74,4.19,0], [40.7,1.08,4.00,4.70,0],
+  [36.2,.26,4.32,5.09,0], [32.2,-.46,4.25,4.97,0], [28.3,-.94,3.78,4.57,0],
+  [24.3,-1.19,3.23,4,0], [20,-1.35,2.68,3.47,0], [15.7,-1.41,2.37,3.08,0],
+  [12.2,-1.43,2.29,2.96,.035]
 ];
-const FOOT = 19/(LEG.length-1);
-// Heel origin and outward turn in the ground plane. Used by the shoe last,
-// the ankle, ray tests and both contact shadows.
-const flatFeet=[[-9.04,-7.25,-.29],[9.04,4.65,.135]];
-const stepFeet=[[-9.05,8.9,-.69],[5.65,-4.3,.66]];
-export const footprint=(side,shoe)=>(shoe==='pump'?stepFeet:flatFeet)[side===1?1:0];
-function footPoint(side,x,y,z,shoe) {
-  const [cx,cz,turn]=footprint(side,shoe);
-  return [cx+x*cos(turn)+z*sin(turn), y, cz+z*cos(turn)-x*sin(turn)];
+// Both foot profiles use the same local origin at the heel.
+const LEVEL = [
+  [9.4,-.04,0,2.60,3.44,.23], [7.8,.01,.09,2.90,4.06,1.02],
+  [5.52,.06,.52,3.04,5.22,2.54], [3.83,.06,1.98,3.14,5.72,3.74],
+  [3.59,.06,4.93,3.43,4.01,3.42], [3.19,.06,9.14,3.91,2.48,2.95],
+  [2.68,.06,13.36,4.50,.88,2.63], [2.13,-.01,16.26,4.55,.32,2.08],
+  [1.78,-.12,19.02,4.22,0,1.68], [1.67,-.56,20.76,3.38,0,1.51],
+  [1.60,-1.33,22.04,2.02,0,1.21], [1.56,-1.87,22.58,.01,0,.01]
+];
+const FOOT=LEG.length/(LEG.length+LEVEL.length-1);
+
+// Heel x, depth and outward turn. One transform drives the foot, shoe,
+// shadow and picking. The step carries the left knee forward, not inward.
+const stances={
+  straight:[[-11.3,1,-.53],[11.3,-1,.53]],
+  step:[[-13.7,8.9,-.66],[9.15,-4.3,.32]],
+  wide:[[-16.1,1.7,-.47],[16.1,-1.7,.47]]
+};
+export function footprint(side,shoe,stance='straight'){
+  const [x,z,turn]=stances[stance][side===1?1:0];
+  return [x,z,shoe==='pump'?turn:turn*.62];
+}
+function footPoint([cx,cz,turn],x,y,z) {
+  return [cx+x*cos(turn)+z*sin(turn),y,cz+z*cos(turn)-x*sin(turn)];
 }
 
-// A relaxed step. Centre lines are independent: the leading knee flexes
-// forward while the weight-bearing leg stays over the other heel.
-const STEP = [
-  [-7.33,0,7.33,0],[-8.1,0,8.1,0],[-7.87,1.16,7.8,.12],[-7.26,2.81,7.14,.32],
-  [-6.47,5.35,6.27,.67],[-5.67,8.10,5.53,1.20],[-5.2,9.70,5.03,1.65],
-  [-4.94,10.5,4.84,1.84],[-4.84,10.83,4.75,1.80],[-4.94,10.85,4.8,1.48],
-  [-5.13,10.68,4.97,.98],[-5.51,10.30,5.13,.03],[-6.15,9.76,5.33,-1.23],
-  [-6.74,9.34,5.46,-2.18],[-7.29,9.09,5.54,-2.93],[-7.84,8.95,5.60,-3.55],
-  [-8.32,8.85,5.63,-4.02],[-8.70,8.84,5.65,-4.24],[-8.95,8.87,5.65,-4.3]
-];
 const LIFT=7.15;
 // In a pump the heel is raised, the instep slopes, and the metatarsals
 // settle back onto the forefoot. Rows below the ankle use shoe-local z.
@@ -79,26 +75,31 @@ const ARCH = [
   [2.05,-.46,16.79,2.34,0,1.07],[1.92,-.71,17.56,1.28,0,.8],
   [1.79,-.93,17.84,.01,0,.01]
 ];
-const PUMP_LEG=LEG.slice(0,19).concat(ARCH.map(([y,...row])=>[y-LIFT,...row]));
+// Join the centres of the thigh, knee, ankle and foot in a single spline.
+// Both meshes sample the same path, even when their tessellation differs.
+function legPath(side,shoe,stance,foot) {
+  const [hx,hz]=foot, pump=shoe==='pump';
+  const bend=stance==='step'?(side===-1?2.56:-.42):0;
+  const path=LEG.map(([y,z,rx,rz,ry])=>{
+    const t=clamp((86-y)/76.6);
+    const hip=y>86?7.33:8.1;
+    const x=mix(side*hip,hx,t)-side*.64*sin(PI*t);
+    const depth=z+(hz+1.46)*smooth(t)+bend*bell((y-49)/12);
+    return [y,x,depth,rx,rz,ry,z];
+  });
+  for(const [y,shift,z,rx,rz,ry] of pump?ARCH:LEVEL){
+    const [x,,depth]=footPoint(foot,shift*side,0,z);
+    path.push([pump?y-LIFT:y,x,depth,rx,rz,ry,pump?z:z-1.46]);
+  }
+  return path;
+}
 
-// Join the shin to the foot in one continuous spline. A hard change of
-// coordinate frame here would leave a visible ring at the ankle.
-const stepPath=STEP.concat(ARCH.map(([,shift,z])=>{
-  const [a,,b]=footPoint(-1,-shift,0,z,'pump');
-  const [c,,d]=footPoint(1,shift,0,z,'pump');
-  return [a,b,c,d];
-}));
-function legSection(v,side,layer,shoe) {
-  const pump=shoe==='pump', sole=soleHeight(shoe);
-  const [y,cx,cz,rx,rz,ry]=section(pump?PUMP_LEG:LEG,v);
-  const knee=bell((y-49)/12), joint=smooth((14-y)/10);
+function legSection(v,side,layer,shoe,path,turn) {
+  const sole=soleHeight(shoe);
+  const [y,x0,z0,rx,rz,ry,cz]=section(path,v);
+  const joint=smooth((14-y)/10);
   const offset=layer ? .065 : 0;
-  const weight=smooth((86-y)/78);
-  const path=pump&&section(stepPath,v);
-  const [,hz,turn]=footprint(side,shoe);
-  const x0=pump?path[side===1?2:0]:cx*side+(.8-.018*y)*knee+.45*side*knee;
-  const z0=pump?path[side===1?3:1]:mix(0,hz+1.46,weight)+(side===1?2.6:-1.75)*knee;
-  const angle=pump?turn*(.51*smooth((87-y)/34)+.49*smooth((46-y)/34)):0;
+  const angle=turn*(.32*smooth((87-y)/34)+.68*smooth((46-y)/34));
   return a=>{
     const s=sin(a), c=cos(a), outer=side*s;
     const quad=.34*bell((y-55.5)/4)*max(0,-outer)*max(0,c+.28);
@@ -112,21 +113,18 @@ function legSection(v,side,layer,shoe) {
     const fy=v===1?y+sole:max(.01,y+sole+ry*c+offset*c*joint);
     const z=(rz+offset*(1-toe))*c+offset*toe+patella+shin-.34*heel;
     const u=94-y+max(0,cz)*joint;
-    if(pump){
-      return [x0+x*cos(angle)+z*sin(angle),fy,z0+z*cos(angle)-x*sin(angle),u,toe,1];
-    }
-    const fp=footPoint(side,x+(cx-9.04)*side,fy,cz+z+1.46);
-    return [mix(x0+x,fp[0],joint),fy,mix(z0+cz+z,fp[2],joint),u,toe,1];
+    return [x0+x*cos(angle)+z*sin(angle),fy,z0+z*cos(angle)-x*sin(angle),u,toe,1];
   };
 }
 
 // Blend adjacent sections around the ankle, where the foot changes direction.
 // Use the same parameter-space filter on both meshes despite their different LOD.
-function legRow(v,side,layer,shoe){
-  const centre=legSection(v,side,layer,shoe);
+function legRow(v,side,layer,shoe,path,turn){
+  const sectionAt=t=>legSection(t,side,layer,shoe,path,turn);
+  const centre=sectionAt(v);
   const w=.27*smooth((v-.51)/.09)*smooth((.76-v)/.072);
   if(!w||shoe!=='pump')return centre;
-  const prev=legSection(v-.019,side,layer,shoe), next=legSection(v+.019,side,layer,shoe);
+  const prev=sectionAt(v-.019), next=sectionAt(v+.019);
   return a=>{
     const p=centre(a), l=prev(a), r=next(a);
     for(let i=0;i<3;i++)p[i]+=w*(l[i]+r[i]-2*p[i]);
@@ -163,16 +161,46 @@ function skirtRow(v,s) {
   };
 }
 
+// The vent is part of the cut. Its two edges meet at a real point above
+// the hem, so the visible stocking still responds to the pointer.
+function slitRow(v,s){
+  const flare=s.stance==='wide'?1.75:0;
+  const step=s.stance==='step';
+  return a=>{
+    const edge=a+PI/6;
+    const notch=clamp(1-abs(edge)/(PI/24));
+    const bias=.46*sin(a+.84)+.17*sin(3*a+.6);
+    const drop=s.length-bias-notch*min(10,s.length*.245);
+    const y=102-drop*v;
+    const hip=smooth((102-y)/20), narrow=smooth((83-y)/19);
+    const ease=smooth((84-y)/27);
+    const rx=13.82+4.64*hip-1.96*narrow+flare*ease;
+    const rz=10.06+2.72*hip-.38*narrow+1.25*ease;
+    // A few tension folds fan from the hip. The front panel follows the
+    // leading thigh in the step without adding volume to the back.
+    const t=a+(.15*v*v-.08)*cos(a);
+    const across=sin(t), front=cos(t);
+    const pull=(y-86)+3.1*across+1.5*across*across;
+    const ripple=.33*bell(pull/1.35)-.18*bell((pull-1.54)/1.5)
+      +.23*bell((pull+4.3+2*across)/1.9)-.15*bell((pull+2.5+2*across)/1.4);
+    const fold=(.22+.78*front*front)*ripple+.09*sin(3*across+v*8)*hip;
+    const advance=step?6.85*smooth((83-y)/29)*smooth(.65-across*.8)*max(front,0):0;
+    const x=(rx+fold)*spow(across,1-.15*hip);
+    const z=(rz+fold)*spow(front,1-.14*hip)+advance+.42*hip;
+    return [x,y,z,102-y,drop*(1-v),edge];
+  };
+}
+
 // The top of the two shorts panels follows the inside of the belt.
 function shortRow(v,side,s) {
   const y=102-(s.length-7)*v, hip=smooth((102-y)/16), cuff=smooth((85-y)/10);
   // The longer the shorts, the further the leading side follows the bent thigh.
-  const step=s.shoe==='pump'&&side===-1?smooth((85-y)/32):0;
+  const step=s.stance==='step'&&side===-1?smooth((85-y)/32):0;
   const taper=smooth((82-y)/25);
   const rx=7.05+2.43*hip+.36*cuff-.92*taper, rz=10+1.8*hip-.47*cuff;
   return a=>{
     const pleat=.17*cos(6*a+v*1.9)+.12*sin(3*a-v);
-    const x=side*(rx-1.04+.16*cuff-.48*step)+(rx+pleat)*sin(a);
+    const x=side*(rx-1.04+.16*cuff+(s.stance==='wide'?2.3:.52)*taper)+(rx+pleat)*sin(a);
     const z=cos(a)*(rz+pleat)+.75*v+4.28*step;
     const rim=1/Math.max(1,Math.hypot(x/13.7,z/10.05));
     const shape=mix(rim,1,smooth((100-y)/11));
@@ -188,7 +216,7 @@ const SHOE = [
   [19.28,5.17,6.6,-.06],[21.5,4.77,6.29,-.28],[22.85,4.11,5.96,-.51],
   [24.15,2.72,5.46,-.65],[24.87,.96,4.27,-.8],[24.94,.01,3.62,-.80]
 ];
-function shoeRow(v,side,type,flat) {
+function shoeRow(v,side,type,flat,foot) {
   const [z,rx,h,offset]=section(SHOE,v);
   const curve=.32*bell((z-5.4)/3.8)+.81*smooth((z-17)/8);
   const heel=type==='heel', welt=type==='welt', leather=type==='leather';
@@ -202,7 +230,7 @@ function shoeRow(v,side,type,flat) {
     const lip=smooth((v-.24)/.13)*smooth((.69-v)/.15);
     const rise=.5*(1+c)*(high-low);
     const crown=leather ? .39*c*lip+.15*sin(a*2)*sin(v*18)*lip : 0;
-    return [...footPoint(side,width+offset*side,low+curve+rise+crown,z),z,width,c];
+    return [...footPoint(foot,width+offset*side,low+curve+rise+crown,z),z,width,c];
   };
 }
 
@@ -218,12 +246,12 @@ const PUMP = [
   [7.52,3.19,2.87,6.27,-.04],[9.1,3.64,1.25,4.89,.09],
   [10.6,4.03,.37,4.46,.16],[12.04,4.22,.055,4.83,.18],
   [13.47,4.22,0,4.89,.09],[14.96,4.03,0,4.66,-.05],
-  [16.52,3.66,.10,4.11,-.26],[18.05,3.08,.24,3.58,-.47],
-  [19.64,2.36,.45,3.03,-.65],[21.04,1.58,.65,2.47,-.82],
-  [22.15,.88,.89,1.97,-.99],[22.83,.37,1.03,1.67,-1.08],
-  [23.07,.006,1.16,1.54,-1.11]
+  [16.52,3.66,.10,4.11,-.26],[18.05,3.08,.24,3.58,-.41],
+  [19.89,2.28,.45,2.9,-.55],[21.92,1.48,.65,2.32,-.61],
+  [23.38,.78,.89,1.88,-.58],[24.19,.31,1.03,1.62,-.55],
+  [24.42,.006,1.16,1.54,-.54]
 ];
-function pumpRow(v,side,type){
+function pumpRow(v,side,type,foot){
   const [z,rx,base,top,offset]=section(PUMP,v);
   const upper=type==='leather', welt=type==='welt';
   const thickness=.43+.13*bell((z-13)/4);
@@ -238,7 +266,7 @@ function pumpRow(v,side,type){
     const edge=upper?opening*(.87*u*u-.23*u*side)*max(0,c):0;
     const y=mix(low,high,.5+.5*c)+edge;
     const back=.48*smooth((-z-2)/3)*(upper?1-smooth((y-10.2)/4):1);
-    return [...footPoint(side,width+offset*side,y,z+back,'pump'),z,width,c];
+    return [...footPoint(foot,width+offset*side,y,z+back),z,width,c];
   };
 }
 
@@ -252,9 +280,9 @@ const STILETTO = [
   [.63,.42,.41,-1.46],[.44,.45,.43,-1.44],[.39,.46,.45,-1.44],
   [0,.45,.44,-1.44],[0,0,0,-1.44]
 ];
-function stilettoRow(v,side) {
+function stilettoRow(v,foot) {
   const [y,rx,rz,z]=section(STILETTO,v);
-  return a=>[...footPoint(side,rx*sin(a),y,z+rz*cos(a),'pump'),z,rx*sin(a),y];
+  return a=>[...footPoint(foot,rx*sin(a),y,z+rz*cos(a)),z,rx*sin(a),y];
 }
 
 // A rounded rectangle swept along a short axis: belt hardware and keeper.
@@ -309,8 +337,7 @@ export const toeShift=(heel=10)=>.55*(10-heel);
 // Apply the same change of pitch to the stocking, foot and shoe. The ball
 // stays on the ground and moves forward as the arch flattens. The heel tip
 // stays planted. Everything above the ankle follows the pelvis as one unit.
-function lowerPump(profile,side,drop,stem){
-  const [x,z,turn]=footprint(side,'pump');
+function lowerPump(profile,[x,z,turn],drop,stem){
   const sx=sin(turn),sz=cos(turn), reach=toeShift(10-drop);
   return v=>{
     const row=profile(v);
@@ -331,8 +358,8 @@ function lowerPump(profile,side,drop,stem){
 
 export function figure(scene,material) {
   const panels=[];
-  let rise=0,drop=0;
-  function add(kind,nx,ny,profile,side=0) {
+  let rise=0,drop=0,stance;
+  function add(kind,nx,ny,profile,side=0,style=kind) {
     // Clothing coordinates start at the waist. Shift the entire garment,
     // including its rest mesh, so the picked panel stays under the cursor.
     const garment=['skirt','shorts','blouse','gold','band'].includes(kind);
@@ -341,12 +368,12 @@ export function figure(scene,material) {
       const row=profile(v);
       return a=>{const point=row(a);point[1]+=rise;return point;};
     };
-    else if(!garment&&drop)placed=lowerPump(profile,side,drop,kind==='heel');
+    else if(!garment&&drop)placed=lowerPump(profile,footprint(side,'pump',stance),drop,kind==='heel');
     const geo=surface(nx,ny,placed);
-    const obj=new Mesh(geo,material(kind,side));
+    const obj=new Mesh(geo,material(style,side));
     obj.name=kind+(side?' '+side:'');
     if(kind==='nylon')obj.renderOrder=3;
-    const part={kind,nx,ny,side,obj,geo,normals:geo.attributes.normal.array.slice()};
+    const part={kind,style,nx,ny,side,obj,geo,normals:geo.attributes.normal.array.slice()};
     panels.push(part);
     scene.add(obj);
   }
@@ -361,31 +388,35 @@ export function figure(scene,material) {
   function cut(s) {
     clear();
     const flat=s.shoe==='flat';
+    stance=s.stance;
     rise=soleHeight(s.shoe,s.heel);
     drop=s.shoe==='pump'?LIFT-rise:0;
     for(const side of [-1,1]){
-      add('skin',52,120,v=>legRow(v,side,false,s.shoe),side);
-      add('nylon',72,180,v=>legRow(v,side,true,s.shoe),side);
+      const foot=footprint(side,s.shoe,s.stance);
+      const path=legPath(side,s.shoe,s.stance,foot);
+      add('skin',52,120,v=>legRow(v,side,false,s.shoe,path,foot[2]),side);
+      add('nylon',72,180,v=>legRow(v,side,true,s.shoe,path,foot[2]),side);
       if(s.shoe==='pump'){
         for(const name of ['sole','welt','leather']){
-          add(name,name==='leather'?56:32,88,v=>pumpRow(v,side,name),side);
+          add(name,name==='leather'?56:32,88,v=>pumpRow(v,side,name,foot),side);
         }
-        add('heel',32,60,v=>stilettoRow(v,side),side);
+        add('heel',32,60,v=>stilettoRow(v,foot),side);
       }else if(s.shoe!=='bare'){
         for(const name of ['sole','leather','welt']){
-          add(name,40,62,v=>shoeRow(v,side,name,flat),side);
+          add(name,40,62,v=>shoeRow(v,side,name,flat,foot),side);
         }
         if(!flat){
-          add('heel',32,24,v=>shoeRow(.335*v,side,'heel',false),side);
-          add('bit',16,5,v=>trimRow(v,0,11.04,9.64,2.42,.48,.22,side),side);
+          add('heel',32,24,v=>shoeRow(.335*v,side,'heel',false,foot),side);
+          add('bit',16,5,v=>trimRow(v,0,11.04,9.64,2.42,.48,.22,foot),side);
           for(const dir of [-1,1]){
-            add('bit',12,4,v=>trimRow(v,dir*2.35,10.78,9.62,.17,.79,.60,side),side);
+            add('bit',12,4,v=>trimRow(v,dir*2.35,10.78,9.62,.17,.79,.60,foot),side);
           }
         }
       }
       if(s.cut==='shorts')add('shorts',64,34,v=>shortRow(v,side,s),side);
     }
     add('blouse',128,44,blouseRow);
+    if(s.cut==='slit')add('skirt',240,60,v=>slitRow(v,s),0,'slit');
     if(s.cut==='skirt')add('skirt',s.folds*12,38,v=>skirtRow(v,s));
     add('band',96,12,v=>a=>{
       const bevel=.06*sin(v*PI);
@@ -433,7 +464,7 @@ export function hitTest(panels,camera,x,y,s) {
       if(d<=0||d>=nearest)continue;
       target.copy(origin).addScaledVector(dir,d);
       if(kind==='nylon'&&target.y>topEdge(s.kind,s.shoe,s.heel))continue;
-      if(kind==='leather'&&s.shoe==='flat'&&target.y>5&&target.z-footprint(panel.side)[1]<13.1)continue;
+      if(kind==='leather'&&s.shoe==='flat'&&target.y>5&&target.z-footprint(panel.side,s.shoe,s.stance)[1]<13.1)continue;
       nearest=d;
       item={panel,point:target.clone(),normal:p.crossVectors(b,c).normalize()};
     }
@@ -517,7 +548,7 @@ export function deform(panels,grip,scale,wind,time) {
       const blouse=kind==='blouse';
       for(let r=0;r<=ny;r++) {
         const v=r/ny;
-        const free=blouse ? .075*sin(v*PI) : v*v*(1.05+.12*sin(time-v*6));
+        const free=blouse ? .075*sin(v*PI) : v*v*(part.style==='slit' ? .15 : 1.05+.12*sin(time-v*6));
         const dx=breeze*free, lag=time*4.1-v*3;
         for(let j=0;j<=nx;j++){
           const i=(j+r*(nx+1))*3, a=j*tau/nx;

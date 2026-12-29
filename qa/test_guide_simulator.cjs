@@ -81,13 +81,14 @@ async function fixture(settings) {
 test('All angles and cuts are finite, supported and closed along the back seam', async () => {
   const {body,THREE,s,scene,model}=await fixture({});
   const {framing}=await import('../tights-guide/guide-renderer.mjs');
-  for(const [cut,shoe,length,folds,heel=10] of [
+  for(const [cut,shoe,length,folds,heel=10,stance='straight'] of [
     ['skirt','loafer',32,32],['shorts','bare',50,24],['skirt','flat',42,12],
-    ['skirt','pump',32,20],['shorts','pump',50,24,7]
+    ['skirt','pump',32,20],['shorts','pump',50,24,7,'step'],
+    ['slit','pump',32,20],['slit','pump',50,20,7,'wide']
   ]){
-    const look={...s,cut,shoe,length,folds,heel};
+    const look={...s,cut,shoe,length,folds,heel,stance};
     body.cut(look);
-    assert.equal(body.panels.filter(p=>p.kind==='skirt').length,cut==='skirt'?1:0);
+    assert.equal(body.panels.filter(p=>p.kind==='skirt').length,cut==='shorts'?0:1);
     assert.equal(body.panels.filter(p=>p.kind==='leather').length,shoe==='bare'?0:2);
     let floor=Infinity;
     for(const p of body.panels){
@@ -170,10 +171,10 @@ test('Black pumps open by default. A second height and custom colour travel in a
 
 test('Each pump rests on the forefoot and heel tip. The foot and stocking clear the underside of the arch',async()=>{
   const {model,body,s}=await fixture({});
-  for(const [heel] of options('heel')){
-    body.cut({...s,heel});
+  for(const [stance] of options('stance'))for(const [heel] of options('heel')){
+    body.cut({...s,heel,stance});
     for(const side of [-1,1]){
-      const [x,z,a]=model.footprint(side,s.shoe);
+      const [x,z,a]=model.footprint(side,s.shoe,stance);
       function points(kind){
         const p=body.panels.find(p=>p.kind===kind&&p.side===side);
         const pos=p.geo.attributes.position;
@@ -207,7 +208,7 @@ test('Each pump rests on the forefoot and heel tip. The foot and stocking clear 
 });
 
 test('The longer shorts cover the forward thigh at both heel heights',async()=>{
-  const {body,model,s,camera}=await fixture({cut:'shorts',length:50});
+  const {body,model,s,camera}=await fixture({cut:'shorts',length:50,stance:'step'});
   for(const [heel] of options('heel')){
     const look={...s,heel};
     body.cut(look);
@@ -225,10 +226,10 @@ test('The longer shorts cover the forward thigh at both heel heights',async()=>{
 test('At normal zoom the entire pump stays in frame for a full turn, also at the highest camera tilt',async()=>{
   const {body,model,s}=await fixture({});
   const {framing}=await import('../tights-guide/guide-renderer.mjs');
-  for(const [heel] of options('heel')){
-    body.cut({...s,heel});
+  for(const [stance] of options('stance'))for(const [heel] of options('heel')){
+    body.cut({...s,heel,stance});
     for(const view of ['all','foot']){
-      const [x,y,z,field,minWidth]=framing({...s,heel,view},model);
+      const [x,y,z,field,minWidth]=framing({...s,heel,stance,view},model);
       for(const piece of body.panels.filter(p=>['heel','sole','leather','welt'].includes(p.kind))){
         const pos=piece.geo.attributes.position;
         for(let i=0;i<pos.count;i++){
@@ -241,6 +242,59 @@ test('At normal zoom the entire pump stays in frame for a full turn, also at the
         }
       }
     }
+  }
+  body.clear();
+});
+
+test('The default is front-on. The three stances keep both knees and calves separated in projection',async()=>{
+  const {model,body,s}=await fixture({});
+  assert.equal(s.stance,'straight');
+  assert.equal(s.yaw,0);
+  assert.deepEqual(options('stance').map(([id])=>id),['straight','step','wide']);
+  const gaps={};
+  for(const [stance] of options('stance')){
+    for(const [shoe] of options('shoe')){
+      body.cut({...s,stance,shoe});
+      const feet=[-1,1].map(side=>model.footprint(side,shoe,stance));
+      const clearances=[];
+      for(const side of [-1,1]){
+        const panel=body.panels.find(p=>p.kind==='nylon'&&p.side===side);
+        const pos=panel.geo.attributes.rest;
+        let knee=Infinity,calf=Infinity,thigh=Infinity;
+        for(let i=0;i<pos.count;i++){
+          const y=pos.getY(i)-model.soleHeight(shoe,s.heel);
+          const x=pos.getX(i)*side;
+          if(y>=45&&y<=54)knee=Math.min(knee,x);
+          if(y>=26&&y<=41)calf=Math.min(calf,x);
+          if(y>=55&&y<=70)thigh=Math.min(thigh,x);
+        }
+        assert.ok(thigh>1.3&&knee>3.1&&calf>3.1,stance+' '+shoe+' '+side);
+        clearances.push(knee);
+      }
+      const [left,right]=clearances;
+      assert.ok(Number.isFinite(left+right));
+      if(stance==='straight')assert.ok(Math.abs(left-right)<.01);
+      if(stance==='step')assert.ok(feet[0][1]-feet[1][1]>10);
+      gaps[stance]=left+right;
+    }
+  }
+  assert.ok(gaps.wide>gaps.straight+3.5);
+  body.clear();
+});
+
+test('The slit is open geometry. The pointer reaches fabric in the opening and skirt on either side',async()=>{
+  const {body,s,camera,model}=await fixture({});
+  assert.equal(s.cut,'slit');
+  for(const [stance] of options('stance')){
+    const look={...s,stance};
+    body.cut(look);
+    const y=72+model.soleHeight(s.shoe,s.heel);
+    const at=x=>model.hitTest(body.panels,camera,x/65,(y-55)/65,look)?.panel.kind;
+    assert.equal(at(-9),'nylon');
+    assert.equal(at(-13),'skirt');
+    assert.equal(at(-5),'skirt');
+    body.cut({...look,cut:'skirt'});
+    assert.equal(at(-9),'skirt');
   }
   body.clear();
 });

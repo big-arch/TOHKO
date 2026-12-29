@@ -81,6 +81,7 @@ const fabricShader=studio+`
     float variations=.051*cos(circum*2.+D.x*.094)+.031*sin(D.x*.49+cos(circum)*3.);
     float depth=coverage*(1.+variations*(1.-coverage));
     float opacity=mix(depth,1.,edge*(.58+.42*depth));
+    opacity+=.16*(1.-depth)*(1.-face*face);
     opacity*=inversesqrt(max(1.,dilation+.9*pull));
     // Two interlocking legs of a loop emerge only at useful magnification.
     float wave=.21*cos(thread.y*TAU);
@@ -130,12 +131,14 @@ const fabricShader=studio+`
     float sparkle=grain(floor(cm*36.));
     c+=vec3(1.,.96,.94)*(.16*lit(n)+.025+.06*(1.-edge))*(.43+.57*(1.-coverage));
     c*=(1.-weave)*(1.-.27*accent);
-    c+=vec3(1.,.966,.937)*((.020+.33*shine*shine)*light+(.022+.11*shine)*soft)
+    c+=vec3(1.,.966,.937)*((.012+.39*shine*shine)*light+(.016+.135*shine)*soft)
        + vec3(.89,.915,1.)*(.055+.27*shine)*rim;
-    float longGlow=strip(n,normalize(vec3(-.76,.13,.68)),6.5,1.35);
-    c+=vec3(.135,.127,.119)*longGlow*shine;
+    float longGlow=strip(n,normalize(vec3(-.76,.13,.68)),5.9,1.35);
+    c+=vec3(.207,.197,.188)*longGlow*shine;
     c+=sparkle*(.024+.018*shine+.055*light*shine);
-    c*=mix(.74,1.,sqrt(face));
+    float glimmer=strip(n,normalize(vec3(.97,.08,-.52)),10.5,1.9);
+    c+=shine*vec3(.15,.14,.15)*glimmer;
+    c*=mix(.69,1.,sqrt(face));
     c*=ao();
     c+=.09*pull+.048*yarn*(.46+light);
     opacity+=.092*yarn*(1.-opacity);
@@ -145,7 +148,7 @@ const fabricShader=studio+`
 `;
 
 const clothShader=studio+`
-  // 0 = pleats, 1 = shirt, 2 = tailored shorts, 3 = waistband, 4 = buckle
+  // 0 = pleats, 1 = shirt, 2 = tailored shorts, 3 = waistband, 4 = buckle, 5 = pencil skirt
   vec3 plaid(vec2 p,vec3 c) {
     float m=line(p.x,.171)+line(p.y,.162);
     vec3 pale=check==1.?vec3(.74,.61,.39):check==2.?vec3(.86,.75,.68):vec3(.96,.90,.74);
@@ -163,7 +166,22 @@ const clothShader=studio+`
     float sheen=strip(n,key,2.9,1.88);
     float grainy=grain(vec2(st.x*2100.,D.x*37.));
     vec3 c=wool;
-    if(part==0.||part==2.){
+    if(part==5.){
+      vec2 p=vec2((st.x-.5)*12.,D.x/8.35);
+      if(check>0.)c=plaid(p,c);
+      float silk=strip(n,key,4.3,1.1);
+      float rim=strip(n,normalize(vec3(.83,.2,-.49)),5.,1.7);
+      float hemLine=bell((D.y-.77)/.12);
+      float dart=D.z+.015;
+      float edge=bell(dart*54.)*smoothstep(6.,13.,D.x);
+      float seam=bell((dart-.013)*126.)*smoothstep(6.,13.,D.x);
+      c=c*(.38+.66*lit(n))+.012*grainy;
+      c+=vec3(.13,.12,.14)*silk+vec3(.117,.114,.15)*rim;
+      c*=.72+.28*smoothstep(2.,6.,D.x);
+      c*=1.-edge*.54;
+      c+=.041*seam+.032*hemLine;
+      if(!gl_FrontFacing)c*=.25;
+    } else if(part==0.||part==2.){
       vec2 p=vec2((st.x-.5)*(part==0.?12.:6.),D.x/8.35);
       if(check>0.)c=plaid(p,c);
       float bottom=st.y*(102.+rise-hem);
@@ -217,10 +235,10 @@ const shoeShader=studio+`
       float grazing=pow(1.-abs(dot(eye,n)),3.);
       float ceiling=smoothstep(.12,.88,n.y);
       float polished=.24*soft+.095*ceiling+.29*grazing;
-      float spec=.86*gleam+.58*rim+.84*ribbon+.63*windowLight;
+      float spec=.94*gleam+.72*rim+.88*ribbon+.70*windowLight;
       if(part==0.||part==3.){
         c=patent*(.45+.58*l)+.009*l+.006*g;
-        c+=vec3(.51,.53,.62)*polished+vec3(.98,.94,.875)*spec;
+        c+=vec3(.44,.451,.53)*polished+vec3(.98,.94,.875)*spec;
         if(part==3.){
           float lineLight=bell((dot(n,eye)-.72)*10.)*sat(n.x+.38);
           c+=vec3(.31,.28,.25)*lineLight;
@@ -290,7 +308,7 @@ const groundFragment=`
   }
 `;
 
-const cuts={skirt:0,blouse:1,shorts:2,band:3,gold:4};
+const cuts={skirt:0,blouse:1,shorts:2,band:3,gold:4,slit:5};
 const shoes={leather:0,welt:1,sole:2,heel:3,bit:4};
 const lights={studio:[-.63,.58,.54],window:[.88,.26,-.16],evening:[-.98,.24,-.48]};
 const fabrics={plain:0,dot:1,net:2,seam:3,rib:4};
@@ -305,12 +323,14 @@ function rgb(target,color){
 export function framing(s,model) {
   const foot=model.soleHeight(s.shoe,s.heel), top=model.topEdge(s.kind,s.shoe,s.heel);
   // Target x, y, z, vertical field, then minimum width in cm.
-  const poses={all:[0,53+foot*.5,6,124+foot], hem:[0,102+foot-s.length*.55,0,s.length+19],
+  const wide=s.stance==='wide', step=s.stance==='step';
+  const poses={all:[0,53+foot*.5,step?8:6,step?127+foot:124+foot], hem:[0,102+foot-s.length*.55,0,s.length+19],
     band:[0,Math.min(81+foot,top-2),2,36], knee:[0,49+foot,3,43],
-    shin:[0,27+foot,1,42], foot:s.shoe==='pump'?[-2,9.6,9,54]:[0,9+foot,9,47]};
+    shin:[0,27+foot,1,42], foot:[step?-3:0,s.shoe==='pump'?9.6:9+foot,step?11:9,wide?56:53]};
   const pose=poses[s.view]||poses.all;
   // Both toes should stay in shot even on a tall phone and at a side angle.
-  return [...pose,s.view==='foot'?64:pose[3]*.82];
+  const width={foot:step||wide?72:64,shin:wide?48:40,knee:wide?42:37,band:45,hem:52};
+  return [...pose,width[s.view]||pose[3]*.82];
 }
 
 export function createStudio(canvas,gl,model) {
@@ -348,11 +368,11 @@ export function createStudio(canvas,gl,model) {
     const {width,height,dpr,pose,yaw,pitch,zoom,wind,time,power}=frame;
     const w=Math.max(1,Math.round(width*dpr)),h=Math.max(1,Math.round(height*dpr));
     if(canvas.width!==w||canvas.height!==h)renderer.setSize(w,h,false);
-    const next=[s.length,s.folds,s.shoe,s.heel,s.cut].join('/');
+    const next=[s.length,s.folds,s.shoe,s.heel,s.cut,s.stance].join('/');
     if(next!==layout) {
       body.cut(s);layout=next;grip=null;
-      values.leftFoot.value.fromArray(model.footprint(-1,s.shoe));
-      values.rightFoot.value.fromArray(model.footprint(1,s.shoe));
+      values.leftFoot.value.fromArray(model.footprint(-1,s.shoe,s.stance));
+      values.rightFoot.value.fromArray(model.footprint(1,s.shoe,s.stance));
     }
     const rise=model.soleHeight(s.shoe,s.heel);
     const data={den:s.den,shine:s.gloss/3,knit:s.knit,motif:fabrics[s.pattern],
