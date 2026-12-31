@@ -11,6 +11,7 @@ import re
 from club_board import board
 from club_catalog import HERE, read
 from collections_index import combined
+import underwear
 
 SITE = Path(__file__).resolve().parents[1] / 'tights-guide'
 MSK = timezone(timedelta(hours=3))
@@ -32,13 +33,14 @@ MATCHES = {
     'loretta-16265': ['N4gBqi18clk'],
     'loretta-47365': ['P7dGRVO50Ps'],
 }
-NAV = [('club','Клуб'),('passport','Паспорта'),('gloss','Атлас блеска'),('album','Фото и DEN'),
+NAV = [('club','Клуб'),('passport','Паспорта'),('gloss','Атлас блеска'),('album','Фото и DEN'),('underwear','Бельё'),
        ('collection','Коллекция'),('lab','Лаборатория'),('museum','Музей'),('men-stories','Мужской опыт'),('inside','Фабрики')]
 PAGES = {
     'club': ('Клуб ТОНКО', 'Пара дня, голосование, личная лента, обзоры читателей и события чулочной моды.', 'swedish-rib'),
     'passport': ('Паспорта моделей', 'Посмотрите колготки с разных сторон, сравните плотность и подберите похожую пару.', 'noq-cocoa'),
     'gloss': ('Атлас блеска', 'Сравните матовые, сатиновые и глянцевые колготки 20 DEN на 3D-модели и в примерках.', 'cdr-gloss'),
     'album': ('Мир глянца и фактур', 'Большие каталожные фотографии, второй ракурс, звуки ткани и игра «Угадай DEN».', 'ss-argyle'),
+    'underwear': ('Мужские и женские трусы. Кружево и посадка', 'Сравните кружевные и гладкие модели под колготки и легинсы. Крупные планы, разбор кроя и таблица для модели унисекс.', None),
     'collection': ('Моя коллекция', 'Любимые модели, список желаний, расходы и хронология покупок. Данные остаются в вашем браузере.', 'ss-pack'),
     'lab': ('Лаборатория ТОНКО', 'Пять и десять носок, сравнение посадки, затяжек и швов. Запишите результаты своей пары.', 'wolford-3'),
     'museum': ('Музей колготок', 'История трикотажа, архивные экспонаты, календарь и поиск по фотографии упаковки.', 'falke-first'),
@@ -196,6 +198,10 @@ def render(site, key, shell, photos, rows, selected):
     body = re.sub(r'{{photo:([\w-]+)}}',lambda m:image(photos,m[1]),body)
     if key == 'club':
         body = daily_cover(body, selected)
+    if key == 'underwear':
+        body, share_image = underwear.render(body, site)
+    else:
+        share_image = photos[cover]['image']
     if key == 'men-stories':
         videos = {v['id']:v for v in read(site/'data/videos.json') if v.get('provider')=='youtube'}
         cards = []
@@ -231,15 +237,17 @@ def render(site, key, shell, photos, rows, selected):
     if key == 'gloss':
         styles += ['gloss.css']
     styles.append('club.css')
+    if key == 'underwear':
+        styles.append('underwear.css')
     scripts += ['club-core.js', 'club-ui.js']
-    if key in ('club','passport','collection','album','museum','inside','lab','gloss'):
+    if key in ('club','passport','collection','album','museum','inside','lab','gloss','underwear'):
         scripts += [key+'.js']
     code = ''.join(resource(site,n) for n in scripts)
     css = ''.join(resource(site,n) for n in styles)
     content = f'''<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} — ТОНКО</title><meta name="description" content="{escape(summary,quote=True)}">
-<meta property="og:image" content="{PUBLIC}{photos[cover]['image']}"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">{css}</head>
+<meta property="og:image" content="{PUBLIC}{share_image}"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">{css}</head>
 <body><a href="#content" class="portal-skip">Перейти к содержимому</a>{header}
 <main class="tk" id="content" data-reader="{key}">
 <nav aria-label="Разделы клуба" class="tk-sub">{nav}</nav>
@@ -258,8 +266,9 @@ def render(site, key, shell, photos, rows, selected):
 
 
 ROUTES = {
-    'guide': [('gloss.html','Атлас блеска'), ('album.html#guess','Угадать DEN'), ('lab.html','Проверить пару после носки')],
-    'men': [('men-stories.html','Истории мужчин'), ('album.html?view=men','Фото мужских моделей'), ('club.html#readers','Написать отзыв')],
+    'leggings': [('underwear.html#fit','Бельё под легинсы'), ('guide.html','Как выбрать колготки'), ('style.html','Образы')],
+    'guide': [('underwear.html#compare','Бельё под колготки'), ('gloss.html','Атлас блеска'), ('album.html#guess','Угадать DEN'), ('lab.html','Проверить пару после носки')],
+    'men': [('men-stories.html','Истории мужчин'), ('underwear.html?line=men&fabric=lace#models','Мужское кружевное бельё'), ('album.html?view=men','Фото мужских моделей'), ('club.html#readers','Написать отзыв')],
     'history': [('museum.html','Музей колготок'), ('museum.html#calendar','Календарь'), ('museum.html#scan','Узнать упаковку')],
     'business': [('inside.html','Фабрики и владельцы'), ('inside.html#cost','Рассчитать партию'), ('inside.html#market','История цен')],
     'wardrobe': [('collection.html','Моя коллекция'), ('collection.html#wishlist','Список желаний'), ('club.html#feed','Моя лента'), ('lab.html','До десяти носок')],
@@ -288,10 +297,10 @@ def promote(site, selected):
             html = '''<h2>Коллекция, дневник и клуб</h2><p>Покупки, подписки, оценки и заметки хранятся в этом браузере. Для поиска по упаковке фотография обрабатывается в памяти устройства. Файл не отправляется в сеть. Вы можете скачать личную копию записей и удалить данные через настройки сайта в браузере.</p><p>Публикация в клубе добровольна. Кнопка с подписью GitHub открывает внешний редактор с выбранной оценкой или вариантом ответа. Текст отзыва вы вводите там самостоятельно. Отправленный вами пост и имя аккаунта публичны. Для подсчёта учитывается один последний открытый голос аккаунта в каждом опросе. На ТОНКО возвращаются общие итоги, а после проверки могут появиться текст и ссылка на отзыв. Отозвать запись можно, закрыв её на GitHub. Изменения отразятся после успешного обновления.</p>'''
             pos=src.index('</main>')
         else:
-            links=''.join(f'<a href="{href}">{name} →</a>' for href,name in ROUTES[stem])
+            links=''.join(f'<a href="{escape(href)}">{name} →</a>' for href,name in ROUTES[stem])
             html=f'<nav class="portal-container tk-routes tk-entry" aria-label="Связанные разделы клуба">{links}</nav>'
             pos=main.end()
-            if stem in {'men','style','guide','business','history','lookbook','catalog','videos','packaging'}:
+            if stem in {'men','leggings','style','guide','business','history','lookbook','catalog','videos','packaging'}:
                 pos=src.index('</section>',pos)+len('</section>')
             if stem=='five-wears':
                 html=html.replace('href="lab.html"','href="lab.html" data-lab-next')

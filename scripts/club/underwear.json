@@ -1,0 +1,556 @@
+{
+  "checked": "2026-12-31",
+  "rights": "Фотографии опубликованы в материалах марок и Isetan Shinjuku. Отдельные авторы и разрешения на повторное использование не установлены.",
+  "cover": {
+    "file": "wacoal-isetan.jpg",
+    "width": 810,
+    "height": 540,
+    "alt": "Белые, красные и тёмно-синие кружевные боксеры Wacoal Men WT3888",
+    "original": "https://ug7rtk3vglg3.global.ssl.fastly.net/images/thumbnail/max-width/810/images/upload/2026/02/c6b7c1c85e350caec1afcc491c0452c6.jpg",
+    "source": "https://www.imn.jp/en/post/108057208318",
+    "credit": "Isetan Shinjuku"
+  },
+  "loom": {
+    "file": "sakae-lace.jpg",
+    "width": 810,
+    "height": 540,
+    "alt": "Работа у кружевной машины на производстве Sakae Lace",
+    "original": "https://ug7rtk3vglg3.global.ssl.fastly.net/images/thumbnail/max-width/810/images/upload/2026/02/6c480c330c551445d9b43ef781a866ea.jpg",
+    "source": "https://www.imn.jp/en/post/108057208318",
+    "credit": "Isetan Shinjuku"
+  },
+  "models": [
+    {
+      "brand": "Wacoal Men",
+      "code": "WT3822",
+      "source": "https://store.wacoal.jp/disp/01_WT3822.html",
+      "line": "men",
+      "cut": "shorts",
+      "fabric": "lace",
+      "title": "Кружевные боксеры",
+      "fit": "Средняя посадка",
+      "description": "У этих боксеров фестоны идут по низу штанин. Вдоль волнистого края нет подгиба с прострочкой.",
+      "material": "Основное полотно — 80% нейлона и 20% полиуретана. В поясе есть также полиэстер.",
+      "tip": "Подтяните колготки до середины бедра. Если край боксеров завернулся, расправьте его до того, как натянете пояс.",
+      "photos": [
+        {
+          "file": "wt3822-1.jpg",
+          "width": 810,
+          "height": 540,
+          "alt": "Бордовые боксеры с цветочным узором и широким поясом",
+          "original": "https://ug7rtk3vglg3.global.ssl.fastly.net/images/thumbnail/max-width/810/images/upload/2026/01/d918e7fbf4c664e732339bd6c51ce294.jpg",
+          "view": "Спереди",
+          "source": "https://www.imn.jp/en/post/108057208318",
+          "credit": "Isetan Shinjuku"
+        },
+        {
+          "file": "wt3822-2.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Фестоны по низу обеих штанин и центральный шов сзади",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw63bc4fe6/images/products/WT3822/WT3822EN_BAK_B1.jpg?sw=860",
+          "view": "Сзади"
+        },
+        {
+          "file": "wt3822-3.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Волнистый край кружева на чёрной версии WT3822",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw40344737/images/products/WT3822/WT3822OB_DET_B1_22.jpg?sw=860",
+          "view": "Край"
+        }
+      ]
+    },
+    {
+      "brand": "Wacoal",
+      "code": "PMM565",
+      "source": "https://store.wacoal.jp/disp/01_PMM565.html",
+      "line": "women",
+      "cut": "shorts",
+      "fabric": "lace",
+      "title": "Ажурные шортики",
+      "fit": "Низкая посадка",
+      "description": "Спереди под кружевом есть подкладка. На спинке крупные цветы видны целиком, до самого края.",
+      "material": "Нейлон и полиуретан. Марка не указывает доли волокон.",
+      "tip": "Посмотрите на задний край после нескольких шагов. Плоское кружево должно лежать ровно и не собираться под колготками.",
+      "photos": [
+        {
+          "file": "pmm565-1.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Тёмные шортики с подкладкой за тонким кружевом",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dwa02eca30/images/products/PMM565/PMM565BR_ITM_B1.jpg?sw=860",
+          "view": "Спереди"
+        },
+        {
+          "file": "pmm565-2.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Широкая спинка из кружева с крупными цветами",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw528620b3/images/products/PMM565/PMM565BR_BAK_B1.jpg?sw=860",
+          "view": "Сзади"
+        },
+        {
+          "file": "pmm565-3.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Изнанка шортиков в месте соединения кружева и ластовицы",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dwd3745367/images/products/PMM565/PMM565BR_DET_B1_21.jpg?sw=860",
+          "view": "Изнутри"
+        }
+      ]
+    },
+    {
+      "brand": "Wacoal Men",
+      "code": "WF1822",
+      "source": "https://store.wacoal.jp/disp/02_WF1822.html",
+      "line": "men",
+      "cut": "briefs",
+      "fabric": "lace",
+      "title": "Брифы с высоким вырезом",
+      "fit": "Средняя посадка",
+      "description": "Высокая дуга выреза оставляет бедро открытым. Объём спереди создаёт сам крой.",
+      "material": "Основное полотно — 80% нейлона и 20% полиуретана. В поясе есть также полиэстер.",
+      "tip": "Сядьте и поднимите колено. Если окантовка тянет в сгибе, сравните с боксерами WT3822 из похожего кружева.",
+      "photos": [
+        {
+          "file": "wf1822-1.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Фиолетовые брифы с формованной передней частью и плотной лентой пояса",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw60dab2a0/images/products/WF1822/WF1822VI_ITM_B1.jpg?sw=860",
+          "view": "Спереди"
+        },
+        {
+          "file": "wf1822-2.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Округлая линия выреза на кружевной спинке брифов",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw4c815578/images/products/WF1822/WF1822VI_BAK_B1.jpg?sw=860",
+          "view": "Сзади"
+        },
+        {
+          "file": "wf1822-3.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Цветочный рисунок фиолетового кружева в складке",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dwf4d8add3/images/products/WF1822/WF1822VI_DET_B1_21.jpg?sw=860",
+          "view": "Кружево"
+        }
+      ]
+    },
+    {
+      "brand": "Intimissimi",
+      "code": "SID97A",
+      "source": "https://www.intimissimi.com/us/product/cotton_lace_panties-SID97A.html",
+      "line": "women",
+      "cut": "briefs",
+      "fabric": "lace",
+      "title": "Слипы с широким кружевом",
+      "fit": "Высокая посадка",
+      "description": "По передней части проходит широкая кружевная полоса. Сзади остаётся сплошная хлопковая деталь.",
+      "material": "72% хлопка, 18% полиамида, 10% эластана. Внутренний слой ластовицы — хлопок.",
+      "tip": "Примерьте с колготками привычной высоты. Сидя проверьте, не загибается ли кружевная полоса под вторым поясом.",
+      "photos": [
+        {
+          "file": "sid97a-1.jpg",
+          "width": 2000,
+          "height": 3000,
+          "alt": "Светлые хлопковые слипы с широкой полосой кружева",
+          "original": "https://www.intimissimi.com/on/demandware.static/-/Sites-INT_EC_COM/default/dwd99372d0/images/SID97A2280-F.jpeg",
+          "view": "Спереди",
+          "preview": "sid97a-1-600.jpg",
+          "previewUrl": "https://www.intimissimi.com/dw/image/v2/BHHR_PRD/on/demandware.static/-/Sites-INT_EC_COM/default/dwd99372d0/images/SID97A2280-F.jpg?sw=600&sfrm=jpeg"
+        },
+        {
+          "file": "sid97a-2.jpg",
+          "width": 2000,
+          "height": 3000,
+          "alt": "Высокая посадка и ширина кружевного пояса на модели",
+          "original": "https://www.intimissimi.com/dw/image/v2/BHHR_PRD/on/demandware.static/-/Sites-INT_EC_COM/default/dw4558100c/images/SID97A2280-DT1W.jpg?sw=2000&sfrm=jpeg",
+          "view": "Посадка",
+          "preview": "sid97a-2-600.jpg",
+          "previewUrl": "https://www.intimissimi.com/dw/image/v2/BHHR_PRD/on/demandware.static/-/Sites-INT_EC_COM/default/dw4558100c/images/SID97A2280-DT1W.jpg?sw=600&sfrm=jpeg"
+        }
+      ]
+    },
+    {
+      "brand": "Wacoal Men",
+      "code": "WF1827",
+      "source": "https://store.wacoal.jp/disp/01_WF1827.html",
+      "line": "unisex",
+      "cut": "thong",
+      "fabric": "lace",
+      "title": "Стринги с кружевными боками",
+      "fit": "Низкая посадка",
+      "description": "В центре эластичная вставка с принтом, по бокам кружево. У модели компактный крой и хлопковая подкладка ластовицы.",
+      "material": "У передней вставки и кружева один состав — 75% нейлона и 25% полиуретана.",
+      "tip": "Сверьте обхваты талии и бёдер с таблицей этой модели. У WF1827 своя маркировка, а два соседних размера частично совпадают по бёдрам.",
+      "photos": [
+        {
+          "file": "wf1827-1.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Светлая вставка с принтом между чёрными кружевными боками",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw88889f70/images/products/WF1827/WF1827BE_ITM_B1.jpg?sw=860",
+          "view": "Спереди"
+        },
+        {
+          "file": "wf1827-2.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Кружевная спинка с узкой перемычкой посередине",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw8932b666/images/products/WF1827/WF1827BE_BAK_B1.jpg?sw=860",
+          "view": "Сзади"
+        },
+        {
+          "file": "wf1827-3.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Стык гладкой вставки и ажурного полотна",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw6bf24ac3/images/products/WF1827/WF1827BE_DET_B1_22.jpg?sw=860",
+          "view": "Шов"
+        }
+      ]
+    },
+    {
+      "brand": "Wacoal",
+      "code": "PXD625",
+      "source": "https://store.wacoal.jp/disp/01_PXD625.html",
+      "line": "women",
+      "cut": "shorts",
+      "fabric": "lace",
+      "title": "Шортики с вышивкой",
+      "fit": "Низкая посадка",
+      "description": "В центре тёмного кружева цветная вышивка. Спинка целиком ажурная, с более длинной линией по бедру.",
+      "material": "Нейлон, полиэстер и полиуретан. Пропорции не указаны.",
+      "tip": "Посмотрите на вышивку в боковом свете под легинсами. Объёмный рисунок может читаться сквозь гладкую ткань.",
+      "photos": [
+        {
+          "file": "pxd625-1.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Цветная вышивка по центру чёрных шортиков",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw8db2f9cc/images/products/PXD625/PXD625BL_ITM_B1.jpg?sw=860",
+          "view": "Спереди"
+        },
+        {
+          "file": "pxd625-2.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Полностью кружевная задняя деталь шортиков",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dwd5a159b0/images/products/PXD625/PXD625BL_BAK_B1.jpg?sw=860",
+          "view": "Сзади"
+        },
+        {
+          "file": "pxd625-3.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Цветочные мотивы на передней детали и переход к ластовице",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw27b88cc1/images/products/PXD625/PXD625BL_DET_B1_21.jpg?sw=860",
+          "view": "Вышивка"
+        }
+      ]
+    },
+    {
+      "brand": "Wacoal Men",
+      "code": "WT3827",
+      "source": "https://store.wacoal.jp/disp/01_WT3827.html",
+      "line": "men",
+      "cut": "shorts",
+      "fabric": "lace",
+      "title": "Боксеры с принтом",
+      "fit": "Средняя посадка",
+      "description": "На ажурное полотно нанесён цветной принт. На сгибе особенно хорошо видно, как рисунок ложится на сетку.",
+      "material": "Основное полотно — 80% нейлона и 20% полиуретана. В поясе есть также полиэстер.",
+      "tip": "Под светлыми брюками проверьте два места в дневном свете — тёмную ленту пояса и самый яркий фрагмент принта.",
+      "photos": [
+        {
+          "file": "wt3827-1.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Чёрные боксеры с сиреневым рисунком и однотонным поясом",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dwc27857e9/images/products/WT3827/WT3827KO_ITM_B1.jpg?sw=860",
+          "view": "Спереди"
+        },
+        {
+          "file": "wt3827-2.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Принт по всей задней детали боксеров",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw81e60ede/images/products/WT3827/WT3827KO_BAK_B1.jpg?sw=860",
+          "view": "Сзади"
+        },
+        {
+          "file": "wt3827-3.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Цветной принт поверх тонкого кружева у нижнего края",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw45d6b0f8/images/products/WT3827/WT3827KO_DET_B1_21.jpg?sw=860",
+          "view": "Принт"
+        }
+      ]
+    },
+    {
+      "brand": "Intimissimi",
+      "code": "SID91V",
+      "source": "https://www.intimissimi.com/us/product/seamless_cotton_and_lace_panties-SID91V.html",
+      "line": "women",
+      "cut": "briefs",
+      "fabric": "lace",
+      "title": "Слипы с ажурным поясом",
+      "fit": "Высокий вырез бедра",
+      "description": "Здесь кружево осталось только на поясе. Бока гладкие, а хлопковую ластовицу закрепили без швов.",
+      "material": "70% хлопка, 16% эластана, 14% полиамида.",
+      "tip": "Если под легинсами хочется сохранить кружево, проверьте высоту пояса. Ажурную полосу можно расположить выше или ниже резинки легинсов.",
+      "photos": [
+        {
+          "file": "sid91v-1.png",
+          "width": 1700,
+          "height": 2550,
+          "alt": "Кремовые слипы с тонкой полоской кружева по верху",
+          "original": "https://www.intimissimi.com/on/demandware.static/-/Sites-INT_EC_COM/default/dw7a5f1a9b/images/SID91V_2280_F.png",
+          "view": "Спереди",
+          "preview": "sid91v-1-600.jpg",
+          "previewUrl": "https://www.intimissimi.com/dw/image/v2/BHHR_PRD/on/demandware.static/-/Sites-INT_EC_COM/default/dw7a5f1a9b/images/SID91V_2280_F.jpg?sw=600&sfrm=png"
+        },
+        {
+          "file": "sid91v-2.jpg",
+          "width": 2000,
+          "height": 3000,
+          "alt": "Светлое кружево на границе с гладким хлопком",
+          "original": "https://www.intimissimi.com/dw/image/v2/BHHR_PRD/on/demandware.static/-/Sites-INT_EC_COM/default/dw6f42f0e6/images/SID91V_2280_D1.jpg?sw=2000&sfrm=png",
+          "view": "Кружево",
+          "preview": "sid91v-2-600.jpg",
+          "previewUrl": "https://www.intimissimi.com/dw/image/v2/BHHR_PRD/on/demandware.static/-/Sites-INT_EC_COM/default/dw6f42f0e6/images/SID91V_2280_D1.jpg?sw=600&sfrm=png"
+        }
+      ]
+    },
+    {
+      "brand": "Wacoal Men",
+      "code": "WT3812",
+      "source": "https://store.wacoal.jp/disp/01_WT3812.html",
+      "line": "men",
+      "cut": "shorts",
+      "fabric": "lace",
+      "title": "Белые боксеры с кристаллами",
+      "fit": "Средняя посадка",
+      "description": "На светлом кружеве выделяется серебристая лента. Маленькие кристаллы видны на крупном плане пояса.",
+      "material": "Основное полотно — 80% нейлона и 20% полиуретана. В поясе есть также полиэстер.",
+      "tip": "Надевайте тонкие колготки аккуратно, обходя декор на поясе. Для этой модели производитель указывает ручную стирку.",
+      "photos": [
+        {
+          "file": "wt3812-1.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Белые кружевные боксеры с серебристым поясом",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw58a09c4e/images/products/WT3812/WT3812WH_ITM_B1.jpg?sw=860",
+          "view": "Спереди"
+        },
+        {
+          "file": "wt3812-2.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Светлое кружево доходит до нижнего края штанин",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw91b7e7cc/images/products/WT3812/WT3812WH_BAK_B1.jpg?sw=860",
+          "view": "Сзади"
+        },
+        {
+          "file": "wt3812-3.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Кристаллы рядом с надписью Wacoal Men на серебристой ленте",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw4ed86199/images/products/WT3812/WT3812WH_DET_B1_21.jpg?sw=860",
+          "view": "Пояс"
+        },
+        {
+          "file": "wt3812-4.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Тонкий белый фестон на ладони",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw6bec3c1d/images/products/WT3812/WT3812WH_DET_B1_41.jpg?sw=860",
+          "view": "Кружево"
+        }
+      ]
+    },
+    {
+      "brand": "Wacoal GOCOCi",
+      "code": "PGG251",
+      "source": "https://store.wacoal.jp/disp/01_PGG251.html",
+      "line": "women",
+      "cut": "briefs",
+      "fabric": "smooth",
+      "title": "Слипы без подгиба",
+      "fit": "Средняя посадка",
+      "description": "Гладкий хлопковый трикотаж закрывает бёдра. Вдоль выреза материал заканчивается простым срезом.",
+      "material": "80% хлопка и 20% полиуретана.",
+      "tip": "Попробуйте с тонкими легинсами и посмотрите на линию выреза в движении. Даже плоский срез может завернуться, если ткань натянута.",
+      "photos": [
+        {
+          "file": "pgg251-1.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Голубые слипы из однотонного трикотажа",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw585c0d39/images/products/PGG251/PGG251BU_ITM_B1.jpg?sw=860",
+          "view": "Спереди"
+        },
+        {
+          "file": "pgg251-2.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Широкая спинка без пришивной резинки по вырезу",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw30b02293/images/products/PGG251/PGG251BU_BAK_B1.jpg?sw=860",
+          "view": "Сзади"
+        },
+        {
+          "file": "pgg251-3.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Гладкий срез и шов у ластовицы",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dwf3bfa282/images/products/PGG251/PGG251BU_DET_B1_21.jpg?sw=860",
+          "view": "Срез"
+        }
+      ]
+    },
+    {
+      "brand": "Wacoal Men",
+      "code": "WT3439",
+      "source": "https://store.wacoal.jp/disp/01_WT3439.html",
+      "line": "men",
+      "cut": "shorts",
+      "fabric": "smooth",
+      "title": "Гладкие боксеры",
+      "fit": "Средняя посадка",
+      "description": "Синий рисунок здесь напечатан на гладком трикотаже. По нижнему краю штанин нет отдельной резинки.",
+      "material": "Основное полотно — 75% нейлона и 25% полиуретана. Пояс — 90% нейлона и 10% полиуретана.",
+      "tip": "Проверьте, где штанина заканчивается относительно усиленных шортиков колготок. Если края лежат один на другом, попробуйте другую длину.",
+      "photos": [
+        {
+          "file": "wt3439-1.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Сине-серый принт на гладких боксерах",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dwdd21b72e/images/products/WT3439/WT3439LG_ITM_B1.jpg?sw=860",
+          "view": "Спереди"
+        },
+        {
+          "file": "wt3439-2.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Задняя деталь боксеров и прямые срезы штанин",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dwf3d2bc29/images/products/WT3439/WT3439LG_BAK_B1.jpg?sw=860",
+          "view": "Сзади"
+        }
+      ]
+    },
+    {
+      "brand": "Wacoal",
+      "code": "PXE490",
+      "source": "https://store.wacoal.jp/disp/01_PXE490.html",
+      "line": "women",
+      "cut": "thong",
+      "fabric": "lace",
+      "title": "Стринги с перекрёстными лентами",
+      "fit": "Низкая посадка",
+      "description": "Вдохновением для кроя послужило бельё для балета. Узкие ленты пересекаются на фоне прозрачного рисунка.",
+      "material": "Полиэстер, нейлон и полиуретан. Пропорции не указаны.",
+      "tip": "Под облегающим платьем проверьте рельеф лент у пояса. На бёдрах у этого фасона остаётся минимум ткани.",
+      "photos": [
+        {
+          "file": "pxe490-1.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Чёрные стринги с ажурными вставками",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw25625607/images/products/PXE490/PXE490BL_ITM_B1.jpg?sw=860",
+          "view": "Спереди"
+        },
+        {
+          "file": "pxe490-2.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Пересекающиеся ленты и узкая задняя деталь",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw587e0814/images/products/PXE490/PXE490BL_BAK_B1.jpg?sw=860",
+          "view": "Сзади"
+        },
+        {
+          "file": "pxe490-3.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Изнанка чёрной окантовки у ластовицы",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw349b0f5a/images/products/PXE490/PXE490BL_DET_B1_21.jpg?sw=860",
+          "view": "Изнутри"
+        }
+      ]
+    },
+    {
+      "brand": "Wacoal Men",
+      "code": "WF1113",
+      "source": "https://store.wacoal.jp/disp/01_WF1113.html",
+      "line": "men",
+      "cut": "thong",
+      "fabric": "lace",
+      "title": "Стринги с аппликацией",
+      "fit": "Низкая посадка",
+      "description": "Цветы и птица выступают над кружевной основой. Спереди у модели объёмная вставка, сзади узкая перемычка.",
+      "material": "Нейлон, полиуретан, полиэстер и декоративная нить. Пропорции не указаны.",
+      "tip": "Рельеф аппликации лучше виден при боковом свете. Если он проступает под одеждой, попробуйте более свободные брюки. Марка рекомендует ручную стирку.",
+      "photos": [
+        {
+          "file": "wf1113-1.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Цветочная аппликация и птица на чёрном кружеве",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw007f9e90/images/products/WF1113/WF1113BL_ITM_B1.jpg?sw=860",
+          "view": "Спереди"
+        },
+        {
+          "file": "wf1113-2.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Кружевной пояс с вышивкой и узкая перемычка сзади",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw211005a7/images/products/WF1113/WF1113BL_BAK_B1.jpg?sw=860",
+          "view": "Сзади"
+        }
+      ]
+    },
+    {
+      "brand": "Wing",
+      "code": "KF2823",
+      "source": "https://store.wacoal.jp/disp/01_KF2823.html",
+      "line": "women",
+      "cut": "briefs",
+      "fabric": "lace",
+      "title": "Слипы с кружевной кромкой",
+      "fit": "Низкая посадка",
+      "description": "У светлых слипов с цветочным рисунком спереди проходит эластичная лента. Сзади по краю выреза пришито тонкое кружево.",
+      "material": "Нейлон, полиэстер, полиуретан и декоративная нить. Пропорции не указаны.",
+      "tip": "Сравните передний и задний края, когда садитесь. Окантовка и мягкое кружево могут по-разному ощущаться на сгибе.",
+      "photos": [
+        {
+          "file": "kf2823-1.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Светлые слипы с голубыми цветами",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw1b3aab36/images/products/KF2823/KF2823SX_ITM_B1.jpg?sw=860",
+          "view": "Спереди"
+        },
+        {
+          "file": "kf2823-2.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Светлая спинка с узкой кружевной кромкой",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dwdabc1ecb/images/products/KF2823/KF2823SX_BAK_B1.jpg?sw=860",
+          "view": "Сзади"
+        },
+        {
+          "file": "kf2823-3.jpg",
+          "width": 860,
+          "height": 1100,
+          "alt": "Боковой шов и две разные кромки выреза",
+          "original": "https://store.wacoal.jp/dw/image/v2/BDCT_PRD/on/demandware.static/-/Sites-wacoal-ms-sips/ja_JP/dw8fbe4569/images/products/KF2823/KF2823SX_DET_B1_21.jpg?sw=860",
+          "view": "Край"
+        }
+      ]
+    }
+  ]
+}

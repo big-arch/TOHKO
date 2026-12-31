@@ -6,6 +6,7 @@ import re
 from urllib.parse import urlencode
 
 import periodicals
+import underwear
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / "scripts/series"
@@ -277,7 +278,7 @@ def search_index(site, looks, items, media, objects=(), reports=()):
         sizes = photo.get("responsive") or []
         return photo.get("thumbnail") or (sizes[0]["src"] if sizes else photo["image"])
 
-    data = []
+    data = list(underwear.search_records())
     for row in objects:
         title, _, first, second, *_ = periodicals.caption(row, objects)
         data.append([title, row['culture'] + ' · ' + row['period'] + ' · ' + row['material'],
@@ -335,13 +336,13 @@ def search_index(site, looks, items, media, objects=(), reports=()):
     <p class="issue-kicker">ТОНКО · Поиск</p><h1>Что вы ищете?</h1>
     <div class="search-box-large"><input id="global-search" type="search" maxlength="120" placeholder="Тема, имя, бренд или артикул" aria-label="Поиск по сайту">
     <select id="search-type" aria-label="Тип результата"><option value="all">Все материалы</option>
-    <option>Каталог</option><option>Образы</option><option>Статьи</option><option>Журнал</option>
+    <option>Каталог</option><option>Бельё</option><option>Образы</option><option>Статьи</option><option>Журнал</option>
     <option>Бренд</option><option>Гид</option><option>Бизнес</option><option>Видео</option><option>Фото</option>
     <option>История</option><option>Раздел</option></select></div>
     <div class="reading-suggestions" role="group" aria-label="Частые темы">
       <button type="button">20 DEN</button><button type="button">Мужские образы</button>
       <button type="button">Дарья Иванова</button><button type="button">Истории вдохновения</button>
-      <button type="button">Кристаллы</button><button type="button">Музей чулок</button><button type="button">Бизнес</button>
+      <button type="button">Кружевные трусы</button><button type="button">Кристаллы</button><button type="button">Музей чулок</button><button type="button">Бизнес</button>
     </div>
     <p class="search-count" id="search-count" role="status"></p><div class="search-results" id="search-results"></div>
     <button id="search-more" type="button" class="issue-cta" hidden>Показать ещё</button>
