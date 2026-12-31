@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const {$,$$,byId,core,data,catalog,tights,items,params,board,ru,date,e,money,qs,pair,publicURL,link,picture,empty,card,videoCard,
+  const {$,$$,byId,core,data,catalog,tights,items,params,board,ru,date,e,money,src,qs,pair,publicURL,link,picture,empty,card,videoCard,
     shots,open,read,edit,report,saveButton,revealHash}=window.TK;
   const requested=params.get('id'), model=catalog.get(requested);
   const node=$('#tk-passport'), find=$('#tk-find'), grid=$('#tk-index'),more=$('#tk-next');
@@ -62,13 +62,14 @@
     const official=(publicURL(r.seriesSource)&&r.seriesSource!==r.source?link(r.seriesSource,'Модель у марки ↗'):'')+
       (publicURL(r.source)?link(r.source,(r.sourceName||r.brand)+' ↗'):'');
     const pack=r.packageId?link('packaging.html?pack='+qs(r.packageId),'Упаковка →'):'';
+    const outfit=window.TonkoLayer?.normalize(r,src)?link('underwear.html?leg='+qs(r.id)+'#looks','Подобрать бельё →'):'';
     const canBuy=r.priceRub>0&&!r.priceFrom;
     const head=photos.length?'<button class="tk-wall" type="button" aria-label="Рассмотреть фотографию крупно"></button><div class="tk-strip">'+
       (photos.length>1?photos.map((p,i)=>'<button type="button" data-shot="'+i+'" aria-label="Ракурс '+(i+1)+'">'+picture(p.thumb,'')+'</button>').join(''):'')+'</div><figcaption id="tk-credit"></figcaption>':empty('Подтверждённого снимка в архиве пока нет.',r.source,'Посмотреть у источника ↗');
     node.innerHTML='<div class="tk-between tk-breadcrumb">'+link('passport.html','← Все паспорта')+link(relatedURL(r),'Другие модели '+r.brand+' →')+'</div>'+
       '<div class="tk-pair"><figure>'+head+'</figure><div><p class="tk-cap">'+e(r.brand)+' · '+e(r.productKind)+'</p><h1>'+name+'</h1>'+
       '<p class="tk-price">'+e(price)+(r.availability==='out_of_stock'?' · нет в наличии':'')+'</p>'+facts(r)+
-      '<p>'+e(prompt(r))+'</p><div class="tk-links">'+pack+alt+official+'</div>'+
+      '<p>'+e(prompt(r))+'</p><div class="tk-links">'+outfit+pack+alt+official+'</div>'+
       '<div class="tk-actions">'+saveButton('wishes',r.id,'♡ В список желаний','✓ В списке желаний')+saveButton('brands',r.brand,'Подписаться на марку','✓ Слежу за маркой','tk-text')+'</div><div id="tk-pair-form"></div>'+
       '<div class="tk-links">'+link('#similar','Найти похожие ↓')+link('#review','Оценить ↓')+(films.length?link('#films','Видео · '+films.length+' ↓'):'')+'</div>'+
       '<p class="tk-small">Характеристики приведены по источнику. Для покупки проверьте актуальную цену и размер у продавца. '+(alt?'В 3D показан пример плотности.':'')+'</p></div></div>'+

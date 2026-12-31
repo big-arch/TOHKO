@@ -1,95 +1,225 @@
 <div class="tk-wrap uw">
   <header class="uw-cover">
     <div class="uw-intro">
-      <p class="tk-cap">Бельё · Для мужчин и женщин</p>
-      <h1>Кружево <em>и посадка</em></h1>
-      <p class="tk-lead">Как выбрать трусы под колготки и легинсы? Рассмотрите край, пояс и швы на фотографиях. Сравните два фасона с одного ракурса.</p>
+      <p class="tk-cap">Мужское кружево · Женское бельё · Унисекс</p>
+      <h1>Бельё <em>и колготки</em></h1>
+      <p class="tk-lead">Как ляжет кружево под тонкими колготками? Сравните край боксеров и брифов, подберите размер и посмотрите готовые комплекты с колготками и чулками.</p>
       <div class="tk-actions">
-        <a class="tk-btn tk-solid" href="#models">Выбрать модель ↓</a>
-        <a class="tk-line" href="#lace">Носят ли мужчины кружево?</a>
+        <a class="tk-btn tk-solid" href="underwear.html?line=men&amp;fabric=lace#models">Мужское кружево</a>
+        <a class="tk-btn" href="#looks">Собрать комплект ↓</a>
       </div>
+      <a class="tk-line" href="underwear.html#models">Весь каталог · {{count}} моделей →</a>
     </div>
     <figure class="uw-diptych">
-      <div>{{cover}}{{detail}}</div>
-      <figcaption><a href="{{isetan}}" target="_blank" rel="noopener noreferrer">Wacoal Men · Isetan ↗</a><a href="{{cotton}}" target="_blank" rel="noopener noreferrer">Intimissimi ↗</a></figcaption>
+      <div class="uw-cover-images">{{cover}}{{cover_right}}</div>
+      <figcaption>
+        <a href="{{cover_link}}" id="uw-cover-link">{{cover_caption}} →</a>
+        <span class="uw-arrows" hidden>
+          <button type="button" data-slide="-1" aria-label="Предыдущая обложка">←</button>
+          <span id="uw-position" aria-live="polite"></span>
+          <button type="button" data-slide="1" aria-label="Следующая обложка">→</button>
+        </span>
+      </figcaption>
     </figure>
   </header>
   <nav class="tk-jumps" aria-label="В разделе белья">
-    <a href="#compare">Сравнить фасоны</a><a href="#size">Размер унисекс</a><a href="#fit">Бельё под колготки и легинсы</a><a href="#sources">Источники</a>
+    <a href="#looks">Комплекты</a><a href="#models">Каталог</a><a href="#compare">Сравнить</a><a href="#size">Размер</a>
+    <a href="#lace">Мужское кружево</a><a href="#atlas">Детали</a><a href="#fit">Примерка</a><a href="#films">Видео</a>
+    <a id="uw-saved-link" href="#saved" hidden>Моя подборка <span>0</span></a>
   </nav>
 
-  <section id="models" class="tk-section uw-models" aria-labelledby="model-title">
-    <div class="uw-heading"><h2 id="model-title">Модели <em>в деталях</em></h2>
+  <section id="looks" class="tk-section uw-looks" aria-labelledby="look-title" tabindex="-1">
+    <div class="uw-heading">
+      <div><p class="tk-cap">Выбор редакции · {{look_count}} сочетаний</p>
+        <h2 id="look-title">С чем <em>носить</em></h2></div>
+      <div id="uw-lines" class="uw-switch" role="group" aria-label="Линейка белья в комплекте" hidden>
+        <button type="button" value="men" aria-pressed="true">Мужские</button>
+        <button type="button" value="women" aria-pressed="false">Женские</button>
+        <button type="button" value="unisex" aria-pressed="false">Унисекс</button>
+      </div>
+    </div>
+    <div class="uw-layout">
+      <div class="uw-spread">
+        <div class="uw-together">
+          {{look_left}}
+          <figure>{{look_right}}<figcaption><a href="passport.html?id={{leg_id}}">{{leg_name}} →</a></figcaption></figure>
+        </div>
+        <div id="uw-quick-den" hidden>
+          <span id="uw-den-title">Другие модели колготок · DEN</span>
+          <div class="uw-switch" role="group" aria-labelledby="uw-den-title"></div>
+        </div>
+        <div id="uw-outfit-select" hidden>
+          <label>Первый слой<select id="uw-garment"></select></label>
+          <label>Второй слой<select id="uw-hosiery"></select></label>
+        </div>
+        <button type="button" id="uw-stock-open" class="tk-line" aria-haspopup="dialog" aria-controls="uw-stock" hidden>Выбрать вторую вещь из каталога →</button>
+        <p class="uw-footnote">На фото вещи сняты отдельно. Нажмите на фото, чтобы рассмотреть вещь, или на название, чтобы открыть карточку.</p>
+      </div>
+      <div class="uw-direction">
+        <div class="uw-step" hidden>
+          <button type="button" data-step="-1" aria-label="Предыдущий комплект">←</button>
+          <label><span class="uw-sr">Готовый комплект</span><select id="uw-recipe"></select></label>
+          <button type="button" data-step="1" aria-label="Следующий комплект">→</button>
+        </div>
+        <div id="uw-idea" aria-live="polite" aria-atomic="true">
+          <p class="tk-cap" id="uw-mix-type">Идея редакции</p>
+          <h3>{{look_name}}</h3>
+          <p class="uw-styling">{{look_text}}</p>
+          <p class="uw-check">{{look_tip}}</p>
+        </div>
+        <div id="uw-extras" hidden></div>
+        <div class="uw-actions" hidden>
+          <button class="tk-btn tk-solid" type="button" id="uw-keep-look" aria-pressed="false">Сохранить комплект</button>
+          <button class="tk-text" type="button" data-copy="look">Скопировать ссылку</button>
+        </div>
+        <div class="tk-links">
+          <a class="tk-line" id="uw-fit-link" href="#size" hidden>Сверить размер ↓</a>
+          <button type="button" id="uw-daily" class="tk-text" hidden>Комплект дня →</button>
+        </div>
+        <p class="uw-feedback" role="status"></p>
+      </div>
+    </div>
+    <dialog id="uw-stock" aria-labelledby="uw-stock-heading">
+      <div class="uw-stock-head">
+        <h3 id="uw-stock-heading">Второй слой</h3>
+        <button type="button" id="uw-stock-close" aria-label="Закрыть каталог">×</button>
+      </div>
+      <div class="uw-stock-body">
+        <p id="uw-stock-note"></p>
+        <div class="uw-stock-tools" hidden>
+          <label>Марка или модель<input type="search" id="uw-stock-search" placeholder="Wolford" autocomplete="off" maxlength="90"></label>
+          <label>Вид изделия<select id="uw-stock-kind"></select></label>
+          <label>Плотность<select id="uw-stock-den"></select></label>
+          <label>Линейка<select id="uw-stock-line">
+            <option value="">Все</option><option value="men">Мужские и унисекс</option><option value="women">Женские и унисекс</option>
+          </select></label>
+        </div>
+        <div class="uw-total">
+          <span id="uw-stock-count" role="status"></span>
+          <button type="button" class="tk-text" id="uw-stock-reset" hidden>Сбросить фильтры</button>
+          <button type="button" class="tk-text" id="uw-stock-retry" hidden>Повторить загрузку</button>
+        </div>
+        <div id="uw-stock-list"></div>
+        <button class="tk-btn" type="button" id="uw-stock-next" hidden>Показать ещё</button>
+      </div>
+    </dialog>
+  </section>
+
+  <section class="tk-section uw-saved" id="saved" aria-labelledby="saved-title" hidden tabindex="-1">
+    <div class="uw-heading">
+      <div><p class="tk-cap">Только в этом браузере</p><h2 id="saved-title">Моя <em>подборка</em></h2></div>
+      <div class="uw-actions"><button id="uw-download" class="tk-text" type="button">Скачать список</button>
+        <button id="uw-delete" class="tk-text" type="button">Очистить</button></div>
+    </div>
+    <div class="uw-erase" hidden><p>Убрать все модели и комплекты из подборки белья?</p>
+      <button class="tk-btn" type="button" id="uw-cancel">Оставить</button>
+      <button class="tk-btn tk-solid" type="button" id="uw-confirm">Очистить подборку</button></div>
+    <div id="uw-kept"></div>
+    <p class="uw-feedback" role="status"></p>
+  </section>
+
+  <section id="models" class="tk-section uw-models" aria-labelledby="model-title" tabindex="-1">
+    <div class="uw-heading">
+      <div><p class="tk-cap">Каталог · {{photo_count}} фотографий</p><h2 id="model-title">Модели <em>в деталях</em></h2></div>
       <div class="uw-total"><p id="uw-count" role="status" aria-atomic="true">Всего моделей · {{count}}</p>
         <button type="button" class="tk-text" id="uw-reset" hidden disabled>Сбросить</button>
       </div>
     </div>
     <div class="uw-filters" hidden>
-      <div class="uw-switch" role="group" aria-label="Коллекция" data-filter="line">
-        <button type="button" value="" aria-pressed="true">Все</button>
-        <button type="button" value="men" aria-pressed="false">Мужские</button>
-        <button type="button" value="women" aria-pressed="false">Женские</button>
-        <button type="button" value="unisex" aria-pressed="false">Унисекс</button>
+      <div class="uw-filter-line">
+        <div class="uw-switch" role="group" aria-label="Коллекция белья" data-filter="line">
+          <button type="button" value="" aria-pressed="true">Все</button>
+          <button type="button" value="men" aria-pressed="false">Мужские</button>
+          <button type="button" value="women" aria-pressed="false">Женские</button>
+          <button type="button" value="unisex" aria-pressed="false">Унисекс</button>
+        </div>
+        <div class="uw-switch" role="group" aria-label="Полотно и отделка" data-filter="fabric">{{fabric_buttons}}</div>
       </div>
-      <div class="uw-selects">
-        <select aria-label="Материал" data-filter="fabric">
-          <option value="">Все материалы</option><option value="lace">С кружевом</option><option value="smooth">Гладкие</option>
-        </select>
-        <select aria-label="Фасон" data-filter="cut">
-          <option value="">Все фасоны</option><option value="briefs">Брифы и слипы</option><option value="shorts">Боксеры и шортики</option><option value="thong">Стринги</option>
-        </select>
+      <button type="button" id="uw-options" aria-controls="uw-tools" aria-expanded="false" hidden>Поиск и фильтры</button>
+      <div id="uw-tools">
+      <div class="uw-refine">
+        <label>Поиск по каталогу<input id="uw-query" type="search" placeholder="Артикул, фасон или ткань" maxlength="75" autocomplete="off"></label>
+        <label>Фасон<select data-filter="cut"><option value="">Все фасоны</option>{{cuts}}</select></label>
+        <label>Марка<select data-filter="brand"><option value="">Все марки</option>{{brands}}</select></label>
+        <button type="button" id="uw-favorites" class="tk-btn" aria-pressed="false">Сохранённые <span>0</span></button>
       </div>
+      <div class="uw-quick"><span>Быстрый выбор</span>
+        <button type="button" data-recommend="men" aria-pressed="false">Мужское кружево</button>
+        <button type="button" data-recommend="thin" aria-pressed="false">Под тонкие колготки</button>
+        <button type="button" data-recommend="sport" aria-pressed="false">Под легинсы</button>
+        <button type="button" data-recommend="belt" aria-pressed="false">К чулкам</button>
+        <button type="button" data-recommend="series" aria-pressed="false">Pretty Flowers</button>
+      </div>
+      </div>
+      <p id="uw-filter-hint" class="uw-footnote">В мужской и женской подборках есть и унисекс. Нажмите на сердце, чтобы сохранить модель в этом браузере.</p>
     </div>
-    <p class="uw-help">Унисекс входит в обе подборки. Нажмите на фото для увеличения. Артикул ведёт к отдельной карточке.</p>
-    <div class="uw-grid" id="uw-cards">{{models}}</div>
-    <div id="uw-empty" hidden>
-      <p>Такого сочетания в подборке пока нет. Уберите один из фильтров или посмотрите все модели.</p>
-      <button type="button" class="tk-btn">Показать все</button>
+    <div class="uw-basket" id="uw-basket" hidden>
+      <div id="uw-picked" role="status"></div>
+      <a class="tk-btn tk-solid" href="#compare" id="uw-ready" hidden>Сравнить две модели ↓</a>
+      <button type="button" id="uw-unpick" class="tk-text">Снять выбор</button>
     </div>
-    <div class="uw-more" hidden><button type="button" class="tk-btn" aria-controls="uw-cards" aria-expanded="false">Показать остальные модели</button></div>
+    <p id="uw-alert" class="uw-feedback" role="status"></p>
+    <div class="uw-cards">{{models}}</div>
+    <div class="uw-more" hidden>
+      <button type="button" class="tk-btn" id="uw-next">Показать ещё</button>
+      <button type="button" class="tk-text" id="uw-collapse" hidden>Свернуть ↑</button>
+    </div>
+    <div id="uw-empty" hidden><p></p><button type="button" class="tk-text">Показать все модели</button></div>
   </section>
 
-  <section id="compare" class="tk-section" aria-labelledby="compare-title">
+  <section id="compare" class="tk-section" aria-labelledby="compare-title" tabindex="-1">
     <p class="tk-cap">Две модели рядом</p>
-    <h2 id="compare-title">Где проходит <em>край?</em></h2>
+    <h2 id="compare-title">Сравнить <em>посадку</em></h2>
+    <p class="tk-lead">Выберите две вещи и смените ракурс сразу у обеих. Присмотритесь к поясу, швам и форме выреза на бедре.</p>
     <div class="uw-toolbar" hidden>
-      <div class="uw-switch" role="group" aria-label="Что сравнить" id="uw-topics">
-        <button type="button" value="cut" aria-pressed="true">Мужской крой</button>
-        <button type="button" value="edge" aria-pressed="false">Женский крой</button>
-        <button type="button" value="back" aria-pressed="false">Стринги</button>
+      <div class="uw-switch" role="group" aria-label="Примеры сравнения" id="uw-topics">{{compare_buttons}}</div>
+      <div class="uw-pick-two">
+        <label>Первая модель<select id="uw-a"></select></label>
+        <label>Вторая модель<select id="uw-b"></select></label>
       </div>
-      <div class="uw-switch" role="group" aria-label="Ракурс обеих моделей" id="uw-side">
-        <button type="button" value="0" aria-pressed="true">Спереди</button>
-        <button type="button" value="1" aria-pressed="false">Сзади</button>
+      <div class="uw-heading"><div class="uw-switch" role="group" aria-label="Ракурс обеих моделей" id="uw-side"></div>
+        <button type="button" class="tk-text" data-copy="compare">Ссылка на сравнение</button></div>
+    </div>
+    <p class="uw-feedback" role="status"></p>
+    <div id="uw-comparisons">
+{{comparisons}}</div>
+    <div id="uw-pair" hidden>
+      <div class="uw-two"></div>
+      <div id="uw-difference" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <p class="uw-footnote">Снимки сделаны с разного расстояния. По ним можно сравнить форму, но нельзя измерить ширину в сантиметрах.</p>
+  </section>
+
+  <section id="size" class="tk-section uw-size" aria-labelledby="size-title" tabindex="-1">
+    <div>
+      <p class="tk-cap">Мерки · {{sizes}} моделей</p>
+      <h2 id="size-title">Какой <em>размер?</em></h2>
+      <p class="tk-lead">Одна и та же буква у двух марок может означать разную посадку. Выберите артикул и посмотрите, какие размеры подходят по таблице.</p>
+      <label class="uw-size-select" hidden>Модель белья<select id="uw-size-code"></select></label>
+      <p id="uw-tape">Измерьте бёдра по самой широкой части. Держите ленту горизонтально, не затягивая её.</p>
+      <p id="uw-qualifier">Например, для стрингов WF1827 при обхвате бёдер 94 см в таблицу попадают и S, и M. Сверьте также талию и посадку спереди.</p>
+      <div class="tk-links">
+        <a class="tk-line" href="#WF1827" id="uw-size-go">К модели WF1827 ↑</a>
+        <a class="tk-line" href="#looks" id="uw-back-fit" hidden>К комплекту ↑</a>
+        <a class="tk-line" href="{{size_link}}" id="uw-chart-go" target="_blank" rel="noopener noreferrer">Таблица марки ↗</a>
       </div>
     </div>
-    <div id="uw-comparisons" aria-live="polite">
-      <article class="uw-duo" data-duo="cut">
-        <div>{{pair:WT3822}}{{pair:WF1822}}</div>
-        <div class="uw-observation">
-          <h3>Боксеры или брифы?</h3>
-          <p>У обеих пар в основном полотне 80% нейлона и 20% полиуретана. Посмотрите на нижнюю линию. У боксеров она идёт поперёк бедра, у брифов поднимается дугой к бедренному сгибу.</p>
-          <p>Если при натягивании колготок штанина собирается в валик, попробуйте брифы. Если мешает окантовка в сгибе, примерьте боксеры с плоским краем.</p>
-        </div>
-      </article>
-      <article class="uw-duo" data-duo="edge">
-        <div>{{pair:PMM565}}{{pair:PGG251}}</div>
-        <div class="uw-observation">
-          <h3>Фестоны или гладкий срез?</h3>
-          <p>Фестоны — волны по краю кружева. У тёмных шортиков они идут от бока к центру. У голубых слипов линия среза ровная, без дополнительной резинки.</p>
-          <p>Для тонких легинсов проверьте обе пары при боковом свете. На однотонной ткани иногда виден рельеф узора, а при движении может обозначиться даже гладкий край.</p>
-        </div>
-      </article>
-      <article class="uw-duo" data-duo="back">
-        <div>{{pair:WF1113}}{{pair:PXE490}}</div>
-        <div class="uw-observation">
-          <h3>Что меняет пояс?</h3>
-          <p>У обеих моделей низкая посадка. У мужской WF1113 широкая кружевная полоса продолжается на спине. У женской PXE490 рисунок сзади образуют пересекающиеся ленты.</p>
-          <p>Сравните, где эта полоса окажется относительно резинки колготок. Наклонитесь и сядьте. Если два пояса накладываются и давят, попробуйте другую высоту посадки.</p>
-        </div>
-      </article>
+    <div class="uw-chart">
+      <div class="uw-measure" hidden>
+        <div class="uw-switch" role="group" aria-label="Выберите мерку" id="uw-dimension"></div>
+        <label for="uw-hips">Обхват бёдер, см</label>
+        <input id="uw-hips" type="text" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="94" aria-describedby="uw-local uw-result">
+        <button type="button" class="tk-text" id="uw-clear">Очистить</button>
+        <p id="uw-local">Мерка остаётся на странице. ТОНКО её не сохраняет и не добавляет в ссылки.</p>
+      </div>
+      <p id="uw-result" role="status" aria-atomic="true"></p>
+      <table>
+        <caption>Wacoal Men · WF1827</caption>
+        <thead><tr><th scope="col">На этикетке</th><th scope="col">Обхват бёдер</th></tr></thead>
+        <tbody>{{size_rows}}</tbody>
+      </table>
+      <p class="uw-footnote">Указаны размеры из карточки артикула, без учёта наличия и цвета. Если мерка на границе, проверьте соседние размеры на примерке.</p>
     </div>
-    <p class="uw-help">Снимки сделаны с разного расстояния. По ним можно сравнить форму, но нельзя измерить ширину в сантиметрах.</p>
   </section>
 
   <article id="lace" class="tk-section uw-story" aria-labelledby="lace-title">
@@ -108,61 +238,74 @@
       <p>У <a href="https://blog.cosabella.com/introducing-male-body-form-from-cosabella/" target="_blank" rel="noopener noreferrer">Cosabella</a> есть два варианта для тех, кто привык к брифам. Из одного кружева Never Say Never марка сделала Sports Brief и Comfort Micro Brief. Обе модели с низкой посадкой. У Sports Brief пояс уже, у Comfort Micro Brief спинка закрывает больше.</p>
       <h3>Насколько это популярно?</h3>
       <p>С декабря 2021-го по ноябрь 2025-го <a href="https://www.wacoal.jp/news/newsrelease/files/9b79d3a18ce998332162de61765847c7_4.pdf#page=4" target="_blank" rel="noopener noreferrer">Wacoal отгрузила свыше 270 тысяч изделий</a> серии Lace Boxer. В эту цифру входят все модели серии. Сколько человек их купили, компания здесь не сообщает.</p>
-      <p>В феврале 2026 года <a href="{{isetan}}" target="_blank" rel="noopener noreferrer">Isetan в Токио</a> представил сезонную версию WT3888 с кружевом Leavers от Sakae Lace. На обложке этого раздела все три цвета выпуска — белый, красный и тёмно-синий.</p>
+      <p>В феврале 2026 года <a href="{{isetan}}" target="_blank" rel="noopener noreferrer">Isetan в Токио</a> представил сезонную версию WT3888 с кружевом Leavers от Sakae Lace. На первой обложке раздела все три цвета выпуска — белый, красный и тёмно-синий.</p>
       <p>В России <a href="https://www.kommersant.ru/doc/9093188" target="_blank" rel="noopener noreferrer">«Чек Индекс»</a> за январь–сентябрь 2026 года приводит общие данные о покупках мужских трусов. Кружевные модели отдельно не выделены. Поэтому судить о масштабе спроса на кружево в России пока трудно.</p>
       <a class="tk-btn" href="underwear.html?line=men&amp;fabric=lace#models">Мужские модели с кружевом ↑</a>
     </div>
   </article>
 
-  <section id="size" class="tk-section uw-size" aria-labelledby="size-title">
-    <div>
-      <p class="tk-cap">Унисекс · Wacoal Men WF1827</p>
-      <h2 id="size-title">Одна мерка, <em>два размера?</em></h2>
-      <p class="tk-lead">Даже у одной модели диапазоны могут пересекаться. Для <a href="#WF1827">стрингов WF1827</a> Wacoal указывает соответствие своей маркировки обхвату бёдер по женской сетке. Например, при 94 см в таблицу попадают и S, и M.</p>
-      <p>Измерьте бёдра по самой широкой части, удерживая ленту горизонтально. Для окончательного выбора проверьте ещё обхват талии в таблице марки и то, как сидит компактная передняя деталь.</p>
-      <a class="tk-line" href="{{unisex}}" target="_blank" rel="noopener noreferrer">Таблица и описание WF1827 у Wacoal ↗</a>
-    </div>
-    <div class="uw-chart">
-      <div class="uw-measure" hidden>
-        <label for="uw-hips">Обхват бёдер, см</label>
-        <input id="uw-hips" type="text" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="94" aria-describedby="uw-local">
-        <button type="button" class="tk-text" id="uw-clear">Очистить</button>
-        <p id="uw-local">Значение остаётся на этой странице. ТОНКО его не сохраняет.</p>
-      </div>
-      <table>
-        <caption>Размеры только для WF1827</caption>
-        <thead><tr><th scope="col">На этикетке</th><th scope="col">Обхват бёдер</th></tr></thead>
-        <tbody>{{size_rows}}</tbody>
-      </table>
-      <p id="uw-result" role="status" aria-atomic="true"></p>
-    </div>
+  <section id="atlas" class="tk-section" aria-labelledby="atlas-title">
+    <p class="tk-cap">Атлас материалов</p>
+    <h2 id="atlas-title">Кружево <em>вблизи</em></h2>
+    <p class="tk-lead">Узор бывает частью самого полотна, слоем краски или вышивкой поверх основы. Откройте крупный план и проследите за одной нитью до края.</p>
+    <div class="uw-atlas">{{atlas}}</div>
   </section>
 
   <section id="fit" class="tk-section" aria-labelledby="fit-title">
     <p class="tk-cap">Практика · Проверка в движении</p>
-    <h2 id="fit-title">Что надеть <em>первым слоем?</em></h2>
-    <div class="uw-advice">
-      <article>
-        <h3>Под колготки</h3>
-        <p>Сначала расправьте края белья. Соберите колготки до мыска, затем поднимайте полотно по ноге понемногу. У края боксеров или шортиков остановитесь и проверьте, не собралось ли кружево в складку.</p>
-        <a href="guide.html" class="tk-line">Как выбрать колготки →</a>
-      </article>
-      <article>
-        <h3>Под легинсы</h3>
-        <p>Попробуйте гладкий срез или плоские фестоны. Посмотрите в зеркало сбоку и сделайте выпад. Край, который теряется в плотном трикотаже стоя, иногда виден при растяжении.</p>
-        <a href="underwear.html?fabric=smooth#models" class="tk-line">Гладкие модели ↑</a>
-      </article>
-      <article>
-        <h3>Под брюки</h3>
-        <p>Сядьте на стул и наклонитесь, как будто завязываете шнурки. Если пояс сворачивается, примерьте более низкую посадку. Если жмёт по ноге, сравните высоту выреза у слипов и длину штанин у боксеров.</p>
-        <a href="#compare" class="tk-line">Сравнить вырезы ↑</a>
-      </article>
+    <h2 id="fit-title">Первый слой <em>на примерке</em></h2>
+    <div class="uw-fit-guide">
+      <div>
+        <p class="tk-lead">Присядьте, сделайте широкий шаг и посмотрите на вещь при боковом свете. Если что-то мешает, меняйте за раз только одну деталь.</p>
+        <figure><a class="uw-photo" data-open-photo href="assets/underwear/wt3829-stitch.jpg"><img loading="lazy" decoding="async" src="assets/underwear/wt3829-stitch.jpg" alt="На ладони видно, насколько прозрачна вязка Wacoal Men WT3829" width="860" height="1100"></a>
+          <figcaption><a href="#WT3829">Wacoal Men · Волны на графитовом фоне ↑</a></figcaption>
+        </figure>
+      </div>
+      <div>
+        <details open><summary>Край боксеров завернулся под колготками</summary>
+          <p>Поднимайте каждую штанину колготок от мыска небольшими участками. Остановитесь чуть ниже белья и расправьте кружево ладонью. Проведите трикотаж над кромкой, затем подтяните до талии. После нескольких шагов снова проверьте обе стороны.</p>
+          <p>Если край сворачивается каждый раз в одном месте, попробуйте другой вырез на той же высоте талии. У брифов нет горизонтального края на бедре.</p>
+          <a class="tk-line" href="underwear.html?duo=cut#compare">Боксеры и брифы рядом ↑</a></details>
+        <details><summary>Две резинки давят на талию</summary>
+          <p>Сначала сядьте в одном белье. Затем наденьте колготки и в последнюю очередь брюки. Так легче определить, какая из трёх лент меняет натяжение. Не подворачивайте широкую резинку вдвое, попробуйте развести пояса по высоте.</p>
+          <p>Сравните слипы одной серии с двумя посадками. Если давление сохраняется, проверьте размер у каждой вещи отдельно.</p>
+          <a class="tk-line" href="underwear.html?duo=height#compare">Сравнить высоту талии ↑</a></details>
+        <details><summary>Под легинсами виден контур</summary>
+          <p>Встаньте вполоборота к окну. Сначала посмотрите на контур стоя, затем присядьте. Если появляется узкая линия, попробуйте плоский срез или мягкие фестоны. Если видно целое цветовое пятно, проверьте оттенок белья и прозрачность самих легинсов при растяжении.</p>
+          <a class="tk-line" href="underwear.html?pick=sport#models">Подборка под легинсы ↑</a> <a class="tk-line" href="leggings.html">Гид по легинсам →</a></details>
+        <details><summary>Хочется попробовать мужское кружево</summary>
+          <p>Возьмите за ориентир удобную пару из своего гардероба. Отметьте, где сидит пояс и сколько ткани остаётся на бедре. Если привычны боксеры, начните с той же длины. Если хочется меньше ткани под колготками, посмотрите брифы и стринги с широкой передней частью.</p>
+          <p>Оцените изнанку у основания передней вставки. У белья с объёмным кроем запас спереди зависит от швов, а у унисекс-модели эта часть может быть плоской. Сравните её, например, с <a href="#WT8823">WT8823</a>.</p>
+          <a href="underwear.html?a=WT3828&amp;b=WT8823#compare" class="tk-line">Сравнить мужскую модель и унисекс ↑</a></details>
+        <details><summary>Боди тянет, когда сажусь</summary>
+          <p>Проверьте длину по корпусу до того, как наденете колготки. Застегните боди, сядьте, потянитесь за вещью на верхней полке. Слишком короткое боди может тянуть одновременно в плечах и у застёжки. Если бретели регулируются, начните с них.</p>
+          <p>При надевании боди поверх колготок кнопки доступны снаружи. Если колготки сверху, проверьте, что край застёжки гладкий и не цепляет полотно.</p>
+          <a class="tk-line" href="underwear.html?cut=body#models">Посмотреть боди ↑</a></details>
+        <details><summary>Как выбрать чулки к поясу?</summary>
+          <p>Ищите на упаковке «под пояс» и проверьте край. У таких чулок есть плотный участок для зажима. У самодержащихся моделей внутри часто проходят силиконовые полоски. Слово «чулки» само по себе не подскажет, как они крепятся.</p>
+          <p>Закрепите ленты спереди и сзади, сделайте шаг, затем сядьте и проверьте натяжение. Декоративную подвязку носят отдельно на бедре. Она не заменяет крепления.</p>
+          <a class="tk-line" href="underwear.html?set=braces#looks">Пояс и чулки Fiore ↑</a></details>
+        <details><summary>Как сохранить кружево после стирки?</summary>
+          <p>Сначала прочитайте ярлык именно вашей модели. Не все кружевные вещи требуют ручной стирки. Если машинная разрешена, застегните крючки, отделите от вещей с липучками и положите бельё в сетчатый мешок. Боди с кнопками и пояс с зажимами лучше отделить от тонких колготок.</p>
+          <p>До следующей носки проверьте края аппликаций и застёжки. Петля, за которую цепляется ноготь, может зацепить и капрон.</p>
+          <a class="tk-line" href="#atlas">Рассмотреть обработку края ↑</a></details>
+      </div>
     </div>
+    <div class="tk-links"><a href="guide.html" class="tk-line">Как выбрать колготки →</a> <a href="men.html" class="tk-line">Мужские образы →</a> <a href="album.html" class="tk-line">Галерея фактур →</a></div>
+  </section>
+
+  <section id="films" class="tk-section" aria-labelledby="films-title">
+    <div class="uw-heading"><div><p class="tk-cap">Видеотека ТОНКО · YouTube</p><h2 id="films-title">Посадка <em>в движении</em></h2></div>
+      <a href="videos.html" class="tk-line">Все видео →</a></div>
+    <div class="uw-films">{{films}}</div>
   </section>
   <aside id="sources" class="uw-credits">
     <h3>Об этой подборке</h3>
-    <p>Мы изучили фотографии и описания марок. Посадку в носке редакция не проверяла. В каждой карточке под «Посадкой и составом» есть ссылка на источник. Цвета и наличие у производителя могут меняться.</p>
-    <p>{{rights}}</p>
-    <a href="#models" class="tk-line">Вернуться к моделям ↑</a>
+    <p>Мы изучили фотографии и описания марок. В карточках указаны данные производителя и состав основного полотна, если он опубликован. У резинки, ластовицы и отделки состав может отличаться. В некоторых карточках марки показывают состав только после выбора размера.</p>
+    <p>Сочетания и советы по примерке подготовила редакция. Мы не проверяли посадку в носке. Нажмите «Посадка и состав» под моделью, чтобы открыть источник. Цвета, размерный ряд и наличие у марки могут меняться.</p>
+    <p>Бельё и комплекты отбираются вручную. Комплект дня меняется по московскому времени. При обновлении сайта подборка видео собирается из опубликованной видеотеки ТОНКО.</p>
+    <p>{{rights}} <a href="{{isetan}}" target="_blank" rel="noopener noreferrer">Съёмка Wacoal Men и производство кружева ↗</a></p>
+    <div class="tk-links"><a href="#models" class="tk-line">Вернуться к моделям ↑</a><a href="privacy.html" class="tk-line">Личные данные →</a></div>
   </aside>
+  <script id="uw-guide" data-catalog-version="" type="application/json">{{payload}}</script>
 </div>
