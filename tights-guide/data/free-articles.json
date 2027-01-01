@@ -2545,6 +2545,37 @@
         "caption": "История Golden Lady Company. Тематическая фотография из отдельной съёмки. Автор указан в источнике.",
         "source": "https://www.goldenladycompany.com/en/companys-history"
       }
+    },
+    {
+      "id": "e4279e0643d1f657",
+      "title": "Pantyhose sizes for men: L'eggs and No nonsense vs NYLO",
+      "url": "https://nylo.us/blogs/journal/pantyhose-sizes-for-men-leggs-no-nonsense-vs-nylo",
+      "source": "NYLO Journal",
+      "sourceId": "nylo",
+      "sourceSite": "https://nylo.us",
+      "via": null,
+      "language": "en",
+      "publishedAt": "2026-12-30T15:37:59Z",
+      "displayTitle": "Размеры мужских колготок: NYLO, L'eggs и No nonsense",
+      "summary": "Выбор мужских колготок зависит от роста и веса, а не от талии. Обзор сравнивает системы размеров NYLO, L'eggs и No nonsense, объясняя, как подобрать пару и на что обратить внимание при покупке.",
+      "sections": [
+        {
+          "heading": "Система подбора размеров от NYLO",
+          "paragraphs": [
+            "Для подбора мужских колготок от NYLO используются рост и вес, а не обхват талии, что позволяет точнее определить размер. Каждый конкретный вид имеет свой опубликованный диапазон параметров, где, например, 10D Sheer Tights подходят для роста от пяти футов семи дюймов до шести футов двух дюймов и веса от ста сорока пяти до двухсот десяти фунтов. Модель Comfort Fit рассчитана на более широкие фигуры с весом до трехсот фунтов, а варианты 3D Seamless и 1D делятся на стандартный и высокий рост. Важно понимать, что посадка может меняться в зависимости от длины ног и торса, поэтому указанные диапазоны служат лишь отправной точкой, а не жестким ограничением. Если ваши показатели попадают в два разных размера, руководство по размерам дает правило для каждой модели отдельно, учитывая особенности кроя и высоты посадки. Таким образом, выбор зависит от конкретной пары, а не от единой таблицы, что делает процесс индивидуальным и более точным для каждого покупателя."
+          ]
+        }
+      ],
+      "publisherUrl": "https://nylo.us/blogs/journal/pantyhose-sizes-for-men-leggs-no-nonsense-vs-nylo",
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2027-01-01T12:07:33.832587Z",
+        "sourceWords": 757,
+        "sourceHash": "44161a4826d12286d214f5f63890d5ea5cc89f2fc20c0a3120333086492e215c",
+        "sourceLanguage": "en",
+        "sourceExcerpt": false,
+        "reviewPass": true
+      }
     }
   ],
   "attempts": {
@@ -2986,12 +3017,6 @@
       "checkedAt": "2026-12-30T18:05:13.105577Z",
       "retryAt": "2026-12-31T06:05:13.105577Z"
     },
-    "e4279e0643d1f657": {
-      "reason": "ValueError",
-      "executor": "cloud",
-      "checkedAt": "2026-12-31T22:16:02.770406Z",
-      "retryAt": "2027-01-01T10:16:02.770406Z"
-    },
     "65d76d607b241f3d": {
       "reason": "SourceError",
       "executor": "cloud",
@@ -3023,5 +3048,5 @@
       "retryAt": "2027-01-01T15:17:11.839098Z"
     }
   },
-  "checkedAt": "2027-01-01T03:17:11.839098Z"
+  "checkedAt": "2027-01-01T11:53:02.990239Z"
 }
