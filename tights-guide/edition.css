@@ -701,6 +701,19 @@ main .journal-cover .editorial-lead {margin-bottom:28px}
   #issue-menu .portal-nav,.issue-more {display:flex;flex-flow:row wrap;gap:12px}
   #issue-menu .portal-nav a {font:14px/1.2 Manrope,sans-serif;width:auto;min-height:0}
   .portal-header {position:static}
+  /* A single scrollable directory keeps the lead above the fold without the menu script. */
+  .tonko-home .portal-nav-shell.issue-bar {display:flex;flex-wrap:wrap;padding-block:8px 0}
+  .tonko-home .issue-bar .issue-links,.tonko-home .issue-bar #tonko-help-slot {display:none}
+  .tonko-home .issue-tools {margin-left:auto}
+  .tonko-home #issue-menu {flex:0 0 100%;min-width:0}
+  .tonko-home .issue-directory {display:block;padding:0}
+  .tonko-home .issue-directory>div {display:flex;gap:19px;overflow-x:auto;scrollbar-width:thin}
+  .tonko-home #issue-menu .portal-nav,.tonko-home .issue-more {
+    flex:none;flex-wrap:nowrap;align-items:center;margin:0;padding:0;border:0;gap:19px;
+  }
+  .tonko-home #issue-menu .portal-nav a,.tonko-home .issue-more a {
+    white-space:nowrap;font-size:14px;min-height:42px;display:flex;align-items:center;
+  }
 }
 
 /* Portrait editorials are framed to keep the footwear and the weave in view. */
