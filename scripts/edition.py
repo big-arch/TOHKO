@@ -12,7 +12,7 @@ SITE = ROOT / 'tights-guide'
 PUBLIC = "https://big-arch.github.io/TOHKO/"
 # The catalogue, static guides and features must not inherit homepage social previews.
 COVERS = {
-    "index": "swedish-rib", "men": "style-better-tailoring", "style": "ss-argyle",
+    "men": "style-better-tailoring", "style": "ss-argyle",
     "history": "show", "business": "falke-first", "brands": "falke-second",
     "journal": "omsa-studio", "news": "golden-lady-studio", "guide": "pm-sheer",
     "lookbook": "campaign-red", "leggings": "wolford-leggings-detail", "catalog": "noq-cocoa",
@@ -29,6 +29,10 @@ def sharing_meta(text, page, images):
         return text
     old_image = re.search(r'<meta property="og:image" content="([^"]*)"', text)
     selected = images.get(COVERS.get(page.stem))
+    if page.stem == "index":
+        cover = re.search(r'<a class="cover-read" [^>]*><img src="(assets/[^"]+)" alt="([^"]*)"', text)
+        if cover:
+            selected = {"image": cover[1], "alt": unescape(cover[2])}
     image = (PUBLIC + selected["image"] if selected else old_image[1] if old_image
              else PUBLIC + "assets/editorial/swedish-rib.jpg")
     if image.startswith("assets/"):

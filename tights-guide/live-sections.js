@@ -170,6 +170,8 @@
   };
   if(views.length){openFromUrl();addEventListener('popstate',openFromUrl);}
   const dated=document.querySelector('[data-edition-at]');
+  const cover=document.querySelector('[data-cover-revision]');
+  const issueLink=cover?.querySelector('.cover-refresh');
   const issueButton=document.querySelector('.edition-update');
   if(issueButton)issueButton.addEventListener('click',()=>location.reload());
   async function check(){
@@ -181,6 +183,12 @@
       if(!response.ok)throw Error('network');
       const stamp=await response.json();
       if(!/^[a-f0-9]{16}$/.test(stamp.revision))throw Error('revision');
+      if(issueLink && /^[a-f0-9]{16}$/.test(stamp.coverRevision)){
+        const {nextCover,coverRevision,shownRevision}=cover.dataset;
+        const due=Number(nextCover)<=Date.now();
+        issueLink.href='index.html?issue='+(due?nextCover:stamp.coverRevision);
+        issueLink.hidden=!due && (stamp.coverRevision===coverRevision || stamp.coverRevision===shownRevision);
+      }
       if(dated && issueButton) {
         const newer=Date.parse(stamp.issueDates?.[topic])>Date.parse(dated.dataset.editionAt);
         issueButton.hidden=!newer;

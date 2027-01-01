@@ -48,11 +48,67 @@
     });
   }
 
+  // Pages can run late. Select only pre-rendered, already published stories on entry.
+  // Never switch a visitor's active slide in the background.
+  function chooseEdition(root) {
+    const source = root.querySelector('#cover-editions');
+    const shelf = document.getElementById('issue-featured');
+    if (!source || !shelf) return;
+    let editions;
+    try {
+      editions = JSON.parse(source.textContent);
+    } catch { return; }
+    if (!Array.isArray(editions)) return;
+    const now = Date.now();
+    const next = editions.find(issue => issue.start > now);
+    if (next) root.dataset.nextCover = String(next.start);
+    const current = editions.filter(issue => issue.start <= now).pop();
+    if (!current) return;
+    // Both templates come from the local HTML build. The network poll only supplies a version.
+    const slides = document.createElement('template');
+    const cards = document.createElement('template');
+    slides.innerHTML = current.spreads;
+    cards.innerHTML = current.tiles;
+    if (!slides.content.querySelector('.issue-spread h1') || !cards.content.querySelector('a')) return;
+    root.querySelectorAll('.issue-spread[data-cover]').forEach(item => item.remove());
+    root.prepend(slides.content);
+    shelf.replaceChildren(cards.content);
+    root.dataset.shownRevision = current.revision;
+  }
+
   function initCover(root) {
+    chooseEdition(root);
     const spreads = [...root.querySelectorAll('.issue-spread')];
     const controls = root.querySelector('.issue-turn');
+    const viewer = root.querySelector('.cover-viewer');
+    root.style.setProperty('--cover-count', String(spreads.length));
+    controls.querySelector('.issue-count').lastChild.textContent = two(spreads.length);
+    if (viewer?.showModal) {
+      const figure = viewer.querySelector('figure');
+      const caption = figure.querySelector('figcaption');
+      root.querySelectorAll('.cover-zoom').forEach(button => {
+        button.hidden = false;
+        button.addEventListener('click', () => {
+          const frame = button.closest('figure');
+          const source = frame.querySelector('img');
+          const photo = new Image();
+          photo.alt = source.alt;
+          photo.src = source.src;
+          figure.querySelector('img')?.remove();
+          figure.prepend(photo);
+          const credit = frame.querySelector('figcaption a');
+          caption.replaceChildren(source.alt);
+          if (credit) caption.append(' · ', credit.cloneNode(true));
+          viewer.showModal();
+        });
+      });
+      viewer.addEventListener('click', event => {
+        if (event.target === viewer) viewer.close();
+      });
+    }
     let current = 0;
     function turn(step) {
+      if (viewer?.open) return;
       const previous = spreads[current];
       current = (current + step + spreads.length) % spreads.length;
       const incoming = spreads[current];
@@ -61,12 +117,14 @@
       incoming.hidden = false;
       root.classList.add('has-turned');
       root.dataset.page = String(current);
+      root.toggleAttribute('data-ink', incoming.classList.contains('issue-ink'));
+      root.style.setProperty('--page-offset', (current * 100) + '%');
       root.style.setProperty('--direction', String(step));
       controls.querySelector('.issue-count span').textContent = two(current + 1);
       controls.querySelector('[role="status"]').textContent = 'Обложка ' + (current + 1) + ' из ' + spreads.length + '. ' +
         incoming.querySelector('h1,h2').innerText.replace(/\n/g, ' ');
     }
-    controls.hidden = false;
+    controls.hidden = spreads.length < 2;
     controls.addEventListener('click', event => {
       const button = event.target.closest('[data-dir]');
       if (button) turn(Number(button.dataset.dir));

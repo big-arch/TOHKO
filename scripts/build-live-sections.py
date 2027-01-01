@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 import json
 import re
+import home_covers
 from news_publication import is_ready
 from editorial_topics import TOPICS, topics, eligible, profile_story
 from news_render import reader_template, newest_publications, publication_markup, on_tonko, reviewed_at, review_label, companion_photo, companion_markup
@@ -159,6 +160,13 @@ def reader_seed(data, audience):
     return dict(data, items=items, photos=[], preview=True)
 
 
+def reserved_photos(main, audience):
+    if audience == "home":
+        # Regenerated after this feed. Yesterday's selection must not affect today's ordering.
+        main = re.sub(r'<section class="issue-cover".*?</section>|<div class="issue-tiles" id="issue-featured".*?(?=<div class="issue-tiles" id="issue-wardrobe")', '', main, flags=re.S)
+    return re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', main)
+
+
 def build():
     news = json.loads((SITE / 'data/news.json').read_text(encoding='utf-8'))
     publisher = json.loads((SITE / 'data/publisher-feed.json').read_text(encoding='utf-8'))
@@ -171,8 +179,14 @@ def build():
         source = (SITE / filename).read_text(encoding="utf-8")
         source = re.sub(r'<!-- live-sections -->.*?<!-- /live-sections -->', '', source, flags=re.S)
         main = source.split('<main', 1)[1].split('</main>', 1)[0]
-        reserved = re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', main)
-        data["highlights"][audience] = highlights(data['items'], audience, reserved)
+        reserved = reserved_photos(main, audience)
+        pool = data["items"]
+        if audience == "home":
+            lead_id, photo = home_covers.reserve_lead(SITE, data, {m["id"]: m for m in media})
+            if lead_id:
+                reserved.append(photo)
+                pool = [p for p in pool if p["id"] != lead_id]
+        data["highlights"][audience] = highlights(pool, audience, reserved)
     # Refresh dates separately, not hundreds of kilobytes of unchanged editorial text.
     content = json.dumps([data[k] for k in ("items", "photos", "highlights")], ensure_ascii=False)
     data["revision"] = sha256(content.encode()).hexdigest()[:16]
@@ -214,7 +228,7 @@ def build():
                           lambda m: m[1] + summary + m[2], text, flags=re.S)
             # Reserve the homepage's own photography before placing the news feed.
             main = text.split('<main', 1)[1].split('</main>', 1)[0]
-            reserved = re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', main)
+            reserved = reserved_photos(main, audience)
             content = block(data, 'home', 'Читайте на ТОНКО', reserved)
             content = content.replace('class="portal-container live-section"', 'class="live-section live-home"')
             if anchor not in text:

@@ -1,0 +1,287 @@
+[
+  {
+    "key": "lace",
+    "category": "Стиль",
+    "headline": [
+      "Чёрное",
+      "кружево"
+    ],
+    "description": "Крупный узор меняет силуэт, мелкий издали похож на дымку. Как выбрать рисунок под длину подола и обувь?",
+    "href": "read-patterns.html",
+    "alt": "Узорчатые колготки и короткое чёрное платье на светлом фоне",
+    "focus": 51,
+    "format": "wide",
+    "author": "Angga Pratama",
+    "credit": "https://unsplash.com/photos/a-woman-in-a-black-dress-and-patterned-tights-poses-SBnTg--cJ10",
+    "width": 1740,
+    "height": 1160,
+    "smallWidth": 870,
+    "title": "Как подобрать рисунок к длине юбки"
+  },
+  {
+    "key": "burgundy",
+    "category": "Палитра",
+    "headline": [
+      "Оттенки",
+      "бордо"
+    ],
+    "description": "Винный, шоколадный или графитовый? Разбираем, как подобрать оттенок колготок к платью, пальто и обуви.",
+    "href": "news.html#story-d04e413ae5925279",
+    "alt": "Бордовое полотно на фоне чёрного платья и туфель",
+    "focus": 63,
+    "format": "full",
+    "author": "Christian Agbede",
+    "credit": "https://unsplash.com/photos/woman-in-black-dress-and-tights-UgsMbB6gt0g",
+    "width": 1530,
+    "height": 2689,
+    "smallWidth": 930,
+    "title": "Бордо, шоколад и графит в одном гардеробе"
+  },
+  {
+    "key": "lines",
+    "category": "Фактура",
+    "headline": [
+      "Тонкие",
+      "линии"
+    ],
+    "description": "Блеск, ажур и геометрия. В трёх коллекциях ищем рисунок, который одинаково интересно смотрится и вблизи, и на расстоянии.",
+    "href": "news.html#story-2df0d94c6bc34bf9",
+    "alt": "Чёрные ажурные колготки с продольным узором и белые лодочки",
+    "focus": 88,
+    "format": "detail",
+    "author": "Tema LV",
+    "credit": "https://unsplash.com/photos/person-in-patterned-tights-and-heels-D4MyT49t0xk",
+    "width": 1587,
+    "height": 2379,
+    "smallWidth": 774,
+    "title": "Три способа добавить рисунок"
+  },
+  {
+    "key": "quant",
+    "category": "История моды",
+    "headline": [
+      "Цвет",
+      "свободы"
+    ],
+    "description": "Как Мэри Куант связала длину мини с яркими колготками и почему в музее хранится пара в оранжевую сетку.",
+    "href": "inspire-quant.html",
+    "alt": "Современный образ с белой рубашкой и ярко-оранжевыми колготками",
+    "focus": 54,
+    "format": "full",
+    "author": "Yana Smetana",
+    "credit": "https://unsplash.com/photos/a-woman-sitting-on-the-floor-wearing-red-tights-PEKcCCswItw",
+    "width": 1528,
+    "height": 1910,
+    "smallWidth": 764,
+    "title": "Мэри Куант и оранжевая сетка из Лондона"
+  },
+  {
+    "key": "shine",
+    "category": "Под лупой",
+    "headline": [
+      "Поймать",
+      "свет"
+    ],
+    "description": "Две пары одной плотности выглядят по-разному. Что покажут боковой свет, изгиб колена и фотография у окна?",
+    "href": "read-light.html",
+    "alt": "Свет скользит по тонким чёрным колготкам над туфлями",
+    "focus": 85,
+    "format": "detail",
+    "author": "Rafi Thissen",
+    "credit": "https://unsplash.com/photos/womans-legs-in-black-sheer-stockings-and-high-heels-kXUca7bLBEI",
+    "width": 1636,
+    "height": 2181,
+    "smallWidth": 736,
+    "title": "Почему одни колготки ловят свет, а другие нет"
+  },
+  {
+    "key": "ivory",
+    "category": "Гардероб",
+    "headline": [
+      "Мягкий",
+      "рельеф"
+    ],
+    "description": "Светлый ажур, цвет и плотная вязка. Какие детали осенне-зимних коллекций стоит примерить с привычной обувью?",
+    "href": "news.html#story-7c98f83e81c54f4e",
+    "alt": "Молочные колготки с ажурным узором и коричневые туфли на траве",
+    "focus": 51,
+    "format": "detail",
+    "author": "Tuba Duran",
+    "credit": "https://unsplash.com/photos/a-person-wearing-white-patterned-tights-and-ballet-flats-9SVkNB5Ghbc",
+    "width": 1587,
+    "height": 2381,
+    "smallWidth": 774,
+    "title": "Какие фактуры носить в холодный сезон"
+  },
+  {
+    "key": "straps",
+    "category": "Практика",
+    "headline": [
+      "Туфли",
+      "и швы"
+    ],
+    "description": "Почему тонкая пара рвётся в одном и том же месте? Ищем причину трения внутри обуви и разбираемся, как его уменьшить.",
+    "href": "news.html#story-a3973b36c3edd608",
+    "alt": "Чёрные колготки в сочетании с бежевыми ремешками босоножек",
+    "focus": 100,
+    "format": "detail",
+    "author": "Rafi Thissen",
+    "credit": "https://unsplash.com/photos/woman-wearing-black-stockings-and-strappy-high-heels-zct12EjgXxQ",
+    "width": 1760,
+    "height": 1760,
+    "smallWidth": 880,
+    "title": "Как уберечь тонкую пару от трения в обуви"
+  },
+  {
+    "key": "blazer",
+    "category": "История моды",
+    "headline": [
+      "После",
+      "офиса"
+    ],
+    "description": "Когда чёрные колготки успели стать модным акцентом? Вспоминаем, как изменились правила делового гардероба.",
+    "href": "news.html#story-401469c4e6dfb62c",
+    "alt": "Чёрный жакет и полупрозрачные колготки в студийном образе",
+    "focus": 59,
+    "format": "detail",
+    "author": "Lisa Horbach",
+    "credit": "https://unsplash.com/photos/elegant-woman-poses-in-a-black-blazer-and-tights-FUSCYYxq1tQ",
+    "width": 1587,
+    "height": 2380,
+    "smallWidth": 774,
+    "title": "Как офисные колготки стали модным акцентом"
+  },
+  {
+    "key": "checks",
+    "category": "Палитра",
+    "headline": [
+      "Серый",
+      "в ромб"
+    ],
+    "description": "От прозрачной дымки до плотного графита. Что меняют рисунок, плотность и оттенок серого в привычном комплекте?",
+    "href": "news.html#story-b4a87c1b9cc86aa7",
+    "alt": "Серые колготки в тонкий ромб на горчичном диване",
+    "focus": 49,
+    "format": "wide",
+    "author": "david aznar",
+    "credit": "https://unsplash.com/photos/legs-in-patterned-tights-are-resting-t3obw8pDgro",
+    "width": 1750,
+    "height": 1160,
+    "smallWidth": 875,
+    "title": "От дымки до графита. Как выбрать серый"
+  },
+  {
+    "key": "silhouette",
+    "category": "История",
+    "headline": [
+      "Одна",
+      "пара"
+    ],
+    "description": "Как два чулка с подвязками превратились в одну пару колготок и за что спорили изобретатели?",
+    "href": "news.html#story-91cfd0326173c09a",
+    "alt": "Силуэт ног в чёрных колготках и туфлях на каблуке",
+    "focus": 61,
+    "format": "detail",
+    "author": "Michael Dagonakis",
+    "credit": "https://unsplash.com/photos/legs-in-black-heels-and-stockings-against-white-background-OkcC5kIyCYo",
+    "width": 1587,
+    "height": 2381,
+    "smallWidth": 774,
+    "title": "Как чулки с подвязками превратились в колготки"
+  },
+  {
+    "key": "red",
+    "category": "Коллекции",
+    "headline": [
+      "Красный",
+      "акцент"
+    ],
+    "description": "Что поставить рядом с яркими колготками? Разбираем цвет, клетку и многослойность на примерах из коллекции Gabriella.",
+    "href": "news.html#story-191d11411e207d23",
+    "alt": "Красные колготки с чёрным платьем и светлым пальто",
+    "focus": 72,
+    "format": "full",
+    "author": "Vlad Tamkin",
+    "credit": "https://unsplash.com/photos/a-woman-in-a-black-dress-and-red-tights--2t2vdGqerE",
+    "width": 1587,
+    "height": 2381,
+    "smallWidth": 774,
+    "title": "Цвет и клетка в коллекции Gabriella"
+  },
+  {
+    "key": "sheer",
+    "category": "Практика",
+    "headline": [
+      "Без",
+      "зацепок"
+    ],
+    "description": "От мыска до пояса. Как распределить тонкое полотно по ноге и поправить перекрученный участок без рывков.",
+    "href": "news.html#story-e71b4b6271bd0ad2",
+    "alt": "Деталь мыска тонких чёрных колготок на светлом фоне",
+    "focus": 0,
+    "format": "detail",
+    "author": "Rafi Thissen",
+    "credit": "https://unsplash.com/photos/legs-in-sheer-black-pantyhose-on-white-background-GUzeGklR3NA",
+    "width": 1635,
+    "height": 2180,
+    "smallWidth": 735,
+    "title": "Как надеть тонкую пару без зацепок"
+  },
+  {
+    "key": "body",
+    "category": "Бельё",
+    "headline": [
+      "Первый",
+      "слой"
+    ],
+    "description": "Как совместить два прилегающих слоя? Смотрите, где проходят швы, как ложится пояс и что меняется в движении.",
+    "href": "underwear.html#fit",
+    "alt": "Чёрное боди с длинными рукавами и тонкие колготки",
+    "focus": 58,
+    "format": "full",
+    "author": "McFollis",
+    "credit": "https://unsplash.com/photos/woman-in-black-bodysuit-and-tights-Tc0QKJgwy7I",
+    "width": 1530,
+    "height": 1912,
+    "smallWidth": 765,
+    "title": "Как проверить посадку двух слоёв в движении"
+  },
+  {
+    "key": "monochrome",
+    "category": "Под лупой",
+    "headline": [
+      "Мягкий",
+      "блеск"
+    ],
+    "description": "На упаковке одной и той же пары можно встретить и DEN, и слово «матовые». Что каждая надпись говорит о том, как ляжет свет?",
+    "href": "news.html#story-817f1252d8c75388",
+    "alt": "Полупрозрачные колготки и чёрные туфли на светлом фоне",
+    "focus": 60,
+    "format": "detail",
+    "author": "Barbara Light",
+    "credit": "https://unsplash.com/photos/womans-legs-in-black-high-heels-and-stockings-mqB3WNILvcs",
+    "width": 1589,
+    "height": 2371,
+    "smallWidth": 778,
+    "title": "Мягкий блеск или матовая поверхность"
+  },
+  {
+    "key": "runway",
+    "category": "Подиум",
+    "headline": [
+      "Смелая",
+      "фактура"
+    ],
+    "description": "Цвет, кружево и рубчик на показах в Нью-Йорке. Смотрим, как дизайнеры сочетают активный рисунок с объёмной одеждой.",
+    "href": "news.html#story-456f77b8a76349b5",
+    "alt": "Объёмное платье с перьями и светлые колготки с крупным принтом",
+    "focus": 57,
+    "format": "full",
+    "author": "ola szkolda",
+    "credit": "https://unsplash.com/photos/a-woman-wearing-a-black-feathered-dress-and-patterned-tights-0-px1_27a8k",
+    "width": 1530,
+    "height": 1912,
+    "smallWidth": 765,
+    "title": "Кружево и рубчик на подиумах Нью-Йорка"
+  }
+]

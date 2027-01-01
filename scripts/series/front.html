@@ -1,25 +1,6 @@
-<section class="issue-cover" aria-label="Обложки ТОНКО" aria-roledescription="Карусель" data-page="0">
-  <div class="issue-spread issue-red">
-    <figure class="issue-photo">
-      {{red}}
-      <figcaption><a href="lookbook.html#photo-swedish-rib">Swedish Stockings ↗</a></figcaption>
-    </figure>
-    <div class="issue-story">
-      <p class="issue-kicker">Журнал о колготках</p>
-      <h1>С чем носить<br><em>колготки</em></h1>
-      <p>Женские и мужские образы для города, зала и вечера. Выберите фактуру и разберите комплект по вещам.</p>
-      <a class="issue-cta" href="style.html">Смотреть образы</a>
-    </div>
-  </div>
-  <div class="issue-spread issue-suit" hidden>
-    <figure class="issue-photo">{{suit}}{{jacket}}<figcaption><a href="lookbook.html#photo-style-better-tailoring">Better Tights ↗</a></figcaption></figure>
-    <div class="issue-story">
-      <p class="issue-kicker">Мужской гардероб</p>
-      <h2>Шорты и<br><em>колготки</em></h2>
-      <p>Как выбрать длину шорт и обувь к пиджаку или кожаной куртке.</p>
-      <a class="issue-cta" href="men.html">Открыть раздел</a>
-    </div>
-  </div>
+<section class="issue-cover" aria-label="Обложки ТОНКО" aria-roledescription="Карусель" data-page="0" data-cover-revision="{{cover_revision}}">
+{{covers}}
+  <script id="cover-editions" type="application/json">{{upcoming}}</script>
   <div class="issue-spread issue-ink" hidden>
     <figure class="issue-photo">
       <div id="fit-crop">{{patterns}}</div>
@@ -40,10 +21,15 @@
   </div>
   <div class="issue-turn" hidden>
     <button type="button" data-dir="-1" aria-label="Предыдущая обложка">{{arrow}}</button>
-    <div class="issue-count" aria-hidden="true"><span>01</span><i></i>03</div>
+    <div class="issue-count" aria-hidden="true"><span>01</span><i></i>{{cover_count}}</div>
     <button type="button" data-dir="1" aria-label="Следующая обложка">{{arrow}}</button>
     <span class="issue-status" role="status"></span>
   </div>
+  <a class="cover-refresh" href="index.html" hidden>Новая обложка <span aria-hidden="true">↻</span></a>
+  <dialog class="cover-viewer" aria-label="Фотография обложки">
+    <form method="dialog"><button type="submit" aria-label="Закрыть фотографию" autofocus>×</button></form>
+    <figure><figcaption></figcaption></figure>
+  </dialog>
 </section>
 <section class="issue-shelf portal-container" aria-labelledby="issue-title">
   <div class="issue-shelf-head"><h2 id="issue-title">Выбор редакции</h2>

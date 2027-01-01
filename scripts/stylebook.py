@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlencode
 
+import home_covers
 import periodicals
 import underwear
 
@@ -114,19 +115,39 @@ def examples(items, den, preferred):
     return "".join(links) or '<p>Для этой плотности пока нет фотографий.</p>'
 
 
-def front(media, looks, items):
+def tiles(media, entries):
+    return "".join(f'<a href="{escape(url)}" data-image="{src}"><div>{photo(media, src)}</div>'
+                   f'<span>{escape(category)}</span><h3>{escape(name)}</h3></a>'
+                   for src, category, name, url in entries)
+
+
+def featured(media, covers, picks):
+    used = {c["href"] for c in covers + picks}
+    fresh = [("cover-" + p["key"], p["category"], p["title"], p["href"]) for p in picks]
+    fallback = next(entries for key, _, entries in SHELVES if key == "featured")
+    entries = (fresh + [e for e in reversed(fallback) if e[3] not in used])[:4]
+    return tiles({**media, **{"cover-" + p["key"]: p for p in picks}}, entries)
+
+
+def spreads(covers):
+    return "\n".join(home_covers.spread(card, i, photo) for i, card in enumerate(covers))
+
+
+def front(media, looks, items, covers, picks, revision, queue=()):
+    # These fragments are built by the exact same escaping renderers as the static front.
+    # Keep the queue inert so neither crawlers nor the preload scanner see five active pages.
+    upcoming = [dict(start=start, revision=home_covers.fingerprint(slides, cards),
+                     spreads=spreads(slides), tiles=featured(media, slides, cards))
+                for start, slides, cards in queue]
     tabs, shelves, densities, results, samples = [], [], [], [], []
     for index, (key, title, entries) in enumerate(SHELVES):
         hidden = " hidden" if index else ""
         tabs.append(f'<button type="button" aria-controls="issue-{key}" aria-pressed="{str(index == 0).lower()}">{title}</button>')
-        tiles = []
         if key in ('archive', 'business') and 'latest-' + key in media:
             new = media['latest-' + key]
             entries = [('latest-' + key, new['category'], new['title'], new['url']), *entries[:3]]
-        for src, category, name, url in entries:
-            tiles.append(f'<a href="{escape(url)}" data-image="{src}"><div>{photo(media, src)}</div>'
-                         f'<span>{escape(category)}</span><h3>{escape(name)}</h3></a>')
-        shelves.append(f'<div class="issue-tiles" id="issue-{key}"{hidden}>{"".join(tiles)}</div>')
+        content = featured(media, covers, picks) if key == 'featured' else tiles(media, entries)
+        shelves.append(f'<div class="issue-tiles" id="issue-{key}"{hidden}>{content}</div>')
     for den, (name, text, preferred) in DENSITIES.items():
         hidden = "" if den == 20 else " hidden"
         densities.append(f'<button type="button" data-den-pick="{den}" aria-controls="choice-{den} pair-{den}" '
@@ -135,9 +156,9 @@ def front(media, looks, items):
         results.append(f'<div id="choice-{den}"{hidden}><h3>{name} · {den} DEN</h3><p>{text}</p>'
                        f'<a class="issue-cta" href="{escape(href)}">Все модели {den} DEN</a></div>')
         samples.append(f'<div id="pair-{den}"{hidden}>{examples(items, den, preferred)}</div>')
-    return template("front", red=photo(media, "swedish-rib", "(max-width:740px) 112vw, 82vw", True),
-                    look_count=len(looks), suit=photo(media, "style-better-tailoring", "(max-width:780px) 65vw, 32vw"),
-                    jacket=photo(media, "style-better-shorts", "(max-width:780px) 65vw, 32vw"),
+    return template("front", covers=spreads(covers), cover_count=f"{len(covers)+1:02d}",
+                    upcoming=json.dumps(upcoming, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
+                    cover_revision=revision, look_count=len(looks),
                     patterns=photo(media, "campaign-red", "(max-width:740px) 100vw, 58vw"),
                     arrow=ARROW, tabs="".join(tabs), shelves="".join(shelves), dens="".join(densities),
                     results="".join(results), samples="".join(samples))
@@ -237,13 +258,15 @@ def make_style_page(journal, content):
 <script src="portal.js" defer></script>{assistant["script"][0] if assistant["script"] else ""}</body></html>'''
 
 
-def home_edition(text, media, looks, items):
+def home_edition(text, media, looks, items, site):
     """Use the current feed and video pick. Do not duplicate lists of articles or introductions."""
     def region(key):
         return re.search(fr"<!-- {key} -->.*?<!-- /{key} -->", text, re.S)[0]
     news = region("tonko-news")
     video = region("video-home")
-    intro = front(media, looks, items)
+    queue = home_covers.editions(site, media, news)
+    _, covers, picks = next(queue)
+    intro = front(media, looks, items, covers, picks, home_covers.revision(site, covers, picks), queue)
     report = template("columns", family=photo(media, "falke-first", "(max-width:740px) 100vw, 44vw"), arrow=ARROW)
     destinations = [
         ("noq-cocoa", "Фотогалерея", "lookbook.html"),
@@ -267,7 +290,7 @@ def home_edition(text, media, looks, items):
     text = one(text, r'<meta name="description"[^>]*>',
                '<meta name="description" content="С чем носить колготки, как выбрать плотность и найти модель. Женские и мужские образы, история моды, бизнес, каталоги брендов и примерочная ТОНКО.">')
     text = re.sub(r'<meta property="og:title"[^>]*>', '<meta property="og:title" content="ТОНКО — журнал о колготках, стиле и моде">', text)
-    return re.sub(r'<meta property="og:image"[^>]*>', '<meta property="og:image" content="https://big-arch.github.io/TOHKO/assets/editorial/swedish-rib.jpg">', text)
+    return text
 
 
 def search_index(site, looks, items, media, objects=(), reports=()):
@@ -384,7 +407,7 @@ def mount(site):
     save(journal_path, journal)
     save(site / "style.html", make_style_page(journal, lookbook(media, looks, items) + studio(site, media)))
     index = site / "index.html"
-    save(index, home_edition(index.read_text("utf-8"), media, looks, items))
+    save(index, home_edition(index.read_text("utf-8"), media, looks, items, site))
     men = site / "men.html"
     from runway import art
     header = template("male-cover", jacket=art("city", "(max-width:780px) 44vw, 26vw", True),
