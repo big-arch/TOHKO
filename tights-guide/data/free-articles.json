@@ -2576,6 +2576,45 @@
         "sourceExcerpt": false,
         "reviewPass": true
       }
+    },
+    {
+      "id": "4d6bba82479aa0f0",
+      "title": "High waisted tights for men: which pairs sit above the navel",
+      "url": "https://nylo.us/blogs/journal/high-waisted-tights-for-men",
+      "source": "NYLO Journal",
+      "sourceId": "nylo",
+      "sourceSite": "https://nylo.us",
+      "via": null,
+      "language": "en",
+      "publishedAt": "2026-12-25T15:17:24Z",
+      "displayTitle": "Высокие мужские колготки: выбор посадки выше пупка",
+      "summary": "Мужские колготки NYLO предлагают три варианта посадки пояса: высокий, средний и низкий. Обзор детально разбирает модели, которые фиксируются строго выше пупка, объясняя разницу в плотности ткани и типе пояса для разных телосложений.",
+      "sections": [
+        {
+          "heading": "Два варианта высокой посадки",
+          "paragraphs": [
+            "Из всего ассортимента мужских колготок только две модели фиксируются выше пупка: это 10D Sheer Tights и 3D Sheer Tight Comfort Fit. Остальные пары располагаются ниже или на уровне пупка. Обе высоко посадочные модели используют мягкий эластичный пояс, который не давит на живот. Первая модель, 10D, позиционируется как универсальная рабочая лошадка, устойчивая к зацепкам и разрывам. Вторая модель, Comfort Fit, специально перестроена для более широких телосложений. Она сохраняет ту же высоту посадки, но имеет увеличенную ширину штанин и тот же мягкий пояс. Выбор между ними зависит от веса: если вы весите от 175 до 300 фунтов, вам подойдет Comfort Fit, тогда как модель 10D рассчитана на вес от 145 до 210 фунтов. Оба варианта подходят для роста от 5 футов 7 дюймов до 6 футов 2 дюймов. Таким образом, высота посадки одинаковая, но конструкция ткани и диапазон веса различаются для комфортной носки."
+          ]
+        }
+      ],
+      "publisherUrl": "https://nylo.us/blogs/journal/high-waisted-tights-for-men",
+      "localSummary": {
+        "model": "qwen3.5-9b",
+        "generatedAt": "2027-01-02T01:51:39.880833Z",
+        "sourceWords": 813,
+        "sourceHash": "3746fe173c8db4e7304f47568a7c757d8a16423e1bbd59749bfafafb62f2cca8",
+        "sourceLanguage": "en",
+        "sourceExcerpt": false,
+        "reviewPass": true
+      },
+      "illustration": {
+        "src": "assets/editorial/wolford-4.jpg",
+        "width": 1440,
+        "height": 1920,
+        "alt": "Полный вид изделия Wolford Individual 10 без модели.",
+        "caption": "Individual 10 · конструкция. Тематическая фотография из отдельной съёмки. Автор указан в источнике.",
+        "source": "https://us.wolford.com/en-us/individual-10-tights-18382.7005.L.html"
+      }
     }
   ],
   "attempts": {
@@ -2909,12 +2948,6 @@
       "checkedAt": "2026-12-27T19:11:49.504039Z",
       "retryAt": "2026-12-28T07:11:49.504039Z"
     },
-    "4d6bba82479aa0f0": {
-      "reason": "ValueError",
-      "executor": "cloud",
-      "checkedAt": "2026-12-30T18:05:13.105577Z",
-      "retryAt": "2026-12-31T06:05:13.105577Z"
-    },
     "055f491b0d710908": {
       "reason": "ValueError",
       "executor": "cloud",
@@ -3054,5 +3087,5 @@
       "retryAt": "2027-01-02T08:32:28.002508Z"
     }
   },
-  "checkedAt": "2027-01-01T20:32:28.002508Z"
+  "checkedAt": "2027-01-02T01:43:21.132796Z"
 }
